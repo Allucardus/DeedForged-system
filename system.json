@@ -1,8 +1,8 @@
 {
   "id": "deedforged",
   "title": "Deedforged",
-  "description": "Deedforged universal classless RPG. Streamlined base skills, tiered starter builds, round defense, token conditions, companion checks, and separate skill, power and gear compendiums. Foundry v14.",
-  "version": "0.3.2",
+  "description": "Deedforged universal classless RPG. Playtest: native compendium-only skills, specializations, powers and gear; character art, healing and chat tools. Foundry v14.",
+  "version": "0.3.7",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",

@@ -1,0 +1,109 @@
+{
+  "pages": 469,
+  "books": [
+    {
+      "book": "Deedforged_Ancestries_and_Origins.pdf",
+      "pages": 29,
+      "bookmarks": 25,
+      "bytes": 1429549
+    },
+    {
+      "book": "Deedforged_Bestiary_and_Creature_Creation.pdf",
+      "pages": 59,
+      "bookmarks": 53,
+      "bytes": 7254965
+    },
+    {
+      "book": "Deedforged_Beyond_the_Ordinary.pdf",
+      "pages": 31,
+      "bookmarks": 27,
+      "bytes": 1048116
+    },
+    {
+      "book": "Deedforged_Combat_Update_v0.9.pdf",
+      "pages": 13,
+      "bookmarks": 9,
+      "bytes": 187825
+    },
+    {
+      "book": "Deedforged_Companions_and_Familiars.pdf",
+      "pages": 32,
+      "bookmarks": 25,
+      "bytes": 2256633
+    },
+    {
+      "book": "Deedforged_Equipment_Traits_and_Mastery_v0.10.pdf",
+      "pages": 14,
+      "bookmarks": 5,
+      "bytes": 147885
+    },
+    {
+      "book": "Deedforged_Fantasy_Playtest_Rulebook.pdf",
+      "pages": 64,
+      "bookmarks": 59,
+      "bytes": 6170465
+    },
+    {
+      "book": "Deedforged_Game_Masters_Guide.pdf",
+      "pages": 30,
+      "bookmarks": 26,
+      "bytes": 1403984
+    },
+    {
+      "book": "Deedforged_Mounts_and_Vehicles.pdf",
+      "pages": 5,
+      "bookmarks": 5,
+      "bytes": 7566
+    },
+    {
+      "book": "Deedforged_Shadows_in_the_Dark_Horror.pdf",
+      "pages": 31,
+      "bookmarks": 27,
+      "bytes": 1696110
+    },
+    {
+      "book": "Deedforged_Starbound_Horizons_Science_Fiction.pdf",
+      "pages": 32,
+      "bookmarks": 28,
+      "bytes": 1387455
+    },
+    {
+      "book": "Deedforged_Starter_Rules.pdf",
+      "pages": 9,
+      "bookmarks": 5,
+      "bytes": 138657
+    },
+    {
+      "book": "Deedforged_The_Artisans_Handbook.pdf",
+      "pages": 48,
+      "bookmarks": 43,
+      "bytes": 2746978
+    },
+    {
+      "book": "Deedforged_The_Lantern_at_Reedwater.pdf",
+      "pages": 49,
+      "bookmarks": 45,
+      "bytes": 9406313
+    },
+    {
+      "book": "Deedforged_The_Museum_After_Midnight.pdf",
+      "pages": 6,
+      "bookmarks": 6,
+      "bytes": 8089
+    },
+    {
+      "book": "Deedforged_The_Silent_Signal.pdf",
+      "pages": 6,
+      "bookmarks": 6,
+      "bytes": 8347
+    },
+    {
+      "book": "Deedforged_Universal_Core_Rules.pdf",
+      "pages": 11,
+      "bookmarks": 11,
+      "bytes": 16860
+    }
+  ],
+  "official_orc_sha256": "3fffe0fe69781b7115bccbfa0f51489e0a073c211772f5ebcd84d34f88f19b29",
+  "tokens_transparent": 24
+}

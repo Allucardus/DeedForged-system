@@ -1,4 +1,7 @@
-import {validatedDialog} from "./validated-dialog.mjs";
+import * as I from "./identity.mjs";
+import * as HT from "./healing-tracker.mjs";
+import {loadItemCatalog} from "./item-catalog.mjs";
+import {validatedDialog,issue,validation} from "./validated-dialog.mjs";
 import * as PB from "./power-builder.mjs";
 import * as SB from "./starter-builder.mjs";
 import * as D from "./defense-rules.mjs";
@@ -17,13 +20,22 @@ export const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 export const warn=e=>{console.error("Deedforged",e);ui.notifications.warn(e?.message??String(e));};
 export let catalog=[], actorCatalog=[], journals=[];
 let catalogPromise;
+async function loadLibraryJSON(name){
+ const path=foundry.utils.getRoute("systems/deedforged/data/"+name+".json");
+ const res=await fetch(path);
+ if(!res.ok)throw Error("Cannot load Deedforged "+name+" ("+res.status+")");
+ return res.json();
+}
 export async function loadCatalog(){
  if(catalog.length&&actorCatalog.length&&journals.length)return;
- if(!catalogPromise)catalogPromise=Promise.all(["catalog","actors","journals"].map(async n=>{
-  const path=foundry.utils.getRoute("systems/deedforged/data/"+n+".json");
-  const res=await fetch(path);if(!res.ok)throw Error("Cannot load Deedforged "+n+" ("+res.status+")");
-  return res.json();
- })).then(result=>{[catalog,actorCatalog,journals]=result;if(!catalog.length||!actorCatalog.length||!journals.length)throw Error("Incomplete Deedforged content library.");}).catch(e=>{catalogPromise=null;throw e});
+ if(!catalogPromise)catalogPromise=Promise.all([
+  loadItemCatalog(game.packs),
+  loadLibraryJSON("actors"),
+  loadLibraryJSON("journals")
+ ]).then(result=>{
+  if(result.some(rows=>!Array.isArray(rows)||!rows.length))throw Error("Incomplete Deedforged content library.");
+  [catalog,actorCatalog,journals]=result;
+ }).catch(e=>{catalogPromise=null;throw e});
  return catalogPromise;
 }
 export const option=makeOption;
@@ -376,6 +388,7 @@ function liveCheckPreview(root,a,i,context){
  formEl.addEventListener("input",refresh);formEl.addEventListener("change",refresh);refresh();
 }
 export async function configureCheck(a,i=null,{attack=false,stat:preferredStat=null,cr:preferredCR=3,skill:preferredSkill=""}={}){
+ I.assertTraitAccess(a,i);
  if(i&&!G.formAvailable(a,i))throw Error("This item or ability is not available in your current form.");
  if(CN.blockedWeapon(a,i))throw Error("Disarmed: use Interact to recover your held weapon, or use an unarmed attack.");
  const s=i?.system??{},ability=i?.type==="ability",weapon=i?.type==="weapon",reaction=!!s.reaction,base=ability||weapon?s.cost??1:1;
@@ -467,10 +480,23 @@ export async function ordinary(a,i=null,{stat=null,cr=3,skill:preferredSkill=""}
  if(i?.type==="ability"&&res.successes>0&&i.system.transformForm)await (await import("./gear-actions.mjs")).changeForm(a,i.system.transformForm,{paid:true});
  if(i?.type==="ability"&&itemRank(i)>propertyCount(i.system.props))await upgrade(i);
 }
-export function healingState(t,kind){return R.healingState(t.system.healingLog?.[kind],encounter(t))}
-export function healingStatus(state){return state.success?"Successful heal used":state.attempts>=2?"2 of 2 attempts used":state.attempts+" of 2 attempts used"}
-export function recoveryPatch(t,kind,amount,success,regen=false){
- const tr=kind==="heal-ph"?"ph":"mh",state=R.nextHealing(healingState(t,kind),success),chunks=regen?R.splitRecovery(amount):[amount,0,0];
+// A recipient outside initiative but in a combatant's care shares that
+// encounter ID. Token sheets use the active scene to show the same state.
+export function healingEncounter(t,source=null){
+ const c=game.combat;if(c?.started){
+  if(combatFor(t)||source&&combatFor(source))return c.id;
+  const scene=c.scene?.id??c.sceneId;
+  if(scene&&(t.token?.parent?.id===scene||t.getActiveTokens?.().some(x=>x.document?.parent?.id===scene)))return c.id;
+ }
+ return encounter(t);
+}
+export function healingState(t,kind,source=null){return R.healingState(t.system.healingLog?.[kind],healingEncounter(t,source))}
+export function assertHealing(t,kind,source=null){return HT.assertEligible(t,kind,healingEncounter(t,source));}
+export const healingStatus=HT.slotText;
+export function recoveryPatch(t,kind,amount,success,regen=false,source=null){
+ const eligible=assertHealing(t,kind,source),tr=eligible.track;
+ if(!Number.isInteger(amount)||amount<0||!!success!==(amount>0))throw Error("Invalid recovery amount.");
+ const state=R.nextHealing(eligible.state,success),chunks=regen?R.splitRecovery(amount):[amount,0,0];
  const next=Math.min(t.system[tr].max,t.system[tr].value+chunks[0]),patch={["system."+tr+".value"]:next,"system.healingLog":{...t.system.healingLog,[kind]:state}};
  if(next>0&&(tr==="ph"?t.system.mh.value:t.system.ph.value)>0)patch["system.stabilized"]=false;
  if(regen&&success&&(chunks[1]||chunks[2]))patch["system.recoveryPending"]={...t.system.recoveryPending,[tr]:{amounts:chunks.slice(1),skipTurn:activeTurn(t)?t.system.turnKey:""}};
@@ -502,7 +528,7 @@ export async function declareAttack(a,i=null,existing=null){
  if(declaringAttacks.has(a.uuid))throw Error("An attack roll is already being prepared.");
  declaringAttacks.add(a.uuid);
  try{
- owned(a);if(!i)throw Error("Choose a weapon or ability.");
+ owned(a);if(!i)throw Error("Choose a weapon or ability.");I.assertTraitAccess(a,i);
  if(i.type==="ability"&&i.system.kind==="defense")throw Error("Choose this power when setting, reinforcing or switching your defense against an opponent’s attack.");
  if(i.type==="weapon"&&i.system.tags.includes("reload")&&!i.system.loaded)throw Error("Reload before firing.");
  const f=existing??await configureCheck(a,i,{attack:true});if(!f)return;requireAction(a,f.actions,f.reaction);
@@ -520,7 +546,7 @@ export async function declareAttack(a,i=null,existing=null){
  const data={workflow:2,actorUuid:a.uuid,itemId:i.id,...f,healing,targets:targets.map(t=>t.uuid),targetNames:targets.map(t=>t.actor.name),kind:i.system.kind,pool,assigned,createdRound:roundKey(a),createdTurn:currentTurnKey(a)};
  const validated=validateDeclaration(a,i,data),canonical=validated.pool;
  data.attackType=validated.attackType;data.rangePenalties=validated.rangePenalties;data.range=validated.range;
- if(healing&&R.healKind(i.system.kind)&&targets.some(t=>!R.canHeal(healingState(t.actor,i.system.kind))||t.actor.system[i.system.kind==="heal-ph"?"ph":"mh"].value>=t.actor.system[i.system.kind==="heal-ph"?"ph":"mh"].max))throw Error("Choose an eligible injured recipient with a healing attempt available.");
+ if(healing&&R.healKind(i.system.kind))for(const t of targets)assertHealing(t.actor,i.system.kind,a);
  if(i.system.kind==="stabilize"&&targets.some(t=>!incapacitated(t.actor)))throw Error("Stabilize requires an incapacitated recipient.");
  checkSupplies(a,i);
  verifyDeclarationTargeting(a,i,f,i.system.self?[{uuid:a.uuid,actor:a}]:targetDocs());
@@ -555,13 +581,13 @@ export function defenseChoices(a,kind){
  const basic=[...D.BASIC_DEFENSES,...(hasShield?[D.SHIELD_DEFENSE]:[])],preferred=a.type==="creature"?D.preferredBasicDefense(a.system.defense):null;
  const ordered=preferred&&basic.includes(preferred)?[preferred,...basic.filter(d=>d.key!==preferred.key)]:basic;
  const match=String(a.system.defense??"").match(/(MIG|AGI|END|REA|AWA|PRE) \+ (RP|d4|d6|d8|d10) (.+)/);
- if(match&&a.type==="creature"&&!preferred&&!D.basicDefense([match[1],match[3],""]))out.push({label:a.system.defense,stat:match[1],name:match[3],item:skillItem(a,match[3])});
+ if(match&&a.type==="creature"&&!preferred&&!D.basicDefense([match[1],match[3],""]))out.push({label:a.system.defense.replace(/\bRP\b/g,"d4"),stat:match[1],name:match[3],item:skillItem(a,match[3])});
  for(const d of ordered){
   const specialty=skillItem(a,d.specialization,"specialization")??(d.key==="shield"?skillItem(a,"Shield Combat","specialization"):null);
   const parent=skillItem(a,d.skill,"skill");
   out.push({label:d.label+" • "+d.stat+" + "+d.skill+(specialty?" / "+specialty.name:"")+" | attacker −1 "+d.advantage+" / +2 "+d.disadvantage,stat:d.stat,name:d.specialization,baseSkill:d.skill,item:specialty??parent,key:d.key});
  }
- for(const i of a.items.filter(i=>i.type==="ability"&&i.system.kind==="defense"&&!SK.isBasicDefenseName(i.name)&&G.formAvailable(a,i)))for(const stat of statsFor(i.system.attributes))out.push({label:i.name+" • "+stat+" + "+R.DICE[i.system.props.P]+" ×"+(i.system.props.Q+1),stat,name:i.name,item:i});
+ for(const i of a.items.filter(i=>i.type==="ability"&&i.system.kind==="defense"&&!SK.isBasicDefenseName(i.name)&&G.formAvailable(a,i)&&!I.traitReason(a,i)))for(const stat of statsFor(i.system.attributes))out.push({label:i.name+" • "+stat+" + "+R.DICE[Math.max(1,i.system.props.P)]+" ×"+(i.system.props.Q+1),stat,name:i.name,item:i});
  return out;
 }
 // First incoming attack sets a defense for this round. A standalone exchange
@@ -591,7 +617,7 @@ function rolledDefense(a,kind,d,scores,dice,bonus,healthMark,reinforceFirst=fals
 function defenseForm(a,kind,heading="",ctx=null){
  const prior=currentDefense(a),defs=defenseChoices(a,kind);
  const label=prior?prior.label+" • "+(prior.score==null?"no active score":"Defense "+prior.score+" (CR "+(prior.score+1)+")"):"Not set yet";
- const intro=prior?`<p>Current round defense: <b>${esc(label)}</b>. Keep it without rolling, or spend your one reaction to reinforce (same choice) or switch (different choice).</p>`:"<p>First attack this round: set a free defense. Its base score stays until the next round; attacker faces get the matching −1 or +2 per attack. Every basic defense can oppose every attack. Ties favor the defender.</p>";
+ const intro=prior?`<p>Current round defense: <b>${esc(label)}</b>. Keep it without rolling, or spend your one reaction to reinforce (same choice) or switch (different choice).</p>`:"<p>First attack this round: set a free defense. Its base score stays until the next round; attacker faces get the matching −1 or +2 per attack. Every basic defense can oppose every attack. Defense dice are at least d4, even at Raw Potential. Ties favor the defender.</p>";
  const remembered=a.getFlag?.(ID,"preferredDefense")?.[defenseDomain(kind)];
  const rememberedIndex=remembered?defs.findIndex(d=>d.stat&&sameChoice(d,remembered)):-1;
  const choices=defs.map((d,k)=>option(k,k===0?(prior?"Keep current defense • free"+(ctx&&prior.choice?" • "+D.matchup(prior.choice,ctx).label:""):"No active defense"):d.label+(ctx&&d.stat?(" • "+(D.matchup(defenseChoiceKey(d),ctx).mod>0?"attacker −1":D.matchup(defenseChoiceKey(d),ctx).mod<0?"attacker +2":"normal")):"")+(prior?(sameChoice(d,prior.choice)?" • Reinforce (1 reaction)":" • Switch (1 reaction)"):" • free first roll"),prior?k===0:k===(rememberedIndex>0?rememberedIndex:1),{group:k===0?"No new roll":d.item?.type==="ability"?"Learned defense powers":"Basic defenses",tone:k===0?"neutral":"defense"}));
@@ -609,7 +635,7 @@ async function chooseDefenseRoll(a,kind,defs,f){
  const gm=isPrimaryGM(),gear=!!f.gear||d.key==="shield",bonus=gm?Number(f.bonus??a.system.defenseBonus??0):(a.system.defenseBonus??0),agiFree=!!f.agiFree;
  if(!gm&&gear&&!legalGear(a,d))throw Error("That defense does not qualify for defensive equipment.");
  if(!Number.isInteger(bonus)||bonus<0||bonus>9)throw Error("Invalid defense bonus.");
- const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=await pickDice(poolFor(a,d.stat,d.item,null,{bonus:gear}),penalty(a,d.stat,track,agiFree),"Defender • "+a.name,{optional:!!f.adjustDice});if(!pool)return null;
+ const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=await pickDice(R.defensePool(poolFor(a,d.stat,d.item,null,{bonus:gear})),penalty(a,d.stat,track,agiFree),"Defender • "+a.name,{optional:!!f.adjustDice});if(!pool)return null;
  const one=await rollPool(pool),two=reinforceFirst?await rollPool(pool):{rolls:[],dice:[]};
  const dice=[...one.dice,...two.dice],rolls=[...one.rolls,...two.rolls],scores=[R.defenseScore(one.dice),...(reinforceFirst?[R.defenseScore(two.dice,0)]:[])];
  const healthMark=gm&&["ph","mh"].includes(f.healthMark)?f.healthMark:"";
@@ -669,7 +695,7 @@ function decodeDefense(response,request,actor,kind){
  const bonus=author.isGM?r.bonus:(actor.system.defenseBonus??0);
  if(!Number.isInteger(bonus)||bonus<0||bonus>9||bonus!==r.bonus||d.key==="shield"&&!r.gear||typeof r.gear!=="boolean"||typeof r.agiFree!=="boolean"||(!author.isGM&&r.gear&&!legalGear(actor,d)))throw Error("Illegal defense bonus.");
  if(typeof r.reinforceFirst!=="boolean"||r.reinforceFirst&&(currentDefense(actor)||!reactionAvailable(actor)))throw Error("Illegal extra roll.");
- const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=retainedPool(poolFor(actor,d.stat,d.item,null,{bonus:r.gear}),r.pool,penalty(actor,d.stat,track,r.agiFree));
+ const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=retainedPool(R.defensePool(poolFor(actor,d.stat,d.item,null,{bonus:r.gear})),r.pool,penalty(actor,d.stat,track,r.agiFree));
  const dice=nativeFaces(response,r.reinforceFirst?[...pool,...pool]:pool,r.faces);
  const scores=[R.defenseScore(dice.slice(0,pool.length)),...(r.reinforceFirst?[R.defenseScore(dice.slice(pool.length),0)]:[])];
  return rolledDefense(actor,kind,d,scores,dice,bonus,author.isGM&&["ph","mh"].includes(r.healthMark)?r.healthMark:"",r.reinforceFirst);
@@ -798,6 +824,7 @@ async function optionalReroll(a,t,res,rolls,cr,usedAssist,request=null,targetInd
 }
 export function validateDeclaration(a,i,f){
  if(!f||!["weapon","ability"].includes(i.type))throw Error("Invalid attack item.");
+ I.assertTraitAccess(a,i);
  if(!G.formAvailable(a,i))throw Error("Attack is not available in the current form.");
  if(CN.blockedWeapon(a,i))throw Error("Disarmed: retrieve the weapon before attacking.");
  if(i.system.exceptional&&a.system.activeExceptional!==i.id)throw Error("Select this exceptional item before using it.");
@@ -859,8 +886,7 @@ async function resolveRequest(message,{auto=false}={}){
  if(new Set(targets.map(t=>t.uuid)).size!==targets.length||targets.length>pool.length||f.assigned.length!==pool.length||targets.some((t,k)=>!f.assigned.includes(k))||f.assigned.some(k=>!Number.isInteger(k)||k<0||k>=targets.length))throw Error("Illegal target allocation.");
  if(i.system.self&&(targets.length!==1||targets[0].uuid!==a.uuid))throw Error("Self-target ability must target the caster.");
  if(targets.length>1&&!i.system.area&&!p?.A)throw Error("Not an area ability.");
- if(healing&&targets.some(t=>!R.canHeal(healingState(t,kind))))throw Error("Recipient already had a healing attempt that succeeded, or two attempts, for this track.");
- if(healing&&targets.some(t=>t.system[kind==="heal-ph"?"ph":"mh"].value>=t.system[kind==="heal-ph"?"ph":"mh"].max))throw Error("Choose an injured recipient for healing.");
+ if(healing)for(const t of targets)assertHealing(t,kind,a);
  if(kind==="stabilize"&&targets.some(t=>!incapacitated(t)))throw Error("Stabilize requires an incapacitated recipient.");
  const supply=checkSupplies(a,i);
  if(f.targeting?.mode==="gm-override"&&!author.isGM)throw Error("Only the GM may override measured distances.");
@@ -977,6 +1003,7 @@ async function resolveRequest(message,{auto=false}={}){
  if(!canAdjudicate(message)||currentTurnKey(a)!==f.createdTurn)throw Error("Turn or request status changed; cancel and declare again.");
  if(a.items.get(f.itemId)!==i)throw Error("Attack item was removed; declare again.");
  checkDeclaredAction(a,f,author);validateDeclaration(a,i,f);
+ if(healing)for(const t of targets)assertHealing(t,kind,a);
  const undo=Undo.capture([a,...targets],message.id);
  await message.setFlag(ID,"status","committing");committed=true;
  await commitDeclaredAction(a,f,author);
@@ -991,8 +1018,8 @@ async function resolveRequest(message,{auto=false}={}){
   if(reroll==="opening")await t.update({"system.opening":{...t.system.opening,used:true}});
   let update={},resultText="";
   if(healing){
-   const tr=kind==="heal-ph"?"ph":"mh",state=healingState(t,kind),amount=R.healingAmount(res.successes,alloc.row.recoveryBonus??0);
-   Object.assign(update,recoveryPatch(t,kind,amount,res.successes>0,hasTag(i,"regeneration")&&!!combatFor(t)));
+   const tr=kind==="heal-ph"?"ph":"mh",state=healingState(t,kind,a),amount=R.healingAmount(res.successes,alloc.row.recoveryBonus??0);
+   Object.assign(update,recoveryPatch(t,kind,amount,res.successes>0,hasTag(i,"regeneration")&&!!combatFor(t),a));
    const healed=update["system."+tr+".value"]-t.system[tr].value;
    resultText="Restored "+healed+" "+tr.toUpperCase()+" (pool "+amount+"); "+healingStatus(R.nextHealing(state,res.successes>0))+".";
   }
@@ -1021,6 +1048,15 @@ async function resolveRequest(message,{auto=false}={}){
  finally{resolving.delete(message.id)}
 }
 export {resolveRequest};
+export async function correctHealing(t){
+ requireGM();owned(t);const key=healingEncounter(t);
+ const f=await form("Correct encounter healing • "+t.name,field("Track",select("kind",[option("heal-ph","Physical"),option("heal-mh","Mental")]))+field("Eligibility",select("state",[option("available","Available (0 attempts)"),option("retry","One failed attempt"),option("exhausted","Two failed attempts"),option("healed","Successful heal used")]))+field("Reason",'<input name="reason" placeholder="Required: explain correction">')+"<p>Correct only eligibility, not health. Applies to the current encounter or challenge.</p>","Correct");if(!f)return;
+ if(!HT.HEAL_TRACKS.includes(f.kind)||!["available","retry","exhausted","healed"].includes(f.state)||!f.reason?.trim())throw Error("Choose a track, state and reason.");
+ if(healingEncounter(t)!==key)throw Error("Encounter changed. Reopen correction.");
+ const attempts={available:0,retry:1,exhausted:2,healed:1}[f.state],state={key,attempts,success:f.state==="healed"};
+ await t.update({"system.healingLog":{...t.system.healingLog,[f.kind]:state}});
+ await chat(t,"GM healing correction","<p>"+esc(f.kind.slice(-2).toUpperCase()+" • "+HT.slotText(state)+" • "+f.reason)+"</p>");
+}
 export async function manualRecovery(t){
  requireGM();if(combatFor(t))throw Error("Skill treatment is downtime only. Use a named healing power in combat.");
  const f=await form("Record downtime treatment • "+t.name,field("Health",select("kind",[option("heal-ph","PH"),option("heal-mh","MH")]))+field("Full successes",number("successes",1,0,4))+"<p>Roll the appropriate skill first. Basic care uses stat + skill at CR 3, after meaningful treatment with appropriate tools or support. Enter 0 on failure or minor success; no Recovery bonus.</p>","Record");
@@ -1042,7 +1078,7 @@ export async function declareConsumable(a,i){
  if(dist>5)throw Error("Recipient must be within 5 feet.");
  if(messagesList().some(m=>{const r=m.getFlag?.(ID,"request");return r?.actorUuid===a.uuid&&r.createdTurn===currentTurnKey(a)&&["pending","committing"].includes(m.getFlag(ID,"status"));}))throw Error("Finish or cancel the pending action first.");
  const spec=consumableSpec(i);
- if(R.healKind(spec.kind)){const tr=spec.kind==="heal-ph"?"ph":"mh";if(t.actor.system[tr].value>=t.actor.system[tr].max||!R.canHeal(healingState(t.actor,spec.kind)))throw Error("Choose an injured recipient with a healing attempt available.");}
+ if(R.healKind(spec.kind))assertHealing(t.actor,spec.kind,a);
  if(spec.kind==="cleanse"&&!t.actor.system.conditions.poisoned)throw Error("No matching poisoned condition.");
  if(spec.kind==="stabilize"&&!incapacitated(t.actor))throw Error("Recipient must be incapacitated.");
  const data={type:"consumable",actorUuid:a.uuid,itemId:i.id,targets:[t.uuid],actions:1,reaction:false,createdRound:roundKey(a),createdTurn:currentTurnKey(a)};
@@ -1057,11 +1093,12 @@ async function resolveConsumable(message,f,a,author){
  const paid={...f,actions:1,reaction:false};checkDeclaredAction(a,paid,author);
  let patch={};if(R.healKind(spec.kind)){
   const tr=spec.kind==="heal-ph"?"ph":"mh";if(t.system[tr].value>=t.system[tr].max)throw Error("Recipient is not injured.");
-  patch=recoveryPatch(t,spec.kind,spec.amount,true);
+  patch=recoveryPatch(t,spec.kind,spec.amount,true,false,a);
  }else if(spec.kind==="cleanse"){if(!t.system.conditions.poisoned)throw Error("No matching poisoned condition.");patch["system.conditions.-=poisoned"]=null;}
  else{if(!incapacitated(t))throw Error("Recipient must be incapacitated.");patch["system.stabilized"]=true;}
  if(!await confirmation("Use "+i.name,"<p>Confirm recipient is within reach (5 ft.), matching poison or injury if relevant, and one dose will be spent. Potions use that health track's successful healing slot.</p>"))return;
  if(!canAdjudicate(message)||currentTurnKey(a)!==f.createdTurn)throw Error("Request no longer current.");
+ if(R.healKind(spec.kind))patch=recoveryPatch(t,spec.kind,spec.amount,true,false,a);
  await message.setFlag(ID,"status","committing");
  try{await commitDeclaredAction(a,paid,author);await i.update({"system.quantity":i.system.quantity-1});await t.update(patch);await message.setFlag(ID,"status","resolved");await chat(a,"Used • "+i.name,"<p>"+esc(t.name)+" • "+(spec.amount?"Restore up to "+spec.amount+" "+spec.kind.slice(-2).toUpperCase():"Condition care")+"; one dose spent. No Marks.</p>");}catch(e){await message.setFlag(ID,"status","error");throw e;}
 }
@@ -1173,15 +1210,16 @@ export async function finishCombat(combatId,participants=[]){
  return refreshed;
 }
 export async function newChallenge(){if(!game.user.isGM)throw Error("GM only.");const f=await form("New meaningful challenge",field("Label",'<input name="label" placeholder="e.g. Washed road crossing">'),"Begin");if(!f)return;await game.settings.set(ID,"challenge",foundry.utils.randomID()+" • "+(f.label||"New challenge"));ui.notifications.info("Deedforged: new challenge — movement and healing limits renewed outside combat.");}
-export async function customAbilityDraft(a,{name="",extraSkills=[],starterSlot="",excludeBond=false,companionOnly=false,startingRank=0,existingNames=[]}={}){
+export async function customAbilityDraft(a,{name="",extraSkills=[],starterSlot="",excludeBond=false,companionOnly=false,startingRank=0,existingNames=[],originTrait=""}={}){
  owned(a);await loadCatalog();
  const skills=[...new Set(companionOnly?extraSkills:[...a.items.filter(x=>["skill","specialization"].includes(x.type)).map(x=>x.name),...catalog.filter(x=>["skill","specialization"].includes(x.type)).map(x=>x.name),...extraSkills])].filter(x=>x&&(!startingRank||SK.BASE_SKILLS.includes(x))).sort((x,y)=>x.localeCompare(y));
- const ctx={gm:game.user.isGM,skills,catalog,excludeBond,companionOnly,startingRank,slot:starterSlot,names:()=>companionOnly?existingNames:a.items.filter(i=>i.type==="ability").map(i=>i.name)};
- return validatedDialog({title:(starterSlot?"Design starting power "+starterSlot:"Create power")+" • "+a.name,label:startingRank?"Save power":"Create power",width:700,initial:{name},content:raw=>PB.powerFormHTML(raw,ctx),validate:raw=>PB.validatePower(raw,ctx),wire:(root,form)=>PB.wirePowerForm(root,form,ctx)});
+ const ctx={gm:game.user.isGM,skills,catalog,excludeBond,companionOnly,originTraits:companionOnly?[]:I.originTraits(a.system),startingRank,slot:starterSlot,names:()=>companionOnly?existingNames:a.items.filter(i=>i.type==="ability").map(i=>i.name)};
+ return validatedDialog({title:(starterSlot?"Design starting power "+starterSlot:"Create power")+" • "+a.name,label:startingRank?"Save power":"Create power",width:700,initial:{name,originTrait},content:raw=>PB.powerFormHTML(raw,ctx),validate:raw=>PB.validatePower(raw,ctx),wire:(root,form)=>PB.wirePowerForm(root,form,ctx)});
 }
-export async function createCustomAbility(a){
- const data=await customAbilityDraft(a);if(!data)return;
+export async function createCustomAbility(a,opts={}){
+ const data=await customAbilityDraft(a,opts);if(!data)return;
  if(A.hasName(a,data.name))throw Error("This ability already exists. Give each independent variant a distinct name.");
+ I.assertTraitAccess(a,data);
  const [made]=await a.createEmbeddedDocuments("Item",[data]);if(made.system.kind==="bond")ui.notifications.info("Companion Bond learned. Open Companions to create its sheet.");return made;
 }
 export async function learn(a,{types=null}={}){
@@ -1243,6 +1281,7 @@ export async function learn(a,{types=null}={}){
    break browse;
   }
  }
+ I.assertTraitAccess(a,data);
  const pre=data.system.prerequisite,required=data.system.prereqRank??0;
  if(data.type==="specialization"){const parent=skillItem(a,data.system.parent,"skill");if((parent?itemRank(parent):0)<2&&!f.override)throw Error("Specializations unlock when "+data.system.parent+" reaches rank 2 (30 Marks).");}
  if(pre){let prereq=skillItem(a,pre,"specialization")??skillItem(a,pre,"skill");let known=prereq?itemRank(prereq):catalog.some(x=>x.name===pre&&x.type==="skill")?0:-1;if(known<required&&!f.override)throw Error("Prerequisite not met: "+pre+" rank "+required+". GM may approve exceptions.")}
@@ -1284,6 +1323,15 @@ export async function chooseStarter(a){
   let existing=SB.starterSkills(a),cap=SB.powerCap(a),draft=a.system.starterDraft??{};
   if(a.items.some(x=>x.type==="specialization"))throw Error("Remove starting specializations first; they are learned once the parent reaches rank 2.");
   if(existing.length>5||SB.starterPowers(a).length>cap)throw Error("Existing selections exceed the starter limit. Remove unwanted entries first.");
+  if(!draft.originSaved){
+   const initial=Object.fromEntries(["ancestry","background","originTrait1","originSource1","originTrait2","originSource2"].map(k=>[k,a.system[k]]));
+   const identity=await validatedDialog({title:"Origin & languages • "+a.name,label:"Save origin & continue",width:590,initial,
+    content:raw=>'<p>Choose an ancestry, background, or both. Blank ancestry means Human. You know Common and your ancestry language. Choose up to two traits tied to those origins; traits only unlock powers, never grant free powers or bonuses.</p>'+field("Ancestry",'<input name="ancestry" value="'+esc(raw.ancestry??"")+'" placeholder="Human">')+field("Background",'<input name="background" value="'+esc(raw.background??"")+'" placeholder="e.g. Sailor">')+[1,2].map(n=>field("Trait "+n,'<input maxlength="60" name="originTrait'+n+'" value="'+esc(raw["originTrait"+n]??"")+'" placeholder="'+(n===1?"Keen Sense":"Seafarer")+'">')+field("Trait "+n+" comes from",select("originSource"+n,[option("ancestry","Ancestry",raw["originSource"+n]!=="background"),option("background","Background",raw["originSource"+n]==="background")]))).join("")+'<p>Example: Elf → Keen Sense → Night Vision. Pick Night Vision as a normal starting power if your GM agrees.</p>',
+    validate:raw=>validation(I.validateOrigin(raw).map(message=>issue("",message)),raw)});
+   if(!identity)return;
+   draft={...draft,originSaved:true};
+   await a.update({...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),"system.starterDraft":draft});
+  }
   if(!draft.tier||!draft.skillsSaved||existing.length!==5){
    const ctx={existing,available:broadSkills().filter(x=>!existing.some(y=>y.name.toLowerCase()===x.name.toLowerCase())),lockedTier:draft.tier??"",oneShot:!!draft.oneShot,bond:SB.legacyBond(a)};
    const selection=await validatedDialog({title:"Choose starting skills • "+a.name,label:"Save skills & design powers",width:720,content:raw=>SB.skillsHTML(raw,ctx),validate:raw=>SB.validateSkills(raw,ctx),wire:(root,form)=>SB.wireSkills(root,form,ctx)});
@@ -1315,6 +1363,7 @@ export async function chooseStarter(a){
    const power=await customAbilityDraft(a,{starterSlot:(count+1)+" of "+cap,startingRank:tier.rank});
    if(!power){ui.notifications.info("Your saved skills and powers are kept. Resume the starter build when ready.");return;}
    if(SB.starterPowers(a).length!==count||A.hasName(a,power.name))throw Error("Powers changed while the wizard was open. Reopen it to continue.");
+   I.assertTraitAccess(a,power);
    const made=await a.createEmbeddedDocuments("Item",[power]);if(!made?.length)throw Error("Power was not saved. Reopen the starter build to retry.");
    ui.notifications.info(power.name+" saved to your character sheet.");
   }
@@ -1372,7 +1421,7 @@ export async function importContent(){
   let data=entries.filter(x=>!game.actors.some(a=>a.name===x.name&&a.folder?.id===sub.id)).map(x=>{const y=foundry.utils.deepClone(x);delete y.folderName;y.folder=sub.id;y.prototypeToken={actorLink:y.type==="character",bar1:{attribute:"ph"},bar2:{attribute:"mh"},disposition:y.type==="character"?1:0,...y.prototypeToken};return y});
   if(data.length){await foundry.documents.Actor.createDocuments(data);count+=data.length;}
  }}
- if(f.items){const root=await folder("Deedforged Item Library","Item");for(const type of [...new Set(catalog.map(x=>x.type))]){const sub=await folder(type[0].toUpperCase()+type.slice(1)+"s","Item",root);const data=catalog.filter(x=>x.type===type&&!game.items.some(i=>i.name===x.name&&i.folder?.id===sub.id)).map(x=>({...foundry.utils.deepClone(x),folder:sub.id}));if(data.length){await foundry.documents.Item.createDocuments(data);count+=data.length}}}
+ if(f.items){const root=await folder("Deedforged Item Library","Item");for(const type of [...new Set(catalog.map(x=>x.type))]){const sub=await folder(type[0].toUpperCase()+type.slice(1)+"s","Item",root);const data=catalog.filter(x=>x.type===type&&!game.items.some(i=>i.type===x.type&&i.folder?.id===sub.id&&(i.system?.key===x.system?.key||i.name===x.name))).map(x=>({...foundry.utils.deepClone(x),folder:sub.id,flags:{deedforged:{stockIdentity:x.type+":"+x.system.key}}}));if(data.length){await foundry.documents.Item.createDocuments(data);count+=data.length}}}
  if(f.journals){const root=await folder("Deedforged References","JournalEntry"),data=journals.filter(j=>!game.journal.some(x=>x.name===j.name&&x.folder?.id===root.id)).map(j=>({...foundry.utils.deepClone(j),folder:root.id}));if(data.length){await foundry.documents.JournalEntry.createDocuments(data);count+=data.length}}
  ui.notifications.info("Deedforged: imported "+count+" documents.");
 }

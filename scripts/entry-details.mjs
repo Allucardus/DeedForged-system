@@ -47,7 +47,7 @@ export function entryDetails(a,i){
   const modes=attack?attackModes(a,i):[];
   basics.push(["Actions",s.kind==="defense"?"Free first defense / 1 reaction to reinforce or switch":s.reaction?"1 reaction":(s.cost??1)+" action(s)"]);
   if(type==="ability"){
-   basics.push(["Power dice",(p.Q+1)+" × "+R.DICE[p.P]],["Properties",U.propertySummary(p)],["Allowed upgrades",String(E.effectiveAllowed(i)).split("").map(k=>R.PROPS[k]).filter(Boolean).join(", ")||"None"]);
+   basics.push(["Origin trait required",s.originTrait],["Power dice",(p.Q+1)+" × "+R.DICE[p.P]],["Properties",U.propertySummary(p)],["Allowed upgrades",String(E.effectiveAllowed(i)).split("").map(k=>R.PROPS[k]).filter(Boolean).join(", ")||"None"]);
   }else{
    const skill=E.weaponSkill(a,i,false);
    basics.push(["Attack die",R.DICE[E.checkSkillRank(i,skill,a)]],["Skill / mastery",s.creatureBasic?"Fixed natural attack":(skill?.name??s.skill??"Untrained")+" / "+(G.specializationName(i)||"No matching specialty")]);

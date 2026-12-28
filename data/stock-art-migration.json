@@ -1,0 +1,4041 @@
+[
+  {
+    "type": "ability",
+    "key": "adaptive-skin",
+    "name": "Adaptive Skin",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/adaptive-skin.webp"
+  },
+  {
+    "type": "ability",
+    "key": "advancing-strike",
+    "name": "Advancing Strike",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/advancing-strike.webp"
+  },
+  {
+    "type": "ability",
+    "key": "aimed-shot",
+    "name": "Aimed Shot",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/aimed-shot.webp"
+  },
+  {
+    "type": "ability",
+    "key": "anchor-space",
+    "name": "Anchor Space",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/anchor-space.webp"
+  },
+  {
+    "type": "ability",
+    "key": "anchor-thought",
+    "name": "Anchor Thought",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/anchor-thought.webp"
+  },
+  {
+    "type": "ability",
+    "key": "antidote",
+    "name": "Antidote",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/antidote.webp"
+  },
+  {
+    "type": "ability",
+    "key": "arc-jam",
+    "name": "Arc Jam",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/arc-jam.webp"
+  },
+  {
+    "type": "ability",
+    "key": "area-harm",
+    "name": "Area harm",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/area-harm.webp"
+  },
+  {
+    "type": "ability",
+    "key": "astral-glimpse",
+    "name": "Astral Glimpse",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/astral-glimpse.webp"
+  },
+  {
+    "type": "ability",
+    "key": "banishing-sign",
+    "name": "Banishing Sign",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/banishing-sign.webp"
+  },
+  {
+    "type": "ability",
+    "key": "battle-cry",
+    "name": "Battle Cry",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/battle-cry.webp"
+  },
+  {
+    "type": "ability",
+    "key": "beast-shape",
+    "name": "Beast Shape",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/beast-shape.webp"
+  },
+  {
+    "type": "ability",
+    "key": "blade-dance",
+    "name": "Blade Dance",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/blade-dance.webp"
+  },
+  {
+    "type": "ability",
+    "key": "blade-lock",
+    "name": "Blade Lock",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/blade-lock.webp"
+  },
+  {
+    "type": "ability",
+    "key": "blade-storm",
+    "name": "Blade Storm",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/blade-storm.webp"
+  },
+  {
+    "type": "ability",
+    "key": "blink-thread",
+    "name": "Blink Thread",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/blink-thread.webp"
+  },
+  {
+    "type": "ability",
+    "key": "boar-bond",
+    "name": "Boar Bond",
+    "old": "systems/deedforged/assets/expansions/companions/boar.webp",
+    "new": "systems/deedforged/assets/icons/ability/boar-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "borrow-a-moment",
+    "name": "Borrow a Moment",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/borrow-a-moment.webp"
+  },
+  {
+    "type": "ability",
+    "key": "borrowed-features",
+    "name": "Borrowed Features",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/borrowed-features.webp"
+  },
+  {
+    "type": "ability",
+    "key": "breath-attack",
+    "name": "Breath Attack",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/breath-attack.webp"
+  },
+  {
+    "type": "ability",
+    "key": "calm-mind",
+    "name": "Calm Mind",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/calm-mind.webp"
+  },
+  {
+    "type": "ability",
+    "key": "cat-bond",
+    "name": "Cat Bond",
+    "old": "systems/deedforged/assets/expansions/companions/cat.webp",
+    "new": "systems/deedforged/assets/icons/ability/cat-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "circle-of-calm",
+    "name": "Circle of Calm",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/circle-of-calm.webp"
+  },
+  {
+    "type": "ability",
+    "key": "clockwork-beetle-bond",
+    "name": "Clockwork beetle Bond",
+    "old": "systems/deedforged/assets/expansions/companions/clockwork-beetle.webp",
+    "new": "systems/deedforged/assets/icons/ability/clockwork-beetle-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "comforting-presence",
+    "name": "Comforting Presence",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/comforting-presence.webp"
+  },
+  {
+    "type": "ability",
+    "key": "companion-bond",
+    "name": "Companion Bond",
+    "old": "systems/deedforged/assets/expansions/companions/hound.webp",
+    "new": "systems/deedforged/assets/icons/ability/companion-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "concealment",
+    "name": "Concealment",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/concealment.webp"
+  },
+  {
+    "type": "ability",
+    "key": "counter-guard",
+    "name": "Counter Guard",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/counter-guard.webp"
+  },
+  {
+    "type": "ability",
+    "key": "course-correction",
+    "name": "Course Correction",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/course-correction.webp"
+  },
+  {
+    "type": "ability",
+    "key": "curious-spark",
+    "name": "Curious Spark",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/curious-spark.webp"
+  },
+  {
+    "type": "ability",
+    "key": "dancing-willow",
+    "name": "Dancing Willow",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/dancing-willow.webp"
+  },
+  {
+    "type": "ability",
+    "key": "defensive-footwork",
+    "name": "Defensive Footwork",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/defensive-footwork.webp"
+  },
+  {
+    "type": "ability",
+    "key": "deflect-projectile",
+    "name": "Deflect Projectile",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/deflect-projectile.webp"
+  },
+  {
+    "type": "ability",
+    "key": "detection",
+    "name": "Detection",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/detection.webp"
+  },
+  {
+    "type": "ability",
+    "key": "direct-harm",
+    "name": "Direct harm",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/direct-harm.webp"
+  },
+  {
+    "type": "ability",
+    "key": "disarming-cut",
+    "name": "Disarming Cut",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/disarming-cut.webp"
+  },
+  {
+    "type": "ability",
+    "key": "displacement",
+    "name": "Displacement",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/displacement.webp"
+  },
+  {
+    "type": "ability",
+    "key": "divine-smite",
+    "name": "Divine Smite",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/divine-smite.webp"
+  },
+  {
+    "type": "ability",
+    "key": "dread-call",
+    "name": "Dread Call",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/dread-call.webp"
+  },
+  {
+    "type": "ability",
+    "key": "earth-memory",
+    "name": "Earth Memory",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/earth-memory.webp"
+  },
+  {
+    "type": "ability",
+    "key": "echo-of-fear",
+    "name": "Echo of Fear",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/echo-of-fear.webp"
+  },
+  {
+    "type": "ability",
+    "key": "elusive-movement",
+    "name": "Elusive Movement",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/elusive-movement.webp"
+  },
+  {
+    "type": "ability",
+    "key": "emergency-shelter",
+    "name": "Emergency Shelter",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/emergency-shelter.webp"
+  },
+  {
+    "type": "ability",
+    "key": "emergency-treatment",
+    "name": "Emergency Treatment",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/emergency-treatment.webp"
+  },
+  {
+    "type": "ability",
+    "key": "empowerment",
+    "name": "Empowerment",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/empowerment.webp"
+  },
+  {
+    "type": "ability",
+    "key": "entangle",
+    "name": "Entangle",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/entangle.webp"
+  },
+  {
+    "type": "ability",
+    "key": "evasive-vector",
+    "name": "Evasive Vector",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/evasive-vector.webp"
+  },
+  {
+    "type": "ability",
+    "key": "exploit-weakness",
+    "name": "Exploit Weakness",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/exploit-weakness.webp"
+  },
+  {
+    "type": "ability",
+    "key": "falling-moon",
+    "name": "Falling Moon",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/falling-moon.webp"
+  },
+  {
+    "type": "ability",
+    "key": "far-hearing",
+    "name": "Far Hearing",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/far-hearing.webp"
+  },
+  {
+    "type": "ability",
+    "key": "feint",
+    "name": "Feint",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/feint.webp"
+  },
+  {
+    "type": "ability",
+    "key": "field-calibrate",
+    "name": "Field Calibrate",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/field-calibrate.webp"
+  },
+  {
+    "type": "ability",
+    "key": "fire-wall",
+    "name": "Fire Wall",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/fire-wall.webp"
+  },
+  {
+    "type": "ability",
+    "key": "flame-bolt",
+    "name": "Flame Bolt",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/flame-bolt.webp"
+  },
+  {
+    "type": "ability",
+    "key": "flowing-steel",
+    "name": "Flowing Steel",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/flowing-steel.webp"
+  },
+  {
+    "type": "ability",
+    "key": "focus",
+    "name": "Focus",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/focus.webp"
+  },
+  {
+    "type": "ability",
+    "key": "force-push",
+    "name": "Force Push",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/force-push.webp"
+  },
+  {
+    "type": "ability",
+    "key": "fox-bond",
+    "name": "Fox Bond",
+    "old": "systems/deedforged/assets/expansions/companions/fox.webp",
+    "new": "systems/deedforged/assets/icons/ability/fox-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "fox-trail",
+    "name": "Fox Trail",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/fox-trail.webp"
+  },
+  {
+    "type": "ability",
+    "key": "frost-touch",
+    "name": "Frost Touch",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/frost-touch.webp"
+  },
+  {
+    "type": "ability",
+    "key": "giant-reach",
+    "name": "Giant Reach",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/giant-reach.webp"
+  },
+  {
+    "type": "ability",
+    "key": "glide-path",
+    "name": "Glide Path",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/glide-path.webp"
+  },
+  {
+    "type": "ability",
+    "key": "gravity-tug",
+    "name": "Gravity Tug",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/gravity-tug.webp"
+  },
+  {
+    "type": "ability",
+    "key": "greater-restoration",
+    "name": "Greater Restoration",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/greater-restoration.webp"
+  },
+  {
+    "type": "ability",
+    "key": "guarded-strike",
+    "name": "Guarded Strike",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/guarded-strike.webp"
+  },
+  {
+    "type": "ability",
+    "key": "guardian-s-blade",
+    "name": "Guardian\u2019s Blade",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/guardian-s-blade.webp"
+  },
+  {
+    "type": "ability",
+    "key": "guardian-s-oath",
+    "name": "Guardian\u2019s Oath",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/guardian-s-oath.webp"
+  },
+  {
+    "type": "ability",
+    "key": "guiding-voice",
+    "name": "Guiding Voice",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/guiding-voice.webp"
+  },
+  {
+    "type": "ability",
+    "key": "gust-thread",
+    "name": "Gust Thread",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/gust-thread.webp"
+  },
+  {
+    "type": "ability",
+    "key": "hamstring",
+    "name": "Hamstring",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/hamstring.webp"
+  },
+  {
+    "type": "ability",
+    "key": "hawk-bond",
+    "name": "Hawk Bond",
+    "old": "systems/deedforged/assets/expansions/companions/hawk.webp",
+    "new": "systems/deedforged/assets/icons/ability/hawk-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "healing-touch",
+    "name": "Healing Touch",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/healing-touch.webp"
+  },
+  {
+    "type": "ability",
+    "key": "healing-wave",
+    "name": "Healing Wave",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/healing-wave.webp"
+  },
+  {
+    "type": "ability",
+    "key": "heat-sense",
+    "name": "Heat Sense",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/heat-sense.webp"
+  },
+  {
+    "type": "ability",
+    "key": "herbal-remedy",
+    "name": "Herbal Remedy",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/herbal-remedy.webp"
+  },
+  {
+    "type": "ability",
+    "key": "ice-prison",
+    "name": "Ice Prison",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/ice-prison.webp"
+  },
+  {
+    "type": "ability",
+    "key": "illusion",
+    "name": "Illusion",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/illusion.webp"
+  },
+  {
+    "type": "ability",
+    "key": "influence",
+    "name": "Influence",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/influence.webp"
+  },
+  {
+    "type": "ability",
+    "key": "innate-illusion",
+    "name": "Innate Illusion",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/innate-illusion.webp"
+  },
+  {
+    "type": "ability",
+    "key": "inspiring-words",
+    "name": "Inspiring Words",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/inspiring-words.webp"
+  },
+  {
+    "type": "ability",
+    "key": "interface-probe",
+    "name": "Interface Probe",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/interface-probe.webp"
+  },
+  {
+    "type": "ability",
+    "key": "invisibility",
+    "name": "Invisibility",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/invisibility.webp"
+  },
+  {
+    "type": "ability",
+    "key": "ion-thread",
+    "name": "Ion Thread",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/ion-thread.webp"
+  },
+  {
+    "type": "ability",
+    "key": "keen-senses",
+    "name": "Keen Senses",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/keen-senses.webp"
+  },
+  {
+    "type": "ability",
+    "key": "light",
+    "name": "Light",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/light.webp"
+  },
+  {
+    "type": "ability",
+    "key": "lightning-strike",
+    "name": "Lightning Strike",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/lightning-strike.webp"
+  },
+  {
+    "type": "ability",
+    "key": "magical-barrier",
+    "name": "Magical Barrier",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/magical-barrier.webp"
+  },
+  {
+    "type": "ability",
+    "key": "manipulation",
+    "name": "Manipulation",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/manipulation.webp"
+  },
+  {
+    "type": "ability",
+    "key": "masterful-riposte",
+    "name": "Masterful Riposte",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/masterful-riposte.webp"
+  },
+  {
+    "type": "ability",
+    "key": "med-gel-treatment",
+    "name": "Med-Gel Treatment",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/med-gel-treatment.webp"
+  },
+  {
+    "type": "ability",
+    "key": "mediation",
+    "name": "Mediation",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/mediation.webp"
+  },
+  {
+    "type": "ability",
+    "key": "mental-harm",
+    "name": "Mental harm",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/mental-harm.webp"
+  },
+  {
+    "type": "ability",
+    "key": "mind-whisper",
+    "name": "Mind Whisper",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/mind-whisper.webp"
+  },
+  {
+    "type": "ability",
+    "key": "mirror-sense",
+    "name": "Mirror Sense",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/mirror-sense.webp"
+  },
+  {
+    "type": "ability",
+    "key": "mobility",
+    "name": "Mobility",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/mobility.webp"
+  },
+  {
+    "type": "ability",
+    "key": "neural-grounding",
+    "name": "Neural Grounding",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/neural-grounding.webp"
+  },
+  {
+    "type": "ability",
+    "key": "nimble-path",
+    "name": "Nimble Path",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/nimble-path.webp"
+  },
+  {
+    "type": "ability",
+    "key": "owl-bond",
+    "name": "Owl Bond",
+    "old": "systems/deedforged/assets/expansions/companions/owl.webp",
+    "new": "systems/deedforged/assets/icons/ability/owl-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "perfect-cut",
+    "name": "Perfect Cut",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/perfect-cut.webp"
+  },
+  {
+    "type": "ability",
+    "key": "pinning-shot",
+    "name": "Pinning Shot",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/pinning-shot.webp"
+  },
+  {
+    "type": "ability",
+    "key": "pocket-passage",
+    "name": "Pocket Passage",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/pocket-passage.webp"
+  },
+  {
+    "type": "ability",
+    "key": "point-blank-shot",
+    "name": "Point-Blank Shot",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/point-blank-shot.webp"
+  },
+  {
+    "type": "ability",
+    "key": "power-strike",
+    "name": "Power Strike",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/power-strike.webp"
+  },
+  {
+    "type": "ability",
+    "key": "precision-cut",
+    "name": "Precision Cut",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/precision-cut.webp"
+  },
+  {
+    "type": "ability",
+    "key": "projected-shield",
+    "name": "Projected Shield",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/projected-shield.webp"
+  },
+  {
+    "type": "ability",
+    "key": "protection",
+    "name": "Protection",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/protection.webp"
+  },
+  {
+    "type": "ability",
+    "key": "psychic-blast",
+    "name": "Psychic Blast",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/psychic-blast.webp"
+  },
+  {
+    "type": "ability",
+    "key": "pulse-bolt",
+    "name": "Pulse Bolt",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/pulse-bolt.webp"
+  },
+  {
+    "type": "ability",
+    "key": "purification",
+    "name": "Purification",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/purification.webp"
+  },
+  {
+    "type": "ability",
+    "key": "quick-cut",
+    "name": "Quick Cut",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/quick-cut.webp"
+  },
+  {
+    "type": "ability",
+    "key": "quiet-lantern",
+    "name": "Quiet Lantern",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/quiet-lantern.webp"
+  },
+  {
+    "type": "ability",
+    "key": "quiet-the-echo",
+    "name": "Quiet the Echo",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/quiet-the-echo.webp"
+  },
+  {
+    "type": "ability",
+    "key": "rally",
+    "name": "Rally",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/rally.webp"
+  },
+  {
+    "type": "ability",
+    "key": "rapid-ascent",
+    "name": "Rapid Ascent",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/rapid-ascent.webp"
+  },
+  {
+    "type": "ability",
+    "key": "raven-bond",
+    "name": "Raven Bond",
+    "old": "systems/deedforged/assets/expansions/companions/raven.webp",
+    "new": "systems/deedforged/assets/icons/ability/raven-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "read-the-room",
+    "name": "Read the Room",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/read-the-room.webp"
+  },
+  {
+    "type": "ability",
+    "key": "regeneration",
+    "name": "Regeneration",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/regeneration.webp"
+  },
+  {
+    "type": "ability",
+    "key": "relentless-assault",
+    "name": "Relentless Assault",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/relentless-assault.webp"
+  },
+  {
+    "type": "ability",
+    "key": "relentless-endurance",
+    "name": "Relentless Endurance",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/relentless-endurance.webp"
+  },
+  {
+    "type": "ability",
+    "key": "repair-gear",
+    "name": "Repair Gear",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/repair-gear.webp"
+  },
+  {
+    "type": "ability",
+    "key": "repair-self",
+    "name": "Repair Self",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/repair-self.webp"
+  },
+  {
+    "type": "ability",
+    "key": "resonant-burst",
+    "name": "Resonant Burst",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/resonant-burst.webp"
+  },
+  {
+    "type": "ability",
+    "key": "restoration",
+    "name": "Restoration",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/restoration.webp"
+  },
+  {
+    "type": "ability",
+    "key": "restraint",
+    "name": "Restraint",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/restraint.webp"
+  },
+  {
+    "type": "ability",
+    "key": "retreating-strike",
+    "name": "Retreating Strike",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/retreating-strike.webp"
+  },
+  {
+    "type": "ability",
+    "key": "reversal",
+    "name": "Reversal",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/reversal.webp"
+  },
+  {
+    "type": "ability",
+    "key": "riposte",
+    "name": "Riposte",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/riposte.webp"
+  },
+  {
+    "type": "ability",
+    "key": "river-ear",
+    "name": "River Ear",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/river-ear.webp"
+  },
+  {
+    "type": "ability",
+    "key": "root-snare",
+    "name": "Root Snare",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/root-snare.webp"
+  },
+  {
+    "type": "ability",
+    "key": "rune-ward",
+    "name": "Rune Ward",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/rune-ward.webp"
+  },
+  {
+    "type": "ability",
+    "key": "safe-mark",
+    "name": "Safe Mark",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/safe-mark.webp"
+  },
+  {
+    "type": "ability",
+    "key": "scan-trace",
+    "name": "Scan Trace",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/scan-trace.webp"
+  },
+  {
+    "type": "ability",
+    "key": "second-wind",
+    "name": "Second Wind",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/second-wind.webp"
+  },
+  {
+    "type": "ability",
+    "key": "shadow-shelter",
+    "name": "Shadow Shelter",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/shadow-shelter.webp"
+  },
+  {
+    "type": "ability",
+    "key": "shadow-step",
+    "name": "Shadow Step",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/shadow-step.webp"
+  },
+  {
+    "type": "ability",
+    "key": "shapechanging",
+    "name": "Shapechanging",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/shapechanging.webp"
+  },
+  {
+    "type": "ability",
+    "key": "shield-bash",
+    "name": "Shield Bash",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/shield-bash.webp"
+  },
+  {
+    "type": "ability",
+    "key": "signal-sweep",
+    "name": "Signal Sweep",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/signal-sweep.webp"
+  },
+  {
+    "type": "ability",
+    "key": "silent-entry",
+    "name": "Silent Entry",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/silent-entry.webp"
+  },
+  {
+    "type": "ability",
+    "key": "skyborne-form",
+    "name": "Skyborne Form",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/skyborne-form.webp"
+  },
+  {
+    "type": "ability",
+    "key": "spectral-bolt",
+    "name": "Spectral Bolt",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/spectral-bolt.webp"
+  },
+  {
+    "type": "ability",
+    "key": "spirit-fox-bond",
+    "name": "Spirit fox Bond",
+    "old": "systems/deedforged/assets/expansions/companions/spirit-fox.webp",
+    "new": "systems/deedforged/assets/icons/ability/spirit-fox-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "spirit-question",
+    "name": "Spirit Question",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/spirit-question.webp"
+  },
+  {
+    "type": "ability",
+    "key": "spirit-sense",
+    "name": "Spirit Sense",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/spirit-sense.webp"
+  },
+  {
+    "type": "ability",
+    "key": "stabilize",
+    "name": "Stabilize",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/stabilize.webp"
+  },
+  {
+    "type": "ability",
+    "key": "star-sense",
+    "name": "Star Sense",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/star-sense.webp"
+  },
+  {
+    "type": "ability",
+    "key": "steady-a-friend",
+    "name": "Steady a Friend",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/steady-a-friend.webp"
+  },
+  {
+    "type": "ability",
+    "key": "steady-heart",
+    "name": "Steady Heart",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/steady-heart.webp"
+  },
+  {
+    "type": "ability",
+    "key": "stone-sense",
+    "name": "Stone Sense",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/stone-sense.webp"
+  },
+  {
+    "type": "ability",
+    "key": "stone-stitch",
+    "name": "Stone Stitch",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/stone-stitch.webp"
+  },
+  {
+    "type": "ability",
+    "key": "sun-needle",
+    "name": "Sun Needle",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/sun-needle.webp"
+  },
+  {
+    "type": "ability",
+    "key": "sweeping-blade",
+    "name": "Sweeping Blade",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/sweeping-blade.webp"
+  },
+  {
+    "type": "ability",
+    "key": "takedown",
+    "name": "Takedown",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/takedown.webp"
+  },
+  {
+    "type": "ability",
+    "key": "telekinesis",
+    "name": "Telekinesis",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/telekinesis.webp"
+  },
+  {
+    "type": "ability",
+    "key": "terror",
+    "name": "Terror",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/terror.webp"
+  },
+  {
+    "type": "ability",
+    "key": "thunder-arc",
+    "name": "Thunder Arc",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/thunder-arc.webp"
+  },
+  {
+    "type": "ability",
+    "key": "time-sense",
+    "name": "Time Sense",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/time-sense.webp"
+  },
+  {
+    "type": "ability",
+    "key": "tiny-drake-bond",
+    "name": "Tiny drake Bond",
+    "old": "systems/deedforged/assets/expansions/companions/tiny-drake.webp",
+    "new": "systems/deedforged/assets/icons/ability/tiny-drake-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "tiny-shape",
+    "name": "Tiny Shape",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/tiny-shape.webp"
+  },
+  {
+    "type": "ability",
+    "key": "transformation",
+    "name": "Transformation",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/transformation.webp"
+  },
+  {
+    "type": "ability",
+    "key": "treat-injury",
+    "name": "Treat Injury",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/treat-injury.webp"
+  },
+  {
+    "type": "ability",
+    "key": "tumble",
+    "name": "Tumble",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/tumble.webp"
+  },
+  {
+    "type": "ability",
+    "key": "unbroken-guard",
+    "name": "Unbroken Guard",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/unbroken-guard.webp"
+  },
+  {
+    "type": "ability",
+    "key": "veil-of-wind",
+    "name": "Veil of Wind",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/veil-of-wind.webp"
+  },
+  {
+    "type": "ability",
+    "key": "ward-door",
+    "name": "Ward Door",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/ward-door.webp"
+  },
+  {
+    "type": "ability",
+    "key": "water-lash",
+    "name": "Water Lash",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/water-lash.webp"
+  },
+  {
+    "type": "ability",
+    "key": "wind-step",
+    "name": "Wind Step",
+    "old": "icons/svg/aura.svg",
+    "new": "systems/deedforged/assets/icons/ability/wind-step.webp"
+  },
+  {
+    "type": "ability",
+    "key": "wolf-bond",
+    "name": "Wolf Bond",
+    "old": "systems/deedforged/assets/expansions/companions/wolf.webp",
+    "new": "systems/deedforged/assets/icons/ability/wolf-bond.webp"
+  },
+  {
+    "type": "ability",
+    "key": "woodland-sprite-bond",
+    "name": "Woodland sprite Bond",
+    "old": "systems/deedforged/assets/expansions/companions/woodland-sprite.webp",
+    "new": "systems/deedforged/assets/icons/ability/woodland-sprite-bond.webp"
+  },
+  {
+    "type": "armor",
+    "key": "armored-vac-suit",
+    "name": "Armored vac suit",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/armored-vac-suit.webp"
+  },
+  {
+    "type": "armor",
+    "key": "clothing",
+    "name": "Clothing",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/clothing.webp"
+  },
+  {
+    "type": "armor",
+    "key": "flight-suit",
+    "name": "Flight suit",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/flight-suit.webp"
+  },
+  {
+    "type": "armor",
+    "key": "heavy-armor",
+    "name": "Heavy Armor",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/heavy-armor.webp"
+  },
+  {
+    "type": "armor",
+    "key": "light-armor",
+    "name": "Light Armor",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/light-armor.webp"
+  },
+  {
+    "type": "armor",
+    "key": "medium-armor",
+    "name": "Medium Armor",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/medium-armor.webp"
+  },
+  {
+    "type": "armor",
+    "key": "powered-shell",
+    "name": "Powered shell",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/powered-shell.webp"
+  },
+  {
+    "type": "armor",
+    "key": "shield",
+    "name": "Shield",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/shield.webp"
+  },
+  {
+    "type": "armor",
+    "key": "steel-shield",
+    "name": "Steel shield",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/steel-shield.webp"
+  },
+  {
+    "type": "armor",
+    "key": "wooden-shield",
+    "name": "Wooden shield",
+    "old": "icons/svg/shield.svg",
+    "new": "systems/deedforged/assets/icons/armor/wooden-shield.webp"
+  },
+  {
+    "type": "gear",
+    "key": "10-arrows-bolts",
+    "name": "10 arrows / bolts",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/10-arrows-bolts.webp"
+  },
+  {
+    "type": "gear",
+    "key": "10-sling-stones",
+    "name": "10 sling stones",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/10-sling-stones.webp"
+  },
+  {
+    "type": "gear",
+    "key": "alchemy-kit",
+    "name": "Alchemy kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/alchemy-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "alchemy-lab",
+    "name": "Alchemy lab",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/alchemy-lab.webp"
+  },
+  {
+    "type": "gear",
+    "key": "anchoring-band-bracelet",
+    "name": "Anchoring band / bracelet",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/anchoring-band-bracelet.webp"
+  },
+  {
+    "type": "gear",
+    "key": "antidote-dose",
+    "name": "Antidote Dose",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/antidote-dose.webp"
+  },
+  {
+    "type": "gear",
+    "key": "archive-kit",
+    "name": "Archive kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/archive-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "bandages",
+    "name": "Bandages",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/bandages.webp"
+  },
+  {
+    "type": "gear",
+    "key": "bedroll",
+    "name": "Bedroll",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/bedroll.webp"
+  },
+  {
+    "type": "gear",
+    "key": "bracelet-of-borrowed-strength",
+    "name": "Bracelet of Borrowed Strength",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/bracelet-of-borrowed-strength.webp"
+  },
+  {
+    "type": "gear",
+    "key": "calming-potion",
+    "name": "Calming Potion",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/calming-potion.webp"
+  },
+  {
+    "type": "gear",
+    "key": "chalk-pack-3-uses",
+    "name": "Chalk pack (3 uses)",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/chalk-pack-3-uses.webp"
+  },
+  {
+    "type": "gear",
+    "key": "climbing-kit",
+    "name": "Climbing kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/climbing-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "cloak-of-the-falling-leaf",
+    "name": "Cloak of the Falling Leaf",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/cloak-of-the-falling-leaf.webp"
+  },
+  {
+    "type": "gear",
+    "key": "cold-weather-blanket",
+    "name": "Cold-weather blanket",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/cold-weather-blanket.webp"
+  },
+  {
+    "type": "gear",
+    "key": "comfort-draught",
+    "name": "Comfort draught",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/comfort-draught.webp"
+  },
+  {
+    "type": "gear",
+    "key": "community-hall",
+    "name": "Community hall",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/community-hall.webp"
+  },
+  {
+    "type": "gear",
+    "key": "compass",
+    "name": "Compass",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/compass.webp"
+  },
+  {
+    "type": "gear",
+    "key": "cool-pouch",
+    "name": "Cool pouch",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/cool-pouch.webp"
+  },
+  {
+    "type": "gear",
+    "key": "crowbar",
+    "name": "Crowbar",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/crowbar.webp"
+  },
+  {
+    "type": "gear",
+    "key": "disguise-kit",
+    "name": "Disguise kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/disguise-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "echo-lens-lens",
+    "name": "Echo lens / lens",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/echo-lens-lens.webp"
+  },
+  {
+    "type": "gear",
+    "key": "emberglass-mantle",
+    "name": "Emberglass Mantle",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/emberglass-mantle.webp"
+  },
+  {
+    "type": "gear",
+    "key": "emergency-nanokit",
+    "name": "Emergency Nanokit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/emergency-nanokit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "ever-dry-cloak",
+    "name": "Ever-dry / cloak",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/ever-dry-cloak.webp"
+  },
+  {
+    "type": "gear",
+    "key": "field-lantern",
+    "name": "Field lantern",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/field-lantern.webp"
+  },
+  {
+    "type": "gear",
+    "key": "first-aid-satchel",
+    "name": "First aid satchel",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/first-aid-satchel.webp"
+  },
+  {
+    "type": "gear",
+    "key": "fishing-kit",
+    "name": "Fishing kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/fishing-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "focus-patch",
+    "name": "Focus patch",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/focus-patch.webp"
+  },
+  {
+    "type": "gear",
+    "key": "folding-spike-kit",
+    "name": "Folding spike kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/folding-spike-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "glow-paste",
+    "name": "Glow paste",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/glow-paste.webp"
+  },
+  {
+    "type": "gear",
+    "key": "glowstone-lantern",
+    "name": "Glowstone / lantern",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/glowstone-lantern.webp"
+  },
+  {
+    "type": "gear",
+    "key": "grappling-hook",
+    "name": "Grappling hook",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/grappling-hook.webp"
+  },
+  {
+    "type": "gear",
+    "key": "gravity-boots",
+    "name": "Gravity Boots",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/gravity-boots.webp"
+  },
+  {
+    "type": "gear",
+    "key": "greater-healing-potion",
+    "name": "Greater Healing Potion",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/greater-healing-potion.webp"
+  },
+  {
+    "type": "gear",
+    "key": "grip-wax",
+    "name": "Grip wax",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/grip-wax.webp"
+  },
+  {
+    "type": "gear",
+    "key": "hand-mirror",
+    "name": "Hand mirror",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/hand-mirror.webp"
+  },
+  {
+    "type": "gear",
+    "key": "healing-potion",
+    "name": "Healing Potion",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/healing-potion.webp"
+  },
+  {
+    "type": "gear",
+    "key": "lantern",
+    "name": "Lantern",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/lantern.webp"
+  },
+  {
+    "type": "gear",
+    "key": "lock-and-key",
+    "name": "Lock and key",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/lock-and-key.webp"
+  },
+  {
+    "type": "gear",
+    "key": "lockpick-set",
+    "name": "Lockpick set",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/lockpick-set.webp"
+  },
+  {
+    "type": "gear",
+    "key": "magnifying-lens",
+    "name": "Magnifying lens",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/magnifying-lens.webp"
+  },
+  {
+    "type": "gear",
+    "key": "marker-chalk",
+    "name": "Marker chalk",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/marker-chalk.webp"
+  },
+  {
+    "type": "gear",
+    "key": "med-gel",
+    "name": "Med-gel",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/med-gel.webp"
+  },
+  {
+    "type": "gear",
+    "key": "medical-kit",
+    "name": "Medical Kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/medical-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "mender-mark-hammer",
+    "name": "Mender mark / hammer",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/mender-mark-hammer.webp"
+  },
+  {
+    "type": "gear",
+    "key": "mirror-of-forgotten-moments",
+    "name": "Mirror of Forgotten Moments",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/mirror-of-forgotten-moments.webp"
+  },
+  {
+    "type": "gear",
+    "key": "oil-2-uses",
+    "name": "Oil (2 uses)",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/oil-2-uses.webp"
+  },
+  {
+    "type": "gear",
+    "key": "oxygen-cell",
+    "name": "Oxygen cell",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/oxygen-cell.webp"
+  },
+  {
+    "type": "gear",
+    "key": "prepared-herbal-remedy",
+    "name": "Prepared Herbal Remedy",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/prepared-herbal-remedy.webp"
+  },
+  {
+    "type": "gear",
+    "key": "protective-coat",
+    "name": "Protective coat",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/protective-coat.webp"
+  },
+  {
+    "type": "gear",
+    "key": "recovery-draught",
+    "name": "Recovery draught",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/recovery-draught.webp"
+  },
+  {
+    "type": "gear",
+    "key": "repair-kit",
+    "name": "Repair kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/repair-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "rope-50-ft",
+    "name": "Rope (50 ft.)",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/rope-50-ft.webp"
+  },
+  {
+    "type": "gear",
+    "key": "rune-studio",
+    "name": "Rune studio",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/rune-studio.webp"
+  },
+  {
+    "type": "gear",
+    "key": "salt-charm",
+    "name": "Salt charm",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/salt-charm.webp"
+  },
+  {
+    "type": "gear",
+    "key": "scent-lure",
+    "name": "Scent lure",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/scent-lure.webp"
+  },
+  {
+    "type": "gear",
+    "key": "seal-patch",
+    "name": "Seal patch",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/seal-patch.webp"
+  },
+  {
+    "type": "gear",
+    "key": "seal-wax",
+    "name": "Seal wax",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/seal-wax.webp"
+  },
+  {
+    "type": "gear",
+    "key": "sealed-coffer-box",
+    "name": "Sealed coffer / box",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/sealed-coffer-box.webp"
+  },
+  {
+    "type": "gear",
+    "key": "sensor-kit",
+    "name": "Sensor kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/sensor-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "signal-bell",
+    "name": "Signal bell",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/signal-bell.webp"
+  },
+  {
+    "type": "gear",
+    "key": "signal-flare",
+    "name": "Signal flare",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/signal-flare.webp"
+  },
+  {
+    "type": "gear",
+    "key": "silver-coating",
+    "name": "Silver coating",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/silver-coating.webp"
+  },
+  {
+    "type": "gear",
+    "key": "small-cart",
+    "name": "Small cart",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/small-cart.webp"
+  },
+  {
+    "type": "gear",
+    "key": "small-tower-restore",
+    "name": "Small tower (restore)",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/small-tower-restore.webp"
+  },
+  {
+    "type": "gear",
+    "key": "smithy",
+    "name": "Smithy",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/smithy.webp"
+  },
+  {
+    "type": "gear",
+    "key": "smoke-vial",
+    "name": "Smoke vial",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/smoke-vial.webp"
+  },
+  {
+    "type": "gear",
+    "key": "spectral-scanner",
+    "name": "Spectral Scanner",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/spectral-scanner.webp"
+  },
+  {
+    "type": "gear",
+    "key": "spyglass",
+    "name": "Spyglass",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/spyglass.webp"
+  },
+  {
+    "type": "gear",
+    "key": "tent-2-people",
+    "name": "Tent (2 people)",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/tent-2-people.webp"
+  },
+  {
+    "type": "gear",
+    "key": "torches-4",
+    "name": "Torches (4)",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/torches-4.webp"
+  },
+  {
+    "type": "gear",
+    "key": "trade-kit",
+    "name": "Trade kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/trade-kit.webp"
+  },
+  {
+    "type": "gear",
+    "key": "trail-charm-pendant",
+    "name": "Trail charm / pendant",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/trail-charm-pendant.webp"
+  },
+  {
+    "type": "gear",
+    "key": "travel-bench",
+    "name": "Travel bench",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/travel-bench.webp"
+  },
+  {
+    "type": "gear",
+    "key": "travel-pack",
+    "name": "Travel pack",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/travel-pack.webp"
+  },
+  {
+    "type": "gear",
+    "key": "traveler-s-pocket",
+    "name": "Traveler's Pocket",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/traveler-s-pocket.webp"
+  },
+  {
+    "type": "gear",
+    "key": "vacuum-hood",
+    "name": "Vacuum hood",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/vacuum-hood.webp"
+  },
+  {
+    "type": "gear",
+    "key": "waterskin",
+    "name": "Waterskin",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/waterskin.webp"
+  },
+  {
+    "type": "gear",
+    "key": "whisper-seal-paired-pins",
+    "name": "Whisper seal / paired pins",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/whisper-seal-paired-pins.webp"
+  },
+  {
+    "type": "gear",
+    "key": "wood-shop",
+    "name": "Wood shop",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/wood-shop.webp"
+  },
+  {
+    "type": "gear",
+    "key": "writing-kit",
+    "name": "Writing kit",
+    "old": "icons/svg/item-bag.svg",
+    "new": "systems/deedforged/assets/icons/gear/writing-kit.webp"
+  },
+  {
+    "type": "mode",
+    "key": "burrowing-speed",
+    "name": "Burrowing Speed",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/burrowing-speed.webp"
+  },
+  {
+    "type": "mode",
+    "key": "climbing-speed",
+    "name": "Climbing Speed",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/climbing-speed.webp"
+  },
+  {
+    "type": "mode",
+    "key": "crawling-speed",
+    "name": "Crawling Speed",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/crawling-speed.webp"
+  },
+  {
+    "type": "mode",
+    "key": "flight-glide",
+    "name": "Flight / Glide",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/flight-glide.webp"
+  },
+  {
+    "type": "mode",
+    "key": "low-gravity-stride",
+    "name": "Low-Gravity Stride",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/low-gravity-stride.webp"
+  },
+  {
+    "type": "mode",
+    "key": "swimming-speed",
+    "name": "Swimming Speed",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/swimming-speed.webp"
+  },
+  {
+    "type": "mode",
+    "key": "terrain-stride-choose-terrain",
+    "name": "Terrain Stride (choose terrain)",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/terrain-stride-choose-terrain.webp"
+  },
+  {
+    "type": "mode",
+    "key": "vacuum-mobility",
+    "name": "Vacuum Mobility",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/vacuum-mobility.webp"
+  },
+  {
+    "type": "mode",
+    "key": "water-walking",
+    "name": "Water Walking",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/water-walking.webp"
+  },
+  {
+    "type": "mode",
+    "key": "zero-g",
+    "name": "Zero-G",
+    "old": "icons/svg/wingfoot.svg",
+    "new": "systems/deedforged/assets/icons/mode/zero-g.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-10-arrows-bolts",
+    "name": "Make: 10 arrows / bolts",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-10-arrows-bolts.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-10-sling-stones",
+    "name": "Make: 10 sling stones",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-10-sling-stones.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-alchemy-kit",
+    "name": "Make: Alchemy kit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-alchemy-kit.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-alchemy-lab",
+    "name": "Make: Alchemy lab",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-alchemy-lab.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-anchoring-band-bracelet",
+    "name": "Make: Anchoring band / bracelet",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-anchoring-band-bracelet.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-antidote-dose",
+    "name": "Make: Antidote Dose",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-antidote-dose.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-bandages",
+    "name": "Make: Bandages",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-bandages.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-bedroll",
+    "name": "Make: Bedroll",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-bedroll.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-bracelet-of-borrowed-strength",
+    "name": "Make: Bracelet of Borrowed Strength",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-bracelet-of-borrowed-strength.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-calming-potion",
+    "name": "Make: Calming Potion",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-calming-potion.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-chalk-pack-3-uses",
+    "name": "Make: Chalk pack (3 uses)",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-chalk-pack-3-uses.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-climbing-kit",
+    "name": "Make: Climbing kit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-climbing-kit.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-cloak-of-the-falling-leaf",
+    "name": "Make: Cloak of the Falling Leaf",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-cloak-of-the-falling-leaf.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-clothing",
+    "name": "Make: Clothing",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-clothing.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-club",
+    "name": "Make: Club",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-club.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-cold-weather-blanket",
+    "name": "Make: Cold-weather blanket",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-cold-weather-blanket.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-community-hall",
+    "name": "Make: Community hall",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-community-hall.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-compass",
+    "name": "Make: Compass",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-compass.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-cool-pouch",
+    "name": "Make: Cool pouch",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-cool-pouch.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-crossbow",
+    "name": "Make: Crossbow",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-crossbow.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-crowbar",
+    "name": "Make: Crowbar",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-crowbar.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-dagger",
+    "name": "Make: Dagger",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-dagger.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-disguise-kit",
+    "name": "Make: Disguise kit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-disguise-kit.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-echo-lens-lens",
+    "name": "Make: Echo lens / lens",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-echo-lens-lens.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-emberglass-mantle",
+    "name": "Make: Emberglass Mantle",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-emberglass-mantle.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-emergency-nanokit",
+    "name": "Make: Emergency Nanokit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-emergency-nanokit.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-ever-dry-cloak",
+    "name": "Make: Ever-dry / cloak",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-ever-dry-cloak.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-fishing-kit",
+    "name": "Make: Fishing kit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-fishing-kit.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-folding-spike-kit",
+    "name": "Make: Folding spike kit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-folding-spike-kit.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-glow-paste",
+    "name": "Make: Glow paste",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-glow-paste.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-glowstone-lantern",
+    "name": "Make: Glowstone / lantern",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-glowstone-lantern.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-grappling-hook",
+    "name": "Make: Grappling hook",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-grappling-hook.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-gravity-boots",
+    "name": "Make: Gravity Boots",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-gravity-boots.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-greater-healing-potion",
+    "name": "Make: Greater Healing Potion",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-greater-healing-potion.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-greatsword",
+    "name": "Make: Greatsword",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-greatsword.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-grip-wax",
+    "name": "Make: Grip wax",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-grip-wax.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-hand-mirror",
+    "name": "Make: Hand mirror",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-hand-mirror.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-hatchet",
+    "name": "Make: Hatchet",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-hatchet.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-healing-potion",
+    "name": "Make: Healing Potion",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-healing-potion.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-heavy-armor",
+    "name": "Make: Heavy Armor",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-heavy-armor.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-javelin",
+    "name": "Make: Javelin",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-javelin.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-lantern",
+    "name": "Make: Lantern",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-lantern.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-light-armor",
+    "name": "Make: Light Armor",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-light-armor.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-lock-and-key",
+    "name": "Make: Lock and key",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-lock-and-key.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-lockpick-set",
+    "name": "Make: Lockpick set",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-lockpick-set.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-longbow",
+    "name": "Make: Longbow",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-longbow.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-longsword",
+    "name": "Make: Longsword",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-longsword.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-mace",
+    "name": "Make: Mace",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-mace.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-magnifying-lens",
+    "name": "Make: Magnifying lens",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-magnifying-lens.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-medical-kit",
+    "name": "Make: Medical Kit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-medical-kit.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-medium-armor",
+    "name": "Make: Medium Armor",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-medium-armor.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-mender-mark-hammer",
+    "name": "Make: Mender mark / hammer",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-mender-mark-hammer.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-mirror-of-forgotten-moments",
+    "name": "Make: Mirror of Forgotten Moments",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-mirror-of-forgotten-moments.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-oil-2-uses",
+    "name": "Make: Oil (2 uses)",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-oil-2-uses.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-phase-rifle",
+    "name": "Make: Phase Rifle",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-phase-rifle.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-poleaxe",
+    "name": "Make: Poleaxe",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-poleaxe.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-prepared-herbal-remedy",
+    "name": "Make: Prepared Herbal Remedy",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-prepared-herbal-remedy.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-quarterstaff",
+    "name": "Make: Quarterstaff",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-quarterstaff.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-rapier",
+    "name": "Make: Rapier",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-rapier.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-rope-50-ft",
+    "name": "Make: Rope (50 ft.)",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-rope-50-ft.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-rune-studio",
+    "name": "Make: Rune studio",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-rune-studio.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-scent-lure",
+    "name": "Make: Scent lure",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-scent-lure.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-seal-wax",
+    "name": "Make: Seal wax",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-seal-wax.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-sealed-coffer-box",
+    "name": "Make: Sealed coffer / box",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-sealed-coffer-box.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-shortbow",
+    "name": "Make: Shortbow",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-shortbow.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-signal-flare",
+    "name": "Make: Signal flare",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-signal-flare.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-silver-coating",
+    "name": "Make: Silver coating",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-silver-coating.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-sling",
+    "name": "Make: Sling",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-sling.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-small-cart",
+    "name": "Make: Small cart",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-small-cart.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-small-tower-restore",
+    "name": "Make: Small tower (restore)",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-small-tower-restore.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-smithy",
+    "name": "Make: Smithy",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-smithy.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-smoke-vial",
+    "name": "Make: Smoke vial",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-smoke-vial.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-spear",
+    "name": "Make: Spear",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-spear.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-spectral-scanner",
+    "name": "Make: Spectral Scanner",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-spectral-scanner.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-spyglass",
+    "name": "Make: Spyglass",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-spyglass.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-steel-shield",
+    "name": "Make: Steel shield",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-steel-shield.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-tent-2-people",
+    "name": "Make: Tent (2 people)",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-tent-2-people.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-throwing-knife",
+    "name": "Make: Throwing knife",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-throwing-knife.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-torches-4",
+    "name": "Make: Torches (4)",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-torches-4.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-trade-kit",
+    "name": "Make: Trade kit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-trade-kit.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-trail-charm-pendant",
+    "name": "Make: Trail charm / pendant",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-trail-charm-pendant.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-travel-bench",
+    "name": "Make: Travel bench",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-travel-bench.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-travel-pack",
+    "name": "Make: Travel pack",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-travel-pack.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-traveler-s-pocket",
+    "name": "Make: Traveler's Pocket",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-traveler-s-pocket.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-veilcutter",
+    "name": "Make: Veilcutter",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-veilcutter.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-warhammer",
+    "name": "Make: Warhammer",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-warhammer.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-waterskin",
+    "name": "Make: Waterskin",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-waterskin.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-whip",
+    "name": "Make: Whip",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-whip.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-whisper-seal-paired-pins",
+    "name": "Make: Whisper seal / paired pins",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-whisper-seal-paired-pins.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-wood-shop",
+    "name": "Make: Wood shop",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-wood-shop.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-wooden-shield",
+    "name": "Make: Wooden shield",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-wooden-shield.webp"
+  },
+  {
+    "type": "project",
+    "key": "make-writing-kit",
+    "name": "Make: Writing kit",
+    "old": "icons/svg/hammer.svg",
+    "new": "systems/deedforged/assets/icons/project/make-writing-kit.webp"
+  },
+  {
+    "type": "skill",
+    "key": "acrobatics",
+    "name": "Acrobatics",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/acrobatics.webp"
+  },
+  {
+    "type": "skill",
+    "key": "animal-handling",
+    "name": "Animal Handling",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/animal-handling.webp"
+  },
+  {
+    "type": "skill",
+    "key": "arcana",
+    "name": "Arcana",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/arcana.webp"
+  },
+  {
+    "type": "skill",
+    "key": "athletics",
+    "name": "Athletics",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/athletics.webp"
+  },
+  {
+    "type": "skill",
+    "key": "crafting",
+    "name": "Crafting",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/crafting.webp"
+  },
+  {
+    "type": "skill",
+    "key": "deception",
+    "name": "Deception",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/deception.webp"
+  },
+  {
+    "type": "skill",
+    "key": "insight",
+    "name": "Insight",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/insight.webp"
+  },
+  {
+    "type": "skill",
+    "key": "intimidation",
+    "name": "Intimidation",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/intimidation.webp"
+  },
+  {
+    "type": "skill",
+    "key": "investigation",
+    "name": "Investigation",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/investigation.webp"
+  },
+  {
+    "type": "skill",
+    "key": "leadership",
+    "name": "Leadership",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/leadership.webp"
+  },
+  {
+    "type": "skill",
+    "key": "lore",
+    "name": "Lore",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/lore.webp"
+  },
+  {
+    "type": "skill",
+    "key": "medicine",
+    "name": "Medicine",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/medicine.webp"
+  },
+  {
+    "type": "skill",
+    "key": "melee-combat",
+    "name": "Melee Combat",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/melee-combat.webp"
+  },
+  {
+    "type": "skill",
+    "key": "perception",
+    "name": "Perception",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/perception.webp"
+  },
+  {
+    "type": "skill",
+    "key": "performance",
+    "name": "Performance",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/performance.webp"
+  },
+  {
+    "type": "skill",
+    "key": "persuasion",
+    "name": "Persuasion",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/persuasion.webp"
+  },
+  {
+    "type": "skill",
+    "key": "piloting",
+    "name": "Piloting",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/piloting.webp"
+  },
+  {
+    "type": "skill",
+    "key": "ranged-combat",
+    "name": "Ranged Combat",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/ranged-combat.webp"
+  },
+  {
+    "type": "skill",
+    "key": "religion",
+    "name": "Religion",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/religion.webp"
+  },
+  {
+    "type": "skill",
+    "key": "resolve",
+    "name": "Resolve",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/resolve.webp"
+  },
+  {
+    "type": "skill",
+    "key": "stamina",
+    "name": "Stamina",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/stamina.webp"
+  },
+  {
+    "type": "skill",
+    "key": "stealth",
+    "name": "Stealth",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/stealth.webp"
+  },
+  {
+    "type": "skill",
+    "key": "survival",
+    "name": "Survival",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/survival.webp"
+  },
+  {
+    "type": "skill",
+    "key": "technology",
+    "name": "Technology",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/technology.webp"
+  },
+  {
+    "type": "skill",
+    "key": "thievery",
+    "name": "Thievery",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/skill/thievery.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "acting",
+    "name": "Acting",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/acting.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "aeromancy",
+    "name": "Aeromancy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/aeromancy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "alchemy",
+    "name": "Alchemy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/alchemy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "alien-ecology",
+    "name": "Alien Ecology",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/alien-ecology.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "ambush",
+    "name": "Ambush",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/ambush.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "arbitration",
+    "name": "Arbitration",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/arbitration.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "archery",
+    "name": "Archery",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/archery.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "artifice",
+    "name": "Artifice",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/artifice.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "artificing",
+    "name": "Artificing",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/artificing.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "astral-travel",
+    "name": "Astral Travel",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/astral-travel.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "axes",
+    "name": "Axes",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/axes.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "balance",
+    "name": "Balance",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/balance.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "beast-training",
+    "name": "Beast Training",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/beast-training.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "biomancy",
+    "name": "Biomancy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/biomancy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "blacksmithing",
+    "name": "Blacksmithing",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/blacksmithing.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "blunt-weapons",
+    "name": "Blunt Weapons",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/blunt-weapons.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "brace",
+    "name": "Brace",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/brace.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "calming",
+    "name": "Calming",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/calming.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "cartography",
+    "name": "Cartography",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/cartography.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "climbing",
+    "name": "Climbing",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/climbing.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "cold-case",
+    "name": "Cold Case",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/cold-case.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "command",
+    "name": "Command",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/command.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "commerce",
+    "name": "Commerce",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/commerce.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "computing",
+    "name": "Computing",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/computing.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "concealment-training",
+    "name": "Concealment Training",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/concealment-training.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "concentration",
+    "name": "Concentration",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/concentration.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "construct-link",
+    "name": "Construct Link",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/construct-link.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "construction",
+    "name": "Construction",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/construction.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "contracts",
+    "name": "Contracts",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/contracts.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "cooking",
+    "name": "Cooking",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/cooking.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "counseling",
+    "name": "Counseling",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/counseling.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "counter",
+    "name": "Counter",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/counter.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "court-protocol",
+    "name": "Court Protocol",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/court-protocol.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "crossbows",
+    "name": "Crossbows",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/crossbows.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "cryomancy",
+    "name": "Cryomancy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/cryomancy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "cultural-customs",
+    "name": "Cultural Customs",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/cultural-customs.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "culture",
+    "name": "Culture",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/culture.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "cybernetic-care",
+    "name": "Cybernetic Care",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/cybernetic-care.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "daggers",
+    "name": "Daggers",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/daggers.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "dance",
+    "name": "Dance",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/dance.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "deduction",
+    "name": "Deduction",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/deduction.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "defy",
+    "name": "Defy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/defy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "demoralization",
+    "name": "Demoralization",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/demoralization.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "dimensional-binding",
+    "name": "Dimensional Binding",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/dimensional-binding.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "diplomacy",
+    "name": "Diplomacy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/diplomacy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "disguise",
+    "name": "Disguise",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/disguise.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "divine-magic",
+    "name": "Divine Magic",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/divine-magic.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "dodge",
+    "name": "Dodge",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/dodge.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "dreamwalking",
+    "name": "Dreamwalking",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/dreamwalking.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "drone-systems",
+    "name": "Drone Systems",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/drone-systems.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "dual-wielding",
+    "name": "Dual Wielding",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/dual-wielding.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "empathy",
+    "name": "Empathy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/empathy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "engineering",
+    "name": "Engineering",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/engineering.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "etiquette",
+    "name": "Etiquette",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/etiquette.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "evasion",
+    "name": "Evasion",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/evasion.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "familiar-binding",
+    "name": "Familiar Binding",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/familiar-binding.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "firearms",
+    "name": "Firearms",
+    "old": "icons/svg/target.svg",
+    "new": "systems/deedforged/assets/icons/specialization/firearms.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "first-aid",
+    "name": "First Aid",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/first-aid.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "folklore-medicine",
+    "name": "Folklore Medicine",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/folklore-medicine.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "foraging",
+    "name": "Foraging",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/foraging.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "forensics",
+    "name": "Forensics",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/forensics.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "geography",
+    "name": "Geography",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/geography.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "geomancy",
+    "name": "Geomancy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/geomancy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "glasswork",
+    "name": "Glasswork",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/glasswork.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "grappling",
+    "name": "Grappling",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/grappling.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "gravity-weaving",
+    "name": "Gravity Weaving",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/gravity-weaving.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "grounding",
+    "name": "Grounding",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/grounding.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "harvesting",
+    "name": "Harvesting",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/harvesting.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "haunt-lore",
+    "name": "Haunt Lore",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/haunt-lore.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "heavy-weapons",
+    "name": "Heavy Weapons",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/heavy-weapons.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "herbalism",
+    "name": "Herbalism",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/herbalism.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "history",
+    "name": "History",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/history.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "hydromancy",
+    "name": "Hydromancy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/hydromancy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "illusion-study",
+    "name": "Illusion Study",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/illusion-study.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "impersonation",
+    "name": "Impersonation",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/impersonation.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "improvised-weapons",
+    "name": "Improvised Weapons",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/improvised-weapons.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "infiltration",
+    "name": "Infiltration",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/infiltration.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "interface-security",
+    "name": "Interface Security",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/interface-security.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "jumping",
+    "name": "Jumping",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/jumping.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "leatherwork",
+    "name": "Leatherwork",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/leatherwork.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "lie-detection",
+    "name": "Lie Detection",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/lie-detection.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "lifting",
+    "name": "Lifting",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/lifting.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "lightning",
+    "name": "Lightning",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/lightning.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "lightweaving",
+    "name": "Lightweaving",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/lightweaving.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "lockpicking",
+    "name": "Lockpicking",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/lockpicking.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "long-march",
+    "name": "Long March",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/long-march.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "mechanics",
+    "name": "Mechanics",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/mechanics.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "mediation-training",
+    "name": "Mediation Training",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/mediation-training.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "medical-equipment",
+    "name": "Medical Equipment",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/medical-equipment.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "meditation",
+    "name": "Meditation",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/meditation.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "mental-defense",
+    "name": "Mental Defense",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/mental-defense.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "misdirection",
+    "name": "Misdirection",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/misdirection.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "motivation",
+    "name": "Motivation",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/motivation.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "motive-reading",
+    "name": "Motive Reading",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/motive-reading.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "music",
+    "name": "Music",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/music.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "nature",
+    "name": "Nature",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/nature.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "nature-magic",
+    "name": "Nature Magic",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/nature-magic.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "navigation",
+    "name": "Navigation",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/navigation.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "necromancy",
+    "name": "Necromancy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/necromancy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "negotiation",
+    "name": "Negotiation",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/negotiation.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "observation",
+    "name": "Observation",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/observation.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "oratory",
+    "name": "Oratory",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/oratory.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "orbital-flight",
+    "name": "Orbital Flight",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/orbital-flight.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "orienteering",
+    "name": "Orienteering",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/orienteering.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "parry",
+    "name": "Parry",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/parry.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "physical-conditioning",
+    "name": "Physical Conditioning",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/physical-conditioning.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "pickpocketing",
+    "name": "Pickpocketing",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/pickpocketing.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "polearms",
+    "name": "Polearms",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/polearms.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "psionics",
+    "name": "Psionics",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/psionics.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "psychological-warfare",
+    "name": "Psychological Warfare",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/psychological-warfare.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "purification-study",
+    "name": "Purification Study",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/purification-study.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "pyromancy",
+    "name": "Pyromancy",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/pyromancy.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "read-intent",
+    "name": "Read Intent",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/read-intent.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "research",
+    "name": "Research",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/research.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "resistance",
+    "name": "Resistance",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/resistance.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "restoration-study",
+    "name": "Restoration Study",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/restoration-study.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "riding",
+    "name": "Riding",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/riding.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "ritual-practice",
+    "name": "Ritual Practice",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/ritual-practice.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "rover-handling",
+    "name": "Rover Handling",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/rover-handling.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "runecraft",
+    "name": "Runecraft",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/runecraft.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "safe-routes",
+    "name": "Safe Routes",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/safe-routes.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "scene-survey",
+    "name": "Scene Survey",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/scene-survey.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "search",
+    "name": "Search",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/search.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "shadowcraft",
+    "name": "Shadowcraft",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/shadowcraft.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "shapeshifting",
+    "name": "Shapeshifting",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/shapeshifting.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "shield-block",
+    "name": "Shield Block",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/shield-block.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "shield-combat",
+    "name": "Shield Combat",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/shield-combat.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "ship-systems",
+    "name": "Ship Systems",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/ship-systems.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "siegecraft",
+    "name": "Siegecraft",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/siegecraft.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "signal-analysis",
+    "name": "Signal Analysis",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/signal-analysis.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "size-weaving",
+    "name": "Size Weaving",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/size-weaving.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "sound-magic",
+    "name": "Sound Magic",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/sound-magic.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "spatial-magic",
+    "name": "Spatial Magic",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/spatial-magic.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "spiritbinding",
+    "name": "Spiritbinding",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/spiritbinding.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "spiritcraft",
+    "name": "Spiritcraft",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/spiritcraft.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "stormcraft",
+    "name": "Stormcraft",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/stormcraft.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "striking",
+    "name": "Striking",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/striking.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "surgery",
+    "name": "Surgery",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/surgery.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "swimming",
+    "name": "Swimming",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/swimming.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "swordsmanship",
+    "name": "Swordsmanship",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/swordsmanship.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "tactics",
+    "name": "Tactics",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/tactics.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "tailoring",
+    "name": "Tailoring",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/tailoring.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "telekinetic-control",
+    "name": "Telekinetic Control",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/telekinetic-control.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "thrown-weapons",
+    "name": "Thrown Weapons",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/thrown-weapons.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "throws",
+    "name": "Throws",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/throws.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "timeweaving",
+    "name": "Timeweaving",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/timeweaving.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "tracking",
+    "name": "Tracking",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/tracking.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "trade",
+    "name": "Trade",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/trade.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "trapwork",
+    "name": "Trapwork",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/trapwork.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "tumbling",
+    "name": "Tumbling",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/tumbling.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "unarmed-combat",
+    "name": "Unarmed Combat",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/unarmed-combat.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "urban-paths",
+    "name": "Urban Paths",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/urban-paths.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "vigilance",
+    "name": "Vigilance",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/vigilance.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "warding",
+    "name": "Warding",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/warding.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "wilderness-routes",
+    "name": "Wilderness Routes",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/wilderness-routes.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "woodcraft",
+    "name": "Woodcraft",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/woodcraft.webp"
+  },
+  {
+    "type": "specialization",
+    "key": "xenology",
+    "name": "Xenology",
+    "old": "icons/svg/book.svg",
+    "new": "systems/deedforged/assets/icons/specialization/xenology.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "club",
+    "name": "Club",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/club.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "crossbow",
+    "name": "Crossbow",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/crossbow.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "dagger",
+    "name": "Dagger",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/dagger.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "greatsword",
+    "name": "Greatsword",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/greatsword.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "hatchet",
+    "name": "Hatchet",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/hatchet.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "heavy-flashlight",
+    "name": "Heavy flashlight",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/heavy-flashlight.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "javelin",
+    "name": "Javelin",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/javelin.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "longbeam-rifle",
+    "name": "Longbeam rifle",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/longbeam-rifle.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "longbow",
+    "name": "Longbow",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/longbow.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "longsword",
+    "name": "Longsword",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/longsword.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "mace",
+    "name": "Mace",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/mace.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "phase-rifle",
+    "name": "Phase Rifle",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/phase-rifle.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "poleaxe",
+    "name": "Poleaxe",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/poleaxe.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "pulse-carbine",
+    "name": "Pulse carbine",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/pulse-carbine.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "pulse-pistol",
+    "name": "Pulse pistol",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/pulse-pistol.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "quarterstaff",
+    "name": "Quarterstaff",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/quarterstaff.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "rapier",
+    "name": "Rapier",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/rapier.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "ritual-blade",
+    "name": "Ritual blade",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/ritual-blade.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "shock-baton",
+    "name": "Shock baton",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/shock-baton.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "shortbow",
+    "name": "Shortbow",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/shortbow.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "signal-launcher",
+    "name": "Signal launcher",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/signal-launcher.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "sling",
+    "name": "Sling",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/sling.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "sonic-sidearm",
+    "name": "Sonic sidearm",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/sonic-sidearm.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "spear",
+    "name": "Spear",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/spear.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "throwing-knife",
+    "name": "Throwing knife",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/throwing-knife.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "unarmed",
+    "name": "Unarmed",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/unarmed.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "utility-cutter",
+    "name": "Utility cutter",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/utility-cutter.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "utility-knife",
+    "name": "Utility knife",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/utility-knife.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "veilcutter",
+    "name": "Veilcutter",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/veilcutter.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "walking-cane",
+    "name": "Walking cane",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/walking-cane.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "warhammer",
+    "name": "Warhammer",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/warhammer.webp"
+  },
+  {
+    "type": "weapon",
+    "key": "whip",
+    "name": "Whip",
+    "old": "icons/svg/sword.svg",
+    "new": "systems/deedforged/assets/icons/weapon/whip.webp"
+  }
+]

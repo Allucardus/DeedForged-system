@@ -1,0 +1,2 @@
+# Preserve native Foundry pack databases and their control files on Windows.
+packs/** -text

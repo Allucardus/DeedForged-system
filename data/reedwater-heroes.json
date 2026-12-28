@@ -65,7 +65,7 @@
       {
         "name": "Athletics",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/athletics.webp",
         "system": {
           "key": "athletics",
           "catalog": "Athletics",
@@ -90,7 +90,7 @@
       {
         "name": "Acrobatics",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
         "system": {
           "key": "acrobatics",
           "catalog": "Acrobatics",
@@ -115,7 +115,7 @@
       {
         "name": "Stamina",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/stamina.webp",
         "system": {
           "key": "stamina",
           "catalog": "Stamina",
@@ -140,7 +140,7 @@
       {
         "name": "Melee Combat",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/melee-combat.webp",
         "system": {
           "key": "melee-combat",
           "catalog": "Melee Combat",
@@ -165,7 +165,7 @@
       {
         "name": "Crafting",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/crafting.webp",
         "system": {
           "key": "crafting",
           "catalog": "Crafting",
@@ -190,7 +190,7 @@
       {
         "name": "Warhammer",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/warhammer.webp",
         "system": {
           "key": "warhammer",
           "catalog": "Warhammer",
@@ -223,7 +223,7 @@
       {
         "name": "Light Armor",
         "type": "armor",
-        "img": "icons/svg/shield.svg",
+        "img": "systems/deedforged/assets/icons/armor/light-armor.webp",
         "system": {
           "key": "light-armor",
           "catalog": "Light Armor",
@@ -248,7 +248,7 @@
       {
         "name": "Power Strike",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/power-strike.webp",
         "system": {
           "key": "power-strike",
           "catalog": "Power Strike",
@@ -294,7 +294,7 @@
       {
         "name": "Quick Footwork",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/creature-and-variant/ability/quick-footwork-c4133a.webp",
         "system": {
           "key": "quick-footwork",
           "catalog": "Quick Footwork",
@@ -331,7 +331,7 @@
       {
         "name": "Second Wind",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/second-wind.webp",
         "system": {
           "key": "second-wind",
           "catalog": "Second Wind",
@@ -375,7 +375,7 @@
       {
         "name": "Unarmed",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/unarmed.webp",
         "system": {
           "key": "unarmed",
           "catalog": "Unarmed",
@@ -509,7 +509,7 @@
       {
         "name": "Athletics",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/athletics.webp",
         "system": {
           "key": "athletics",
           "catalog": "Athletics",
@@ -534,7 +534,7 @@
       {
         "name": "Acrobatics",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
         "system": {
           "key": "acrobatics",
           "catalog": "Acrobatics",
@@ -559,7 +559,7 @@
       {
         "name": "Melee Combat",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/melee-combat.webp",
         "system": {
           "key": "melee-combat",
           "catalog": "Melee Combat",
@@ -584,7 +584,7 @@
       {
         "name": "Stamina",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/stamina.webp",
         "system": {
           "key": "stamina",
           "catalog": "Stamina",
@@ -607,7 +607,7 @@
       {
         "name": "Resolve",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/resolve.webp",
         "system": {
           "key": "resolve",
           "catalog": "Resolve",
@@ -632,7 +632,7 @@
       {
         "name": "Quarterstaff",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/quarterstaff.webp",
         "system": {
           "key": "quarterstaff",
           "catalog": "Quarterstaff",
@@ -665,7 +665,7 @@
       {
         "name": "Light Armor",
         "type": "armor",
-        "img": "icons/svg/shield.svg",
+        "img": "systems/deedforged/assets/icons/armor/light-armor.webp",
         "system": {
           "key": "light-armor",
           "catalog": "Light Armor",
@@ -690,7 +690,7 @@
       {
         "name": "Takedown",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/takedown.webp",
         "system": {
           "key": "takedown",
           "catalog": "Takedown",
@@ -736,7 +736,7 @@
       {
         "name": "Tumble",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/tumble.webp",
         "system": {
           "key": "tumble",
           "catalog": "Tumble",
@@ -780,7 +780,7 @@
       {
         "name": "Focus",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/focus.webp",
         "system": {
           "key": "focus",
           "catalog": "Focus",
@@ -824,7 +824,7 @@
       {
         "name": "Unarmed",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/unarmed.webp",
         "system": {
           "key": "unarmed",
           "catalog": "Unarmed",
@@ -958,7 +958,7 @@
       {
         "name": "Acrobatics",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
         "system": {
           "key": "acrobatics",
           "catalog": "Acrobatics",
@@ -983,7 +983,7 @@
       {
         "name": "Crafting",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/crafting.webp",
         "system": {
           "key": "crafting",
           "catalog": "Crafting",
@@ -1008,7 +1008,7 @@
       {
         "name": "Investigation",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/investigation.webp",
         "system": {
           "key": "investigation",
           "catalog": "Investigation",
@@ -1033,7 +1033,7 @@
       {
         "name": "Perception",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/perception.webp",
         "system": {
           "key": "perception",
           "catalog": "Perception",
@@ -1058,7 +1058,7 @@
       {
         "name": "Arcana",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/arcana.webp",
         "system": {
           "key": "arcana",
           "catalog": "Arcana",
@@ -1083,7 +1083,7 @@
       {
         "name": "Dagger",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/dagger.webp",
         "system": {
           "key": "dagger",
           "catalog": "Dagger",
@@ -1116,7 +1116,7 @@
       {
         "name": "Clothing",
         "type": "armor",
-        "img": "icons/svg/shield.svg",
+        "img": "systems/deedforged/assets/icons/armor/clothing.webp",
         "system": {
           "key": "clothing",
           "catalog": "Clothing",
@@ -1141,7 +1141,7 @@
       {
         "name": "Longreach Flame",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/flame-bolt.webp",
         "system": {
           "key": "longreach-flame",
           "catalog": "Flame Bolt",
@@ -1186,7 +1186,7 @@
       {
         "name": "Furnace Flame",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/flame-bolt.webp",
         "system": {
           "key": "furnace-flame",
           "catalog": "Flame Bolt",
@@ -1231,7 +1231,7 @@
       {
         "name": "Magical Barrier",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/magical-barrier.webp",
         "system": {
           "key": "magical-barrier",
           "catalog": "Magical Barrier",
@@ -1275,7 +1275,7 @@
       {
         "name": "Unarmed",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/unarmed.webp",
         "system": {
           "key": "unarmed",
           "catalog": "Unarmed",
@@ -1409,7 +1409,7 @@
       {
         "name": "Medicine",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/medicine.webp",
         "system": {
           "key": "medicine",
           "catalog": "Medicine",
@@ -1434,7 +1434,7 @@
       {
         "name": "Religion",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/religion.webp",
         "system": {
           "key": "religion",
           "catalog": "Religion",
@@ -1459,7 +1459,7 @@
       {
         "name": "Insight",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/insight.webp",
         "system": {
           "key": "insight",
           "catalog": "Insight",
@@ -1484,7 +1484,7 @@
       {
         "name": "Resolve",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/resolve.webp",
         "system": {
           "key": "resolve",
           "catalog": "Resolve",
@@ -1509,7 +1509,7 @@
       {
         "name": "Animal Handling",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/animal-handling.webp",
         "system": {
           "key": "animal-handling",
           "catalog": "Animal Handling",
@@ -1534,7 +1534,7 @@
       {
         "name": "Dagger",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/dagger.webp",
         "system": {
           "key": "dagger",
           "catalog": "Dagger",
@@ -1567,7 +1567,7 @@
       {
         "name": "Clothing",
         "type": "armor",
-        "img": "icons/svg/shield.svg",
+        "img": "systems/deedforged/assets/icons/armor/clothing.webp",
         "system": {
           "key": "clothing",
           "catalog": "Clothing",
@@ -1592,7 +1592,7 @@
       {
         "name": "Healing Touch",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/healing-touch.webp",
         "system": {
           "key": "healing-touch",
           "catalog": "Healing Touch",
@@ -1636,7 +1636,7 @@
       {
         "name": "Treat Injury",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/treat-injury.webp",
         "system": {
           "key": "treat-injury",
           "catalog": "Treat Injury",
@@ -1680,7 +1680,7 @@
       {
         "name": "Calm Mind",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/calm-mind.webp",
         "system": {
           "key": "calm-mind",
           "catalog": "Calm Mind",
@@ -1724,7 +1724,7 @@
       {
         "name": "Unarmed",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/unarmed.webp",
         "system": {
           "key": "unarmed",
           "catalog": "Unarmed",
@@ -1757,7 +1757,7 @@
       {
         "name": "Medical Kit",
         "type": "gear",
-        "img": "icons/svg/item-bag.svg",
+        "img": "systems/deedforged/assets/icons/gear/medical-kit.webp",
         "system": {
           "key": "medical-kit",
           "catalog": "Medical Kit",
@@ -1785,7 +1785,7 @@
       {
         "name": "Bandages",
         "type": "gear",
-        "img": "icons/svg/item-bag.svg",
+        "img": "systems/deedforged/assets/icons/gear/bandages.webp",
         "system": {
           "key": "bandages",
           "catalog": "Bandages",
@@ -1912,7 +1912,7 @@
       {
         "name": "Acrobatics",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
         "system": {
           "key": "acrobatics",
           "catalog": "Acrobatics",
@@ -1937,7 +1937,7 @@
       {
         "name": "Melee Combat",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/melee-combat.webp",
         "system": {
           "key": "melee-combat",
           "catalog": "Melee Combat",
@@ -1962,7 +1962,7 @@
       {
         "name": "Ranged Combat",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/ranged-combat.webp",
         "system": {
           "key": "ranged-combat",
           "catalog": "Ranged Combat",
@@ -1987,7 +1987,7 @@
       {
         "name": "Survival",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/survival.webp",
         "system": {
           "key": "survival",
           "catalog": "Survival",
@@ -2012,7 +2012,7 @@
       {
         "name": "Arcana",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/arcana.webp",
         "system": {
           "key": "arcana",
           "catalog": "Arcana",
@@ -2037,7 +2037,7 @@
       {
         "name": "Dagger",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/dagger.webp",
         "system": {
           "key": "dagger",
           "catalog": "Dagger",
@@ -2070,7 +2070,7 @@
       {
         "name": "Longbow",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/longbow.webp",
         "system": {
           "key": "longbow",
           "catalog": "Longbow",
@@ -2103,7 +2103,7 @@
       {
         "name": "Light Armor",
         "type": "armor",
-        "img": "icons/svg/shield.svg",
+        "img": "systems/deedforged/assets/icons/armor/light-armor.webp",
         "system": {
           "key": "light-armor",
           "catalog": "Light Armor",
@@ -2128,7 +2128,7 @@
       {
         "name": "Quick Footwork",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/creature-and-variant/ability/quick-footwork-c4133a.webp",
         "system": {
           "key": "quick-footwork",
           "catalog": "Quick Footwork",
@@ -2165,7 +2165,7 @@
       {
         "name": "Tumble",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/tumble.webp",
         "system": {
           "key": "tumble",
           "catalog": "Tumble",
@@ -2209,7 +2209,7 @@
       {
         "name": "Force Push",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/force-push.webp",
         "system": {
           "key": "force-push",
           "catalog": "Force Push",
@@ -2254,7 +2254,7 @@
       {
         "name": "Unarmed",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/unarmed.webp",
         "system": {
           "key": "unarmed",
           "catalog": "Unarmed",
@@ -2388,7 +2388,7 @@
       {
         "name": "Arcana",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/arcana.webp",
         "system": {
           "key": "arcana",
           "catalog": "Arcana",
@@ -2413,7 +2413,7 @@
       {
         "name": "Resolve",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/resolve.webp",
         "system": {
           "key": "resolve",
           "catalog": "Resolve",
@@ -2438,7 +2438,7 @@
       {
         "name": "Persuasion",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/persuasion.webp",
         "system": {
           "key": "persuasion",
           "catalog": "Persuasion",
@@ -2463,7 +2463,7 @@
       {
         "name": "Performance",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/performance.webp",
         "system": {
           "key": "performance",
           "catalog": "Performance",
@@ -2488,7 +2488,7 @@
       {
         "name": "Leadership",
         "type": "skill",
-        "img": "icons/svg/book.svg",
+        "img": "systems/deedforged/assets/icons/skill/leadership.webp",
         "system": {
           "key": "leadership",
           "catalog": "Leadership",
@@ -2513,7 +2513,7 @@
       {
         "name": "Quarterstaff",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/quarterstaff.webp",
         "system": {
           "key": "quarterstaff",
           "catalog": "Quarterstaff",
@@ -2546,7 +2546,7 @@
       {
         "name": "Clothing",
         "type": "armor",
-        "img": "icons/svg/shield.svg",
+        "img": "systems/deedforged/assets/icons/armor/clothing.webp",
         "system": {
           "key": "clothing",
           "catalog": "Clothing",
@@ -2571,7 +2571,7 @@
       {
         "name": "Battle Cry",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/battle-cry.webp",
         "system": {
           "key": "battle-cry",
           "catalog": "Battle Cry",
@@ -2615,7 +2615,7 @@
       {
         "name": "Light",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/ability/light.webp",
         "system": {
           "key": "light",
           "catalog": "Light",
@@ -2659,7 +2659,7 @@
       {
         "name": "Resonant Rebuke",
         "type": "ability",
-        "img": "icons/svg/aura.svg",
+        "img": "systems/deedforged/assets/icons/creature-and-variant/ability/resonant-rebuke-70c78c.webp",
         "system": {
           "key": "resonant-rebuke",
           "catalog": "Resonant Rebuke",
@@ -2704,7 +2704,7 @@
       {
         "name": "Unarmed",
         "type": "weapon",
-        "img": "icons/svg/sword.svg",
+        "img": "systems/deedforged/assets/icons/weapon/unarmed.webp",
         "system": {
           "key": "unarmed",
           "catalog": "Unarmed",

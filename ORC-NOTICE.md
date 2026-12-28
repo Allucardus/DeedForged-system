@@ -24,4 +24,4 @@ No additional material is expressly designated as Licensed Material beyond the m
 
 This notice applies to game rules and other Licensed Material. It is not a separate software license for the source code or implementation; existing third-party rights and licenses remain unchanged.
 
-Full ORC License: https://paizo.com/orclicense
+Full ORC License: [official unchanged ORC_LicenseFINAL.pdf](https://github.com/Allucardus/Deedforge-PDF-s/blob/main/ORC_LicenseFINAL.pdf) (also available at https://paizo.com/orclicense).

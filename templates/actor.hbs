@@ -4,20 +4,21 @@
     <img src="{{doc.img}}" {{#if owner}}data-action="editImage" data-edit="img"{{/if}} title="Edit portrait" alt="" class="df-portrait">
     <div class="df-identity"><div class="df-kicker">DEEDFORGED  ·  {{#if creature}}CREATURE{{else}}CHARACTER{{/if}}</div>
       <input type="text" name="name" value="{{doc.name}}" aria-label="Name" {{#unless owner}}disabled{{/unless}}>
-      <div class="df-flex" data-df-edit-only hidden><input name="system.ancestry" value="{{sys.ancestry}}" placeholder="Ancestry" aria-label="Ancestry" {{#unless owner}}disabled{{/unless}}><input name="system.background" value="{{sys.background}}" placeholder="Background" aria-label="Background" {{#unless owner}}disabled{{/unless}}></div>
+      <div class="df-origin-summary"><b>{{ancestryDisplay}}</b>{{#if sys.background}} · {{sys.background}}{{/if}} <button type="button" data-df-nav="identity">Identity &amp; languages</button></div>
     </div>
-    {{#if owner}}<button type="button" data-action="adjustResources" title="Edit actions, reaction, PH and MH">Adjust trackers</button><button type="button" data-action="editMode">Edit details</button>{{/if}}<button type="button" data-action="help" title="Rules reference"><i class="fa-solid fa-book"></i> Rules</button>
+    {{#if owner}}<button type="button" data-action="adjustResources" title="Edit actions, reaction, PH and MH">Adjust trackers</button><button type="button" data-action="editMode">Edit details</button><button type="button" data-action="chooseArtwork">Token art</button>{{/if}}<button type="button" data-action="help" title="Rules reference"><i class="fa-solid fa-book"></i> Rules</button>
   </header>
   <div class="df-health">
     {{#each hp}}
     <div class="df-panel"><div class="df-label">{{label}} <span class="df-pill">{{state}}</span></div>
       <div class="df-gauge"><div style="width:{{pct}}%" class="{{key}}"></div></div>
-      <div class="df-vitals"><b>{{value}} / {{max}}</b> <small>{{dice}}</small></div><div class="df-flex" data-df-edit-only hidden><input type="number" name="system.{{key}}.value" min="0" max="{{max}}" value="{{value}}" aria-label="{{label}} current" {{#unless ../owner}}disabled{{/unless}}><span>/</span><input type="number" name="system.{{key}}.max" min="1" value="{{max}}" aria-label="{{label}} maximum" {{#unless ../owner}}disabled{{/unless}}><small>{{dice}}</small><small>{{healing}}</small></div>
+      <div class="df-vitals"><b>{{value}} / {{max}}</b> <small>{{dice}}</small></div><div class="df-flex" data-df-edit-only hidden><input type="number" name="system.{{key}}.value" min="0" max="{{max}}" value="{{value}}" aria-label="{{label}} current" {{#unless ../owner}}disabled{{/unless}}><span>/</span><input type="number" name="system.{{key}}.max" min="1" value="{{max}}" aria-label="{{label}} maximum" {{#unless ../owner}}disabled{{/unless}}><small>{{dice}}</small></div><div class="df-healing-chip {{#if healed}}df-heal-used{{else}}{{#if blocked}}df-heal-blocked{{/if}}{{/if}}" title="Encounter healing: one successful heal per health track, maximum two attempts">{{healing}}</div>
       <div class="df-progressrow" data-df-edit-only hidden><progress class="df-marks" value="{{progress.stage}}" max="{{progress.stageMax}}" aria-label="{{label}} advancement"></progress><small>Rank {{progress.rank}} · {{progress.marks}} / {{progress.next}} Marks{{#if progress.maxed}} · Max{{/if}}</small></div>
     </div>
     {{/each}}
     <div class="df-panel"><div class="df-label">Armor reduction <span class="df-pill">{{sys.guard.armor}}</span></div><div class="df-vitals"><b>{{sys.guard.max}} Harm</b></div><div class="df-flex" data-df-edit-only hidden><input type="number" name="system.guard.max" value="{{sys.guard.max}}" min="0" max="3" aria-label="Armor damage reduction" {{#unless owner}}disabled{{/unless}}></div><small>Every PH hit · minimum 1 Harm</small></div>
   </div>
+  {{#if gm}}<div class="df-heal-controls"><button type="button" data-action="correctHealing">Correct healing slots</button></div>{{/if}}
   <div class="df-turn">
     <div><small>ROUND {{round}}</small><div class="df-dots">{{#each actDots}}<span data-df-action-pip class="{{#if on}}on{{/if}}"></span>{{/each}} <b data-df-actions-count aria-live="polite">{{sys.action.value}} / {{sys.action.max}}</b></div><small>Actions remaining</small></div>
     <div><small>REACTION</small><div class="df-big" data-df-reactions-count aria-live="polite">{{sys.action.reaction}} / 1</div><div class="df-flex" data-df-edit-only hidden><input name="system.action.reaction" type="number" min="0" max="1" value="{{sys.action.reaction}}" aria-label="Reaction remaining" {{#unless owner}}disabled{{/unless}}> / 1</div><small>Reinforce or switch defense</small></div>
@@ -26,6 +27,7 @@
   <div class="df-defense-line"><div class="df-label">Round defense {{#if roundDefense}}<span class="df-pill">{{roundDefense.domain}} · CR {{defenseCR}}</span>{{else}}<span class="df-pill">Not set</span>{{/if}}</div>{{#if roundDefense}}<b>{{roundDefense.label}}</b><small> · Base defense this round; range and other modifiers can raise the final CR.</small>{{else}}<small>Choose and roll defense when first attacked this round; no reaction required.</small>{{/if}}</div>
   <nav class="df-tabs" role="tablist" aria-label="Character sections">
     <button type="button" data-df-nav="combat" role="tab">Play</button>
+    <button type="button" data-df-nav="identity" role="tab">Identity</button>
     <button type="button" data-df-nav="skills" role="tab">Skills &amp; stats</button>
     <button type="button" data-df-nav="powers" role="tab">Powers</button>
     <button type="button" data-df-nav="inventory" role="tab">Gear</button>
@@ -37,6 +39,19 @@
 </div>
 <div class="df-scroll df-tab-scroll">
   <label class="df-search-label"><span>Find learned entry</span><input type="search" data-df-search placeholder="Type a skill, weapon, power or item"></label>
+  <section data-df-tab="identity" hidden>
+    <div class="df-panel df-identity-panel"><h2>Origin</h2>
+      <div class="df-grid2"><label class="df-field"><span>Ancestry (blank = Human)</span><input name="system.ancestry" value="{{sys.ancestry}}" placeholder="Human" {{#unless owner}}disabled{{/unless}}></label>
+      <label class="df-field"><span>Background (optional)</span><input name="system.background" value="{{sys.background}}" placeholder="e.g. Sailor, Miner, Scholar" {{#unless owner}}disabled{{/unless}}></label></div>
+      <h3>Choose up to two origin traits</h3><p>Each trait must come from your ancestry or background. A trait only opens access to a power. It does not grant a bonus, free power, or extra starting slot. Agree on traits and powers with your GM.</p>
+      <div class="df-origin-trait"><label class="df-field"><span>Trait 1</span><input name="system.originTrait1" maxlength="60" value="{{sys.originTrait1}}" placeholder="e.g. Keen Sense" {{#unless owner}}disabled{{/unless}}></label><label>Comes from<select name="system.originSource1" {{#unless owner}}disabled{{/unless}}><option value="ancestry" {{#unless origin1Background}}selected{{/unless}}>Ancestry</option><option value="background" {{#if origin1Background}}selected{{/if}}>Background</option></select></label></div>
+      <div class="df-origin-trait"><label class="df-field"><span>Trait 2</span><input name="system.originTrait2" maxlength="60" value="{{sys.originTrait2}}" placeholder="e.g. Seafarer" {{#unless owner}}disabled{{/unless}}></label><label>Comes from<select name="system.originSource2" {{#unless owner}}disabled{{/unless}}><option value="ancestry" {{#if origin2Ancestry}}selected{{/if}}>Ancestry</option><option value="background" {{#unless origin2Ancestry}}selected{{/unless}}>Background</option></select></label></div>
+      {{#each originTraits}}<div class="df-origin-link"><span class="df-trait">{{name}} · {{origin}} ({{source}})</span>{{#if ../owner}}{{#if ../sys.starterChosen}}<button type="button" data-action="originPower" data-trait="{{name}}">Design linked power</button>{{/if}}{{/if}}</div>{{/each}}
+      <small>Examples: Elf → Keen Sense → Night Vision; Sailor → Seafarer → Hold Breath; Synthetic → Machine Interface → Link to Device. Choose the power separately when designing starting powers or learning new ones. Removing a required trait locks the power but keeps its Marks.</small>
+    </div>
+    <div class="df-panel df-identity-panel"><h2>Languages</h2><p><b>Starting languages:</b> {{startingLanguages}}</p><p><b>All known languages:</b> {{languageDisplay}}</p>
+    <label class="df-field"><span>Additional languages (comma separated, custom names allowed)</span><textarea name="system.knownLanguages" rows="2" {{#unless owner}}disabled{{/unless}}>{{sys.knownLanguages}}</textarea></label><small>Every character knows Common and their ancestry language. No ancestry means Human. Background does not grant a language automatically. Private messages use the recipient's assigned character languages.</small></div>
+  </section>
   <section data-df-tab="combat">
     {{#if showStarter}}<div class="df-start"><b>Starter build:</b> {{starterProgress.skills}}/5 skills · {{starterProgress.powers}}/3 powers. <button type="button" class="df-primary" data-action="starter">{{#if starterProgress.resuming}}Resume starter build{{else}}Create your starter build{{/if}}</button></div>{{/if}}
     {{#if pending}}<div class="df-start"><b>Breakthrough ready!</b> <button type="button" data-df-nav="advancement">Choose upgrades ({{pending.length}})</button></div>{{/if}}
@@ -55,7 +70,7 @@
     {{#each quick}}
     <div class="df-quick-row" data-item-id="{{id}}" data-df-search-row>
       <img src="{{img}}" alt="">
-      <div class="df-itembody"><b>{{name}}</b><div><small>{{cost}} {{#if weaponRange}}· equipped weapon range{{else}}· {{range}} ft.{{/if}} {{#if damage}}· Harm {{harm}} · {{damageType}}{{/if}} {{#if reason}}· {{reason}}{{/if}}</small></div>{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}<small class="df-target-hint" data-df-range-hint hidden></small></div>
+      <div class="df-itembody"><b>{{name}}</b><div><small>{{cost}} {{#if weaponRange}}· equipped weapon range{{else}}· {{range}} ft.{{/if}} {{#if damage}}· Harm {{harm}} · {{damageType}}{{/if}} {{#if reason}}· {{reason}}{{/if}}</small></div>{{#if originTrait}}<span class="df-trait {{#if originLocked}}df-origin-locked{{/if}}" title="Origin trait prerequisite">Requires {{originTrait}}{{#if originLocked}} · Locked{{/if}}</span>{{/if}}{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}<small class="df-target-hint" data-df-range-hint hidden></small></div>
       <button data-action="itemInfo" type="button" class="df-info-button" title="Read description and rules for {{name}}" aria-label="Details for {{name}}"><i class="fa-solid fa-circle-info"></i> Info</button>
       {{#if ../owner}}<button data-action="favorite" type="button" title="Toggle favorite" aria-label="Toggle favorite">{{#if favorite}}<i class="fa-solid fa-star"></i>{{else}}<i class="fa-regular fa-star"></i>{{/if}}</button>
       {{#if canReload}}<button data-action="reload" type="button">Reload</button>{{/if}}
@@ -111,7 +126,7 @@
           {{else}}
             {{attributes}}{{#if parentLabel}} · {{parentLabel}}{{/if}}
           {{/if}}
-          {{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}
+          {{#if originTrait}}<span class="df-trait {{#if originLocked}}df-origin-locked{{/if}}" title="Origin trait prerequisite">Requires {{originTrait}}{{#if originLocked}} · Locked{{/if}}</span>{{/if}}{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}
           {{#if formOnly}} · Form: {{formOnly}}{{/if}}
           {{#if exceptional}} · {{#if majorActive}}Active exceptional{{else}}Exceptional{{/if}}{{/if}}
           {{#if sourceBook}} · {{sourceBook}}{{/if}}{{#if price}} · {{price}}c{{/if}}
@@ -135,7 +150,7 @@
         {{else if companion}}<small>{{#if activeCompanion}}ACTIVE · {{/if}}Vit {{vit}}/{{vitMax}} · {{die}} · {{companionSpeed}} ft. · {{modeText}} · Command: {{commandSkill}}</small>{{#if learnedTricks}}<div><small>Tricks: {{learnedTricks}}</small></div>{{/if}}
         {{else if project}}<small>Progress {{projectPoints}} / {{recipeGoal}} · CR {{recipeCR}} · Rank {{recipeRank}} · {{workHours}}h · Materials {{materialCost}}c {{#if projectPaid}}(paid){{/if}} {{#if projectClaimed}} · Claimed{{/if}}</small><progress class="df-marks" value="{{projectPoints}}" max="{{recipeGoal}}"></progress>
         {{else if gear}}<small>Quantity {{quantity}}</small>{{else}}<small>{{die}} · {{rankName}} · {{attributes}} {{parent}}</small>{{/if}}
-        {{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}{{#if formOnly}}<small class="df-pill">Form: {{formOnly}}</small>{{/if}}{{#if exceptional}}<small class="df-pill">{{#if majorActive}}Active exceptional{{else}}Exceptional{{/if}}</small>{{/if}}{{#if sourceBook}}<small class="df-pill">{{sourceBook}}</small>{{/if}}{{#if price}}<small> · {{price}}c</small>{{/if}}{{#if trackMarks}}<div class="df-progressrow"><progress class="df-marks" value="{{progress.stage}}" max="{{progress.stageMax}}" aria-label="{{name}} advancement"></progress><small>{{progress.marks}} / {{progress.next}} Marks{{#if progress.maxed}} · Max rank{{/if}}</small>{{#if ../../owner}}<button type="button" data-action="editMarks" class="df-edit-marks" title="Correct cumulative Marks">Edit Marks</button>{{/if}}</div>{{/if}}{{#if desc}}<details class="df-itemdesc"><summary>Details</summary>{{desc}}</details>{{/if}}
+        {{#if originTrait}}<span class="df-trait {{#if originLocked}}df-origin-locked{{/if}}" title="Origin trait prerequisite">Requires {{originTrait}}{{#if originLocked}} · Locked{{/if}}</span>{{/if}}{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}{{#if formOnly}}<small class="df-pill">Form: {{formOnly}}</small>{{/if}}{{#if exceptional}}<small class="df-pill">{{#if majorActive}}Active exceptional{{else}}Exceptional{{/if}}</small>{{/if}}{{#if sourceBook}}<small class="df-pill">{{sourceBook}}</small>{{/if}}{{#if price}}<small> · {{price}}c</small>{{/if}}{{#if trackMarks}}<div class="df-progressrow"><progress class="df-marks" value="{{progress.stage}}" max="{{progress.stageMax}}" aria-label="{{name}} advancement"></progress><small>{{progress.marks}} / {{progress.next}} Marks{{#if progress.maxed}} · Max rank{{/if}}</small>{{#if ../../owner}}<button type="button" data-action="editMarks" class="df-edit-marks" title="Correct cumulative Marks">Edit Marks</button>{{/if}}</div>{{/if}}{{#if desc}}<details class="df-itemdesc"><summary>Details</summary>{{desc}}</details>{{/if}}
         </div>
         <button data-action="itemInfo" type="button" class="df-info-button" title="Read description and rules for {{name}}" aria-label="Details for {{name}}"><i class="fa-solid fa-circle-info"></i> Info</button>
         {{#if ../../owner}}<div class="df-itemactions">
