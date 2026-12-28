@@ -52,8 +52,8 @@
           "key": "construct-link",
           "catalog": "Construct Link",
           "attributes": "REA",
-          "parent": "Engineering",
-          "prerequisite": "Engineering",
+          "parent": "Technology",
+          "prerequisite": "Technology",
           "prereqRank": 2,
           "description": "Use for meaningful construct link tasks; unlock at Adept in Engineering.",
           "sourceBook": "companions"
@@ -447,7 +447,7 @@
           "description": "Choose this ability to create a companion. Suggested form: Clockwork beetle. Choose two skills and one ability, all at RP. PH/MH 10, speed 10 ft. Share the owner’s three actions and reaction. The companion grows through use. Other forms need GM approval.",
           "kind": "bond",
           "attributes": "PRE",
-          "parent": "Engineering",
+          "parent": "Technology",
           "cost": 1,
           "marks": 0,
           "allowed": "",
@@ -1491,8 +1491,8 @@
           "key": "construction",
           "catalog": "Construction",
           "attributes": "REA",
-          "parent": "Engineering",
-          "prerequisite": "Engineering",
+          "parent": "Technology",
+          "prerequisite": "Technology",
           "prereqRank": 2,
           "description": "Use for meaningful construction tasks; unlock at Adept in Engineering.",
           "sourceBook": "artisan"
@@ -4256,7 +4256,7 @@
           "projectProduct": "Travel bench",
           "projectType": "gear",
           "workHours": 8,
-          "parent": "Engineering",
+          "parent": "Technology",
           "attributes": "REA/AGI",
           "projectPoints": 0
         },
@@ -4304,7 +4304,7 @@
           "projectProduct": "Smithy",
           "projectType": "gear",
           "workHours": 8,
-          "parent": "Engineering",
+          "parent": "Technology",
           "attributes": "REA/AGI",
           "projectPoints": 0
         },
@@ -4352,7 +4352,7 @@
           "projectProduct": "Wood shop",
           "projectType": "gear",
           "workHours": 8,
-          "parent": "Engineering",
+          "parent": "Technology",
           "attributes": "REA/AGI",
           "projectPoints": 0
         },
@@ -4400,7 +4400,7 @@
           "projectProduct": "Alchemy lab",
           "projectType": "gear",
           "workHours": 8,
-          "parent": "Engineering",
+          "parent": "Technology",
           "attributes": "REA/AGI",
           "projectPoints": 0
         },
@@ -4448,7 +4448,7 @@
           "projectProduct": "Rune studio",
           "projectType": "gear",
           "workHours": 8,
-          "parent": "Engineering",
+          "parent": "Technology",
           "attributes": "REA/AGI",
           "projectPoints": 0
         },
@@ -4496,7 +4496,7 @@
           "projectProduct": "Community hall",
           "projectType": "gear",
           "workHours": 8,
-          "parent": "Engineering",
+          "parent": "Technology",
           "attributes": "REA/AGI",
           "projectPoints": 0
         },
@@ -4544,7 +4544,7 @@
           "projectProduct": "Small tower (restore)",
           "projectType": "gear",
           "workHours": 8,
-          "parent": "Engineering",
+          "parent": "Technology",
           "attributes": "REA/AGI",
           "projectPoints": 0
         },
@@ -4703,7 +4703,7 @@
           "recipeCR": 3,
           "recipeGoal": 2,
           "tags": "enhancement",
-          "gearSkill": "Navigation",
+          "gearSkill": "Survival",
           "sourceBook": "artisan",
           "itemUse": "passive"
         },
@@ -8165,9 +8165,9 @@
           "kind": "heal-ph",
           "baseRange": 5,
           "allowed": "PQV",
-          "prerequisite": "Engineering",
+          "prerequisite": "Technology",
           "prereqRank": 0,
-          "parent": "Engineering",
+          "parent": "Technology",
           "tags": "repair-kit",
           "area": false,
           "self": true,
@@ -8193,9 +8193,9 @@
           "kind": "utility",
           "baseRange": 5,
           "allowed": "PQ",
-          "prerequisite": "Navigation",
+          "prerequisite": "Survival",
           "prereqRank": 0,
-          "parent": "Navigation",
+          "parent": "Survival",
           "tags": "",
           "area": false,
           "self": false,
@@ -8927,7 +8927,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "f54ed2260ab5e299"
           },
@@ -9058,7 +9058,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "f2b07c3a8bb1bc2c"
           },
@@ -9189,7 +9189,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "69b0487c199f0494"
           },
@@ -9320,7 +9320,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "6b6a2e9271e629b2"
           },
@@ -9451,7 +9451,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "9ad80dc77aef1de3"
           },
@@ -9582,7 +9582,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "f9e7f0c27a02a921"
           },
@@ -9645,20 +9645,20 @@
     "items": [
       {
         "name": "Computing",
-        "type": "skill",
+        "type": "specialization",
         "img": "icons/svg/book.svg",
         "system": {
           "key": "computing",
           "catalog": "Computing",
-          "description": "Use, repair and understand complex software and networks.",
-          "sourceBook": "scifi",
-          "attributes": "REA"
+          "attributes": "REA",
+          "parent": "Technology",
+          "prerequisite": "Technology",
+          "prereqRank": 2,
+          "description": "Use, repair and understand complex software and networks. This is advanced training under Technology.",
+          "tags": ""
         },
         "_id": "eb1fa567da540bc3",
-        "folder": "75b82cb58bcabe15",
-        "ownership": {
-          "default": 0
-        }
+        "folder": "75b82cb58bcabe15"
       },
       {
         "name": "Piloting",
@@ -9679,20 +9679,20 @@
       },
       {
         "name": "Xenology",
-        "type": "skill",
+        "type": "specialization",
         "img": "icons/svg/book.svg",
         "system": {
           "key": "xenology",
           "catalog": "Xenology",
-          "description": "Study unfamiliar life, cultures and environments.",
-          "sourceBook": "scifi",
-          "attributes": "REA/AWA"
+          "attributes": "REA/AWA",
+          "parent": "Lore",
+          "prerequisite": "Lore",
+          "prereqRank": 2,
+          "description": "Study unfamiliar life, cultures and environments. This is advanced training under Lore.",
+          "tags": ""
         },
         "_id": "a7cce8bf7e424c21",
-        "folder": "75b82cb58bcabe15",
-        "ownership": {
-          "default": 0
-        }
+        "folder": "75b82cb58bcabe15"
       },
       {
         "name": "Interface Security",
@@ -9704,8 +9704,8 @@
           "description": "Open authorized systems, repair access or solve fictional locks.",
           "sourceBook": "scifi",
           "attributes": "REA",
-          "parent": "Computing",
-          "prerequisite": "Computing",
+          "parent": "Technology",
+          "prerequisite": "Technology",
           "prereqRank": 2
         },
         "_id": "ed861bd8fe1437ca",
@@ -9724,8 +9724,8 @@
           "description": "Trace a fictional signal or filter noise.",
           "sourceBook": "scifi",
           "attributes": "REA",
-          "parent": "Computing",
-          "prerequisite": "Computing",
+          "parent": "Technology",
+          "prerequisite": "Technology",
           "prereqRank": 2
         },
         "_id": "861558c5e371986c",
@@ -9744,8 +9744,8 @@
           "description": "Build and command small drones with companion rules.",
           "sourceBook": "scifi",
           "attributes": "REA",
-          "parent": "Engineering",
-          "prerequisite": "Engineering",
+          "parent": "Technology",
+          "prerequisite": "Technology",
           "prereqRank": 2
         },
         "_id": "2e8c806d97acc715",
@@ -9764,8 +9764,8 @@
           "description": "Repair life support, drives and shields.",
           "sourceBook": "scifi",
           "attributes": "REA",
-          "parent": "Engineering",
-          "prerequisite": "Engineering",
+          "parent": "Technology",
+          "prerequisite": "Technology",
           "prereqRank": 2
         },
         "_id": "2d1271b0b668cd71",
@@ -9824,8 +9824,8 @@
           "description": "Read new habitats and behavior.",
           "sourceBook": "scifi",
           "attributes": "REA/AWA",
-          "parent": "Xenology",
-          "prerequisite": "Xenology",
+          "parent": "Lore",
+          "prerequisite": "Lore",
           "prereqRank": 2
         },
         "_id": "735409318798b725",
@@ -9868,9 +9868,9 @@
           "kind": "physical",
           "baseRange": 10,
           "allowed": "PQRH",
-          "prerequisite": "Engineering",
+          "prerequisite": "Technology",
           "prereqRank": 0,
-          "parent": "Engineering",
+          "parent": "Technology",
           "tags": "ranged",
           "area": false,
           "self": false,
@@ -9897,9 +9897,9 @@
           "kind": "defense",
           "baseRange": 5,
           "allowed": "PQ",
-          "prerequisite": "Engineering",
+          "prerequisite": "Technology",
           "prereqRank": 0,
-          "parent": "Engineering",
+          "parent": "Technology",
           "tags": "",
           "area": false,
           "self": false,
@@ -9925,9 +9925,9 @@
           "kind": "control",
           "baseRange": 10,
           "allowed": "PQRD",
-          "prerequisite": "Computing",
+          "prerequisite": "Technology",
           "prereqRank": 0,
-          "parent": "Computing",
+          "parent": "Technology",
           "tags": "ranged",
           "area": false,
           "self": false,
@@ -9953,9 +9953,9 @@
           "kind": "utility",
           "baseRange": 10,
           "allowed": "PQR",
-          "prerequisite": "Computing",
+          "prerequisite": "Technology",
           "prereqRank": 0,
-          "parent": "Computing",
+          "parent": "Technology",
           "tags": "",
           "area": false,
           "self": false,
@@ -9981,9 +9981,9 @@
           "kind": "utility",
           "baseRange": 5,
           "allowed": "PQ",
-          "prerequisite": "Computing",
+          "prerequisite": "Technology",
           "prereqRank": 0,
-          "parent": "Computing",
+          "parent": "Technology",
           "tags": "",
           "area": false,
           "self": false,
@@ -10009,9 +10009,9 @@
           "kind": "utility",
           "baseRange": 5,
           "allowed": "PQ",
-          "prerequisite": "Engineering",
+          "prerequisite": "Technology",
           "prereqRank": 0,
-          "parent": "Engineering",
+          "parent": "Technology",
           "tags": "",
           "area": false,
           "self": false,
@@ -10037,9 +10037,9 @@
           "kind": "utility",
           "baseRange": 10,
           "allowed": "PQR",
-          "prerequisite": "Xenology",
+          "prerequisite": "Lore",
           "prereqRank": 0,
-          "parent": "Xenology",
+          "parent": "Lore",
           "tags": "",
           "area": false,
           "self": false,
@@ -10468,7 +10468,7 @@
           "sourceBook": "scifi",
           "price": 10,
           "tags": "repair-kit repair-kit",
-          "gearSkill": "Engineering",
+          "gearSkill": "Technology",
           "itemUse": "passive"
         },
         "_id": "c59fbc9535c19a48",
@@ -10609,7 +10609,9 @@
           "parent": "Ranged Combat",
           "attributes": "AGI/REA",
           "description": "Mastery of guns and directed-energy weapons. Uses the higher of the parent and specialization die. Harm bonus equals specialization rank.",
-          "sourceBook": "scifi"
+          "sourceBook": "scifi",
+          "prerequisite": "Ranged Combat",
+          "prereqRank": 2
         },
         "_id": "53c405920f19c7df",
         "folder": "75b82cb58bcabe15"
@@ -11167,7 +11169,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "50e1d7e6123b46c3"
           },
@@ -11294,7 +11296,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "49e07fb76f3b0ebe"
           },
@@ -11570,7 +11572,7 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; Tumble, Dodge."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
             },
             "_id": "2bbbc72a2350a809"
           },
@@ -11926,8 +11928,8 @@
           "description": "Know paths through a town or abandoned site.",
           "sourceBook": "horror",
           "attributes": "AWA/REA",
-          "parent": "Navigation",
-          "prerequisite": "Navigation",
+          "parent": "Survival",
+          "prerequisite": "Survival",
           "prereqRank": 2
         },
         "_id": "07879a1604667ced",

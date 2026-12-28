@@ -34,9 +34,9 @@ for(const hero of source){
  assert.equal(powers.length,3);assert.equal(new Set(powers.map(i=>i.name)).size,3);
  for(const i of hero.items){
    const old=original.items.find(x=>x._id===i._id);
-   assert.ok(old);assert.equal(i.name,old.name);assert.equal(i.system.marks,0);
+   assert.ok(old);assert.equal(i.name,old.name);assert.equal(i.system.marks,["skill","ability"].includes(i.type)?10:0);
    for(const [k,v] of Object.entries(old.system))if(k!=='props')assert.deepEqual(i.system[k],v);
-   if(i.type==='ability')assert.ok(R.legalProps(i.system.props,{budget:0,allowed:i.system.allowed,damaging:['physical','mental'].includes(i.system.kind)}));
+   if(i.type==='ability')assert.ok(R.legalProps(i.system.props,{budget:1,allowed:i.system.allowed,damaging:['physical','mental'].includes(i.system.kind)}));
  }
  for(const path of [hero.img,hero.prototypeToken.texture.src]){
   assert.ok(!unique.has(path));unique.add(path);
@@ -46,4 +46,4 @@ for(const hero of source){
 }
 assert.equal(unique.size,12);
 assert.equal(source.find(a=>a.name==='Elin Moss').items.filter(i=>i.system.catalog==='Flame Bolt').length,2);
-console.log('PASS six ready-to-play heroes, five skills and three independent powers each, zero Marks, preserved gear and starting health/Guard, linked tokens, art references, and native Actor pack.');
+console.log('PASS six ready-to-play heroes, five skills and three independent powers each, Rank 1 starter skills and powers, preserved gear and starting health/Guard, linked tokens, art references, and native Actor pack.');

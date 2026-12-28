@@ -1,4 +1,7 @@
 import * as G from "./equipment.mjs";
+import * as SK from "./skill-system.mjs";
+import * as CN from "./conditions.mjs";
+import {migrateSkills} from "./skill-migration.mjs";
 import {migrateWorldWeapons,migrateWeaponDamage} from "./weapon-audit.mjs";
 import {migrateCreatureReference} from "./creature-reference.mjs";
 import * as P from "./play-tools.mjs";
@@ -20,16 +23,19 @@ import {refreshStockArtwork} from "./artwork.mjs";
 import {registerLanding,createOrOpenLanding,editCampaignBoard,renderLandingHub,onLandingCanvasReady,removeLandingHub} from "./landing.mjs";
 const ID=E.ID;
 class DeedCombat extends foundry.documents.Combat{
+ _sortCombatants(a,b){return SK.initiativeOrder(a,b)}
  async rollInitiative(ids,{updateTurn=true,messageMode="default"}={}){
   const updates=[],current=this.combatant?.id;
   for(const id of (Array.isArray(ids)?ids:[ids])){
    const c=this.combatants.get(id),a=c?.actor;if(!a||!a.isOwner||E.incapacitated(a))continue;
    const skill=E.skillItem(a,"Perception","skill")??(a.system.advance?await E.ensureSkill(a,"Perception"):null);
    const pool=await E.pickDice(E.poolFor(a,"AWA",skill),E.penalty(a,"AWA","mh"),"Initiative • "+a.name);if(!pool)continue;
-   const roll=await E.rollPool(pool),res=R.evaluate(roll.dice,3),best=Math.max(...roll.dice.map(d=>d.value));
-   updates.push({_id:c.id,initiative:res.successes*100+best});
+   const roll=await E.rollPool(pool),faces=roll.dice.map(d=>d.value).sort((x,y)=>y-x),best=faces[0],second=faces[1]??0;
+   // Stable random lot on exact ties; never change the numeric score.
+   const lot=new Uint32Array(1);globalThis.crypto.getRandomValues(lot);
+   updates.push({_id:c.id,initiative:best,"flags.deedforged.initiativeTie":{second,lot:lot[0]}});
    await E.award(a,"AWA",skill,1,{meaningful:true});
-   await E.chat(a,"Initiative",E.showDice(res)+`<p>Order: ${res.successes} successes, best face ${best}. Exact ties are GM adjudicated.</p>`,{},roll.rolls,messageMode);
+   await E.chat(a,"Initiative",E.showDice(R.evaluate(roll.dice,3))+`<p>Initiative ${best}; tie die ${second||"none"}. Exact ties use a stable random draw.</p>`,{},roll.rolls,messageMode);
   }
   if(updates.length)await this.updateEmbeddedDocuments("Combatant",updates);
   if(updateTurn&&current&&this.turns.length){const next=this.turns.findIndex(x=>x.id===current);if(next>=0&&next!==this.turn)await this.update({turn:next});}
@@ -70,6 +76,7 @@ Hooks.once("init",()=>{
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;
  CONFIG.Combat.documentClass=DeedCombat;
+ CN.registerConditions(CONFIG);
  const sheetConfig=foundry.applications.apps.DocumentSheetConfig;
  sheetConfig.registerSheet(foundry.documents.Actor,ID,DeedActorSheet,{types:["character","creature"],makeDefault:true,label:"Deedforged Character / Creature"});
  sheetConfig.registerSheet(foundry.documents.Item,ID,DeedItemSheet,{types:["skill","specialization","ability","weapon","armor","mode","gear","companion","project"],makeDefault:true,label:"Deedforged Item"});
@@ -86,7 +93,7 @@ Hooks.once("init",()=>{
 });
 Hooks.once("ready",async()=>{
  try{await E.loadCatalog();}catch(e){E.warn(e)}
- if(primaryGM())for(const a of game.actors??[])try{await E.migrateMastery(a);await migrateCreatureReference(a)}catch(e){E.warn(e)}
+ if(primaryGM())for(const a of game.actors??[])try{await E.migrateMastery(a);await migrateCreatureReference(a);await migrateSkills(a);await CN.syncConditions(a)}catch(e){E.warn(e)}
  if(primaryGM())try{await migrateWorldWeapons()}catch(e){E.warn(e)}
  for(const c of game.combats) snapshots.set(c.id,{round:c.round,turn:c.turn,id:c.combatant?.id,actor:c.combatant?.actor});
  if(game.user.isGM)ui.notifications.info("Deedforged "+game.system.version+" ready (rules v0.10). Compendium Packs → Deedforged Starter Rules, Reedwater Pregenerated Heroes, Deedforged Expansion Library or Free Starter Adventures; Settings for bulk content.");
@@ -107,6 +114,7 @@ Hooks.on("preMoveToken",M.preMoveToken);
 Hooks.on("moveToken",CM.companionMoved);
 Hooks.on("preCreateCombatant",CM.rejectCompanionCombatant);
 Hooks.on("moveToken",(d,m,o,u)=>{M.movedToken(d,m,o,u);B.refreshAllDefenseBadges()});
+CN.wireConditionHooks(Hooks,E.warn);
 Hooks.on("drawToken",B.refreshDefenseBadge);
 Hooks.on("refreshToken",B.refreshDefenseBadge);
 Hooks.on("destroyToken",B.destroyDefenseBadge);
@@ -212,7 +220,7 @@ Hooks.on("preUpdateActor",(a,change)=>{
 });
 
 // The welcome controls only mount while the explicitly flagged home scene is viewed.
-Hooks.on("canvasReady",()=>{onLandingCanvasReady();B.refreshAllDefenseBadges()});
+Hooks.on("canvasReady",()=>{onLandingCanvasReady();B.refreshAllDefenseBadges();if(primaryGM())for(const t of globalThis.canvas?.tokens?.placeables??[])if(t.actor?.isToken)migrateSkills(t.actor).then(()=>CN.syncConditions(t.actor)).catch(E.warn)});
 Hooks.on("canvasTearDown",removeLandingHub);
 Hooks.on("updateUser",()=>renderLandingHub());
 Hooks.on("createActor",()=>renderLandingHub());

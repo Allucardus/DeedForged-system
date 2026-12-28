@@ -1,3 +1,7 @@
+# Deedforged v0.3.0 — character creation & combat quality-of-life
+
+Read [the current playtest rules](PLAYTEST_v0.3.0.md) before using the older sections below. This release introduces 25 base skills, four starter tiers, separate native compendiums, scrollable libraries, deletable sheet entries, token condition synchronization, optional die removal, stable initiative tie-breaking, and fixed round defense. Bundled PDFs are historical; current Foundry rules take precedence.
+
 ## 0.2.9 — Skill roll hotfix
 Ignore non-text skill parent values in passive equipment matching.
 

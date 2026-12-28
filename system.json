@@ -1,8 +1,8 @@
 {
   "id": "deedforged",
   "title": "Deedforged",
-  "description": "Deedforged classless universal RPG, rules v0.10. Mastery-based weapon Harm, typed damage and material weaknesses, resistance, rank-based quick range, item traits and gear activation, form-specific powers and token transformations. Companion Bond, independent companion progression, editable combat trackers and corrected damage types. Includes Reedwater, starter rules, bestiary and genre expansions. Foundry v14.",
-  "version": "0.2.9",
+  "description": "Deedforged universal classless RPG. Streamlined base skills, tiered starter builds, round defense, token conditions, companion checks, and separate skill, power and gear compendiums. Foundry v14.",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -96,6 +96,39 @@
       "system": "deedforged",
       "ownership": {
         "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "skills",
+      "label": "Deedforged Skills & Specializations",
+      "path": "packs/skills",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "powers",
+      "label": "Deedforged Powers",
+      "path": "packs/powers",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "items",
+      "label": "Deedforged Gear & Items",
+      "path": "packs/items",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
     }
