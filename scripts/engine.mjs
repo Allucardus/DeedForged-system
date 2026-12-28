@@ -1227,7 +1227,7 @@ export async function learn(a,{types=null}={}){
  let available=allAvailable;
  const title=(types?.includes("ability")&&types.length===1?"Power library":types?.includes("skill")?"Skill library":"Item library")+" • "+a.name;
  if(!available.length){ui.notifications.info("No new entries in this category.");return;}
- let category="all",refinement="all",query="",f,data,scope="mixed";
+ let category="all",refinement="all",query="",scope="mixed";
  try{const genre=game.settings.get(ID,"genre");if(["fantasy","scifi","horror","mixed"].includes(genre))scope=genre;}catch{}
  // Browse without modifying the actor. Navigate back, refine, or dismiss safely.
  browse: for(;;){
@@ -1272,15 +1272,25 @@ export async function learn(a,{types=null}={}){
    if(choice.nav==="next"){page=Math.min(result.pages-1,result.page+1);continue;}
    const index=Number(choice.entry);
    if(choice.entry==null||choice.entry===""||!result.indices.includes(index)){ui.notifications.warn("Choose an entry before continuing.");continue;}
-   data=foundry.utils.deepClone(available[index]);
-   f=await form(title,C.step(3,"Review & add")+C.reviewMarkup(data)+
-    field("Variant name (optional)",'<input name="variant" placeholder="Leave blank for catalog name">')+
-    check("override","GM-approved access / prerequisite exception"),"Add to character",[{key:"results",label:"Back to entries"}]);
-   if(!f)return;
-   if(f.nav==="results")continue;
-   break browse;
+   const resultItem=await reviewCatalogItem(a,available[index],title);
+   if(resultItem===null)continue;
+   return resultItem;
   }
  }
+}
+
+// Both library interfaces share the final review and acquisition rules.
+// null means Back; closing the dialog cancels without creating anything.
+export async function reviewCatalogItem(a,entry,title="Learn / Equip • "+a.name){
+ owned(a);
+ if(!catalog.includes(entry))throw Error("This entry is no longer in the catalog. Reopen the library.");
+ const data=foundry.utils.deepClone(entry);
+ const f=await form(title,C.reviewMarkup(data)+
+  field("Variant name (optional)",'<input name="variant" placeholder="Leave blank for catalog name">')+
+  check("override","GM-approved access / prerequisite exception"),"Add to character",[{key:"results",label:"Back to entries"}]);
+ if(!f)return;
+ if(f.nav==="results")return null;
+ owned(a);
  I.assertTraitAccess(a,data);
  const pre=data.system.prerequisite,required=data.system.prereqRank??0;
  if(data.type==="specialization"){const parent=skillItem(a,data.system.parent,"skill");if((parent?itemRank(parent):0)<2&&!f.override)throw Error("Specializations unlock when "+data.system.parent+" reaches rank 2 (30 Marks).");}

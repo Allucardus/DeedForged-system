@@ -1,3 +1,4 @@
+import {registerSceneZoom,registerSceneZoomSettings} from "./scene-zoom.mjs";
 import {refreshWorldBookLinks} from "./book-links.mjs";
 import {registerMapCounters,openMapCounters} from "./map-counters.mjs";
 import {registerChatSpeaker} from "./chat-speaker.mjs";
@@ -31,7 +32,7 @@ import {refreshReedwaterJournals,refreshReedwaterSceneBoundaries} from "./reedwa
 import {refreshStockArtwork} from "./artwork.mjs";
 import {registerLanding,createOrOpenLanding,editCampaignBoard,renderLandingHub,onLandingCanvasReady,removeLandingHub} from "./landing.mjs";
 const ID=E.ID;
-registerChatTools();registerChatSpeaker();registerMapCounters();registerDiceTray();registerImageHover();
+registerSceneZoom();registerChatTools();registerChatSpeaker();registerMapCounters();registerDiceTray();registerImageHover();
 class DeedCombat extends foundry.documents.Combat{
  _sortCombatants(a,b){return SK.initiativeOrder(a,b)}
  async rollInitiative(ids,{updateTurn=true,messageMode="default"}={}){
@@ -82,6 +83,7 @@ class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)
  static PARTS={main:{template:"systems/deedforged/templates/content.hbs",scrollable:[".df-scroll"]}};
 }
 Hooks.once("init",()=>{
+ registerSceneZoomSettings();
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;
@@ -106,7 +108,7 @@ Hooks.once("ready",async()=>{
  if(primaryGM())for(const a of game.actors??[])try{await CN.syncConditions(a)}catch(e){E.warn(e)}
  // Existing-world catalog migrations require the GM preview and backup.
  for(const c of game.combats) snapshots.set(c.id,{round:c.round,turn:c.turn,id:c.combatant?.id,actor:c.combatant?.actor});
- if(game.user.isGM)ui.notifications.info("Deedforged "+game.system.version+" ready (private playtest 0.3.3). Compendium Packs → Deedforged Starter Rules, Reedwater Pregenerated Heroes, Deedforged Expansion Library or Free Starter Adventures; Settings for bulk content.");
+ if(game.user.isGM)ui.notifications.info("Deedforged "+game.system.version+" ready (playtest). Compendium Packs → Deedforged Starter Rules, Reedwater Pregenerated Heroes, Deedforged Expansion Library or Free Starter Adventures; Settings for bulk content.");
 });
 Hooks.on("preCreateActor",(a,data)=>{
  if(!["character","creature"].includes(a.type))return;

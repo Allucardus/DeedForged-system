@@ -51,5 +51,5 @@ test("Duplicate preview preserves actor copies, differing Marks/properties/quant
 test("Every canonical stock icon exists and identity is unique; character token index is complete",async()=>{
  const c=await readStockItems();assert.equal(c.length,577);assert.equal(new Set(c.map(i=>i.type+":"+i.system.key)).size,577);assert.equal(new Set(c.map(i=>i.img)).size,577);
  for(const i of c)await fs.access(new URL("../"+i.img.replace("systems/deedforged/",""),import.meta.url));
- const t=JSON.parse(await fs.readFile(new URL("../data/character-art.json",import.meta.url),"utf8"));assert.equal(t.length,60);assert.equal(new Set(t.map(i=>i.img)).size,60);for(const i of t)await fs.access(new URL("../"+i.img.replace("systems/deedforged/",""),import.meta.url));
+ const t=JSON.parse(await fs.readFile(new URL("../data/character-art.json",import.meta.url),"utf8"));assert.equal(t.length,160);assert.equal(new Set(t.map(i=>i.img)).size,160);for(const i of t)await fs.access(new URL("../"+i.img.replace("systems/deedforged/",""),import.meta.url));
 });

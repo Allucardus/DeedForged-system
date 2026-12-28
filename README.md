@@ -1,4 +1,10 @@
-# Current release: 0.3.7
+# Current release: 0.3.8
+
+[Install the complete Foundry system](releases/v0.3.8/README.md) · [Release notes and test limitations](RELEASE_0.3.8.md) · [Standalone PDF library](https://github.com/Allucardus/Deedforge-PDF-s).
+
+The programmer’s native compendium browser is integrated into this release. Older entries below are historical.
+
+# Previous release: 0.3.7
 
 For installation, see the [playtest instructions](GITHUB_PLAYTEST.md). See [release notes](RELEASE_0.3.7.md). The [PDF library](https://github.com/Allucardus/Deedforge-PDF-s) is a separate repository. Older entries below are historical.
 

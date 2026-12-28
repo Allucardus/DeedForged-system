@@ -41,7 +41,7 @@ test("Portrait uses visible token art; hidden token, private outsider, remote pa
 });
 test("Map counters are native movable Drawings with independent persistent labels and manual bounds",()=>{
  const a=C.counterDrawing({label:"Air supply",value:3},{userId:"gm",x:10,y:20,grid:100});const b=C.counterDrawing({label:"Gate",value:8},{userId:"gm",x:30,y:40});
- assert.equal(a.text,"Air supply\n3");assert.equal(a.locked,false);assert.equal(a.shape.type,"r");assert.equal(a.x,10);assert.equal(a.author,"gm");
+ assert.equal(a.text,"Air supply\n3");assert.equal(a.locked,false);assert.equal(a.shape.type,"e");assert.equal(a.shape.width,a.shape.height);assert.equal(a.x,10);assert.equal(a.author,"gm");
  const s=a.flags.deedforged.mapCounter;assert.equal(C.counterChange(s,"minus").value,2);assert.equal(C.counterChange({...s,value:0},"minus").value,0);assert.equal(C.counterChange({...s,value:9},"reset").value,3);assert.equal(b.flags.deedforged.mapCounter.value,8);
 });
 test("Defense floors RP dice to d4 for both sides of workflow but never advances rank",()=>{

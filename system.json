@@ -1,8 +1,8 @@
 {
   "id": "deedforged",
   "title": "Deedforged",
-  "description": "Deedforged universal classless RPG. Playtest: native compendium-only skills, specializations, powers and gear; character art, healing and chat tools. Foundry v14.",
-  "version": "0.3.7",
+  "description": "Deedforged universal classless RPG. Native item compendiums and browser, map watches, token art and seven genre playtests; Foundry v14.",
+  "version": "0.3.8",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -129,6 +129,17 @@
       "system": "deedforged",
       "ownership": {
         "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "scaling-adventures",
+      "label": "Deedforged Scaling Playtests (5 Adventures)",
+      "path": "packs/scaling-adventures",
+      "type": "Adventure",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       }
     }
