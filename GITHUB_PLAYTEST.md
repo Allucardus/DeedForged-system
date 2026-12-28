@@ -1,37 +1,36 @@
-# Deedforged — public playtest
+# Deedforged 0.3.7 — current Foundry release
 
-**System version:** 0.3.1 · **Rules version:** 0.10 + v0.3.1 playtest update · **Foundry target:** v14 (manifest verification target 14.371).
+This is the complete Foundry system **without PDF books**. Get game books separately from [the Deedforged PDF library](https://github.com/Allucardus/Deedforge-PDF-s). The repository root is retained as the earlier source snapshot; the current installable system is the versioned package here. Do not install the old root with Code → Download ZIP.
 
-Deedforged is a classless universal RPG by Kurt Palmer. This repository contains the complete Foundry system, including the fantasy starter adventure and expansion content. It is a playtest build; back up existing worlds before updating.
+## Download and install
+Download all three archive parts using the **Download raw file** button in GitHub:
+- [deedforged-system-v0.3.7.zip.part00](releases/v0.3.7/deedforged-system-v0.3.7.zip.part00)
+- [deedforged-system-v0.3.7.zip.part01](releases/v0.3.7/deedforged-system-v0.3.7.zip.part01)
+- [deedforged-system-v0.3.7.zip.part02](releases/v0.3.7/deedforged-system-v0.3.7.zip.part02)
 
-## Install in Foundry manually
+Put the parts in the same folder. Open Windows Command Prompt in that folder and run:
 
-1. On the repository page, choose **Code → Download ZIP**.
-2. Extract the ZIP. The extracted repository folder contains `system.json`, `scripts`, `data`, `assets`, and `packs`.
-3. Rename that folder to `deedforged`.
-4. In Foundry Setup, locate the User Data Path. Close Foundry and copy the renamed folder into its `Data/systems` directory. The final manifest path must be `Data/systems/deedforged/system.json`.
-5. Restart Foundry, open Game Systems, and create a world using Deedforged. In the world, use the system's content tools to load the included content.
+```bat
+copy /b deedforged-system-v0.3.7.zip.part00+deedforged-system-v0.3.7.zip.part01+deedforged-system-v0.3.7.zip.part02 deedforged-system-v0.3.7.zip
+```
 
-This is a manual GitHub source download, not yet a Foundry manifest-based auto-update release.
+macOS/Linux: `cat deedforged-system-v0.3.7.zip.part* > deedforged-system-v0.3.7.zip`.
 
-## Start playing
+SHA-256 of the combined ZIP: `11846dd7b770fc5ef75210d8a84f64eab7e8cbf22fc363e21f708fd4f7a9b5c0`.
 
-- [Current v0.3.1 playtest rules](PLAYTEST_v0.3.0.md)
-- [Earlier quick-start guide](QUICK_START_v0.10.md)
-- [Starter rules PDF](assets/rules/Deedforged_Starter_Rules.pdf)
-- [Fantasy rulebook](assets/rules/Deedforged_Fantasy_Playtest_Rulebook.pdf)
-- [The Lantern at Reedwater](assets/rules/Deedforged_The_Lantern_at_Reedwater.pdf)
-- [System README and change notes](README.md)
-- [ORC notice and reserved material](ORC-NOTICE.md)
+Back up your world and old system folder; close Foundry. Extract ZIP and copy the extracted `deedforged` folder into `Data/systems`. Replace the old system folder rather than merging. Restart Foundry v14. For existing worlds, open the system Content menu and use **Refresh old PDF links in world journals** to replace obsolete bundled book links with external links.
 
-The repository includes GM-only adventure data and creature details. Players who want to avoid spoilers should stick to the starter rules and player-facing material.
+# Deedforged 0.3.7 — Foundry v14
 
-## Give feedback
+- Native chat portraits and controlled-token IC speaker; explicit OOC and slash commands retain native behavior. Only locally safe images load automatically. Nonrecipient and hidden-token checks prevent revealing private portrait assets.
+- Identity section plus first step of the starter wizard: custom ancestry and background, two origin traits each linked to one of those origins, Common + ancestry language (Human by default), and editable additional languages. Origin traits only permit linked powers; they do not grant powers, stat bonuses, actions, or rank. The power builder lets a player choose one of their eligible traits as a power prerequisite. A lost prerequisite locks the power without deleting Marks or upgrades.
+- 60 individually indexed transparent tokens (36 new); fantasy, science fiction and horror. Filters by genre and ancestry.
+- GM's Map counters / countdowns tool in the left Token controls. Create labeled native Drawing counters on the current scene. +/− count manually, rename, reset, hide/show or delete. Use Move and drag with Drawing controls. No automatic countdown or additional module.
+- Every defense die uses at least a normal d4 on both roll and GM validation; higher trained dice keep their size. This is not a permanent rank change. Highest raw face remains the defense, and the existing defense reaction and attacker modifiers are unchanged.
+- Standalone PDF books now live at https://github.com/Allucardus/Deedforge-PDF-s. Native journals, maps, adventure documents, art and compendiums remain installed locally. Open the system Content menu and click Refresh old PDF links to repair the previous stock paths in imported journals. No PDFs are packaged here.
+- Before updating, back up your Foundry world and old system folder. Install the full new folder (do not combine files from different versions). No automatic destructive migration; actor data, embedded copies, Marks and upgrades preserved. No changes to the programmer's branch.
 
-Open an [issue](https://github.com/Allucardus/DeedForged-system/issues) for a bug, rule question, balance concern or suggestion. Include the system version, Foundry version, what you expected, what actually happened, and the steps needed to reproduce the problem. Please avoid sharing private world data or player information.
+Automated tests are contract tests using Foundry v14 API simulations, real native pack records and pure rules, not a live licensed Foundry server. GM-selected chat and native Drawing interactions require a live playtest.
 
-## Licensing
 
-Game rules designated as Licensed Material are available under the ORC License. Original brand, artwork, setting and adventure narrative remain Reserved Material as identified in the ORC notice. Public availability does not create a separate software license. See [ORC-NOTICE.md](ORC-NOTICE.md) for the scope and attribution.
-
-All 37 bundled automated checks passed before publication; this does not establish that every feature has been verified in a live Foundry session.
+**Validation:** 66 automated checks passed. The zip was verified to open, contains the complete 1,116-file system, 60 indexed token images, native Item compendiums, and zero PDFs. Live Foundry v14 interactions have not been tested by the authoring environment.

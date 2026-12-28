@@ -1,3 +1,9 @@
+# Current release: Deedforged 0.3.7
+
+**Install the [complete v0.3.7 Foundry package](releases/v0.3.7/README.md), not the older repository-root snapshot.** The root remains available for programmer history; the latest release includes its own source. Printable books are now maintained separately in the [Deedforged PDF repository](https://github.com/Allucardus/Deedforge-PDF-s).
+
+---
+
 > **Latest playtest release:** [Deedforged v0.3.5 — complete Foundry system, updated PDF collection, and artwork audit](releases/v0.3.5/README.md). The root development checkout is still v0.3.2; install the v0.3.5 release archive for the latest playtest.
 
 # Deedforged v0.3.2 — resumable starter builds and power builder
