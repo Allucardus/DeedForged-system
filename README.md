@@ -1,10 +1,30 @@
-# Current release: Deedforged 0.3.7
+# Current release: 0.3.7
 
-**Install the [complete v0.3.7 Foundry package](releases/v0.3.7/README.md), not the older repository-root snapshot.** The root remains available for programmer history; the latest release includes its own source. Printable books are now maintained separately in the [Deedforged PDF repository](https://github.com/Allucardus/Deedforge-PDF-s).
+For installation, see the [playtest instructions](GITHUB_PLAYTEST.md). See [release notes](RELEASE_0.3.7.md). The [PDF library](https://github.com/Allucardus/Deedforge-PDF-s) is a separate repository. Older entries below are historical.
 
----
+# Deedforged 0.3.4 — private compendium-only build
 
-> **Latest playtest release:** [Deedforged v0.3.5 — complete Foundry system, updated PDF collection, and artwork audit](releases/v0.3.5/README.md). The root development checkout is still v0.3.2; install the v0.3.5 release archive for the latest playtest.
+Stock Item data is loaded exclusively from the three native Foundry compendiums:
+
+- Deedforged Skills & Specializations
+- Deedforged Powers
+- Deedforged Gear & Items
+
+The previous JSON item catalog has been removed. Sheet library browsing, starter
+creation, recipe lookups, and stock Item imports all use these packs. Existing
+characters keep their independent embedded items, Marks, properties and inventory.
+You do not need to import the packs into world Items just to use the sheet libraries.
+If a system pack is missing, inaccessible or invalid, Deedforged reports a useful
+error instead of loading a separate source. Reload Foundry after editing a stock
+pack. The shipped stock packs are normally locked; custom actor-specific powers
+and gear remain available through the existing sheet controls.
+
+See [current release notes](RELEASE_0.3.4_PRIVATE.md) and the previous historical
+0.3.3 notes below. This package remains private and unpublished.
+
+# Deedforged 0.3.3 — private build
+
+Read [the private release and verification notes](RELEASE_0.3.3_PRIVATE.md) before upgrading an existing world. No GitHub publication was performed.
 
 # Deedforged v0.3.2 — resumable starter builds and power builder
 
@@ -309,3 +329,11 @@ Installation: close the current Foundry world, back up both the world and Deedfo
 replace **only** the existing Data/systems/deedforged folder with the new ZIP's deedforged folder,
 then restart. Do not remove the Data/worlds folder. This is a local system update, not an online
 manifest installation. There is no required change to preexisting character records or Marks.
+
+## 0.3.5 starter adventures
+
+See [RELEASE_0.3.5.md](RELEASE_0.3.5.md) for the two expanded adventures and install instructions.
+
+## 0.3.6 starter adventure storytelling
+
+See [RELEASE_0.3.6.md](RELEASE_0.3.6.md) for the revised GM backstories, player introductions, clue guides and room details.

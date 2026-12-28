@@ -1,3 +1,5 @@
+import * as I from "./identity.mjs";
+import {chooseArtwork} from "./character-art.mjs";
 import {captureView,restoreView,PreserveView} from "./view-state.mjs";
 import * as SB from "./starter-builder.mjs";
 import * as CP from "./companion-profile.mjs";
@@ -17,6 +19,7 @@ const safe=fn=>async function(event,target){try{await fn.call(this,event,target)
 const getItem=(sheet,target)=>sheet.document.items.get(target.dataset.itemId??target.closest("[data-item-id]")?.dataset.itemId);
 export async function runItem(a,i){
  E.owned(a);if(!i)throw Error("Choose an item.");
+ I.assertTraitAccess(a,i);
  if(CP.isBond(i))return CP.open(a,i);
  if(i.type==="ability"&&i.system.kind==="defense")throw Error("Choose this power when defending against an attack.");
  if(E.isConsumable(i))return E.declareConsumable(a,i);
@@ -32,6 +35,7 @@ export async function endControlledTurn(a){
  await E.chat(a,"End turn requested","<p>GM: advance to the next combatant.</p>",{endTurnRequest:{actor:a.uuid,combat:combat.id,turn:E.currentTurnKey(a)}});
 }
 export function actionReason(a,i=null){
+ const locked=I.traitReason(a,i);if(locked)return locked;
  if(i&&!G.formAvailable(a,i))return "Not available in this form";
  if(i?.system.exceptional&&a.system.activeExceptional!==i.id)return "Select exceptional item in Gear";
  if(E.incapacitated(a))return "Incapacitated";
@@ -51,6 +55,9 @@ export async function editNamedNote(a,key=null){
 }
 export async function popNote(a,key){const note=a.system.namedNotes?.[key];if(!note)throw Error("Note not found.");if(a.isOwner||game.user.isGM)return editNamedNote(a,key);return E.form(note.name,'<div class="df-note-reading">'+E.esc(note.text).replace(/\n/g,"<br>")+"</div>","Close");}
 const actorActions={
+ originPower:safe(async function(e,t){const trait=I.originTraits(this.document.system).find(x=>I.identityKey(x.name)===I.identityKey(t.dataset.trait));if(!trait)throw Error("Enter a trait with a valid origin first.");await E.createCustomAbility(this.document,{originTrait:trait.name})}),
+ chooseArtwork:safe(async function(){await chooseArtwork(this.document)}),
+ correctHealing:safe(async function(){await E.correctHealing(this.document)}),
  itemInfo:safe(async function(e,t){await openEntryDetails(this.document,getItem(this,t))}),
  noteAdd:safe(async function(){await editNamedNote(this.document)}),
  noteOpen:safe(async function(e,t){await popNote(this.document,t.dataset.key)}),
@@ -116,7 +123,7 @@ const actorActions={
 
  editItem:safe(async function(e,t){getItem(this,t)?.sheet.render({force:true})}),
  deleteItem:safe(async function(e,t){const i=getItem(this,t);if(i&&await E.confirmation("Remove "+i.name,"<p>This removes this entry. Mastery belongs to the character’s specialization.</p>"))await i.delete()}),
- variant:safe(async function(e,t){const i=getItem(this,t);if(!i||i.type!=="ability")return;if(CP.isBond(i))throw Error("Learn a new Companion Bond instead; do not duplicate an existing companion sheet.");const f=await E.form("New independent variant",E.field("Name",`<input name="name" value="${E.esc(i.name+" Variant")}">`),"Learn at RP");if(!f||!f.name.trim())return;const d=i.toObject();delete d._id;d.name=f.name.trim();if(A.hasName(this.document,d.name))throw Error("Give each independent variant a distinct name.");d.system={...d.system,marks:0,props:R.emptyProps(),key:R.slug(f.name)};await this.document.createEmbeddedDocuments("Item",[d]);}),
+ variant:safe(async function(e,t){const i=getItem(this,t);if(!i||i.type!=="ability")return;if(CP.isBond(i))throw Error("Learn a new Companion Bond instead; do not duplicate an existing companion sheet.");const f=await E.form("New independent variant",E.field("Name",`<input name="name" value="${E.esc(i.name+" Variant")}">`),"Learn at RP");if(!f||!f.name.trim())return;I.assertTraitAccess(this.document,i);const d=i.toObject();delete d._id;d.name=f.name.trim();if(A.hasName(this.document,d.name))throw Error("Give each independent variant a distinct name.");d.system={...d.system,marks:0,props:R.emptyProps(),key:R.slug(f.name)};await this.document.createEmbeddedDocuments("Item",[d]);}),
  upgrade:safe(async function(e,t){await E.upgrade(getItem(this,t))}),
  equip:safe(async function(e,t){const i=getItem(this,t);if(i.type==="armor")await E.equipArmor(this.document,i);else await i.update({"system.equipped":!i.system.equipped})}),
  reload:safe(async function(e,t){const i=getItem(this,t);if(!i?.system.tags.includes("reload"))return;if(i.system.loaded)throw Error("Already loaded.");await E.spend(this.document,1);await i.update({"system.loaded":true});await E.chat(this.document,"Reload","<p>"+E.actionSummary(this.document,1)+"; weapon loaded.</p>")}),
@@ -156,7 +163,7 @@ export async function editEntryMarks(a,i){
  if(markEntry(a,i).marks!==entry.marks)throw Error("Marks changed while editing. Reopen the tracker.");
  await entry.doc.update(patch);
 }
-export const SHEET_SECTIONS=["combat","skills","powers","inventory","companions","craft","advancement","notes"];
+export const SHEET_SECTIONS=["combat","identity","skills","powers","inventory","companions","craft","advancement","notes"];
 export function showSheetSection(root,tab){
  if(!SHEET_SECTIONS.includes(tab))tab="combat";
  for(const el of root.querySelectorAll("[data-df-tab]")){
@@ -182,6 +189,7 @@ function summarizeItem(a,i){
  const s=i.system,r=E.itemRank(i),p=s.props,mode=R.rank(s.modeMarks,"movement"),key=R.slug(s.weaponType||i.name);
  const progress=i.type==="mode"?markProgress(s.modeMarks,"movement"):i.type==="weapon"?markProgress(s.creatureBasic?s.marks:a.system.weaponMarks[key]??0):markProgress(s.marks);
  return {
+  originTrait:s.originTrait,originLocked:!!I.traitReason(a,i),
   compact:["skill","specialization","ability"].includes(i.type)&&!CP.isBond(i),
   parentLabel:typeof s.parent==="string"?s.parent:"",
   progress,bond:CP.isBond(i),legacyBondId:s.legacyBondId,companion:i.type==="companion",project:i.type==="project",sourceBook:X.bookName(s.sourceBook),price:s.price,activeCompanion:a.system.activeCompanion===i.id,vit:s.vit,vitMax:s.vitMax,commandSkill:s.commandSkill,modeText:s.modeText,learnedTricks:s.learnedTricks,companionSpeed:R.speed(r),recipeRank:s.recipeRank,recipeCR:s.recipeCR,recipeGoal:s.recipeGoal,projectPoints:s.projectPoints,projectPaid:s.projectPaid,projectClaimed:s.projectClaimed,workHours:s.workHours,materialCost:s.materialCost,traitBadges:G.traitBadges(i),damageType:G.DAMAGE_TYPES[G.damageType(i)],mastery:G.specializationName(i),formOnly:s.formOnly,formAvailable:G.formAvailable(a,i),exceptional:s.exceptional,majorActive:a.system.activeExceptional===i.id,itemUse:s.itemUse,itemUses:s.itemUses,trackMarks:["skill","specialization","ability","mode","companion"].includes(i.type),id:i.id,name:i.name,img:i.img,sort:i.sort??0,type:i.type,desc:s.description,rank:r,rankName:R.RANKS[r],die:R.DICE[r],marks:s.marks,next:R.THRESHOLDS.skill[Math.min(4,r+1)],attributes:s.attributes,parent:s.parent,prereq:s.prerequisite,kind:s.kind,ability:i.type==="ability",weapon:i.type==="weapon",armor:i.type==="armor",mode:i.type==="mode",gear:i.type==="gear",consumable:E.isConsumable(i),quantity:s.quantity,equipped:s.equipped,loaded:s.loaded,reload:s.tags.includes("reload"),cost:i.type==="ability"&&s.kind==="defense"?"Defense":s.reaction?"Reaction":s.cost+" action(s)",properties:i.type==="ability"?U.propertySummary(p):"",abilityDice:i.type==="ability"?((p.Q+1)+" × "+R.DICE[p.P]):"",pending:i.type==="ability"&&!CP.isBond(i)?Math.max(0,r-E.propertyCount(p)):0,range:s.baseRange+(p?.R??0)*5,weaponRange:E.usesWeaponRange(i),harm:["ability","weapon"].includes(i.type)?1+E.savedH(a,i):0,damage:["physical","mental"].includes(s.kind),tags:s.tags,guard:s.guard,modeSpeed:R.speed(mode),modeMarks:s.modeMarks,modeRank:mode,creatureBasic:s.creatureBasic};
@@ -232,11 +240,11 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
  async _prepareContext(options){
   const ctx=await super._prepareContext(options),a=this.document,s=a.system,items=a.items.map(i=>summarizeItem(a,i)).sort(byName);const groups=[["Skills & specializations",["skill","specialization"],"skills"],["Powers & techniques",["ability"],"powers"],["Weapons",["weapon"],"inventory"],["Movement modes",["mode"],"skills"],["Armor & gear",["armor","gear"],"inventory"],["Companions & familiars",["companion"],"companions"],["Artisan projects",["project"],"craft"]].map(([title,types,tab])=>({title,tab,compactGroup:types.includes("skill")||types.includes("ability"),companionGroup:types.includes("companion"),types:types.join(","),addTypes:types.filter(type=>type!=="companion").map(type=>({type,label:A.TYPES[type]})),items:items.filter(i=>types.includes(i.type))}));
   const statRows=Object.entries(R.STATS).map(([key,name])=>{const marks=s.stats[key].marks,r=R.rank(marks,"stat");return {key,name,marks,rank:r,die:R.DICE[r],...markProgress(marks,"stat")}});
-  const hp=["ph","mh"].map(k=>({key:k,label:k==="ph"?"Physical health":"Mental health",value:s[k].value,max:s[k].max,pct:Math.floor(100*s[k].value/s[k].max),state:R.injuryLabel(s[k].value,s[k].max),healing:E.healingStatus(E.healingState(a,"heal-"+k)),dice:!s[k].value?"No actions":R.injury(s[k].value,s[k].max)+" dice removed",progress:markProgress(s.healthMarks?.[k]??0,"health")}));
+  const hp=["ph","mh"].map(k=>({key:k,label:k==="ph"?"Physical health":"Mental health",value:s[k].value,max:s[k].max,pct:Math.floor(100*s[k].value/s[k].max),state:R.injuryLabel(s[k].value,s[k].max),healing:E.healingStatus(E.healingState(a,"heal-"+k)),healed:E.healingState(a,"heal-"+k).success,blocked:!R.canHeal(E.healingState(a,"heal-"+k)),dice:!s[k].value?"No actions":R.injury(s[k].value,s[k].max)+" dice removed",progress:markProgress(s.healthMarks?.[k]??0,"health")}));
   const favorites=a.getFlag?.(E.ID,"favorites")??[];
   const quick=items.filter(i=>i.formAvailable&&(i.weapon||i.ability&&i.kind!=="defense"&&!i.bond||i.consumable)).map(i=>({...i,favorite:favorites.includes(i.id),reason:actionReason(a,a.items.get(i.id)),canReload:i.reload&&!i.loaded,quickAction:i.consumable?"consume":"roll"}));
   const pending=items.filter(i=>i.pending>0);
-  return {...ctx,quick,pending,bonds:a.items.filter(CP.isBond).sort(byName).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:[...(p?.skills??[])].sort(byName),abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})).sort(byName),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};}),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})).sort(byName),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:E.activeTurn(a),doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!E.combatFor(a),roundDefense:E.currentDefense(a),defenseCR:E.currentDefense(a)?.score==null?"Base CR":E.currentDefense(a).score+1,showStarter:a.isOwner&&a.type==="character"&&!s.starterChosen,starterProgress:SB.starterProgress(a),stats:statRows,hp,groups,actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:R.rank(s.movement.marks,"movement"),movementSpeed:R.speed(R.rank(s.movement.marks,"movement"))-(s.guard.armor==="heavy"?5:0),conditions:Object.entries(s.conditions).map(([k,v])=>({key:k,...v})),rankNames:R.RANKS,movementProgress:markProgress(s.movement.marks,"movement")};
+  return {...ctx,ancestryDisplay:I.ancestryName(s),startingLanguages:I.startingLanguages(s).join(", "),languageDisplay:I.knownLanguages(s).join(", "),originTraits:I.originTraits(s),origin1Background:s.originSource1==="background",origin2Ancestry:s.originSource2==="ancestry",quick,pending,bonds:a.items.filter(CP.isBond).sort(byName).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:[...(p?.skills??[])].sort(byName),abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})).sort(byName),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};}),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})).sort(byName),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:E.activeTurn(a),doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!E.combatFor(a),roundDefense:E.currentDefense(a),defenseCR:E.currentDefense(a)?.score==null?"Base CR":E.currentDefense(a).score+1,showStarter:a.isOwner&&a.type==="character"&&!s.starterChosen,starterProgress:SB.starterProgress(a),stats:statRows,hp,groups,actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:R.rank(s.movement.marks,"movement"),movementSpeed:R.speed(R.rank(s.movement.marks,"movement"))-(s.guard.armor==="heavy"?5:0),conditions:Object.entries(s.conditions).map(([k,v])=>({key:k,...v})),rankNames:R.RANKS,movementProgress:markProgress(s.movement.marks,"movement")};
  }
 }
 const itemActions={upgrade:safe(async function(){await E.upgrade(this.document)})};

@@ -1,3 +1,4 @@
+import {readPackFixtures} from "./pack-fixtures.mjs";
 // Contract-level Foundry v14 API simulation; intentionally not a licensed Foundry runtime.
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -18,7 +19,8 @@ const folders=collection(),actors=collection(),items=collection(),journal=collec
 const materialize=(data,coll)=>{const d={...structuredClone(data),id:"id"+(++count),folder:data.folder?folders.get(data.folder):null};coll.push(d);return d;};
 const makeDoc=coll=>class{static async createDocuments(data){return data.map(d=>materialize(d,coll))}};
 const replies=[],formBodies=[];
-globalThis.game={system:{version:manifest.version,id:"deedforged"},user:{id:"gm",isGM:true},users:{activeGM:{id:"gm"}},folders,actors,items,journal,combats,combat:null,settings:{register:(...a)=>settings.push(a),registerMenu:(...a)=>menus.push(a),get:()=>"test",set:async()=>{}}};
+const packs=await readPackFixtures();
+globalThis.game={packs,system:{version:manifest.version,id:"deedforged"},user:{id:"gm",isGM:true},users:{activeGM:{id:"gm"}},folders,actors,items,journal,combats,combat:null,settings:{register:(...a)=>settings.push(a),registerMenu:(...a)=>menus.push(a),get:()=>"test",set:async()=>{}}};
 globalThis.foundry={
  data:{fields:{StringField:Field,NumberField:Field,BooleanField:Field,SchemaField,ObjectField:Field,ArrayField:Field}},
  abstract:{TypeDataModel:DataModel},
@@ -33,7 +35,7 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.3.2");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.3.7");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
@@ -48,15 +50,27 @@ assert.equal(patch["prototypeToken.actorLink"],true);assert.equal(patch["prototy
 hooks.get("preCreateActor")({type:"creature",updateSource:p=>patch=p},{prototypeToken:{bar1:{attribute:"guard"}}});
 assert.equal(patch["prototypeToken.actorLink"],false);assert.equal(patch["prototypeToken.bar1.attribute"],undefined);assert.equal(patch["prototypeToken.bar2.attribute"],"mh");
 console.log("PASS v14 registration, data models, sheet/menu parts and token defaults.");
+// A missing item pack refuses to publish a partial library. Restoring it
+// allows a clean retry, without fetching any former catalog JSON.
+const savedItemPack=packs.get("deedforged.items");
+packs.delete("deedforged.items");
+await assert.rejects(E.loadCatalog(), /Missing or inaccessible compendium/);
+assert.equal(E.catalog.length,0);
+assert.equal(E.actorCatalog.length,0);
+assert.equal(E.journals.length,0);
+assert.ok(!routes.some(r=>r.endsWith("/catalog.json")));
+packs.set("deedforged.items",savedItemPack);
+routes.length=0;
+await assert.rejects(fs.access(new URL("../data/catalog.json",import.meta.url)),{code:"ENOENT"});
 await Promise.all([hooks.get("ready")(),E.loadCatalog(),E.loadCatalog()]);
-assert.equal(routes.length,3);assert.ok(routes.every(r=>r.startsWith("/prefix/systems/deedforged/data/")));
-assert.equal(E.catalog.length,577);assert.equal(E.actorCatalog.length,68);assert.equal(E.journals.length,11);
+assert.equal(routes.length,2);assert.ok(!routes.some(r=>r.endsWith("/catalog.json")));assert.ok(routes.every(r=>r.startsWith("/prefix/systems/deedforged/data/")));
+assert.equal(E.catalog.length,577);assert.equal(E.actorCatalog.length,68);assert.equal(E.journals.length,15);
 replies.push({creatures:"on",heroes:"on",items:"on",journals:"on"});
-await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,577);assert.equal(journal.length,11);
+await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,577);assert.equal(journal.length,15);
 const creature=actors.find(a=>a.type==="creature"),hero=actors.find(a=>a.type==="character");assert.equal(creature.prototypeToken.actorLink,false);assert.equal(hero.prototypeToken.actorLink,true);assert.equal(hero.prototypeToken.bar1.attribute,"ph");
 assert.equal(journal.find(j=>j.name.includes("GM walkthrough")).ownership.default,0);
 assert.equal(journal.find(j=>j.flags?.deedforged?.starterRules).ownership.default,2);
-assert.equal(journal.find(j=>j.flags?.deedforged?.starterRules).pages.length,5);
+assert.equal(journal.find(j=>j.flags?.deedforged?.starterRules).pages.length,6);
 for(const a of actors){
  const src=E.actorCatalog.find(x=>x.name===a.name);assert.equal(a.img,src.img);assert.equal(a.prototypeToken.texture.src,src.prototypeToken.texture.src);
  assert.match(a.img,/\/(?:portraits\/.+|creatures\/.+-portrait)\.webp$/);assert.match(a.prototypeToken.texture.src,/\/(?:tokens\/.+|creatures\/.+-token)\.webp$/);
@@ -64,8 +78,8 @@ for(const a of actors){
 assert.equal(typeof game.deedforged.refreshStockArtwork,"function");
 const folderCount=folders.length;
 replies.push({creatures:"on",heroes:"on",items:"on",journals:"on"});
-await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,577);assert.equal(journal.length,11);assert.equal(folders.length,folderCount);
-console.log("PASS prefix-aware catalog and all 652 documents imported exactly once.");
+await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,577);assert.equal(journal.length,15);assert.equal(folders.length,folderCount);
+console.log("PASS prefix-aware catalog and all 656 documents imported exactly once.");
 // Standalone hero import recognizes heroes already imported via any method.
 assert.equal(typeof game.deedforged.importPregeneratedHeroes,"function");
 assert.equal(await E.importPregeneratedHeroes(),0);
@@ -107,7 +121,7 @@ const fresh=newHero("Fresh"),starterItems=fresh.items;
 const picks={tier:"Novice",skill0:"Athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Melee Combat"};
 const makePower=(name,extra={})=>({name,kind:"physical",stat:"REA",cost:"1",target:"ranged",range:"15",damageType:"fire",description:"A bolt of flame.",...extra});
 await E.seedSkills(fresh);assert.equal(starterItems.length,1);assert.equal(starterItems[0].name,"Unarmed");
-replies.push({...picks,skill4:"Stealth"},null);await E.chooseStarter(fresh);assert.equal(starterItems.length,1);
+replies.push({ancestry:"Elf",background:"Sailor",originTrait1:"Keen Sense",originSource1:"ancestry",originTrait2:"Seafarer",originSource2:"background"},{...picks,skill4:"Stealth"},null);await E.chooseStarter(fresh);assert.equal(starterItems.length,1);
 replies.push(picks,null);await E.chooseStarter(fresh);
 assert.equal(starterItems.filter(i=>i.type==="skill").length,5);
 assert.equal(starterItems.filter(i=>i.type==="ability").length,0);
@@ -126,7 +140,7 @@ assert.equal(fresh.items.find(i=>i.name==="Longreach Flame").system.props.R,1);
 assert.equal(fresh.system.starterChosen,true);
 await assert.rejects(E.chooseStarter(fresh),/already recorded/);
 const oneShot=newHero("One-shot");
-replies.push({...picks,oneShotMarks:"on"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
+replies.push({ancestry:"",background:"",originTrait1:"",originTrait2:""},{...picks,oneShotMarks:"on"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
 await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,false);assert.equal(oneShot.items.filter(i=>i.type==="ability").length,3);
 replies.push({item0:"20",item5:"20",statMIG:"25"},{item0:"20",item5:"20"},{prop_P:"2"});
 await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,true);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.marks,30);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.props.P,2);

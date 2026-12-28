@@ -1,6 +1,6 @@
 # Deedforged 0.3.7 — current Foundry release
 
-This is the complete Foundry system **without PDF books**. Get game books separately from [the Deedforged PDF library](https://github.com/Allucardus/Deedforge-PDF-s). The repository root is retained as the earlier source snapshot; the current installable system is the versioned package here. Do not install the old root with Code → Download ZIP.
+This is the complete Foundry system **without PDF books**. Get game books separately from [the Deedforged PDF library](https://github.com/Allucardus/Deedforge-PDF-s). The repository root contains the v0.3.7 development source. For a clean Foundry installation, use the versioned package below. The repository also contains historical releases.
 
 ## Download and install
 Download all three archive parts using the **Download raw file** button in GitHub:

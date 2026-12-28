@@ -1,10 +1,11 @@
+import {readStockItems} from "./pack-fixtures.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
 import * as R from "../scripts/rules.mjs";
 import * as X from "../scripts/expansions.mjs";
 const read=n=>JSON.parse(readFileSync(new URL("../data/"+n+".json",import.meta.url)));
-const catalog=read("catalog"),adventures=read("expansion-adventures"),actors=read("actors");
+const catalog=await readStockItems(),adventures=read("expansion-adventures"),actors=read("actors");
 test("companion penalty does not stack injury; movement and marks share core ranks",()=>{
  assert.equal(X.companionPenalty({value:7,max:10},3,5),1);
  assert.equal(X.companionPenalty({value:2,max:10},2,5),2);
@@ -28,7 +29,7 @@ test("seven native book packages agree with shared catalog and asset paths",()=>
  const paths=new Set();
  for(const a of adventures){
   assert.ok(!ids.has(a._id));ids.add(a._id);assert.ok(a.description.includes("PDF"));
-  const url=a.description.match(/href="systems\/deedforged\/([^"]+)"/)[1];assert.ok(existsSync(new URL("../"+url,import.meta.url)));
+  const url=a.description.match(/href="(https:\/\/github\.com\/Allucardus\/Deedforge-PDF-s\/blob\/main\/[^"]+\.pdf)"/);assert.ok(url,"external PDF link");
   assert.ok(a.journal[0].pages.length>10);
   for(const i of a.items){const t=catalog.find(x=>x.name===i.name&&x.type===i.type);assert.deepEqual(i.system,t.system);}
   for(const creature of a.actors){assert.ok(actors.some(x=>x.name===creature.name));assert.ok(creature.items.at(-1).system.fixedH<=4);for(const path of [creature.img,creature.prototypeToken.texture.src]){assert.ok(!paths.has(path));paths.add(path);assert.ok(existsSync(new URL("../"+path.replace("systems/deedforged/",""),import.meta.url)));}}

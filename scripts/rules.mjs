@@ -18,6 +18,8 @@ export function evaluate(dice,cr,modifier=0){
  const faces=dice.map(d=>{const adjusted=d.value+modifier,t=modifier?cr:threshold(d,cr),success=adjusted>=t&&(d.rank!==0||d.value===4);return {...d,adjusted,modifier,threshold:t,success,near:!success&&(d.rank===0?adjusted===Math.max(cr-1,3)&&d.value<=4:adjusted===t-1)};});
  const successes=faces.filter(d=>d.success).length;const critical=faces.some(d=>d.success&&d.rank>0&&d.value===[4,4,6,8,10][d.rank]&&d.label!=="Equipment d4");return {cr,faces,successes,critical,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
 }
+// Defensive dice always roll as at least a trained d4; this is roll-only, not advancement.
+export const defensePool=pool=>pool.map(d=>d.rank===0?{...d,rank:1,sides:4}:d);
 export function defenseScore(dice){const values=dice.map(d=>d.value).filter(Number.isFinite);return values.length?Math.max(...values):null}
 export const strikeCR=(base,score)=>Math.max(1,base,score==null?1:score+1);
 export function injury(current,max){const frac=max>0?(max-current)/max:1;return frac>=1?Infinity:frac>=.7?2:frac>=.3?1:0}

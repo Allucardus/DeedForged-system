@@ -1,0 +1,21 @@
+// Published PDF books live separately from the system. Native journals remain local.
+export const BOOK_REPO="https://github.com/Allucardus/Deedforge-PDF-s/blob/main/";
+const filePattern=/^(?:systems\/deedforged\/)?assets\/(?:rules|expansions\/books)\/([A-Za-z0-9_.-]+\.pdf)$/;
+const links=/(?:systems\/deedforged\/)?assets\/(?:rules|expansions\/books)\/([A-Za-z0-9_.-]+\.pdf)/g;
+export const externalBook=path=>{const m=String(path??"").match(filePattern);return m?BOOK_REPO+m[1]:null;};
+export const rewriteBookLinks=value=>String(value??"").replace(links,(_m,file)=>BOOK_REPO+file);
+export const BOOK_RULES_HTML='<aside style="background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0"><h3>Current rules: origin, languages and defense</h3><p>Choose an ancestry or background, or both. Blank ancestry means Human. Pick up to two traits linked to those origins. A trait only unlocks access to a power; it gives no free power, rank, bonus, or extra slot. Learn the linked power separately. You know Common and your ancestry language; extra languages require GM approval. In Foundry open Identity to enter these choices.</p><p>Defense dice are always at least d4, including Raw Potential; use the highest raw face. This does not raise any actual rank or grant Marks. Other checks still follow Raw Potential rules.</p><p><a href="'+BOOK_REPO+'Deedforged_Origin_Traits_and_Languages.pdf" target="_blank" rel="noopener">Read the origin rules PDF</a></p></aside>';
+export function externalPage(page){
+ if(page.type==="pdf"&&externalBook(page.src)){const href=externalBook(page.src);return {...page,type:"text",src:null,text:{format:1,content:'<p>The PDF is published separately from Foundry. <a href="'+href+'" target="_blank" rel="noopener">Open or download this book</a>.</p>'}};}
+ return page.text?.content?{...page,text:{...page.text,content:rewriteBookLinks(page.text.content)}}:page;
+}
+export async function refreshWorldBookLinks(){
+ if(!game.user.isGM)throw Error("GM only.");
+ const updates=[];
+ for(const j of game.journal?.contents??[])for(const p of j.pages??[]){const raw=p.toObject(),next=externalPage(raw);if(next.type!==raw.type||next.text?.content!==raw.text?.content)updates.push({j,p,next});}
+ if(!updates.length){ui.notifications.info("No old Deedforged PDF links found.");return;}
+ const ok=await foundry.applications.api.DialogV2.confirm({window:{title:"Refresh old PDF links"},content:"<p>"+updates.length+" journal pages link to older bundled Deedforged PDF paths. Replace only those exact links with links to the public PDF repository? Old PDF pages become text links. No other text or character data changes.</p>"});
+ if(!ok)return;
+ for(const {p,next} of updates){const change={"text.content":next.text.content,"text.format":1};if(p.type!==next.type){change.type=next.type;change.src=null;}await p.update(change);}
+ ui.notifications.info("Updated "+updates.length+" journal PDF links.");
+}

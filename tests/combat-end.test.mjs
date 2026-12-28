@@ -1,3 +1,4 @@
+import {readPackFixtures} from "./pack-fixtures.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 // Run the actual registered combat hooks with a minimal Foundry contract.
@@ -23,7 +24,7 @@ hero.system.recoveryPending={mh:{amounts:[1]}};
 function combat(id,actors,round=1){return {id,round,turn:0,started:round>0,combatant:{id:id+"first",actor:actors[0]},combatants:actors.map((a,i)=>({id:id+i,actor:a}))};}
 const ended=combat("ended",[hero,synthetic,hero,creature]),other=combat("other",[busy,boss]);
 const worldActors=[hero,reserve,busy,boss];
-globalThis.game={user:{id:"gm",isGM:true},users:{activeGM:{id:"gm"}},actors:worldActors,combats:[ended,other],combat:ended,system:{version:"0.2.3"},settings:{get:()=>false,register:()=>{},registerMenu:()=>{}}};
+globalThis.game={packs:await readPackFixtures(),user:{id:"gm",isGM:true},users:{activeGM:{id:"gm"}},actors:worldActors,combats:[ended,other],combat:ended,system:{version:"0.2.3"},settings:{get:()=>false,register:()=>{},registerMenu:()=>{}}};
 globalThis.fetch=async path=>({ok:true,json:async()=>JSON.parse(await fs.readFile(new URL("../data/"+path.split("/").at(-1),import.meta.url),"utf8"))});
 await import("../scripts/main.mjs");
 const emit=async(k,...args)=>{for(const h of hooks.get(k)??[])await h(...args)};

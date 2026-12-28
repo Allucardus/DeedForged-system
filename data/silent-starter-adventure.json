@@ -1,0 +1,2699 @@
+{
+  "_id": "61a541cdb2ba334a",
+  "name": "The Silent Signal",
+  "img": "systems/deedforged/assets/starter-adventures/silent/cover.webp",
+  "description": "<p>A silent relay. A damaged signal. Six lives waiting for help. A 39-page starter adventure with 4 tactical maps and 6 Novice heroes.</p>",
+  "actors": [
+    {
+      "name": "Mara Soto",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/silent/hero-0.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Human pilot",
+        "biography": "You heard the emergency call first. You never leave a stranded crew.\nFind the safe path, then protect a teammate from a distance.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Piloting",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/piloting.webp",
+          "system": {
+            "key": "piloting",
+            "catalog": "Piloting",
+            "description": "Guide a vehicle, shuttle or ship through a risky situation.",
+            "sourceBook": "scifi",
+            "attributes": "AGI/REA",
+            "marks": 10
+          },
+          "_id": "2d91da4eaa639510"
+        },
+        {
+          "name": "Perception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/perception.webp",
+          "system": {
+            "key": "perception",
+            "catalog": "Perception",
+            "attributes": "AWA",
+            "description": "Notice concealed threats, details or ambushes.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "115cb981d9f25279"
+        },
+        {
+          "name": "Acrobatics",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
+          "system": {
+            "key": "acrobatics",
+            "catalog": "Acrobatics",
+            "attributes": "AGI",
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "3b33ff7e057e557f"
+        },
+        {
+          "name": "Ranged Combat",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/ranged-combat.webp",
+          "system": {
+            "key": "ranged-combat",
+            "catalog": "Ranged Combat",
+            "attributes": "AGI",
+            "description": "Shoot or throw; Aimed Shot, Pinning Shot.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "769827e6b9226e17"
+        },
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "bc14deb97bbfdefa"
+        },
+        {
+          "name": "Course Correction",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/course-correction.webp",
+          "system": {
+            "key": "course-correction",
+            "catalog": "Course Correction",
+            "description": "Adjust route or position on full success using vehicle scale rules.",
+            "sourceBook": "scifi",
+            "attributes": "REA/AGI",
+            "cost": 1,
+            "kind": "utility",
+            "baseRange": 5,
+            "allowed": "PQ",
+            "prerequisite": "Piloting",
+            "prereqRank": 0,
+            "parent": "Piloting",
+            "tags": "",
+            "area": false,
+            "self": true,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "b43ef697c7763dbf"
+        },
+        {
+          "name": "Detection",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/detection.webp",
+          "system": {
+            "key": "detection",
+            "catalog": "Detection",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "AWA/REA",
+            "description": "Detect relevant sign or hidden signal per success. P,Q,R,A.",
+            "allowed": "PQRA",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "78c176b621077274"
+        },
+        {
+          "name": "Neural Grounding",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/neural-grounding.webp",
+          "system": {
+            "key": "neural-grounding",
+            "catalog": "Neural Grounding",
+            "description": "Self: restore MH equal to successes + V under normal recovery limit.",
+            "sourceBook": "scifi",
+            "attributes": "AWA",
+            "cost": 2,
+            "kind": "heal-mh",
+            "baseRange": 5,
+            "allowed": "PQV",
+            "prerequisite": "Resolve",
+            "prereqRank": 0,
+            "parent": "Resolve",
+            "tags": "",
+            "area": false,
+            "self": true,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "efa81fed625c7fbe"
+        },
+        {
+          "name": "Pulse pistol",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/pulse-pistol.webp",
+          "system": {
+            "key": "pulse-pistol",
+            "catalog": "Pulse pistol",
+            "description": "Normal range 20 ft.; ranged. +1 base CR per extra 5 ft. Beyond 20 ft. + 5 ft. per relevant rank costs at least 2 actions.",
+            "sourceBook": "scifi",
+            "price": 12,
+            "attributes": "AGI",
+            "baseRange": 20,
+            "thrownRange": 0,
+            "tags": "ranged",
+            "kind": "physical",
+            "weaponType": "Pistol",
+            "skill": "Ranged Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "energy",
+            "masterySkill": "Firearms"
+          },
+          "_id": "23d93627a2459c17"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "a853f25d248bffc2"
+        }
+      ],
+      "_id": "c97e9abbf384c71d",
+      "folder": "7d2bdf7e24684063",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Mara Soto",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/silent/token-0.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Dax Ren",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/silent/hero-1.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Human engineer",
+        "biography": "You once worked on a relay like this. You know the sound of a failing power unit.\nFix a panel, then disable the drone if it fights.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Technology",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/technology.webp",
+          "system": {
+            "key": "technology",
+            "catalog": "Technology",
+            "attributes": "REA/AGI",
+            "description": "Understand, operate and repair complex devices, machines, software and networks. Engineering and Computing are later specializations.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "4abbfb873cdbbf5a"
+        },
+        {
+          "name": "Crafting",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/crafting.webp",
+          "system": {
+            "key": "crafting",
+            "catalog": "Crafting",
+            "attributes": "REA/AGI",
+            "description": "Make and repair gear, remedies and medical tools.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "9c54cdb58a5d36d1"
+        },
+        {
+          "name": "Investigation",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/investigation.webp",
+          "system": {
+            "key": "investigation",
+            "catalog": "Investigation",
+            "attributes": "REA/AWA",
+            "description": "Search clues, reconstruct events, uncover patterns.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "936c49cea677a7ba"
+        },
+        {
+          "name": "Athletics",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/athletics.webp",
+          "system": {
+            "key": "athletics",
+            "catalog": "Athletics",
+            "attributes": "MIG/END",
+            "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "27a2d970a5016e57"
+        },
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "67bbcf40229631ba"
+        },
+        {
+          "name": "Interface Probe",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/interface-probe.webp",
+          "system": {
+            "key": "interface-probe",
+            "catalog": "Interface Probe",
+            "description": "Add full successes to a fictional access project. GM sets safety and authorization.",
+            "sourceBook": "scifi",
+            "attributes": "REA",
+            "cost": 2,
+            "kind": "utility",
+            "baseRange": 5,
+            "allowed": "PQ",
+            "prerequisite": "Technology",
+            "prereqRank": 0,
+            "parent": "Technology",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "5571fa7fb391d06c"
+        },
+        {
+          "name": "Arc Jam",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/arc-jam.webp",
+          "system": {
+            "key": "arc-jam",
+            "catalog": "Arc Jam",
+            "description": "Opposed ranged action versus a connected device or synthetic if plausible; spend 2 to impair relevant checks.",
+            "sourceBook": "scifi",
+            "attributes": "REA",
+            "cost": 2,
+            "kind": "control",
+            "baseRange": 10,
+            "allowed": "PQRD",
+            "prerequisite": "Technology",
+            "prereqRank": 0,
+            "parent": "Technology",
+            "tags": "ranged",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "0fd7723f7cbecd91"
+        },
+        {
+          "name": "Field Calibrate",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/field-calibrate.webp",
+          "system": {
+            "key": "field-calibrate",
+            "catalog": "Field Calibrate",
+            "description": "Fix a small fault on success or add project points to a larger repair.",
+            "sourceBook": "scifi",
+            "attributes": "REA",
+            "cost": 2,
+            "kind": "utility",
+            "baseRange": 5,
+            "allowed": "PQ",
+            "prerequisite": "Technology",
+            "prereqRank": 0,
+            "parent": "Technology",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "a90a29d1fe12a954"
+        },
+        {
+          "name": "Shock baton",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/shock-baton.webp",
+          "system": {
+            "key": "shock-baton",
+            "catalog": "Shock baton",
+            "description": "Touch · crushing; 2 successes to impair if legal.",
+            "sourceBook": "scifi",
+            "price": 8,
+            "attributes": "MIG/AGI",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "crushing",
+            "kind": "physical",
+            "weaponType": "Hammer",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "lightning",
+            "masterySkill": "Blunt Weapons"
+          },
+          "_id": "9130c77db8c89175"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "2c9358f794806229"
+        }
+      ],
+      "_id": "c0e0c6b785ac6633",
+      "folder": "7d2bdf7e24684063",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Dax Ren",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/silent/token-1.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Dr. Imani Vale",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/silent/hero-2.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Human medic",
+        "biography": "You have one promise: everyone who can be saved gets a chance.\nHeal PH or MH when someone is hurt; track attempts on the target.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Medicine",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/medicine.webp",
+          "system": {
+            "key": "medicine",
+            "catalog": "Medicine",
+            "attributes": "REA/AWA",
+            "description": "Diagnose injuries, give basic care, prepare remedies and treat physical harm.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "3ed0513dd3e694e9"
+        },
+        {
+          "name": "Insight",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/insight.webp",
+          "system": {
+            "key": "insight",
+            "catalog": "Insight",
+            "attributes": "AWA",
+            "description": "Read emotions and offer nonmagical mental support.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "7772a37de78ccf24"
+        },
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "6af64f47da574764"
+        },
+        {
+          "name": "Perception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/perception.webp",
+          "system": {
+            "key": "perception",
+            "catalog": "Perception",
+            "attributes": "AWA",
+            "description": "Notice concealed threats, details or ambushes.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "863c4924c2dd93c4"
+        },
+        {
+          "name": "Stamina",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/stamina.webp",
+          "system": {
+            "key": "stamina",
+            "catalog": "Stamina",
+            "attributes": "END",
+            "description": "Resist fatigue, poison and hardship; Second Wind.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "7ff8ab5a0f5464be"
+        },
+        {
+          "name": "Med-Gel Treatment",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/med-gel-treatment.webp",
+          "system": {
+            "key": "med-gel-treatment",
+            "catalog": "Med-Gel Treatment",
+            "description": "Touch: restore successes + V. Medical kit required; core two-attempt limit.",
+            "sourceBook": "scifi",
+            "attributes": "REA/AWA",
+            "cost": 2,
+            "kind": "heal-ph",
+            "baseRange": 5,
+            "allowed": "PQV",
+            "prerequisite": "Medicine",
+            "prereqRank": 0,
+            "parent": "Medicine",
+            "tags": "medical-kit",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "5931bd9b8fb1daf6"
+        },
+        {
+          "name": "Comforting Presence",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/comforting-presence.webp",
+          "system": {
+            "key": "comforting-presence",
+            "catalog": "Comforting Presence",
+            "parent": "Insight",
+            "prerequisite": "Insight",
+            "prereqRank": 0,
+            "attributes": "AWA",
+            "kind": "heal-mh",
+            "cost": 2,
+            "allowed": "PQV",
+            "description": "Restore MH equal to full successes + V once; touch.",
+            "baseRange": 5,
+            "area": false,
+            "self": false,
+            "tags": "",
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "b066367200dc3b70"
+        },
+        {
+          "name": "Stabilize",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/stabilize.webp",
+          "system": {
+            "key": "stabilize",
+            "catalog": "Stabilize",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "REA/AWA",
+            "description": "One full success protects an incapacitated ally from worsening due to the existing injury. No health restored; fresh harm ends protection.",
+            "allowed": "PR",
+            "prerequisite": "Medicine",
+            "prereqRank": 0,
+            "parent": "Medicine",
+            "kind": "stabilize",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "ff0002c9065d8c47"
+        },
+        {
+          "name": "Medical Kit",
+          "type": "gear",
+          "img": "systems/deedforged/assets/icons/gear/medical-kit.webp",
+          "system": {
+            "key": "medical-kit",
+            "catalog": "Medical Kit",
+            "description": "Reusable tools required for Treat Injury and Emergency Treatment.",
+            "tags": "medical-kit medical-kit",
+            "quantity": 1,
+            "cost": 1,
+            "price": 8,
+            "materialCost": 4,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 3,
+            "sourceBook": "artisan",
+            "gearSkill": "",
+            "itemUse": "passive"
+          },
+          "_id": "9850991b8e05704e"
+        },
+        {
+          "name": "Utility knife",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/utility-knife.webp",
+          "system": {
+            "key": "utility-knife",
+            "catalog": "Utility knife",
+            "description": "Touch; agile and concealable.",
+            "sourceBook": "horror",
+            "price": 4,
+            "attributes": "MIG/AGI",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "agile concealable",
+            "kind": "physical",
+            "weaponType": "Knife",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "piercing",
+            "masterySkill": "Daggers"
+          },
+          "_id": "0c0c386705e9206e"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "7031dba4c71df9de"
+        }
+      ],
+      "_id": "ad14ec292d5da7d8",
+      "folder": "7d2bdf7e24684063",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Dr. Imani Vale",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/silent/token-2.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Nia Quill",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/silent/hero-3.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Human investigator",
+        "biography": "Someone cut the relay log. You want to learn why without wasting time.\nFind clues, talk to Kestrel and open the route.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Investigation",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/investigation.webp",
+          "system": {
+            "key": "investigation",
+            "catalog": "Investigation",
+            "attributes": "REA/AWA",
+            "description": "Search clues, reconstruct events, uncover patterns.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "780aacb33e86ebed"
+        },
+        {
+          "name": "Technology",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/technology.webp",
+          "system": {
+            "key": "technology",
+            "catalog": "Technology",
+            "attributes": "REA/AGI",
+            "description": "Understand, operate and repair complex devices, machines, software and networks. Engineering and Computing are later specializations.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "9d08a9e1e25e0f44"
+        },
+        {
+          "name": "Perception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/perception.webp",
+          "system": {
+            "key": "perception",
+            "catalog": "Perception",
+            "attributes": "AWA",
+            "description": "Notice concealed threats, details or ambushes.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "855c85265ed17e30"
+        },
+        {
+          "name": "Stealth",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/stealth.webp",
+          "system": {
+            "key": "stealth",
+            "catalog": "Stealth",
+            "attributes": "AGI",
+            "description": "Hide, move quietly, follow unseen; Silent Movement.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "fba1d44bc8f7a2c8"
+        },
+        {
+          "name": "Persuasion",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/persuasion.webp",
+          "system": {
+            "key": "persuasion",
+            "catalog": "Persuasion",
+            "attributes": "PRE/AWA",
+            "description": "Seek cooperation, broker a truce, negotiate terms.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "225147f6bd717cbf"
+        },
+        {
+          "name": "Detection",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/detection.webp",
+          "system": {
+            "key": "detection",
+            "catalog": "Detection",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "AWA/REA",
+            "description": "Detect relevant sign or hidden signal per success. P,Q,R,A.",
+            "allowed": "PQRA",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "8b2a0b066641e9ea"
+        },
+        {
+          "name": "Signal Sweep",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/signal-sweep.webp",
+          "system": {
+            "key": "signal-sweep",
+            "catalog": "Signal Sweep",
+            "description": "Reveal one signal clue in range on success. No automatic access to a locked system.",
+            "sourceBook": "scifi",
+            "attributes": "REA",
+            "cost": 1,
+            "kind": "utility",
+            "baseRange": 10,
+            "allowed": "PQR",
+            "prerequisite": "Technology",
+            "prereqRank": 0,
+            "parent": "Technology",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "339c016a5ebd6e09"
+        },
+        {
+          "name": "Interface Probe",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/interface-probe.webp",
+          "system": {
+            "key": "interface-probe",
+            "catalog": "Interface Probe",
+            "description": "Add full successes to a fictional access project. GM sets safety and authorization.",
+            "sourceBook": "scifi",
+            "attributes": "REA",
+            "cost": 2,
+            "kind": "utility",
+            "baseRange": 5,
+            "allowed": "PQ",
+            "prerequisite": "Technology",
+            "prereqRank": 0,
+            "parent": "Technology",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "ecff65baabfcdad7"
+        },
+        {
+          "name": "Pulse pistol",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/pulse-pistol.webp",
+          "system": {
+            "key": "pulse-pistol",
+            "catalog": "Pulse pistol",
+            "description": "Normal range 20 ft.; ranged. +1 base CR per extra 5 ft. Beyond 20 ft. + 5 ft. per relevant rank costs at least 2 actions.",
+            "sourceBook": "scifi",
+            "price": 12,
+            "attributes": "AGI",
+            "baseRange": 20,
+            "thrownRange": 0,
+            "tags": "ranged",
+            "kind": "physical",
+            "weaponType": "Pistol",
+            "skill": "Ranged Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "energy",
+            "masterySkill": "Firearms"
+          },
+          "_id": "ec58b8163cc2cdb8"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "f6a6478bff0873d0"
+        }
+      ],
+      "_id": "86ccd5a7050812dc",
+      "folder": "7d2bdf7e24684063",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Nia Quill",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/silent/token-3.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Sable-7",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/silent/hero-4.webp",
+      "system": {
+        "ancestry": "Synthetic",
+        "background": "Synthetic scout",
+        "biography": "Station machines speak in a way you understand. The drone is not your enemy if it can be fixed.\nRead signals and offer to shut down the guard safely.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Technology",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/technology.webp",
+          "system": {
+            "key": "technology",
+            "catalog": "Technology",
+            "attributes": "REA/AGI",
+            "description": "Understand, operate and repair complex devices, machines, software and networks. Engineering and Computing are later specializations.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "0d82c589dd4fd65d"
+        },
+        {
+          "name": "Stealth",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/stealth.webp",
+          "system": {
+            "key": "stealth",
+            "catalog": "Stealth",
+            "attributes": "AGI",
+            "description": "Hide, move quietly, follow unseen; Silent Movement.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "1f14d8a6deca677e"
+        },
+        {
+          "name": "Perception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/perception.webp",
+          "system": {
+            "key": "perception",
+            "catalog": "Perception",
+            "attributes": "AWA",
+            "description": "Notice concealed threats, details or ambushes.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "41f0caab2d96c22c"
+        },
+        {
+          "name": "Acrobatics",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
+          "system": {
+            "key": "acrobatics",
+            "catalog": "Acrobatics",
+            "attributes": "AGI",
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "b5a7f9d00da0e9b4"
+        },
+        {
+          "name": "Ranged Combat",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/ranged-combat.webp",
+          "system": {
+            "key": "ranged-combat",
+            "catalog": "Ranged Combat",
+            "attributes": "AGI",
+            "description": "Shoot or throw; Aimed Shot, Pinning Shot.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "cca25711505e00e4"
+        },
+        {
+          "name": "Signal Sweep",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/signal-sweep.webp",
+          "system": {
+            "key": "signal-sweep",
+            "catalog": "Signal Sweep",
+            "description": "Reveal one signal clue in range on success. No automatic access to a locked system.",
+            "sourceBook": "scifi",
+            "attributes": "REA",
+            "cost": 1,
+            "kind": "utility",
+            "baseRange": 10,
+            "allowed": "PQR",
+            "prerequisite": "Technology",
+            "prereqRank": 0,
+            "parent": "Technology",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "0e33d73425ac8671"
+        },
+        {
+          "name": "Arc Jam",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/arc-jam.webp",
+          "system": {
+            "key": "arc-jam",
+            "catalog": "Arc Jam",
+            "description": "Opposed ranged action versus a connected device or synthetic if plausible; spend 2 to impair relevant checks.",
+            "sourceBook": "scifi",
+            "attributes": "REA",
+            "cost": 2,
+            "kind": "control",
+            "baseRange": 10,
+            "allowed": "PQRD",
+            "prerequisite": "Technology",
+            "prereqRank": 0,
+            "parent": "Technology",
+            "tags": "ranged",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "28c1827836899705"
+        },
+        {
+          "name": "Projected Shield",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/projected-shield.webp",
+          "system": {
+            "key": "projected-shield",
+            "catalog": "Projected Shield",
+            "description": "Reaction: use the shield power instead of a normal eligible defense against a physical attack.",
+            "sourceBook": "scifi",
+            "attributes": "REA",
+            "cost": 1,
+            "kind": "defense",
+            "baseRange": 5,
+            "allowed": "PQ",
+            "prerequisite": "Technology",
+            "prereqRank": 0,
+            "parent": "Technology",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": true,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "241f24cfc1650c5b"
+        },
+        {
+          "name": "Pulse pistol",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/pulse-pistol.webp",
+          "system": {
+            "key": "pulse-pistol",
+            "catalog": "Pulse pistol",
+            "description": "Normal range 20 ft.; ranged. +1 base CR per extra 5 ft. Beyond 20 ft. + 5 ft. per relevant rank costs at least 2 actions.",
+            "sourceBook": "scifi",
+            "price": 12,
+            "attributes": "AGI",
+            "baseRange": 20,
+            "thrownRange": 0,
+            "tags": "ranged",
+            "kind": "physical",
+            "weaponType": "Pistol",
+            "skill": "Ranged Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "energy",
+            "masterySkill": "Firearms"
+          },
+          "_id": "dca93347c96ed308"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "52342377acb51ace"
+        }
+      ],
+      "_id": "b590bf4d5392e3fa",
+      "folder": "7d2bdf7e24684063",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Sable-7",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/silent/token-4.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Kez Varo",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/silent/hero-5.webp",
+      "system": {
+        "ancestry": "Insectoid",
+        "background": "Insectoid diplomat",
+        "biography": "The workers asked for help, not a battle. Your calm voice matters.\nTalk first, keep the crew steady, and help evacuate.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Persuasion",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/persuasion.webp",
+          "system": {
+            "key": "persuasion",
+            "catalog": "Persuasion",
+            "attributes": "PRE/AWA",
+            "description": "Seek cooperation, broker a truce, negotiate terms.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "3559ed8954f8ff30"
+        },
+        {
+          "name": "Leadership",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/leadership.webp",
+          "system": {
+            "key": "leadership",
+            "catalog": "Leadership",
+            "attributes": "PRE/AWA",
+            "description": "Guide allies, inspire courage and restore morale.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "8894c56802895fd3"
+        },
+        {
+          "name": "Insight",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/insight.webp",
+          "system": {
+            "key": "insight",
+            "catalog": "Insight",
+            "attributes": "AWA",
+            "description": "Read emotions and offer nonmagical mental support.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "3b552287db96479c"
+        },
+        {
+          "name": "Lore",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/lore.webp",
+          "system": {
+            "key": "lore",
+            "catalog": "Lore",
+            "attributes": "REA",
+            "description": "Recall facts, identify creatures or customs.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "47a113407ac504de"
+        },
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "c897925ac8254480"
+        },
+        {
+          "name": "Inspiring Words",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/inspiring-words.webp",
+          "system": {
+            "key": "inspiring-words",
+            "catalog": "Inspiring Words",
+            "parent": "Leadership",
+            "prerequisite": "Leadership",
+            "prereqRank": 0,
+            "attributes": "PRE",
+            "kind": "heal-mh",
+            "cost": 2,
+            "allowed": "PQRV",
+            "description": "Restore MH equal to full successes + V once; normal range 10 ft.",
+            "baseRange": 10,
+            "area": false,
+            "self": false,
+            "tags": "",
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "36fd12e6708eb619"
+        },
+        {
+          "name": "Influence",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/influence.webp",
+          "system": {
+            "key": "influence",
+            "catalog": "Influence",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "PRE/AWA/REA",
+            "description": "Change willingness or information condition; no automatic mind control. P,Q,R.",
+            "allowed": "PQR",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "047b2999e3b228b7"
+        },
+        {
+          "name": "Scan Trace",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/scan-trace.webp",
+          "system": {
+            "key": "scan-trace",
+            "catalog": "Scan Trace",
+            "description": "Learn one trace about a creature or environment if present.",
+            "sourceBook": "scifi",
+            "attributes": "REA/AWA",
+            "cost": 1,
+            "kind": "utility",
+            "baseRange": 10,
+            "allowed": "PQR",
+            "prerequisite": "Lore",
+            "prereqRank": 0,
+            "parent": "Lore",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "0850ae6d93c2d2cd"
+        },
+        {
+          "name": "Utility knife",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/utility-knife.webp",
+          "system": {
+            "key": "utility-knife",
+            "catalog": "Utility knife",
+            "description": "Touch; agile and concealable.",
+            "sourceBook": "horror",
+            "price": 4,
+            "attributes": "MIG/AGI",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "agile concealable",
+            "kind": "physical",
+            "weaponType": "Knife",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "piercing",
+            "masterySkill": "Daggers"
+          },
+          "_id": "bd1a23cd23b3f486"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "04ed97aeb25ab807"
+        }
+      ],
+      "_id": "9952b0b1f0a92451",
+      "folder": "7d2bdf7e24684063",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Kez Varo",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/silent/token-5.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "_id": "2144a6efa0e6a1f3",
+      "name": "Patrol Drone",
+      "type": "creature",
+      "img": "systems/deedforged/assets/expansions/creatures/security-automaton-portrait.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Woodcutter & volunteer",
+        "biography": "Human • protective, practical • wants to bring the ferry home for a younger sibling.\nWarhammer (touch; heavy, crushing), light armor 1, work gloves, small tool kit. Basic attack: MIG or AGI + Melee Combat. Heavy: with a damage packet and extra success, bypass 2 armor reduction; crushing: spend 2 for impairment.\nAfter a 1-action Stride, use the other two actions for a basic attack and another legal action, such as Assist. A 3-action Power Strike instead can buy temporary Power 1 then Quantity 1.",
+        "guard": {
+          "value": 1,
+          "max": 1,
+          "armor": "natural"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 5,
+          "max": 5
+        },
+        "mh": {
+          "value": 6,
+          "max": 6
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 25
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": false,
+        "startingTier": "Novice",
+        "tier": "Weak",
+        "threat": 1,
+        "resistances": {},
+        "weaknesses": {
+          "lightning": 1
+        },
+        "habitat": "Vesper Relay",
+        "behavior": "Warn once. Choose Dodge by default; change to Brace if the players use area powers. Accept the code or two useful successes; shuts down at 0 PH.",
+        "hook": "A small utility guard with a cracked badge reader. It only wants valid access."
+      },
+      "items": [
+        {
+          "name": "Acrobatics",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
+          "system": {
+            "key": "acrobatics",
+            "catalog": "Acrobatics",
+            "attributes": "AGI",
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "cc5e53550ba4b8f4"
+        },
+        {
+          "name": "Impact Arm",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/shock-baton.webp",
+          "system": {
+            "key": "impact-arm",
+            "catalog": "Impact Arm",
+            "description": "1 action; 5 ft.; bludgeoning PH; one damage packet, H0.",
+            "sourceBook": "scifi",
+            "price": 8,
+            "attributes": "AGI",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "",
+            "kind": "physical",
+            "weaponType": "Hammer",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "bludgeoning",
+            "masterySkill": "",
+            "self": false,
+            "creatureBasic": true,
+            "fixedH": 0
+          },
+          "_id": "d2bfa2e57dd35a5c"
+        },
+        {
+          "name": "Pulse",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/pulse-pistol.webp",
+          "system": {
+            "key": "pulse",
+            "catalog": "Pulse",
+            "description": "1 action; 20 ft.; energy PH; one damage packet, H0.",
+            "sourceBook": "scifi",
+            "price": 12,
+            "attributes": "AGI",
+            "baseRange": 20,
+            "thrownRange": 0,
+            "tags": "ranged",
+            "kind": "physical",
+            "weaponType": "Pistol",
+            "skill": "Ranged Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "energy",
+            "masterySkill": "",
+            "self": false,
+            "creatureBasic": true,
+            "fixedH": 0
+          },
+          "_id": "b835e5c484098f85"
+        }
+      ],
+      "folder": "7d2bdf7e24684063",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Patrol Drone",
+        "actorLink": false,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": -1,
+        "width": 1,
+        "height": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/expansions/creatures/security-automaton-token.webp"
+        }
+      },
+      "flags": {},
+      "effects": []
+    },
+    {
+      "_id": "0901d3084552df0c",
+      "name": "Faulty Loader",
+      "type": "creature",
+      "img": "systems/deedforged/assets/expansions/creatures/maintenance-walker-portrait.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Woodcutter & volunteer",
+        "biography": "Human • protective, practical • wants to bring the ferry home for a younger sibling.\nWarhammer (touch; heavy, crushing), light armor 1, work gloves, small tool kit. Basic attack: MIG or AGI + Melee Combat. Heavy: with a damage packet and extra success, bypass 2 armor reduction; crushing: spend 2 for impairment.\nAfter a 1-action Stride, use the other two actions for a basic attack and another legal action, such as Assist. A 3-action Power Strike instead can buy temporary Power 1 then Quantity 1.",
+        "guard": {
+          "value": 1,
+          "max": 1,
+          "armor": "natural"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 5,
+          "max": 5
+        },
+        "mh": {
+          "value": 5,
+          "max": 5
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 25
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": false,
+        "startingTier": "Novice",
+        "tier": "Weak",
+        "threat": 1,
+        "resistances": {},
+        "weaknesses": {},
+        "habitat": "Vesper Relay",
+        "behavior": "Moves cargo to a bad place. It stops if a hero restores its control with a full Technology check at CR 3.",
+        "hook": "Optional extra hazard for 5–6 players, only if they want another clash."
+      },
+      "items": [
+        {
+          "name": "Stamina",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/stamina.webp",
+          "system": {
+            "key": "stamina",
+            "catalog": "Stamina",
+            "attributes": "END",
+            "description": "Resist fatigue, poison and hardship; Second Wind.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "760536da4bfbeb6a"
+        },
+        {
+          "name": "Loader Arm",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/heavy-flashlight.webp",
+          "system": {
+            "key": "loader-arm",
+            "catalog": "Loader Arm",
+            "description": "1 action; 5 ft.; bludgeoning PH; one damage packet, H0.",
+            "sourceBook": "horror",
+            "price": 4,
+            "attributes": "END",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "",
+            "kind": "physical",
+            "weaponType": "Club",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "bludgeoning",
+            "masterySkill": "",
+            "self": false,
+            "creatureBasic": true,
+            "fixedH": 0
+          },
+          "_id": "64d6a45cd112af0f"
+        }
+      ],
+      "folder": "7d2bdf7e24684063",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Faulty Loader",
+        "actorLink": false,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": -1,
+        "width": 1,
+        "height": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/expansions/creatures/maintenance-walker-token.webp"
+        }
+      },
+      "flags": {},
+      "effects": []
+    }
+  ],
+  "scenes": [
+    {
+      "_id": "b5b2356347adb904",
+      "name": "1 • Docking Bay",
+      "folder": "e8bb6a908265b867",
+      "width": 1024,
+      "height": 1024,
+      "padding": 0,
+      "background": {
+        "src": "systems/deedforged/assets/starter-adventures/silent/map-0.webp",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "grid": {
+        "type": 1,
+        "size": 128,
+        "distance": 5,
+        "units": "ft",
+        "alpha": 0.35,
+        "color": "#d4d9d1"
+      },
+      "tokenVision": false,
+      "active": false,
+      "navigation": true,
+      "navOrder": 0,
+      "thumb": "systems/deedforged/assets/starter-adventures/silent/map-0.webp",
+      "tokens": [],
+      "walls": [],
+      "lights": [],
+      "drawings": [],
+      "notes": [],
+      "tiles": [],
+      "sounds": [],
+      "regions": [],
+      "templates": [],
+      "journal": "6b2303a76e242dd6",
+      "journalEntryPage": "eb5df7dc30b2f635",
+      "ownership": {
+        "default": 0
+      },
+      "thumbnail": "systems/deedforged/assets/starter-adventures/silent/map-0.webp"
+    },
+    {
+      "_id": "cd518e584aad671a",
+      "name": "2 • Service Corridor",
+      "folder": "e8bb6a908265b867",
+      "width": 1024,
+      "height": 1024,
+      "padding": 0,
+      "background": {
+        "src": "systems/deedforged/assets/starter-adventures/silent/map-1.webp",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "grid": {
+        "type": 1,
+        "size": 128,
+        "distance": 5,
+        "units": "ft",
+        "alpha": 0.35,
+        "color": "#d4d9d1"
+      },
+      "tokenVision": false,
+      "active": false,
+      "navigation": true,
+      "navOrder": 1,
+      "thumb": "systems/deedforged/assets/starter-adventures/silent/map-1.webp",
+      "tokens": [],
+      "walls": [],
+      "lights": [],
+      "drawings": [],
+      "notes": [],
+      "tiles": [],
+      "sounds": [],
+      "regions": [],
+      "templates": [],
+      "journal": "6b2303a76e242dd6",
+      "journalEntryPage": "6c8b446ad9a11f44",
+      "ownership": {
+        "default": 0
+      },
+      "thumbnail": "systems/deedforged/assets/starter-adventures/silent/map-1.webp"
+    },
+    {
+      "_id": "6cae826928668821",
+      "name": "3 • Control Room",
+      "folder": "e8bb6a908265b867",
+      "width": 1024,
+      "height": 1024,
+      "padding": 0,
+      "background": {
+        "src": "systems/deedforged/assets/starter-adventures/silent/map-2.webp",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "grid": {
+        "type": 1,
+        "size": 128,
+        "distance": 5,
+        "units": "ft",
+        "alpha": 0.35,
+        "color": "#d4d9d1"
+      },
+      "tokenVision": false,
+      "active": false,
+      "navigation": true,
+      "navOrder": 2,
+      "thumb": "systems/deedforged/assets/starter-adventures/silent/map-2.webp",
+      "tokens": [
+        {
+          "_id": "cc5ce7cd10983c68",
+          "actorId": "2144a6efa0e6a1f3",
+          "actorLink": false,
+          "name": "Patrol Drone",
+          "x": 512,
+          "y": 384,
+          "width": 1,
+          "height": 1,
+          "hidden": true,
+          "disposition": -1,
+          "texture": {
+            "src": "systems/deedforged/assets/expansions/creatures/security-automaton-token.webp"
+          },
+          "bar1": {
+            "attribute": "ph"
+          },
+          "bar2": {
+            "attribute": "mh"
+          },
+          "delta": {}
+        }
+      ],
+      "walls": [],
+      "lights": [],
+      "drawings": [],
+      "notes": [],
+      "tiles": [],
+      "sounds": [],
+      "regions": [],
+      "templates": [],
+      "journal": "6b2303a76e242dd6",
+      "journalEntryPage": "0baea15957eb2283",
+      "ownership": {
+        "default": 0
+      },
+      "thumbnail": "systems/deedforged/assets/starter-adventures/silent/map-2.webp"
+    },
+    {
+      "_id": "873a3ae7ad88c3fc",
+      "name": "4 • Emergency Shelter",
+      "folder": "e8bb6a908265b867",
+      "width": 1024,
+      "height": 1024,
+      "padding": 0,
+      "background": {
+        "src": "systems/deedforged/assets/starter-adventures/silent/map-3.webp",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "grid": {
+        "type": 1,
+        "size": 128,
+        "distance": 5,
+        "units": "ft",
+        "alpha": 0.35,
+        "color": "#d4d9d1"
+      },
+      "tokenVision": false,
+      "active": false,
+      "navigation": true,
+      "navOrder": 3,
+      "thumb": "systems/deedforged/assets/starter-adventures/silent/map-3.webp",
+      "tokens": [],
+      "walls": [],
+      "lights": [],
+      "drawings": [],
+      "notes": [],
+      "tiles": [],
+      "sounds": [],
+      "regions": [],
+      "templates": [],
+      "journal": "6b2303a76e242dd6",
+      "journalEntryPage": "aa155bfd89f0b86c",
+      "ownership": {
+        "default": 0
+      },
+      "thumbnail": "systems/deedforged/assets/starter-adventures/silent/map-3.webp"
+    }
+  ],
+  "journal": [
+    {
+      "_id": "6b2303a76e242dd6",
+      "name": "The Silent Signal • GM walkthrough",
+      "folder": "90924b5922ac0d84",
+      "ownership": {
+        "default": 0
+      },
+      "pages": [
+        {
+          "_id": "da6041c122ede181",
+          "name": "Start here",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Overview</h3><p>A silent relay. A damaged signal. Six lives waiting for help.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">How to teach</h3><p>3–6 players. Pick one of six Novice heroes. Read What really happened and Secrets and clues in private. Then read the opening scene aloud. Run four encounters. Start pressure at 0; increase it only after significant setbacks. At 3, allow a costly way forward.</p></section><p><a href=\"https://github.com/Allucardus/Deedforge-PDF-s/blob/main/Deedforged_The_Silent_Signal.pdf\">Open the complete 39-page PDF</a></p>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 0,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "a7691a104b2a31d4",
+          "name": "What really happened • GM only",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Before the accident</h3><p>Vesper Relay is a small station that passes messages between ships. It also checks passing routes for space debris. Dr. Talia Venn runs a team of six people, including maintenance worker Miri Sol. Their station computer, Kestrel, helps with doors, alarms and ship traffic. Ships often stop here for supplies. Most days are quiet.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What went wrong</h3><p>Earlier today, a storm of rock and metal struck the relay&#x27;s outer power lines. The station switched to backup power. A surge tore a cable loose in the service corridor and broke part of Kestrel&#x27;s memory. A cargo trolley rolled across the damaged area. Kestrel sent the crew to the emergency shelter, but a power fault jammed the wide rescue hatch. The narrow service hatch can only be opened from the control room side. Venn hurt her arm while helping the others reach safety.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Why the station is silent</h3><p>The same surge broke the long-range transmitter. Kestrel can still send a short distress message to passing ships. Its visitor list is damaged, so the patrol drone treats strangers as a risk. It is following a broken safety order, not working for a villain. Nia may suspect foul play because the log has gaps; the truth is that the power surge damaged it.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What must happen tonight</h3><p>The shelter has six living crew members and limited backup air. Heroes must find the safe path, get past the drone, open the wide shelter exit and guide everyone back to their ship. The heroes can reach the shelter by the narrow service hatch, but the wide hatch is the safest way to move the hurt crew and supplies. Fixing machines or talking can work just as well as fighting. The crew can leave by retracing the safe route; the relay can be repaired later.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 1000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "a948a181081e654f",
+          "name": "Secrets and clues • GM only",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">The true chain of events</h3><p>Debris storm → lost power and broken log → shelter lockdown → rescue call. Let the heroes piece this together through the manifest, Kestrel&#x27;s voice, the torn cable and the control log.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What the heroes can learn without a roll</h3><p>The radio gives the manifest number and states that six people are alive. Kestrel points to the corridor. The control room map shows the shelter. The chief explains that the shelter door has a power fault. Rolls change time, risk and extra clues; they never erase the only path.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Who knows what</h3><p>Kestrel: manifest and the last safe route. Miri: how to cut the cable power and shift the trolley. Venn: shelter door code and which crew need help. The drone has the old visitor list; presenting the manifest or using its code can calm it.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What the pressure means</h3><p>The Oxygen clock measures urgency, not lives lost. At 0, backup air is steady. At 1, power dips. At 2, reserves are low. At 3, let the crew leave by a costly route, such as leaving supplies behind or needing an extra safe step. No clock tick alone kills a survivor.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What counts as a win</h3><p>Save the six stranded people or get them to a safer place. The relay does not need to be repaired fully. If the heroes retreat, they can call for another rescue and share the location. If they fix the drone, it can stand watch rather than join the party.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 2000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "76f1ad8182796f82",
+          "name": "Opening scene • read aloud",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">Read to the players</h3><p>Your ship has been traveling through a quiet stretch of space when the radio picks up a weak call. The voice breaks up every few seconds: &#x27;Vesper Relay calling any ship in range. Power failure. Six crew alive. Please help.&#x27; Then the signal repeats.</p><p>Vesper Relay is a small station that guides ships through the danger of drifting debris. It should be sending steady traffic reports, but tonight its lights are dim. You are the closest ship to the call. Whether you are pilots, engineers, medics, scouts or travelers, you have agreed to help those trapped inside. Your ship has enough room to take the crew to safety.</p><p>Through the window, you see the station&#x27;s docking lights blink from blue to amber. The ship locks onto the hatch. A small screen shows safe air in the bay and a short route deeper inside. Your radio gives one last broken message: &#x27;Six alive. Shelter. Manifest V-06.&#x27; The hatch opens. Your rescue begins.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Why you are here</h3><p>The group arrived aboard one rescue ship responding to the distress call. Ask each hero why they said yes: duty, a promise, work, curiosity, or a need to protect others. Any custom hero can be a passenger who offered to help. No hero must know the station or have a particular skill.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Start the action (GM)</h3><p>Begin just inside the docking hatch. No roll is needed to hear the message or enter. Ask who leads the way, who checks the call and who carries supplies. Point to the docking bay map. The first goal is to learn the safe route.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 3000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "b088024f01b537f2",
+          "name": "People & pressure",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Dr. Talia Venn — Station chief</h3><p>Protect the injured workers; shares the panel code if asked. She has a hurt arm and will not leave anyone behind. Voice: short, direct and tired. She says, &#x27;Take the others first.&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Kestrel — Damaged station AI</h3><p>Deliver the emergency message and warn of hazards. Its damaged voice repeats the manifest number. It can be repaired but cannot act as a second hero. Voice: calm but broken, with repeated words. It says, &#x27;Six alive. Manifest V-06.&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Miri Sol — Maintenance technician</h3><p>Help the injured crew and guide the heroes to the exit. Miri is inside the shelter and knows how to move the trolley or cut the power; Kestrel gives directions before the heroes reach Miri. Voice: quick and practical. Miri says, &#x27;Cut the line first; then we can move the trolley.&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Oxygen</h3><p>The station power dips.; The shelter reserve runs low.; The survivors need to leave now; the next setback costs time or a resource, not automatic deaths.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 4000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "eb5df7dc30b2f635",
+          "name": "Boarding the relay",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The airlock seals behind you with a deep metal click. Blue guide lights make the floor shine. Boxes and fuel drums sit in tidy stacks along the walls, but one crate is open. The air smells of warm metal and dust. A speaker crackles: &#x27;Six alive. Shelter. Manifest V-06.&#x27; Ahead, the inner hatch flashes amber. The marked square in the center is clear. The silence makes every footstep sound too loud.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Room layout and entrances</h3><p>The west hatch leads back to the ship. The center loading square is open. Cargo stacks along the north and south walls offer cover; they are not solid walls. The east hatch leads to the service corridor.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">The radio and manifest</h3><p>The number V-06 and six living crew are free clues. Kestrel repeats the call if asked. A useful Perception or Investigation check finds the safe route on the flickering display.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Open cargo crate</h3><p>There is one spare medical kit. A hero may take it for the rescue. Other sealed cargo is ordinary station equipment; it is not required to move forward.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Amber inner hatch</h3><p>It is safe to cross after the warning light settles. If a failed check delays the team, they can still ask Kestrel or follow the floor signs to the next room.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What is happening</h3><p>Ask what each hero does before naming dice. Give the manifest number freely if they listen to the radio. An open container holds a spare med kit.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Teach this rule</h3><p>Introduce checks and talk</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Checks and choices</h3><p>Perception or Investigation with AWA or REA, CR 3, reveals the safe route. Persuasion with PRE, CR 2, gets Kestrel to repeat the manifest.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Results</h3><p>Full: show the control room route. Minor: learn the direction but spend an extra action to open a hatch. Fail: the manifest still gives the route; increase the clock only if the delay matters.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">GM tip</h3><p>Do not make the same character roll until they succeed. Let a second hero act in a new way.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Leaving the room</h3><p>Through the east hatch, a hot metal smell and snapping sound lead to the damaged corridor. The west hatch remains the return route.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 5000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "6c8b446ad9a11f44",
+          "name": "Crossing the cable lane",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The passage is hotter than the docking bay. Bright white sparks leap from a torn wire high on the wall, then die with a sharp crack. A freight trolley has tipped near the middle of the lane. A yellow line runs beneath it. Beside the lower wall, a small control panel still has one green light. You can see the next doorway, but the floor near the cable is not safe.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Room layout and entrances</h3><p>Enter from the west. The broken cable is along the north wall, the trolley sits near the marked lane, and the power panel sits in the south alcove. The east hatch leads to the control room.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Cable lane</h3><p>Point out the sparks before anyone enters. Cutting power at the south panel is a safe choice. A real failed attempt near live wires may deal 1 lightning PH Harm or cost time.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Fallen trolley</h3><p>The trolley can be moved to clear a path. Heroes may go around it where there is space, after the cable is safe. Do not charge a roll for walking on clear, safe floor.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">South power panel</h3><p>It has a simple emergency shutoff. A Technology check or a useful power can cut the damaged line. Miri may later explain that the panel uses backup power.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What is happening</h3><p>Place the group by the left doorway. The trolley and red cable split the corridor. Each movement action moves up to 10 feet at Novice. The group can move together or act in turns.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Teach this rule</h3><p>Introduce movement, turns and boosts</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Checks and choices</h3><p>Athletics + MIG, CR 3, shifts the trolley; Technology + REA, CR 3, shuts off the current. Either success creates a safe path.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Results</h3><p>Full: safe path. Minor: opening for an ally or move 5 feet if legal. Fail: on a real exposure, suffer 1 lightning PH Harm or lose time instead; never both by default.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">GM tip</h3><p>A hero spending a second action on a 1-action check may buy one legal temporary boost; mark both actions if meaningful.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Leaving the room</h3><p>When the cable is safe or the trolley route is clear, continue east. Mark the route as safe for the return trip; do not make the same hazard repeat without cause.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 6000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "0baea15957eb2283",
+          "name": "The patrol drone",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The control room glows with red and blue screens. Rows of dark consoles line both ends of a wide open floor. On one screen, the crew list shows six green marks beside a shelter icon. A small patrol drone rolls toward you and stops. Its badge reader flashes red. &#x27;Visitors not on the list,&#x27; it says. &#x27;Stop and show proof.&#x27; The room smells of burnt wires, but the lights are steady. Beyond the drone, a hatch leads toward the shelter.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Room layout and entrances</h3><p>Enter from the west. Consoles occupy the north and south walls. The main floor is open; consoles give cover when appropriate. Place the drone in the center. Use the east hatch for the shelter route.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Crew display</h3><p>The six green marks confirm the survivors reached the shelter. A damaged log shows the power surge; no villain is needed. Kestrel can read the damaged entries aloud.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Patrol drone</h3><p>It wants proof of permission, not a fight. Present V-06 and work toward two useful full successes to calm it. If heroes strike, start normal combat. Give a clear warning and keep retreat possible.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Control consoles</h3><p>Heroes may use these to read the log or submit the manifest. If the optional loader appears, it is a faulty work machine, not a new villain.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What is happening</h3><p>The guard drone asks for a valid manifest. A hero may use an action to present it; two full useful successes across checks calm the drone. Until then, warn first. Start combat only if danger is real.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Teach this rule</h3><p>Introduce opposed rolls and harm</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Checks and choices</h3><p>Technology or Persuasion, CR 3, contributes one progress per full success. Or roll a weapon or damage power against the drone’s current round defense.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Results</h3><p>Full: code accepted at two total progress. Minor: opening, not progress unless GM calls a legal small story edge. Failure: drone advances, gives a warning or strikes in combat.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">GM tip</h3><p>Control room map: begin near the west doorway, drone in center, consoles are cover. Do not block all escape routes.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Leaving the room</h3><p>The east hatch leads to the shelter&#x27;s narrow service access. It can be opened from this side. A clear floor or console route allows retreat west.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 7000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "aa155bfd89f0b86c",
+          "name": "Evacuate the shelter",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The shelter feels close and warm. Six tired people sit or lie on narrow bunks. A small fan rattles, then slows. Empty supply boxes sit under the emergency lights. A woman with a wrapped arm steps forward, while a worker checks a dead door panel. &#x27;I&#x27;m Talia Venn. We got everyone here, but the wide exit is stuck. That little service hatch is hard for the hurt crew to cross.&#x27; She points to the stuck hatch. &#x27;Please tell me you have a ship.&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Room layout and entrances</h3><p>The west opening is the narrow service access from the control room. Open it from outside so the heroes can enter. Bunks line the upper and lower walls. A panel and a sealed emergency hatch are at the east and lower-right edge. Use open space to gather the crew; do not require the heroes to squeeze between beds.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Chief Venn and Miri</h3><p>Venn has a hurt arm; Miri knows the backup panel. Four other crew members wait beside the bunks. All six can leave with help. The crew gives the door code freely.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Medical and air supplies</h3><p>Treat injured heroes or crew as the rules allow. Do not force a healing check to rescue someone. The Oxygen clock tells the group how urgent the exit is.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Jammed emergency hatch</h3><p>The damaged power line has locked the wide hatch. Use the three-progress project: repair the panel, work the latch or lift the door. This is the safest route for the hurt crew. Once open, it leads back toward the dock through a short passage off-map. Accept a different safe rescue plan too.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What is happening</h3><p>The door will not open. The chief asks for a route to the dock. Use three progress boxes. Let any useful task contribute. One hero can care for the injured while others work.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Teach this rule</h3><p>Introduce team projects and healing</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Checks and choices</h3><p>Technology + REA powers a switch; Crafting + REA bridges a broken connection; Athletics + MIG lifts the door. CR 3; each full success adds one progress.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Results</h3><p>Full: three progress opens the route. Minor: a useful clue or opening. Fail: lose time or face a small hazard. At clock 3, offer a costly exit, never a forced death.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">GM tip</h3><p>After the door opens, let the team describe how they guide all six survivors. No final fight is required.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Leaving the room</h3><p>Guide the six survivors to the dock via the cleared corridor or the opened emergency passage. Describe the ship receiving them; no final fight is required.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 8000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "53ccad2bb2cf79b7",
+          "name": "Enemies and healing",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Patrol Drone</h3><p>A small utility guard with a cracked badge reader. It only wants valid access. PH 5, MH 6, armor 1. Impact Arm: 1 action, 5 ft., bludgeoning PH, H0. Pulse: 1 action, 20 ft., energy PH, H0. Armor 1; weakness lightning 1. No other resistance. Warn once. Choose Dodge by default; change to Brace if the players use area powers. Accept the code or two useful successes; shuts down at 0 PH.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Faulty Loader</h3><p>Optional extra hazard for 5–6 players, only if they want another clash. PH 5, MH 5, armor 1. Loader arm: 1 action, 5 ft., bludgeoning PH, H0. Armor 1; no resistance or weakness. Moves cargo to a bad place. It stops if a hero restores its control with a full Technology check at CR 3.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Healing</h3><p>One actual PH and one actual MH heal per target per encounter; max two attempts per track, failure only spends an attempt.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 9000,
+          "ownership": {
+            "default": -1
+          }
+        }
+      ],
+      "flags": {}
+    },
+    {
+      "_id": "12c51715f08b31ed",
+      "name": "The Silent Signal • Player guide",
+      "folder": "90924b5922ac0d84",
+      "ownership": {
+        "default": 2
+      },
+      "pages": [
+        {
+          "_id": "3513787c2a546112",
+          "name": "Opening scene",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">From the start</h3><p>Your ship has been traveling through a quiet stretch of space when the radio picks up a weak call. The voice breaks up every few seconds: &#x27;Vesper Relay calling any ship in range. Power failure. Six crew alive. Please help.&#x27; Then the signal repeats.</p><p>Vesper Relay is a small station that guides ships through the danger of drifting debris. It should be sending steady traffic reports, but tonight its lights are dim. You are the closest ship to the call. Whether you are pilots, engineers, medics, scouts or travelers, you have agreed to help those trapped inside. Your ship has enough room to take the crew to safety.</p><p>Through the window, you see the station&#x27;s docking lights blink from blue to amber. The ship locks onto the hatch. A small screen shows safe air in the bay and a short route deeper inside. Your radio gives one last broken message: &#x27;Six alive. Shelter. Manifest V-06.&#x27; The hatch opens. Your rescue begins.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">Why you are here</h3><p>The group arrived aboard one rescue ship responding to the distress call. Ask each hero why they said yes: duty, a promise, work, curiosity, or a need to protect others. Any custom hero can be a passenger who offered to help. No hero must know the station or have a particular skill.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 0,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "6f2a134ddfa02f60",
+          "name": "Player guide",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Your goal</h3><p>A silent relay. A damaged signal. Six lives waiting for help.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Your turn</h3><p>3 actions and 1 reaction. Your first defense is free; keep score until end of round. Earn Marks from meaningful actions. Talk, solve problems or retreat if needed.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 1000,
+          "ownership": {
+            "default": -1
+          }
+        }
+      ],
+      "flags": {}
+    }
+  ],
+  "folders": [
+    {
+      "_id": "7d2bdf7e24684063",
+      "name": "The Silent Signal • heroes & threats",
+      "type": "Actor",
+      "folder": null,
+      "sorting": "a",
+      "sort": 0,
+      "color": "#183f48"
+    },
+    {
+      "_id": "e8bb6a908265b867",
+      "name": "The Silent Signal • maps",
+      "type": "Scene",
+      "folder": null,
+      "sorting": "a",
+      "sort": 0,
+      "color": "#183f48"
+    },
+    {
+      "_id": "90924b5922ac0d84",
+      "name": "The Silent Signal • journals",
+      "type": "JournalEntry",
+      "folder": null,
+      "sorting": "a",
+      "sort": 0,
+      "color": "#183f48"
+    }
+  ],
+  "items": [],
+  "cards": [],
+  "combats": [],
+  "playlists": [],
+  "tables": [],
+  "macros": [],
+  "sort": 0,
+  "flags": {}
+}

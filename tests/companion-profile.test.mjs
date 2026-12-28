@@ -1,3 +1,4 @@
+import {readStockItems} from "./pack-fixtures.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../scripts/companion-profile.mjs';
@@ -21,8 +22,8 @@ test('independent growth, parent skill, stat and movement caps',()=>{
  const prior=structuredClone(p);assert.deepEqual(C.advanceProfile(p,{ability:0,stat:'AGI',cost:3,meaningful:false}),prior);
  p=C.advanceProfile(p,{didMove:true,challenge:'a'});p=C.advanceProfile(p,{didMove:true,challenge:'a'});assert.equal(p.movement,1);p=C.advanceProfile(p,{didMove:true,challenge:'b'});assert.equal(p.movement,2);
 });
-test('stock corrections and preservation of custom weapon damage types',()=>{
- const c=JSON.parse(fs.readFileSync(new URL('../data/catalog.json',import.meta.url)));
+test('stock corrections and preservation of custom weapon damage types',async()=>{
+ const c=await readStockItems();
  for(const [name,type] of Object.entries({'Rapier':'piercing','Hatchet':'slashing','Utility cutter':'slashing'})){const i=c.find(x=>x.type==='weapon'&&x.name===name);assert.equal(i.system.damageType,type);}
  assert.equal(W.correction({name:'Rapier',type:'weapon',system:{catalog:'Rapier',damageType:'bludgeoning'}})['system.damageType'],'piercing');assert.equal(W.correction({name:'Rapier',type:'weapon',system:{catalog:'Rapier',damageType:'fire'}}),null);
  const actors=JSON.parse(fs.readFileSync(new URL('../data/actors.json',import.meta.url)));assert.equal(actors.find(x=>x.name==='Griffin').items.find(x=>x.name==='Beak').system.damageType,'piercing');

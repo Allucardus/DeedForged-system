@@ -1,15 +1,16 @@
+import {badgeText} from "./healing-tracker.mjs";
 import * as E from "./engine.mjs";
 import * as R from "./rules.mjs";
 const overlays=new WeakMap();
 function remove(t){const b=overlays.get(t);if(!b)return;try{b.parent?.removeChild(b);b.destroy({children:true})}catch{}overlays.delete(t);}
 export function statusText(a,own){
  const conditions=Object.entries(a.system.conditions??{}).map(([k,v])=>k+" "+v.turns);
- const incapacitated=E.incapacitated(a);
- if(own)return (incapacitated?"Incapacitated":a.system.action.value+"A · "+a.system.action.reaction+"R")+(conditions.length?" · "+conditions.join(", "):"");
- return incapacitated?"Incapacitated":R.injuryLabel(a.system.ph.value,a.system.ph.max);
+ const incapacitated=E.incapacitated(a),healed=badgeText(a.system.healingLog,E.healingEncounter(a)),suffix=healed?" · "+healed:"";
+ if(own)return (incapacitated?"Incapacitated":a.system.action.value+"A · "+a.system.action.reaction+"R")+(conditions.length?" · "+conditions.join(", "):"")+suffix;
+ return (incapacitated?"Incapacitated":R.injuryLabel(a.system.ph.value,a.system.ph.max))+suffix;
 }
 export function refreshStatus(t){
- if(!t?.actor||t.destroyed||t.isVisible===false||(!game.user.isGM&&t.document?.hidden)||!E.combatFor(t.actor)||typeof PIXI==="undefined"){if(t)remove(t);return;}
+ if(!t?.actor||t.destroyed||t.isVisible===false||(!game.user.isGM&&t.document?.hidden)||!game.combat?.started||E.healingEncounter(t.actor)!==game.combat.id||typeof PIXI==="undefined"){if(t)remove(t);return;}
  const a=t.actor,own=a.isOwner||game.user.isGM,text=statusText(a,own),w=Number(t.w??100),h=Number(t.h??100),size=Math.max(11,Math.min(17,w*.13));
  const key=text+":"+size;if(overlays.get(t)?.dfKey===key)return;
  remove(t);

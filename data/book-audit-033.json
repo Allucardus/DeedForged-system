@@ -1,0 +1,119 @@
+[
+  {
+    "book": "Deedforged_Ancestries_and_Origins.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Ancestries_and_Origins.pdf",
+    "original_pages": 27,
+    "new_pages": 29,
+    "healing_mentions": 21,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Bestiary_and_Creature_Creation.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Bestiary_and_Creature_Creation.pdf",
+    "original_pages": 57,
+    "new_pages": 59,
+    "healing_mentions": 55,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Beyond_the_Ordinary.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Beyond_the_Ordinary.pdf",
+    "original_pages": 29,
+    "new_pages": 31,
+    "healing_mentions": 22,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Combat_Update_v0.9.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Combat_Update_v0.9.pdf",
+    "original_pages": 11,
+    "new_pages": 13,
+    "healing_mentions": 7,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Companions_and_Familiars.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Companions_and_Familiars.pdf",
+    "original_pages": 30,
+    "new_pages": 32,
+    "healing_mentions": 24,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Equipment_Traits_and_Mastery_v0.10.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Equipment_Traits_and_Mastery_v0.10.pdf",
+    "original_pages": 12,
+    "new_pages": 14,
+    "healing_mentions": 15,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Fantasy_Playtest_Rulebook.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Fantasy_Playtest_Rulebook.pdf",
+    "original_pages": 62,
+    "new_pages": 64,
+    "healing_mentions": 113,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Game_Masters_Guide.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Game_Masters_Guide.pdf",
+    "original_pages": 28,
+    "new_pages": 30,
+    "healing_mentions": 17,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Shadows_in_the_Dark_Horror.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Shadows_in_the_Dark_Horror.pdf",
+    "original_pages": 29,
+    "new_pages": 31,
+    "healing_mentions": 28,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Starbound_Horizons_Science_Fiction.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_Starbound_Horizons_Science_Fiction.pdf",
+    "original_pages": 30,
+    "new_pages": 32,
+    "healing_mentions": 27,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_Starter_Rules.pdf",
+    "source": "upload/Deedforged_Starter_Rules.pdf",
+    "original_pages": 7,
+    "new_pages": 9,
+    "healing_mentions": 16,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_The_Artisans_Handbook.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_The_Artisans_Handbook.pdf",
+    "original_pages": 46,
+    "new_pages": 48,
+    "healing_mentions": 41,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  },
+  {
+    "book": "Deedforged_The_Lantern_at_Reedwater.pdf",
+    "source": "output/pdf/playtest_030/Deedforged_The_Lantern_at_Reedwater.pdf",
+    "original_pages": 47,
+    "new_pages": 49,
+    "healing_mentions": 42,
+    "prior_orc_notice": true,
+    "review": "Rule wording sampled against code; authoritative encounter care clarification and Section III notice appended. Historical headings and examples retained."
+  }
+]

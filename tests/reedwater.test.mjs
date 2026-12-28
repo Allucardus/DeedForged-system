@@ -6,7 +6,7 @@ const layout=await read("reedwater-journal-layout.json");
 const adv=await read("reedwater-adventure.json");
 const ref=(await read("journals.json")).find(j=>j.name.includes("Reedwater"));
 const gm=adv.journal[0],player=adv.journal[1];
-assert.equal(gm.pages.length,22);assert.equal(player.pages.length,4);
+assert.equal(gm.pages.length,23);assert.equal(player.pages.length,5);
 assert.equal(gm.ownership.default,0);assert.equal(player.ownership.default,2);
 const allIds=new Set(adv.journal.flatMap(j=>j.pages.map(p=>"JournalEntry."+j._id+".JournalEntryPage."+p._id)));
 const sceneIds=new Set(adv.scenes.map(s=>"Scene."+s._id));

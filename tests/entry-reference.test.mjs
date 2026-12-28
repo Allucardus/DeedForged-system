@@ -1,3 +1,4 @@
+import {readStockItems} from "./pack-fixtures.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import * as D from "../scripts/defense-rules.mjs";
@@ -7,7 +8,7 @@ import * as G from "../scripts/equipment.mjs";
 import {detailMarkup,entryDetails,attackMatchups} from "../scripts/entry-details.mjs";
 import {planCreatureReference} from "../scripts/creature-reference.mjs";
 const read=n=>JSON.parse(fs.readFileSync(new URL("../data/"+n+".json",import.meta.url)));
-const actors=read("actors"),catalog=read("catalog"),ref=read("creature-reference-updates");
+const actors=read("actors"),catalog=await readStockItems(),ref=read("creature-reference-updates");
 function mock(a){const x=structuredClone(a);x.system.stats??={};x.items=x.items.map(i=>({...i,id:i._id??i.name,system:{props:R.emptyProps(),marks:0,attributes:"MIG",tags:"",quantity:1,cost:1,allowed:"PQ",baseRange:5,...i.system,props:{...R.emptyProps(),...i.system.props}}}));x.items.get=id=>x.items.find(i=>i.id===id);return x;}
 for(const stock of actors){
  const a=mock(stock);

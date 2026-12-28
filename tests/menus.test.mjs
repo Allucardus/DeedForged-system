@@ -1,8 +1,9 @@
+import {readStockItems} from "./pack-fixtures.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import * as C from "../scripts/catalog-ui.mjs";
 import {option,choiceMarkup,toneFor} from "../scripts/choices.mjs";
-const catalog=JSON.parse(fs.readFileSync(new URL("../data/catalog.json",import.meta.url)));
+const catalog=await readStockItems();
 assert.equal(catalog.length,577);
 const groups=C.filterCatalog(catalog);
 assert.equal(groups.reduce((n,g)=>n+g.entries.length,0),catalog.length);

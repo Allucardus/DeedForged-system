@@ -1,3 +1,4 @@
+import {readStockItems} from "./pack-fixtures.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import * as A from "../scripts/abilities.mjs";
@@ -22,7 +23,7 @@ assert.throws(()=>custom({parent:"unknown"}),/skill/);
 assert.throws(()=>A.buildAbility({name:"Custom"},{gm:false}),/GM approved/);
 assert.equal(A.buildAbility({name:"Custom",approved:"on"},{gm:false}).system.marks,0);
 assert.equal(custom({name:"Pinning Shot"}).system.catalog,"Custom power");
-const catalog=JSON.parse(await fs.readFile(new URL("../data/catalog.json",import.meta.url),"utf8"));
+const catalog=await readStockItems();
 const entries=catalog.filter(i=>i.type==="ability");
 const groups=A.catalogGroups(entries);
 assert.equal(groups.reduce((n,g)=>n+g.entries.length,0),169);

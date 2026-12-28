@@ -1,0 +1,2691 @@
+{
+  "_id": "f191bae12edd3c61",
+  "name": "The Museum After Midnight",
+  "img": "systems/deedforged/assets/starter-adventures/museum/cover.webp",
+  "description": "<p>The lights go out. The exhibits whisper. Something wants its name back. A 39-page starter adventure with 4 tactical maps and 6 Novice heroes.</p>",
+  "actors": [
+    {
+      "name": "Amara Bell",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/museum/hero-0.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Conservator",
+        "biography": "You helped care for the exhibits. The missing name troubles you.\nFind the spirit sign and restore the missing record.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Lore",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/lore.webp",
+          "system": {
+            "key": "lore",
+            "catalog": "Lore",
+            "attributes": "REA",
+            "description": "Recall facts, identify creatures or customs.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "7663937a9b42aded"
+        },
+        {
+          "name": "Religion",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/religion.webp",
+          "system": {
+            "key": "religion",
+            "catalog": "Religion",
+            "attributes": "AWA/REA",
+            "description": "Rituals, healing magic, purification and spiritual protection.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "9c67d6c93c87fdda"
+        },
+        {
+          "name": "Crafting",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/crafting.webp",
+          "system": {
+            "key": "crafting",
+            "catalog": "Crafting",
+            "attributes": "REA/AGI",
+            "description": "Make and repair gear, remedies and medical tools.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "e4638fcef6022489"
+        },
+        {
+          "name": "Investigation",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/investigation.webp",
+          "system": {
+            "key": "investigation",
+            "catalog": "Investigation",
+            "attributes": "REA/AWA",
+            "description": "Search clues, reconstruct events, uncover patterns.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "e2108c0403050b1a"
+        },
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "474fbac4e5bd00e2"
+        },
+        {
+          "name": "Quiet Lantern",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/quiet-lantern.webp",
+          "system": {
+            "key": "quiet-lantern",
+            "catalog": "Quiet Lantern",
+            "description": "On success reveal faint spirit signs in light; does not automatically expose hidden enemies.",
+            "sourceBook": "horror",
+            "attributes": "AWA",
+            "cost": 1,
+            "kind": "utility",
+            "baseRange": 5,
+            "allowed": "PQD",
+            "prerequisite": "Religion",
+            "prereqRank": 0,
+            "parent": "Religion",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "0aeb203c8095d9e3"
+        },
+        {
+          "name": "Spectral Bolt",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/spectral-bolt.webp",
+          "system": {
+            "key": "spectral-bolt",
+            "catalog": "Spectral Bolt",
+            "description": "Opposed ranged spirit or mental harm. Buy only one packet; no real forced thoughts.",
+            "sourceBook": "horror",
+            "attributes": "AWA",
+            "cost": 1,
+            "kind": "mental",
+            "baseRange": 10,
+            "allowed": "PQRH",
+            "prerequisite": "Religion",
+            "prereqRank": 0,
+            "parent": "Religion",
+            "tags": "ranged",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "damageType": "psychic",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "3a76f4753bc266a2"
+        },
+        {
+          "name": "Detection",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/detection.webp",
+          "system": {
+            "key": "detection",
+            "catalog": "Detection",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "AWA/REA",
+            "description": "Detect relevant sign or hidden signal per success. P,Q,R,A.",
+            "allowed": "PQRA",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "68042364694de6e5"
+        },
+        {
+          "name": "Walking cane",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/walking-cane.webp",
+          "system": {
+            "key": "walking-cane",
+            "catalog": "Walking cane",
+            "description": "Touch; defensive tag gives one gear d4 on a legal defense.",
+            "sourceBook": "horror",
+            "price": 2,
+            "attributes": "MIG/AGI",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "defensive",
+            "kind": "physical",
+            "weaponType": "Staff",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "bludgeoning",
+            "masterySkill": "Blunt Weapons"
+          },
+          "_id": "5b820a81ed59728b"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "5ef9bdb4c3a7fd19"
+        }
+      ],
+      "_id": "888d138d465a15b0",
+      "folder": "24c69b991792b598",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Amara Bell",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/museum/token-0.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Elias Rook",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/museum/hero-1.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Night watch",
+        "biography": "The doors locked on your watch. No visitor should be left alone.\nMake a safe route, defend a friend and use your light.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Stamina",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/stamina.webp",
+          "system": {
+            "key": "stamina",
+            "catalog": "Stamina",
+            "attributes": "END",
+            "description": "Resist fatigue, poison and hardship; Second Wind.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "95acd8c7917d6b73"
+        },
+        {
+          "name": "Perception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/perception.webp",
+          "system": {
+            "key": "perception",
+            "catalog": "Perception",
+            "attributes": "AWA",
+            "description": "Notice concealed threats, details or ambushes.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "79892c8188998783"
+        },
+        {
+          "name": "Melee Combat",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/melee-combat.webp",
+          "system": {
+            "key": "melee-combat",
+            "catalog": "Melee Combat",
+            "attributes": "MIG/AGI",
+            "description": "Attack in melee; see Swordsmanship (p. 8).",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "cbe06852be510749"
+        },
+        {
+          "name": "Athletics",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/athletics.webp",
+          "system": {
+            "key": "athletics",
+            "catalog": "Athletics",
+            "attributes": "MIG/END",
+            "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "daa7bd85c07b5ad3"
+        },
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "da4ae6edf9161b4f"
+        },
+        {
+          "name": "Second Wind",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/second-wind.webp",
+          "system": {
+            "key": "second-wind",
+            "catalog": "Second Wind",
+            "cost": 2,
+            "reaction": false,
+            "attributes": "END",
+            "description": "Self: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+            "allowed": "PQV",
+            "prerequisite": "Stamina",
+            "prereqRank": 0,
+            "parent": "Stamina",
+            "kind": "heal-ph",
+            "area": false,
+            "baseRange": 5,
+            "self": true,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "2e8aeae3ed3a55aa"
+        },
+        {
+          "name": "Power Strike",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/power-strike.webp",
+          "system": {
+            "key": "power-strike",
+            "catalog": "Power Strike",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "MIG",
+            "description": "Physical damage; compatible with heavy weapons. P, Q, H.",
+            "allowed": "PQ",
+            "prerequisite": "Melee Combat",
+            "prereqRank": 0,
+            "parent": "Melee Combat",
+            "kind": "physical",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "damageType": "bludgeoning",
+            "masterySkill": "weapon",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "59a70e34466281dd"
+        },
+        {
+          "name": "Anchor Thought",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/anchor-thought.webp",
+          "system": {
+            "key": "anchor-thought",
+            "catalog": "Anchor Thought",
+            "description": "Self: heal MH equal to successes + V under core shared limits.",
+            "sourceBook": "horror",
+            "attributes": "AWA",
+            "cost": 2,
+            "kind": "heal-mh",
+            "baseRange": 5,
+            "allowed": "PQV",
+            "prerequisite": "Resolve",
+            "prereqRank": 0,
+            "parent": "Resolve",
+            "tags": "",
+            "area": false,
+            "self": true,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "89802f6ab4cbee28"
+        },
+        {
+          "name": "Heavy flashlight",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/heavy-flashlight.webp",
+          "system": {
+            "key": "heavy-flashlight",
+            "catalog": "Heavy flashlight",
+            "description": "Touch; crushing. Light is a separate utility action.",
+            "sourceBook": "horror",
+            "price": 4,
+            "attributes": "MIG",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "crushing",
+            "kind": "physical",
+            "weaponType": "Club",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "bludgeoning",
+            "masterySkill": "Blunt Weapons"
+          },
+          "_id": "36ea9b5a334283df"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "79038c107208cce2"
+        }
+      ],
+      "_id": "7a8219b9535617d4",
+      "folder": "24c69b991792b598",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Elias Rook",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/museum/token-1.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Robin Cross",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/museum/hero-2.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Electrician",
+        "biography": "A simple power fault should not make a building whisper.\nFix the lights and free the stuck service latch.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Technology",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/technology.webp",
+          "system": {
+            "key": "technology",
+            "catalog": "Technology",
+            "attributes": "REA/AGI",
+            "description": "Understand, operate and repair complex devices, machines, software and networks. Engineering and Computing are later specializations.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "3a13d5a636d61d71"
+        },
+        {
+          "name": "Crafting",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/crafting.webp",
+          "system": {
+            "key": "crafting",
+            "catalog": "Crafting",
+            "attributes": "REA/AGI",
+            "description": "Make and repair gear, remedies and medical tools.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "8f99eeb937979180"
+        },
+        {
+          "name": "Acrobatics",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
+          "system": {
+            "key": "acrobatics",
+            "catalog": "Acrobatics",
+            "attributes": "AGI",
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "f357187b67ff1d8a"
+        },
+        {
+          "name": "Investigation",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/investigation.webp",
+          "system": {
+            "key": "investigation",
+            "catalog": "Investigation",
+            "attributes": "REA/AWA",
+            "description": "Search clues, reconstruct events, uncover patterns.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "f2e11efb1e7f5c14"
+        },
+        {
+          "name": "Athletics",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/athletics.webp",
+          "system": {
+            "key": "athletics",
+            "catalog": "Athletics",
+            "attributes": "MIG/END",
+            "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "46322c693ff92172"
+        },
+        {
+          "name": "Repair Gear",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/repair-gear.webp",
+          "system": {
+            "key": "repair-gear",
+            "catalog": "Repair Gear",
+            "cost": 2,
+            "reaction": false,
+            "attributes": "REA/AGI",
+            "description": "Repair a limited defect; larger repair requires more successes. P, Q.",
+            "allowed": "PQ",
+            "prerequisite": "Crafting",
+            "prereqRank": 0,
+            "parent": "Crafting",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "9f66ab692b669b57"
+        },
+        {
+          "name": "Detection",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/detection.webp",
+          "system": {
+            "key": "detection",
+            "catalog": "Detection",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "AWA/REA",
+            "description": "Detect relevant sign or hidden signal per success. P,Q,R,A.",
+            "allowed": "PQRA",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "3572b49172db3a5a"
+        },
+        {
+          "name": "Mobility",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/mobility.webp",
+          "system": {
+            "key": "mobility",
+            "catalog": "Mobility",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "MIG/AGI/REA",
+            "description": "Move 5 ft. per success up to an approved cap; leap, teleport or jet assist. P,Q,R.",
+            "allowed": "PQR",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "2e3e7008973ba536"
+        },
+        {
+          "name": "Utility knife",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/utility-knife.webp",
+          "system": {
+            "key": "utility-knife",
+            "catalog": "Utility knife",
+            "description": "Touch; agile and concealable.",
+            "sourceBook": "horror",
+            "price": 4,
+            "attributes": "MIG/AGI",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "agile concealable",
+            "kind": "physical",
+            "weaponType": "Knife",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "piercing",
+            "masterySkill": "Daggers"
+          },
+          "_id": "1aded4acc6a6353d"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "762b06d1d60de73b"
+        }
+      ],
+      "_id": "d819ed38aec62376",
+      "folder": "24c69b991792b598",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Robin Cross",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/museum/token-2.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Mei Hart",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/museum/hero-3.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Researcher",
+        "biography": "You found an odd gap in the archive. You want the full story.\nLook for linked clues and calm a frightened friend.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Lore",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/lore.webp",
+          "system": {
+            "key": "lore",
+            "catalog": "Lore",
+            "attributes": "REA",
+            "description": "Recall facts, identify creatures or customs.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "eac47daafbb7a0a8"
+        },
+        {
+          "name": "Investigation",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/investigation.webp",
+          "system": {
+            "key": "investigation",
+            "catalog": "Investigation",
+            "attributes": "REA/AWA",
+            "description": "Search clues, reconstruct events, uncover patterns.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "548f6801c86615cc"
+        },
+        {
+          "name": "Perception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/perception.webp",
+          "system": {
+            "key": "perception",
+            "catalog": "Perception",
+            "attributes": "AWA",
+            "description": "Notice concealed threats, details or ambushes.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "a93e86976c0251fc"
+        },
+        {
+          "name": "Insight",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/insight.webp",
+          "system": {
+            "key": "insight",
+            "catalog": "Insight",
+            "attributes": "AWA",
+            "description": "Read emotions and offer nonmagical mental support.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "6556af17bfd1efc0"
+        },
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "9c78ca4fba109570"
+        },
+        {
+          "name": "Read the Room",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/read-the-room.webp",
+          "system": {
+            "key": "read-the-room",
+            "catalog": "Read the Room",
+            "description": "On success learn one useful connection among clues in range.",
+            "sourceBook": "horror",
+            "attributes": "REA/AWA",
+            "cost": 1,
+            "kind": "utility",
+            "baseRange": 5,
+            "allowed": "PQR",
+            "prerequisite": "Investigation",
+            "prereqRank": 0,
+            "parent": "Investigation",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "8e55372580b1cb95"
+        },
+        {
+          "name": "Anchor Thought",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/anchor-thought.webp",
+          "system": {
+            "key": "anchor-thought",
+            "catalog": "Anchor Thought",
+            "description": "Self: heal MH equal to successes + V under core shared limits.",
+            "sourceBook": "horror",
+            "attributes": "AWA",
+            "cost": 2,
+            "kind": "heal-mh",
+            "baseRange": 5,
+            "allowed": "PQV",
+            "prerequisite": "Resolve",
+            "prereqRank": 0,
+            "parent": "Resolve",
+            "tags": "",
+            "area": false,
+            "self": true,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "9a778844d08e01d7"
+        },
+        {
+          "name": "Steady a Friend",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/steady-a-friend.webp",
+          "system": {
+            "key": "steady-a-friend",
+            "catalog": "Steady a Friend",
+            "description": "Touch: restore successes + V MH to a willing hurt friend.",
+            "sourceBook": "horror",
+            "attributes": "AWA",
+            "cost": 2,
+            "kind": "heal-mh",
+            "baseRange": 5,
+            "allowed": "PQV",
+            "prerequisite": "Insight",
+            "prereqRank": 0,
+            "parent": "Insight",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "f64a6b8f4f111bb4"
+        },
+        {
+          "name": "Walking cane",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/walking-cane.webp",
+          "system": {
+            "key": "walking-cane",
+            "catalog": "Walking cane",
+            "description": "Touch; defensive tag gives one gear d4 on a legal defense.",
+            "sourceBook": "horror",
+            "price": 2,
+            "attributes": "MIG/AGI",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "defensive",
+            "kind": "physical",
+            "weaponType": "Staff",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "bludgeoning",
+            "masterySkill": "Blunt Weapons"
+          },
+          "_id": "8e6d3c5f7d18d89f"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "302e6521653fd444"
+        }
+      ],
+      "_id": "9480553efc14e1e5",
+      "folder": "24c69b991792b598",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Mei Hart",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/museum/token-3.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Dr. Mateo Serrin",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/museum/hero-4.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Physician",
+        "biography": "You came for a quiet visit. Now you need to help people stay safe.\nTreat actual PH or MH harm and track each target’s healing slots.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Medicine",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/medicine.webp",
+          "system": {
+            "key": "medicine",
+            "catalog": "Medicine",
+            "attributes": "REA/AWA",
+            "description": "Diagnose injuries, give basic care, prepare remedies and treat physical harm.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "9375de353f5473b4"
+        },
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "4030f21b1a02829a"
+        },
+        {
+          "name": "Insight",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/insight.webp",
+          "system": {
+            "key": "insight",
+            "catalog": "Insight",
+            "attributes": "AWA",
+            "description": "Read emotions and offer nonmagical mental support.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "05ba2cf9e492392c"
+        },
+        {
+          "name": "Stamina",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/stamina.webp",
+          "system": {
+            "key": "stamina",
+            "catalog": "Stamina",
+            "attributes": "END",
+            "description": "Resist fatigue, poison and hardship; Second Wind.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "f30257c4b8a0c05c"
+        },
+        {
+          "name": "Perception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/perception.webp",
+          "system": {
+            "key": "perception",
+            "catalog": "Perception",
+            "attributes": "AWA",
+            "description": "Notice concealed threats, details or ambushes.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "1e81a2d56a2c3495"
+        },
+        {
+          "name": "Treat Injury",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/treat-injury.webp",
+          "system": {
+            "key": "treat-injury",
+            "catalog": "Treat Injury",
+            "cost": 2,
+            "reaction": false,
+            "attributes": "REA",
+            "description": "Touch: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success. Medical kit required.",
+            "allowed": "PQV",
+            "prerequisite": "Medicine",
+            "prereqRank": 0,
+            "parent": "Medicine",
+            "kind": "heal-ph",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "medical-kit",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "07289b109c4d3daa"
+        },
+        {
+          "name": "Steady a Friend",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/steady-a-friend.webp",
+          "system": {
+            "key": "steady-a-friend",
+            "catalog": "Steady a Friend",
+            "description": "Touch: restore successes + V MH to a willing hurt friend.",
+            "sourceBook": "horror",
+            "attributes": "AWA",
+            "cost": 2,
+            "kind": "heal-mh",
+            "baseRange": 5,
+            "allowed": "PQV",
+            "prerequisite": "Insight",
+            "prereqRank": 0,
+            "parent": "Insight",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "cc05e9dcd94d1ae0"
+        },
+        {
+          "name": "Stabilize",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/stabilize.webp",
+          "system": {
+            "key": "stabilize",
+            "catalog": "Stabilize",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "REA/AWA",
+            "description": "One full success protects an incapacitated ally from worsening due to the existing injury. No health restored; fresh harm ends protection.",
+            "allowed": "PR",
+            "prerequisite": "Medicine",
+            "prereqRank": 0,
+            "parent": "Medicine",
+            "kind": "stabilize",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "0b7f57eedb3d38c8"
+        },
+        {
+          "name": "Medical Kit",
+          "type": "gear",
+          "img": "systems/deedforged/assets/icons/gear/medical-kit.webp",
+          "system": {
+            "key": "medical-kit",
+            "catalog": "Medical Kit",
+            "description": "Reusable tools required for Treat Injury and Emergency Treatment.",
+            "tags": "medical-kit medical-kit",
+            "quantity": 1,
+            "cost": 1,
+            "price": 8,
+            "materialCost": 4,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 3,
+            "sourceBook": "artisan",
+            "gearSkill": "",
+            "itemUse": "passive"
+          },
+          "_id": "d161ec84c33bd0cc"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "5934c043f1970f7f"
+        }
+      ],
+      "_id": "83b839b2836937cf",
+      "folder": "24c69b991792b598",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Dr. Mateo Serrin",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/museum/token-4.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "name": "Leena Dutt",
+      "type": "character",
+      "img": "systems/deedforged/assets/starter-adventures/museum/hero-5.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Journalist",
+        "biography": "You heard a rumor about the lost name. You want the truth, not a scare story.\nTalk with Nora and Rowan and help the group find the truth.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "clothing"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 10,
+          "max": 10
+        },
+        "mh": {
+          "value": 10,
+          "max": 10
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": true,
+        "startingTier": "Novice",
+        "knownLanguages": "Common"
+      },
+      "items": [
+        {
+          "name": "Persuasion",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/persuasion.webp",
+          "system": {
+            "key": "persuasion",
+            "catalog": "Persuasion",
+            "attributes": "PRE/AWA",
+            "description": "Seek cooperation, broker a truce, negotiate terms.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "5eaf467b1f91c860"
+        },
+        {
+          "name": "Deception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/deception.webp",
+          "system": {
+            "key": "deception",
+            "catalog": "Deception",
+            "attributes": "PRE/REA",
+            "description": "Conceal intent, bluff, create false impressions.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "5e1a82da374a2ddf"
+        },
+        {
+          "name": "Insight",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/insight.webp",
+          "system": {
+            "key": "insight",
+            "catalog": "Insight",
+            "attributes": "AWA",
+            "description": "Read emotions and offer nonmagical mental support.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "7642e7b8961a4cb6"
+        },
+        {
+          "name": "Perception",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/perception.webp",
+          "system": {
+            "key": "perception",
+            "catalog": "Perception",
+            "attributes": "AWA",
+            "description": "Notice concealed threats, details or ambushes.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "309b96b32910f03f"
+        },
+        {
+          "name": "Stealth",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/stealth.webp",
+          "system": {
+            "key": "stealth",
+            "catalog": "Stealth",
+            "attributes": "AGI",
+            "description": "Hide, move quietly, follow unseen; Silent Movement.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "b223c3cb1862c6fe"
+        },
+        {
+          "name": "Influence",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/influence.webp",
+          "system": {
+            "key": "influence",
+            "catalog": "Influence",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "PRE/AWA/REA",
+            "description": "Change willingness or information condition; no automatic mind control. P,Q,R.",
+            "allowed": "PQR",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "91b33011ea6ebfd4"
+        },
+        {
+          "name": "Comforting Presence",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/comforting-presence.webp",
+          "system": {
+            "key": "comforting-presence",
+            "catalog": "Comforting Presence",
+            "parent": "Insight",
+            "prerequisite": "Insight",
+            "prereqRank": 0,
+            "attributes": "AWA",
+            "kind": "heal-mh",
+            "cost": 2,
+            "allowed": "PQV",
+            "description": "Restore MH equal to full successes + V once; touch.",
+            "baseRange": 5,
+            "area": false,
+            "self": false,
+            "tags": "",
+            "reaction": false,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "2cf52c568506fc16"
+        },
+        {
+          "name": "Detection",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/detection.webp",
+          "system": {
+            "key": "detection",
+            "catalog": "Detection",
+            "cost": 1,
+            "reaction": false,
+            "attributes": "AWA/REA",
+            "description": "Detect relevant sign or hidden signal per success. P,Q,R,A.",
+            "allowed": "PQRA",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "",
+            "kind": "utility",
+            "area": false,
+            "baseRange": 5,
+            "self": false,
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "b6c97e7ba39d2128"
+        },
+        {
+          "name": "Utility knife",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/utility-knife.webp",
+          "system": {
+            "key": "utility-knife",
+            "catalog": "Utility knife",
+            "description": "Touch; agile and concealable.",
+            "sourceBook": "horror",
+            "price": 4,
+            "attributes": "MIG/AGI",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "agile concealable",
+            "kind": "physical",
+            "weaponType": "Knife",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "piercing",
+            "masterySkill": "Daggers"
+          },
+          "_id": "0f2572b52659a3f9"
+        },
+        {
+          "name": "Clothing",
+          "type": "armor",
+          "img": "systems/deedforged/assets/icons/armor/clothing.webp",
+          "system": {
+            "key": "clothing",
+            "catalog": "Clothing",
+            "guard": 0,
+            "tags": "clothing",
+            "price": 2,
+            "materialCost": 1,
+            "recipeRank": 0,
+            "recipeCR": 3,
+            "recipeGoal": 2,
+            "sourceBook": "artisan",
+            "description": "Clothing provides Armor 0 while worn. Reduce PH Harm by that amount, to at least 1 on a damaging hit. MH ignores armor."
+          },
+          "_id": "d793b81884778d9d"
+        }
+      ],
+      "_id": "bb4fca47b950e3cf",
+      "folder": "24c69b991792b598",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Leena Dutt",
+        "actorLink": true,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/starter-adventures/museum/token-5.webp"
+        },
+        "width": 1,
+        "height": 1,
+        "flags": {}
+      },
+      "flags": {
+        "deedforged": {
+          "starterAdventure": true
+        }
+      },
+      "effects": [],
+      "sort": 0,
+      "_stats": {
+        "systemId": "deedforged",
+        "systemVersion": "0.1.12",
+        "coreVersion": "14.371",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null
+      }
+    },
+    {
+      "_id": "7301438f409de108",
+      "name": "Lost Echo of Iona",
+      "type": "creature",
+      "img": "systems/deedforged/assets/expansions/creatures/lantern-echo-portrait.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Woodcutter & volunteer",
+        "biography": "Human • protective, practical • wants to bring the ferry home for a younger sibling.\nWarhammer (touch; heavy, crushing), light armor 1, work gloves, small tool kit. Basic attack: MIG or AGI + Melee Combat. Heavy: with a damage packet and extra success, bypass 2 armor reduction; crushing: spend 2 for impairment.\nAfter a 1-action Stride, use the other two actions for a basic attack and another legal action, such as Assist. A 3-action Power Strike instead can buy temporary Power 1 then Quantity 1.",
+        "guard": {
+          "value": 0,
+          "max": 0,
+          "armor": "natural"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 5,
+          "max": 5
+        },
+        "mh": {
+          "value": 7,
+          "max": 7
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 0
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 25
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": false,
+        "startingTier": "Novice",
+        "tier": "Weak",
+        "threat": 1,
+        "resistances": {
+          "psychic": 1
+        },
+        "weaknesses": {},
+        "habitat": "Alderwick Museum",
+        "behavior": "Defy by default. Only attack if threatened or the alarm is high. At two useful full successes, stop fighting. At 0 MH, fades safely.",
+        "hook": "A sad translucent archivist who wants the record restored."
+      },
+      "items": [
+        {
+          "name": "Resolve",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/resolve.webp",
+          "system": {
+            "key": "resolve",
+            "catalog": "Resolve",
+            "attributes": "AWA/END",
+            "description": "Resist mental strain and recover composure.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "2a12d5e4a9f9d155"
+        },
+        {
+          "name": "Dread Whisper",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/spectral-bolt.webp",
+          "system": {
+            "key": "dread-whisper",
+            "catalog": "Dread Whisper",
+            "description": "1 action; 10 ft.; psychic MH; one damage packet, H0.",
+            "sourceBook": "horror",
+            "attributes": "PRE",
+            "cost": 1,
+            "kind": "mental",
+            "baseRange": 10,
+            "allowed": "PQRH",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "Resolve",
+            "tags": "ranged",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "damageType": "psychic",
+            "marks": 0,
+            "props": {
+              "P": 0,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "48df1b8ab7637e75"
+        },
+        {
+          "name": "Spectral Touch",
+          "type": "ability",
+          "img": "systems/deedforged/assets/icons/ability/spectral-bolt.webp",
+          "system": {
+            "key": "spectral-touch",
+            "catalog": "Spectral Touch",
+            "description": "1 action; 5 ft.; psychic MH; one damage packet, H0.",
+            "sourceBook": "horror",
+            "attributes": "PRE",
+            "cost": 1,
+            "kind": "mental",
+            "baseRange": 5,
+            "allowed": "PQRH",
+            "prerequisite": "",
+            "prereqRank": 0,
+            "parent": "Resolve",
+            "tags": "",
+            "area": false,
+            "self": false,
+            "reaction": false,
+            "damageType": "psychic",
+            "marks": 0,
+            "props": {
+              "P": 0,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
+          },
+          "_id": "32f32356025e78b4"
+        }
+      ],
+      "folder": "24c69b991792b598",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Lost Echo of Iona",
+        "actorLink": false,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": -1,
+        "width": 1,
+        "height": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/expansions/creatures/lantern-echo-token.webp"
+        }
+      },
+      "flags": {},
+      "effects": []
+    },
+    {
+      "_id": "4c1697aed6bba450",
+      "name": "Porcelain Watcher",
+      "type": "creature",
+      "img": "systems/deedforged/assets/expansions/creatures/porcelain-watcher-portrait.webp",
+      "system": {
+        "ancestry": "Human",
+        "background": "Woodcutter & volunteer",
+        "biography": "Human • protective, practical • wants to bring the ferry home for a younger sibling.\nWarhammer (touch; heavy, crushing), light armor 1, work gloves, small tool kit. Basic attack: MIG or AGI + Melee Combat. Heavy: with a damage packet and extra success, bypass 2 armor reduction; crushing: spend 2 for impairment.\nAfter a 1-action Stride, use the other two actions for a basic attack and another legal action, such as Assist. A 3-action Power Strike instead can buy temporary Power 1 then Quantity 1.",
+        "guard": {
+          "value": 1,
+          "max": 1,
+          "armor": "natural"
+        },
+        "healthMarks": {
+          "ph": 0,
+          "mh": 0
+        },
+        "healthLog": {},
+        "starterChosen": true,
+        "ph": {
+          "value": 5,
+          "max": 5
+        },
+        "mh": {
+          "value": 5,
+          "max": 5
+        },
+        "stats": {
+          "MIG": {
+            "marks": 0
+          },
+          "AGI": {
+            "marks": 0
+          },
+          "END": {
+            "marks": 25
+          },
+          "REA": {
+            "marks": 0
+          },
+          "AWA": {
+            "marks": 0
+          },
+          "PRE": {
+            "marks": 0
+          }
+        },
+        "movement": {
+          "marks": 0
+        },
+        "weaponMarks": {},
+        "action": {
+          "value": 3,
+          "max": 3,
+          "reaction": 1,
+          "reserve": 0,
+          "attacks": 0,
+          "agileUsed": false
+        },
+        "advance": false,
+        "startingTier": "Novice",
+        "tier": "Weak",
+        "threat": 1,
+        "resistances": {},
+        "weaknesses": {
+          "bludgeoning": 1
+        },
+        "habitat": "Alderwick Museum",
+        "behavior": "Rise slowly. Stops when the label is returned. Do not add it to a fight if the group is struggling.",
+        "hook": "Optional exhibit guardian for a larger group that wants another fight."
+      },
+      "items": [
+        {
+          "name": "Stamina",
+          "type": "skill",
+          "img": "systems/deedforged/assets/icons/skill/stamina.webp",
+          "system": {
+            "key": "stamina",
+            "catalog": "Stamina",
+            "attributes": "END",
+            "description": "Resist fatigue, poison and hardship; Second Wind.",
+            "tags": "",
+            "marks": 10
+          },
+          "_id": "6c48975935713492"
+        },
+        {
+          "name": "Ceramic Arm",
+          "type": "weapon",
+          "img": "systems/deedforged/assets/icons/weapon/heavy-flashlight.webp",
+          "system": {
+            "key": "ceramic-arm",
+            "catalog": "Ceramic Arm",
+            "description": "1 action; 5 ft.; bludgeoning PH; one damage packet, H0.",
+            "sourceBook": "horror",
+            "price": 4,
+            "attributes": "END",
+            "baseRange": 5,
+            "thrownRange": 0,
+            "tags": "",
+            "kind": "physical",
+            "weaponType": "Club",
+            "skill": "Melee Combat",
+            "area": false,
+            "cost": 1,
+            "damageType": "bludgeoning",
+            "masterySkill": "",
+            "self": false,
+            "creatureBasic": true,
+            "fixedH": 0
+          },
+          "_id": "64a2f4ccfbb733ad"
+        }
+      ],
+      "folder": "24c69b991792b598",
+      "ownership": {
+        "default": 0
+      },
+      "prototypeToken": {
+        "name": "Porcelain Watcher",
+        "actorLink": false,
+        "bar1": {
+          "attribute": "ph"
+        },
+        "bar2": {
+          "attribute": "mh"
+        },
+        "disposition": -1,
+        "width": 1,
+        "height": 1,
+        "texture": {
+          "src": "systems/deedforged/assets/expansions/creatures/porcelain-watcher-token.webp"
+        }
+      },
+      "flags": {},
+      "effects": []
+    }
+  ],
+  "scenes": [
+    {
+      "_id": "d14941a89de4ac65",
+      "name": "1 • Museum Foyer",
+      "folder": "e74e88fed61bab2c",
+      "width": 1024,
+      "height": 1024,
+      "padding": 0,
+      "background": {
+        "src": "systems/deedforged/assets/starter-adventures/museum/map-0.webp",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "grid": {
+        "type": 1,
+        "size": 128,
+        "distance": 5,
+        "units": "ft",
+        "alpha": 0.35,
+        "color": "#d4d9d1"
+      },
+      "tokenVision": false,
+      "active": false,
+      "navigation": true,
+      "navOrder": 0,
+      "thumb": "systems/deedforged/assets/starter-adventures/museum/map-0.webp",
+      "tokens": [],
+      "walls": [],
+      "lights": [],
+      "drawings": [],
+      "notes": [],
+      "tiles": [],
+      "sounds": [],
+      "regions": [],
+      "templates": [],
+      "journal": "2a693a581d785e72",
+      "journalEntryPage": "14140c8df480613f",
+      "ownership": {
+        "default": 0
+      },
+      "thumbnail": "systems/deedforged/assets/starter-adventures/museum/map-0.webp"
+    },
+    {
+      "_id": "4221e7215eb8ba64",
+      "name": "2 • Reading Room",
+      "folder": "e74e88fed61bab2c",
+      "width": 1024,
+      "height": 1024,
+      "padding": 0,
+      "background": {
+        "src": "systems/deedforged/assets/starter-adventures/museum/map-1.webp",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "grid": {
+        "type": 1,
+        "size": 128,
+        "distance": 5,
+        "units": "ft",
+        "alpha": 0.35,
+        "color": "#d4d9d1"
+      },
+      "tokenVision": false,
+      "active": false,
+      "navigation": true,
+      "navOrder": 1,
+      "thumb": "systems/deedforged/assets/starter-adventures/museum/map-1.webp",
+      "tokens": [],
+      "walls": [],
+      "lights": [],
+      "drawings": [],
+      "notes": [],
+      "tiles": [],
+      "sounds": [],
+      "regions": [],
+      "templates": [],
+      "journal": "2a693a581d785e72",
+      "journalEntryPage": "e59f08bb9f74936c",
+      "ownership": {
+        "default": 0
+      },
+      "thumbnail": "systems/deedforged/assets/starter-adventures/museum/map-1.webp"
+    },
+    {
+      "_id": "e04ce44c026cd641",
+      "name": "3 • Artifact Gallery",
+      "folder": "e74e88fed61bab2c",
+      "width": 1024,
+      "height": 1024,
+      "padding": 0,
+      "background": {
+        "src": "systems/deedforged/assets/starter-adventures/museum/map-2.webp",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "grid": {
+        "type": 1,
+        "size": 128,
+        "distance": 5,
+        "units": "ft",
+        "alpha": 0.35,
+        "color": "#d4d9d1"
+      },
+      "tokenVision": false,
+      "active": false,
+      "navigation": true,
+      "navOrder": 2,
+      "thumb": "systems/deedforged/assets/starter-adventures/museum/map-2.webp",
+      "tokens": [
+        {
+          "_id": "d63ef68196b861cb",
+          "actorId": "7301438f409de108",
+          "actorLink": false,
+          "name": "Lost Echo of Iona",
+          "x": 512,
+          "y": 384,
+          "width": 1,
+          "height": 1,
+          "hidden": true,
+          "disposition": -1,
+          "texture": {
+            "src": "systems/deedforged/assets/expansions/creatures/lantern-echo-token.webp"
+          },
+          "bar1": {
+            "attribute": "ph"
+          },
+          "bar2": {
+            "attribute": "mh"
+          },
+          "delta": {}
+        }
+      ],
+      "walls": [],
+      "lights": [],
+      "drawings": [],
+      "notes": [],
+      "tiles": [],
+      "sounds": [],
+      "regions": [],
+      "templates": [],
+      "journal": "2a693a581d785e72",
+      "journalEntryPage": "23ba36049d8b5ea5",
+      "ownership": {
+        "default": 0
+      },
+      "thumbnail": "systems/deedforged/assets/starter-adventures/museum/map-2.webp"
+    },
+    {
+      "_id": "cd0ae7c9045610f3",
+      "name": "4 • Service Room",
+      "folder": "e74e88fed61bab2c",
+      "width": 1024,
+      "height": 1024,
+      "padding": 0,
+      "background": {
+        "src": "systems/deedforged/assets/starter-adventures/museum/map-3.webp",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0
+      },
+      "grid": {
+        "type": 1,
+        "size": 128,
+        "distance": 5,
+        "units": "ft",
+        "alpha": 0.35,
+        "color": "#d4d9d1"
+      },
+      "tokenVision": false,
+      "active": false,
+      "navigation": true,
+      "navOrder": 3,
+      "thumb": "systems/deedforged/assets/starter-adventures/museum/map-3.webp",
+      "tokens": [],
+      "walls": [],
+      "lights": [],
+      "drawings": [],
+      "notes": [],
+      "tiles": [],
+      "sounds": [],
+      "regions": [],
+      "templates": [],
+      "journal": "2a693a581d785e72",
+      "journalEntryPage": "2cd296f68ad1c288",
+      "ownership": {
+        "default": 0
+      },
+      "thumbnail": "systems/deedforged/assets/starter-adventures/museum/map-3.webp"
+    }
+  ],
+  "journal": [
+    {
+      "_id": "2a693a581d785e72",
+      "name": "The Museum After Midnight • GM walkthrough",
+      "folder": "ac12323e79219cab",
+      "ownership": {
+        "default": 0
+      },
+      "pages": [
+        {
+          "_id": "345527c336a79c5a",
+          "name": "Start here",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Overview</h3><p>The lights go out. The exhibits whisper. Something wants its name back.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">How to teach</h3><p>3–6 players. Pick one of six Novice heroes. Read What really happened and Secrets and clues in private. Then read the opening scene aloud. Run four encounters. Start pressure at 0; increase it only after significant setbacks. At 3, allow a costly way forward.</p></section><p><a href=\"https://github.com/Allucardus/Deedforge-PDF-s/blob/main/Deedforged_The_Museum_After_Midnight.pdf\">Open the complete 39-page PDF</a></p>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 0,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "7a96f86f39a749c0",
+          "name": "What really happened • GM only",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">The city museum</h3><p>Alderwick Museum holds objects from the city&#x27;s past. Many years ago, a careful archivist named Iona Vale saved records and objects after a flood. A brass tide bell was one of her finds. Its small label named Iona and explained how she helped save the city&#x27;s story. After she died, the bell stayed in the museum along with her desk notes.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What went wrong</h3><p>The museum prepared a new exhibit for an evening preview. During the move, a staff member lifted the bell&#x27;s old label to clean the case and set it aside. The old label was never put back. Rowan Pike saw it being moved but did not know it mattered. The new display named the bell but said nothing about Iona. Her record was not burned or stolen; the archive still holds it.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Why the museum is haunted</h3><p>As the visitors were leaving, a heavy storm broke the power. The lost name and ringing bell stirred an echo of Iona. The echo can move a few small things and make the rooms whisper. It is frightened that her work and name will be lost. It is not trying to kill the visitors. The power failure also jammed the front doors and service latch.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What must happen tonight</h3><p>Nora Ash, the caretaker, wants to get everyone out safely. The heroes must learn whose name was lost, return the old label to the bell&#x27;s display and help open the service exit. Restoring the record may calm Iona without a fight. If the heroes cannot solve the mystery, they can still escape and return later.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 1000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "4937ce9241ba0f45",
+          "name": "Secrets and clues • GM only",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">The true chain of events</h3><p>Exhibit change → misplaced name label → storm and power loss → frightened echo. No murderer or secret cult is needed. The museum is haunted by a person who wants to be remembered.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Three clues that cannot be missed</h3><p>Nora&#x27;s visitor ledger points to the reading room. The open archive ledger names Iona Vale and the brass tide bell. The loose label in the gallery matches the record. Give these facts when players reach them. Useful checks reveal more detail or save time; do not hide progress behind a single roll.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Who knows what</h3><p>Nora knows where the archive and service exit are. Rowan saw the label moved and can point to the right case. Iona remembers the flood and the bell, but speaks in short whispers until the name is restored. Rowan&#x27;s missing friend left before closing; Nora can confirm this from the ledger.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What the Alarm clock means</h3><p>The clock measures the echo&#x27;s fear and problems caused by the storm. At 3, an exit may stick or a display may fall. Warn before any danger, let heroes act, and allow a costly escape. The echo cannot force a hero to harm another or take control of their mind.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What counts as a win</h3><p>Restore Iona&#x27;s name and help Nora and Rowan leave. Returning the label is an act of care, not a magic password. If the heroes flee or the echo fades in combat, they can still take a copy of the record and repair the exhibit later.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 2000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "2da5a36d7b860b4b",
+          "name": "Opening scene • read aloud",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">Read to the players</h3><p>You have come to Alderwick Museum for a small evening preview of its new history exhibit. Some of you may work at the museum. Others may have come to see a rare brass tide bell, look through old records or meet friends. It is an ordinary night, until the rain begins.</p><p>The last visitors hurry out as thunder shakes the high windows. The lamps flicker and go dark. A moment later, the emergency lights glow amber. The front doors lock with a loud click. Nora Ash, the caretaker, tries the handle and shakes her head. &#x27;The power is gone. Stay together. There is another way out.&#x27;</p><p>Then a bell rings from somewhere deeper in the museum, though no one is near it. A visitor named Rowan takes a step back. A soft voice seems to come from the walls: &#x27;Please remember my name.&#x27; Nora looks at the reading room doors. The rain keeps falling. You have a choice: find a safe exit, learn who is calling, or do both.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Why you are here</h3><p>All heroes are already inside for the evening preview. Staff heroes may be finishing work; visitors may be researching, writing a story, viewing the exhibit or meeting a friend. Ask each player to give one reason they stayed late. They know Nora is trying to help and are free to choose how they respond.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Start the action (GM)</h3><p>Start in the foyer with Nora and Rowan. The front doors are stuck, not trapped by an enemy. No roll is needed to hear the whisper. Ask who checks on Rowan, who looks for another exit and who wants to learn about the voice.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 3000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "b0c2a34c88c53af6",
+          "name": "People & pressure",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Nora Ash — Caretaker</h3><p>Get every visitor out safely and protect the records. She knows the service door has a spare key. Voice: warm but worried. She says, &#x27;The records can wait. Let&#x27;s make sure everyone is safe.&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Iona Vale — Echo of an archivist</h3><p>Restore the name on a lost exhibit label. She was forgotten, not evil. A sincere promise matters. Voice: soft and sad. She says, &#x27;I saved the bell. Who will remember me?&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Rowan Pike — Visitor</h3><p>Find their friend and leave safely. Rowan saw someone move the label before the storm. Voice: nervous and eager to help. Rowan says, &#x27;I saw the label move. I thought they were just cleaning.&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Alarm</h3><p>Lights flicker and doors rattle.; A distant bell rings and the echo grows louder.; An exit sticks or a display falls; offer a safe costly way out, not an automatic defeat.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 4000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "14140c8df480613f",
+          "name": "The locked foyer",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>Rain taps the tall windows. The main door is closed and its brass handle will not turn. A lamp behind the visitor desk flickers. The floor has a large compass rose, and benches sit beside a worn rug. Damp coats hang near the entrance. Nora stands at the desk while Rowan watches the dark hallway. From deeper in the museum comes a quiet voice: &#x27;Please remember my name.&#x27; The room feels cold, but no one is in immediate danger.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Room layout and entrances</h3><p>The large entrance at the west wall represents the outside door. The curved desk is along the north wall. Benches and the compass rose fill the open center. Use the inner passage on the east side for the reading room.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Visitor desk</h3><p>Nora&#x27;s ledger holds a note about the exhibit move and the location of the reading room. The ledger also confirms Rowan&#x27;s friend left safely before closing.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Rowan and Nora</h3><p>Rowan saw a worker take a label out of the bell case, then lost sight of it. Nora knows where to look for the old records. Comfort or ask them freely.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Stuck entrance</h3><p>The storm shut off the door release. Explain that the service exit is another route. The heroes may try the door, but a failed check must not trap them with no path.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What is happening</h3><p>Ask each hero why they stayed after closing. Nora has the visitor ledger; Rowan saw a loose label. A note in the ledger points to the reading room without a roll.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Teach this rule</h3><p>Introduce story, checks and clues</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Checks and choices</h3><p>Perception + AWA or Investigation + REA, CR 3, finds the loose note. Persuasion + PRE, CR 2, calms Rowan.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Results</h3><p>Full: learn the archive shelf number. Minor: find the room, but the note is smudged. Fail: Nora still points the way; add alarm only if the delay matters.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">GM tip</h3><p>Give a clue needed for the mystery even on failure. Let rolls change cost, time or quality, not whether the story can continue.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Leaving the room</h3><p>Follow Nora through the inner passage to the reading room. If the heroes choose to head straight for the service exit, allow it; the missing-name clues are available if they choose to return.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 5000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "e59f08bb9f74936c",
+          "name": "Whispers in the reading room",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The reading room smells of old paper and wood polish. Tall shelves form narrow lanes, and warm lamps stand at their ends. A wide table sits near the far wall with an open ledger and loose papers. A page turns, though nobody is touching it. For a moment the name &#x27;Iona&#x27; seems to whisper between the shelves. Your footsteps sound soft on the rug. The air grows cooler near the table.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Room layout and entrances</h3><p>Rows of shelves run through the upper and middle room, with space between them. The large reading table is near the south side. Use a side passage for entry and the other side passage to reach the gallery.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Open archive ledger</h3><p>A record names Iona Vale and credits her with saving the brass tide bell after a flood. This is a free essential clue. A useful Investigation check reveals which gallery case holds the bell.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Whispering shelves</h3><p>The echo wants attention. Give players a chance to steady themselves or avoid the whisper. A real failed check may deal 1 psychic MH Harm, not to everyone by default.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Old exhibit notes</h3><p>A loose note lists the label as removed for cleaning and points to the gallery. Players can copy the ledger or carry its information; no extra roll is needed to remember the name.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What is happening</h3><p>Place heroes at the entrance. The shelves divide the room. A whisper pulls at their attention. The ledger reveals Iona Vale when the table is reached.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Teach this rule</h3><p>Introduce movement and mental Harm</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Checks and choices</h3><p>Resolve + PRE or Insight + AWA, CR 3, steadies a hero. Investigation + REA, CR 3, finds the matching artifact record.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Results</h3><p>Full: name and exhibit location. Minor: name only, with a small cost or legal opening. Fail: find the name from the ledger anyway; if the echo touches a hero, deal 1 psychic MH Harm.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">GM tip</h3><p>Show the MH tracker. The group may use legal healing after actual Harm. Roll only if risk matters; do not harm everyone automatically.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Leaving the room</h3><p>Take the record or remember the name and move through the gallery passage. Do not require a roll to open it if it is clear.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 6000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "23ba36049d8b5ea5",
+          "name": "The echo in the gallery",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>Glass cases ring a wide gallery. A stone figure stands on a plinth in the center, with animal statues on either side. Light from small lamps gleams off an old brass bell in a case along the upper wall. A faded label lies face down near the display. A pale figure appears beside it, her clothes moving as if in a breeze. &#x27;They took my name,&#x27; she says. She looks at the bell, then at you. &#x27;Does anyone remember?&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Room layout and entrances</h3><p>The center statue and side plinths break up the room. Glass display cases line the edges. The upper-wall display holds the tide bell; the loose tag lies nearby. Use the side passage to enter from the reading room and the lower passage to reach the service area.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">The bell and loose label</h3><p>The label names Iona Vale and matches the archive entry. Let the players find or turn it over. Restoring it to the case, speaking her name and showing the record can build the two useful full successes to calm her.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Iona&#x27;s echo</h3><p>She is afraid, not evil. Start with talk. If she lashes out, use the listed enemy rules. At two useful full successes she stops fighting. A reader may promise to restore her record.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Displays and statues</h3><p>Cases give cover where they block a strike. The optional Porcelain Watcher can rise from a display if the group wants a second challenge; it stops when the tag is returned.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What is happening</h3><p>Iona asks for her name and the missing tag. The heroes can show the record, return the tag, or calm her. Two useful full successes restore trust. Combat begins only if the echo lashes out.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Teach this rule</h3><p>Introduce defenses, criticals and choices</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Checks and choices</h3><p>Religion + AWA, Persuasion + PRE or Lore + REA, CR 3; each full success helps calm her. In combat, use the echo’s defense score as normal.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Results</h3><p>Full: at two progress, echo calms. Minor: give a friend an Opening or reveal the tag. Failure: echo threatens a mental strike; give players a chance to act.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">GM tip</h3><p>The gallery map has display cases for cover and an open center. Let the players move around the statue rather than force a fight.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Leaving the room</h3><p>When the echo is calm or the heroes choose to leave, go toward the service room. If they decide to leave before solving the mystery, keep the exit possible and let them return another day.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 7000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "2cd296f68ad1c288",
+          "name": "Unlock the service exit",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>A small lamp lights a storage room behind the exhibits. Shelves hold boxes, spare keys and rolls of cloth. A worktable has tools beneath it. Wires run from a small wall panel to a heavy door on the right. Its handle moves but the latch will not lift. A bell rings faintly behind you. Nora points to a lever near the door. &#x27;That is our way outside. We just have to get it open.&#x27;</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Room layout and entrances</h3><p>There is a shelf and cabinet along the north wall and a worktable near the lower-left corner. The wall panel sits above the center. The right-hand door is the service exit. A passage on the left leads back into the gallery.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Spare key and notes</h3><p>Nora knows a spare key is kept with the tools. A useful Investigation check finds it or the latch instructions quickly. It helps the three-progress project; the jam still needs to be cleared.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Wall panel and lever</h3><p>Use Technology to fix the release, Athletics to work the lever or another useful ability. Each full success contributes to the existing three-progress goal. Do not add a second exit lock.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">The waiting group</h3><p>Keep Nora and Rowan on clear floor. A loose object or failing light can cost time or cause a small hazard if a check fails. At Alarm 3, offer a noisy or costly exit rather than automatic defeat.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What is happening</h3><p>Nora wants the whole group to leave. The door is stuck, but there is a spare key and a lever. Use three progress boxes; different heroes can help.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Teach this rule</h3><p>Introduce a shared project and safe retreat</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Checks and choices</h3><p>Investigation + REA finds the key; Technology + REA fixes the latch; Athletics + MIG moves the lever. CR 3; full successes add progress.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Results</h3><p>Full: three progress opens the exit. Minor: useful clue or legal opening. Fail: lose time or face a falling object hazard, not both. At alarm 3, allow a noisy or costly exit.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">GM tip</h3><p>Ask what each hero does to help Rowan and Nora. Iona can fade peacefully if her name was restored.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Leaving the room</h3><p>Open the right-hand service door and step into a sheltered lane. The storm is still outside, but the group can move to safety. If Iona&#x27;s name was restored, describe the quiet bell and fading light.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 8000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "aec9ab443a86f046",
+          "name": "Enemies and healing",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Lost Echo of Iona</h3><p>A sad translucent archivist who wants the record restored. PH 5, MH 7, armor 0. Dread Whisper: 1 action, 10 ft., psychic MH, H0. Spectral touch: 1 action, 5 ft., psychic MH, H0. Psychic resistance 1; no armor or other weakness. Defy by default. Only attack if threatened or the alarm is high. At two useful full successes, stop fighting. At 0 MH, fades safely.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Porcelain Watcher</h3><p>Optional exhibit guardian for a larger group that wants another fight. PH 5, MH 5, armor 1. Ceramic arm: 1 action, 5 ft., bludgeoning PH, H0. Armor 1; weakness bludgeoning 1. Rise slowly. Stops when the label is returned. Do not add it to a fight if the group is struggling.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Healing</h3><p>One actual PH and one actual MH heal per target per encounter; max two attempts per track, failure only spends an attempt.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 9000,
+          "ownership": {
+            "default": -1
+          }
+        }
+      ],
+      "flags": {}
+    },
+    {
+      "_id": "0925fc1154adc5cf",
+      "name": "The Museum After Midnight • Player guide",
+      "folder": "ac12323e79219cab",
+      "ownership": {
+        "default": 2
+      },
+      "pages": [
+        {
+          "_id": "6a766f81681f7f3f",
+          "name": "Opening scene",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">From the start</h3><p>You have come to Alderwick Museum for a small evening preview of its new history exhibit. Some of you may work at the museum. Others may have come to see a rare brass tide bell, look through old records or meet friends. It is an ordinary night, until the rain begins.</p><p>The last visitors hurry out as thunder shakes the high windows. The lamps flicker and go dark. A moment later, the emergency lights glow amber. The front doors lock with a loud click. Nora Ash, the caretaker, tries the handle and shakes her head. &#x27;The power is gone. Stay together. There is another way out.&#x27;</p><p>Then a bell rings from somewhere deeper in the museum, though no one is near it. A visitor named Rowan takes a step back. A soft voice seems to come from the walls: &#x27;Please remember my name.&#x27; Nora looks at the reading room doors. The rain keeps falling. You have a choice: find a safe exit, learn who is calling, or do both.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">Why you are here</h3><p>All heroes are already inside for the evening preview. Staff heroes may be finishing work; visitors may be researching, writing a story, viewing the exhibit or meeting a friend. Ask each player to give one reason they stayed late. They know Nora is trying to help and are free to choose how they respond.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 0,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "f99f0445ad9851b3",
+          "name": "Player guide",
+          "type": "text",
+          "text": {
+            "format": 1,
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Your goal</h3><p>The lights go out. The exhibits whisper. Something wants its name back.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Your turn</h3><p>3 actions and 1 reaction. Your first defense is free; keep score until end of round. Earn Marks from meaningful actions. Talk, solve problems or retreat if needed.</p></section>"
+          },
+          "title": {
+            "show": true,
+            "level": 1
+          },
+          "sort": 1000,
+          "ownership": {
+            "default": -1
+          }
+        }
+      ],
+      "flags": {}
+    }
+  ],
+  "folders": [
+    {
+      "_id": "24c69b991792b598",
+      "name": "The Museum After Midnight • heroes & threats",
+      "type": "Actor",
+      "folder": null,
+      "sorting": "a",
+      "sort": 0,
+      "color": "#38253f"
+    },
+    {
+      "_id": "e74e88fed61bab2c",
+      "name": "The Museum After Midnight • maps",
+      "type": "Scene",
+      "folder": null,
+      "sorting": "a",
+      "sort": 0,
+      "color": "#38253f"
+    },
+    {
+      "_id": "ac12323e79219cab",
+      "name": "The Museum After Midnight • journals",
+      "type": "JournalEntry",
+      "folder": null,
+      "sorting": "a",
+      "sort": 0,
+      "color": "#38253f"
+    }
+  ],
+  "items": [],
+  "cards": [],
+  "combats": [],
+  "playlists": [],
+  "tables": [],
+  "macros": [],
+  "sort": 0,
+  "flags": {}
+}

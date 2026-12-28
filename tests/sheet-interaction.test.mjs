@@ -19,9 +19,9 @@ for(let index=0;index<tabs.length;index++){
  assert.equal(sheet.dfTab,S.SHEET_SECTIONS[index]);
  panels.forEach((p,j)=>assert.equal(p.hidden,j!==index));
  assert.equal(button.attributes["aria-selected"],"true");
- assert.equal(shared.hidden,![1,6].includes(index));
+ assert.equal(shared.hidden,!["skills","advancement"].includes(S.SHEET_SECTIONS[index]));
 }
-assert.equal(panels[2].open,true);
+assert.equal(panels[S.SHEET_SECTIONS.indexOf("powers")].open,true);
 const item=(type,marks,props=R.emptyProps())=>({id:type,name:type,type,system:{marks,modeMarks:marks,props},async update(p){this.last=p;for(const [k,v] of Object.entries(p)){this.system[k.split(".")[1]]=v;}}});
 const a={isOwner:true,system:{weaponMarks:{weapon:10}},async update(p){this.last=p;}};
 const skill=item("skill",9),power=item("ability",30,{...R.emptyProps(),P:1,H:1}),specialization=item("specialization",0),companion=item("companion",10),mode=item("mode",8),weapon=item("weapon",0);

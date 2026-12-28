@@ -1,3 +1,4 @@
+import {readStockItems} from "./pack-fixtures.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,8 +8,8 @@ import * as R from "../scripts/rules.mjs";
 import * as D from "../scripts/defense-rules.mjs";
 import * as E from "../scripts/engine.mjs";
 const json=n=>JSON.parse(fs.readFileSync(new URL("../"+n,import.meta.url)));
-test("Exactly 25 nonoverlapping base skills; defense specs unlock from base",()=>{
- const c=json("data/catalog.json"),base=c.filter(i=>i.type==="skill"),spec=c.filter(i=>i.type==="specialization"),power=c.filter(i=>i.type==="ability");
+test("Exactly 25 nonoverlapping base skills; defense specs unlock from base",async()=>{
+ const c=await readStockItems(),base=c.filter(i=>i.type==="skill"),spec=c.filter(i=>i.type==="specialization"),power=c.filter(i=>i.type==="ability");
  assert.deepEqual(base.map(i=>i.name).sort(),[...SK.BASE_SKILLS].sort());assert.equal(base.length,25);
  const names=new Set([...base,...spec].map(i=>i.name.toLowerCase()));assert.ok(power.every(i=>!names.has(i.name.toLowerCase())));
  assert.ok(!c.some(i=>SK.isGeneralCheck(i.name)));
