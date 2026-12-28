@@ -20,7 +20,7 @@ export function badgeState(a,previews=null,targetUuid=null){
  const live=E.pendingDefensePreview(a,targetUuid,messages);if(live?.key===key)state=live;
  if(!state?.choice||state.key!==key)return null;
  return {key,domain:state.domain,score:state.score,label:state.label,
-  text:(state.domain==="mh"?"MH":"PH")+(Number.isFinite(state.score)?" CR "+(state.score+1):" BASE")};
+  text:(state.domain==="mh"?"MH":"PH")+(Number.isFinite(state.score)?" DEF "+state.score:" BASE")};
 }
 function remove(token){
  const badge=badges.get(token);if(!badge)return;

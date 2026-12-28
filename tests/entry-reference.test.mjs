@@ -16,7 +16,7 @@ for(const stock of actors){
   const html=detailMarkup(a,i);assert.ok(html.includes("df-info-basics")&&html.includes("Description"),i.name);
   if(["physical","mental","control"].includes(i.system.kind)&&["ability","weapon"].includes(i.type))assert.ok(html.includes("Against the six defenses"),i.name);
  }
- if(a.type==="creature"){const list=E.defenseChoices(a,"physical");assert.ok(list.length>=7,a.name);const d=D.preferredBasicDefense(a.system.defense);assert.equal(list[1].stat,d.stat);assert.equal(list[1].name,d.skill);}
+ if(a.type==="creature"){const list=E.defenseChoices(a,"physical");assert.ok(list.length>=7,a.name);const d=D.preferredBasicDefense(a.system.defense);assert.equal(list[1].stat,d.stat);assert.equal(list[1].name,d.specialization);}
 }
 const wolf=mock(actors.find(a=>a.name==="Werewolf")),dragon=mock(actors.find(a=>a.name==="Ancient Dragon"));
 assert.equal(wolf.system.weaknesses.silver,2);
@@ -28,11 +28,11 @@ assert.equal(G.typedDefense(dragon,fire).resistance,2);
 assert.equal(R.applyPacket({harmBonus:0,guard:3,...G.typedDefense(dragon,fire)}).damage,1);
 assert.equal(R.applyPacket({harmBonus:2,guard:3,track:"mh",resistance:1,weakness:1}).damage,3);
 const dodge=["AGI","Acrobatics",""],parry=["MIG","Melee Combat",""];
-assert.equal(D.effectiveDefense(4,dodge,D.attackContext(fire,{attackType:"Ranged"})).score,5);
-assert.equal(D.effectiveDefense(4,dodge,D.attackContext(fire,{attackType:"Ranged"}, {A:1})).score,2);
-assert.equal(D.effectiveDefense(4,parry,D.attackContext(silver,{attackType:"Melee"})).score,5);
-assert.equal(D.effectiveDefense(4,parry,D.attackContext(silver,{attackType:"Thrown (ranged)"})).score,2);
-assert.equal(D.effectiveDefense(4,["REA","Warding",""],{power:true}).score,5);
+assert.equal(D.effectiveDefense(4,dodge,D.attackContext(fire,{attackType:"Ranged"})).score,4);
+assert.equal(D.effectiveDefense(4,dodge,D.attackContext(fire,{attackType:"Ranged"}, {A:1})).score,4);
+assert.equal(D.effectiveDefense(4,parry,D.attackContext(silver,{attackType:"Melee"})).score,4);
+assert.equal(D.effectiveDefense(4,parry,D.attackContext(silver,{attackType:"Thrown (ranged)"})).score,4);
+assert.equal(D.effectiveDefense(4,["REA","Warding",""],{power:true}).score,4);
 const legacy=mock(actors.find(a=>a.name==="Werewolf"));
 const legacyRef=ref.profiles.Werewolf[0];legacy.system.weaknesses={silver:3};legacy.system.defense=legacyRef.defense.old;
 for(const i of legacy.items)for(const c of legacyRef.items.filter(c=>c.name===i.name))for(const [k,v] of Object.entries(c.fields??{}))i.system[k]=v.old;

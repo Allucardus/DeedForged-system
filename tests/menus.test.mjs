@@ -3,7 +3,7 @@ import fs from "node:fs";
 import * as C from "../scripts/catalog-ui.mjs";
 import {option,choiceMarkup,toneFor} from "../scripts/choices.mjs";
 const catalog=JSON.parse(fs.readFileSync(new URL("../data/catalog.json",import.meta.url)));
-assert.equal(catalog.length,573);
+assert.equal(catalog.length,577);
 const groups=C.filterCatalog(catalog);
 assert.equal(groups.reduce((n,g)=>n+g.entries.length,0),catalog.length);
 const first=C.catalogPage(groups,0),last=C.catalogPage(groups,1000);
@@ -12,7 +12,7 @@ const ids=Array.from({length:first.pages},(_,j)=>C.catalogPage(groups,j).indices
 assert.equal(new Set(ids).size,catalog.length);
 assert.equal(ids.length,catalog.length);
 assert.ok(groups.every(g=>g.entries.every((e,j)=>!j||g.entries[j-1].item.name.localeCompare(e.item.name)<=0)));
-assert.ok(C.categoryOptions(catalog).find(o=>o.value==="type:ability").label.includes("172"));
+assert.ok(C.categoryOptions(catalog).find(o=>o.value==="type:ability").label.includes("169"));
 const abilities=catalog.filter(x=>x.type==="ability"),options=C.categoryOptions(abilities);
 const healing=options.find(o=>o.value==="group:ability:Physical healing");
 assert.ok(healing);

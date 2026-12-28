@@ -13,15 +13,15 @@
   ],
   [
     "Brawler",
-    "Unarmed Combat",
+    "Melee Combat",
     "Grappling; Striking",
     "Takedown; custom grapple"
   ],
   [
     "Defender",
     "Acrobatics; Melee Combat",
-    "Evasion; Shield Combat",
-    "Dodge; custom shield defense"
+    "Dodge; Parry; Shield Block",
+    "Magical Barrier; custom protective power"
   ],
   [
     "Fire magic",
@@ -38,13 +38,13 @@
   [
     "Illusion or force magic",
     "Arcana",
-    "Illusion; Telekinesis",
+    "Illusioncraft; Telekinetic Control",
     "Illusion; Force Push; Magical Barrier"
   ],
   [
     "Healing magic",
     "Religion",
-    "Restoration; Purification",
+    "Restorative Arts; Purifying Arts",
     "Healing Touch; custom protective blessing"
   ],
   [
@@ -73,7 +73,7 @@
   ],
   [
     "Inventor or alchemist",
-    "Crafting; Engineering",
+    "Crafting; Technology",
     "Alchemy; Medical Equipment",
     "Repair Gear; custom tool or remedy"
   ],
@@ -85,7 +85,7 @@
   ],
   [
     "Scholar or explorer",
-    "Lore; Investigation; Navigation",
+    "Lore; Investigation; Survival",
     "Research; Cartography",
     "Light; custom clue or travel technique"
   ],
@@ -98,13 +98,13 @@
   [
     "Mind magic",
     "Resolve; Arcana",
-    "Mental Defense; Illusion",
+    "Mental Defense; Illusioncraft",
     "Focus; custom mental ward; later Psychic Blast"
   ],
   [
     "Future genre hero",
-    "Crafting; Engineering",
-    "Artifice; new GM-approved skill",
+    "Crafting; Technology",
+    "Artifice; Technology specialization",
     "Reskin Flame Bolt as energy shot; Healing Touch as medical tech"
   ]
 ]

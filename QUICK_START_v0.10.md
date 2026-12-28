@@ -1,3 +1,5 @@
+> **v0.3.0 playtest update:** Read [PLAYTEST_v0.3.0.md](PLAYTEST_v0.3.0.md) first. It supersedes older starter, initiative, skill and defense instructions.
+
 ## Current system 0.2.8 — Companion Bond
 
 Choose **Companion Bond** in a starting ability slot (or learn it later with GM approval). Open **Companions → Create companion sheet**, choose two skills and one ability, and begin each track at Raw Potential, PH/MH 10, speed 10 ft. One active companion shares the owner’s actions and reaction. Command its own checks and powers; its Marks grow with use, along with its owner’s Bond and command skill. Legacy profiles require conversion. Use **Adjust trackers** to correct actions, PH, MH and reaction for controlled actors; on the companion use Open companion sheet. The GM adjudicates incoming companion effects and marker positioning. This update supersedes old Vitality, trick and free-companion instructions.

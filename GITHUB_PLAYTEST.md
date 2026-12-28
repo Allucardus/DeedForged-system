@@ -1,6 +1,6 @@
 # Deedforged — public playtest
 
-**System version:** 0.2.9 · **Rules version:** 0.10 · **Foundry target:** v14 (manifest verification target 14.371).
+**System version:** 0.3.0 · **Rules version:** 0.10 + v0.3.0 playtest update · **Foundry target:** v14 (manifest verification target 14.371).
 
 Deedforged is a classless universal RPG by Kurt Palmer. This repository contains the complete Foundry system, including the fantasy starter adventure and expansion content. It is a playtest build; back up existing worlds before updating.
 
@@ -16,7 +16,8 @@ This is a manual GitHub source download, not yet a Foundry manifest-based auto-u
 
 ## Start playing
 
-- [Current quick-start guide](QUICK_START_v0.10.md)
+- [Current v0.3.0 playtest rules](PLAYTEST_v0.3.0.md)
+- [Earlier quick-start guide](QUICK_START_v0.10.md)
 - [Starter rules PDF](assets/rules/Deedforged_Starter_Rules.pdf)
 - [System README and change notes](README.md)
 - [ORC notice and reserved material](ORC-NOTICE.md)
@@ -31,4 +32,4 @@ Open an [issue](https://github.com/Allucardus/DeedForged-system/issues) for a bu
 
 Game rules designated as Licensed Material are available under the ORC License. Original brand, artwork, setting and adventure narrative remain Reserved Material as identified in the ORC notice. Public availability does not create a separate software license. See [ORC-NOTICE.md](ORC-NOTICE.md) for the scope and attribution.
 
-The bundled automated tests passed before publication; this does not establish that every feature has been verified in a live Foundry session.
+All 34 bundled automated checks passed before publication; this does not establish that every feature has been verified in a live Foundry session.

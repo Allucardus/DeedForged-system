@@ -74,7 +74,7 @@ export async function command(a,i){
  }
  const steps=R.actionBoosts(boosts,{minimum,actions:cost,reaction:def,allowed:["S","C"],ranks:{S:R.rank(skill.system.marks),C:r}});
  const pen=companionPenalty(a.system.mh,s.vit,s.vitMax),pool=await E.pickDice([R.die(R.boostedRank(R.rank(skill.system.marks),steps.S??0),skill.name),R.die(R.boostedRank(r,steps.C??0),i.name)],pen,"Companion injury");if(!pool)return;
- const turn=E.currentTurnKey(a),roll=await E.rollPool(pool);await E.spend(a,cost,def,{expectedTurn:turn});const match=D.effectiveDefense(defense.score,defense.state?.choice??(defense.stat?[defense.stat,defense.skillName,defense.item?.type==="ability"?defense.item.id:""]:null),ctx);const cr=R.strikeCR(R.clamp(f.cr,1,20),match.score),res=R.evaluate(roll.dice,cr);
+ const turn=E.currentTurnKey(a),roll=await E.rollPool(pool);await E.spend(a,cost,def,{expectedTurn:turn});const match=D.effectiveDefense(defense.score,defense.state?.choice??(defense.stat?[defense.stat,defense.skillName,defense.item?.type==="ability"?defense.item.id:""]:null),ctx);const cr=R.strikeCR(R.clamp(f.cr,1,20),match.score),res=R.evaluate(roll.dice,cr,match.attackModifier-(defense.bonus??0));
  let damage=false,track=kind==="spark"&&f.sparkTrack==="mh"?"mh":"ph",description="";
  if(attack&&res.successes&&(kind!=="opposed")){
   const choice=await E.form("Spend companion successes",E.showDice(res)+E.check("damage","Buy one damage packet",true)+"<p>Extra successes never buy a second packet. Pounce can instead spend 2 successes for the listed condition if legal.</p>","Resolve");damage=!!choice&&yes(choice,"damage");

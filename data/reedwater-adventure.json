@@ -91,7 +91,7 @@
             "attributes": "AGI",
             "marks": 0,
             "tags": "",
-            "description": "Balance, fall safely, evade; Tumble, Dodge."
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
           },
           "_id": "e6f6c5ee55cd9bab"
         },
@@ -333,7 +333,8 @@
           "mh": 0
         },
         "healthLog": {},
-        "starterChosen": true
+        "starterChosen": true,
+        "startingTier": "Novice"
       },
       "items": [
         {
@@ -345,7 +346,8 @@
             "catalog": "Athletics",
             "attributes": "MIG/END",
             "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "5583db34b5e0f439"
         },
@@ -357,8 +359,9 @@
             "key": "acrobatics",
             "catalog": "Acrobatics",
             "attributes": "AGI",
-            "description": "Balance, fall safely, evade; Tumble, Dodge.",
-            "tags": ""
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "tags": "",
+            "marks": 10
           },
           "_id": "670c18a013c74cee"
         },
@@ -371,7 +374,8 @@
             "catalog": "Stamina",
             "attributes": "END",
             "description": "Withstand poison, fatigue, harsh conditions; Second Wind.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "03d3d1bfbe183cc8"
         },
@@ -384,7 +388,8 @@
             "catalog": "Melee Combat",
             "attributes": "MIG/AGI",
             "description": "Attack in melee; see Swordsmanship (p. 8).",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "95fe21b2f3160550"
         },
@@ -397,7 +402,8 @@
             "catalog": "Crafting",
             "attributes": "REA/AGI",
             "description": "Make, maintain and repair items; Repair Gear, Forge Weapon.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "4c23b6c71687b2bc"
         },
@@ -456,30 +462,45 @@
             "self": false,
             "tags": "",
             "damageType": "bludgeoning",
-            "masterySkill": "weapon"
+            "masterySkill": "weapon",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "2530b087ce21e3e4"
         },
         {
-          "name": "Dodge",
+          "name": "Quick Footwork",
           "type": "ability",
           "img": "icons/svg/aura.svg",
           "system": {
-            "key": "dodge",
-            "catalog": "Dodge",
-            "cost": 1,
-            "reaction": true,
+            "key": "quick-footwork",
+            "catalog": "Quick Footwork",
             "attributes": "AGI",
-            "description": "Eligible physical defense; highest eligible die +1 sets CR.",
-            "allowed": "PQ",
-            "prerequisite": "Acrobatics",
-            "prereqRank": 0,
+            "description": "Move carefully or recover your footing; on a full success the GM allows up to 5 ft. of safe repositioning, paying normal movement costs as appropriate.",
             "parent": "Acrobatics",
-            "kind": "defense",
-            "area": false,
+            "kind": "utility",
+            "cost": 1,
+            "allowed": "PQ",
             "baseRange": 5,
-            "self": false,
-            "tags": ""
+            "self": true,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "dca6f1dea70fe248"
         },
@@ -504,8 +525,15 @@
             "self": true,
             "tags": "",
             "props": {
-              "V": 0
-            }
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "marks": 10
           },
           "_id": "d13a2f6c6d1e95c3"
         },
@@ -521,7 +549,7 @@
             "thrownRange": 0,
             "tags": "grapple",
             "weaponType": "Unarmed",
-            "skill": "Unarmed Combat",
+            "skill": "Melee Combat",
             "kind": "physical",
             "area": false,
             "damageType": "bludgeoning",
@@ -576,7 +604,8 @@
           "mh": 0
         },
         "healthLog": {},
-        "starterChosen": true
+        "starterChosen": true,
+        "startingTier": "Novice"
       },
       "items": [
         {
@@ -588,7 +617,8 @@
             "catalog": "Athletics",
             "attributes": "MIG/END",
             "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "ad5c9773265b7295"
         },
@@ -600,8 +630,9 @@
             "key": "acrobatics",
             "catalog": "Acrobatics",
             "attributes": "AGI",
-            "description": "Balance, fall safely, evade; Tumble, Dodge.",
-            "tags": ""
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "tags": "",
+            "marks": 10
           },
           "_id": "bf19ae1c7f9ba1a3"
         },
@@ -614,20 +645,22 @@
             "catalog": "Melee Combat",
             "attributes": "MIG/AGI",
             "description": "Attack in melee; see Swordsmanship (p. 8).",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "e005cba230e7c526"
         },
         {
-          "name": "Unarmed Combat",
+          "name": "Stamina",
           "type": "skill",
           "img": "icons/svg/book.svg",
           "system": {
-            "key": "unarmed-combat",
-            "catalog": "Unarmed Combat",
-            "attributes": "MIG/AGI",
-            "description": "Punch, grapple, restrain; Takedown, Joint Lock.",
-            "tags": ""
+            "key": "stamina",
+            "catalog": "Stamina",
+            "attributes": "END",
+            "description": "Resist fatigue, poison and hardship; Second Wind.",
+            "tags": "",
+            "marks": 10
           },
           "_id": "e40983067b5fdeb7"
         },
@@ -640,7 +673,8 @@
             "catalog": "Resolve",
             "attributes": "AWA/END",
             "description": "Resist fear or influence; Focus, Center Mind.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "5dc0ebdd5d27b796"
         },
@@ -699,7 +733,17 @@
             "self": false,
             "tags": "",
             "damageType": "bludgeoning",
-            "masterySkill": "Unarmed Combat"
+            "masterySkill": "Unarmed Combat",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "37b67d98d115a578"
         },
@@ -722,7 +766,17 @@
             "area": false,
             "baseRange": 5,
             "self": false,
-            "tags": ""
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "dd51ba9de35236c5"
         },
@@ -747,8 +801,15 @@
             "self": true,
             "tags": "",
             "props": {
-              "V": 0
-            }
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "marks": 10
           },
           "_id": "606095882cd90f19"
         },
@@ -764,7 +825,7 @@
             "thrownRange": 0,
             "tags": "grapple",
             "weaponType": "Unarmed",
-            "skill": "Unarmed Combat",
+            "skill": "Melee Combat",
             "kind": "physical",
             "area": false,
             "damageType": "bludgeoning",
@@ -819,7 +880,8 @@
           "mh": 0
         },
         "healthLog": {},
-        "starterChosen": true
+        "starterChosen": true,
+        "startingTier": "Novice"
       },
       "items": [
         {
@@ -830,8 +892,9 @@
             "key": "acrobatics",
             "catalog": "Acrobatics",
             "attributes": "AGI",
-            "description": "Balance, fall safely, evade; Tumble, Dodge.",
-            "tags": ""
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "tags": "",
+            "marks": 10
           },
           "_id": "818b07d26c9684ef"
         },
@@ -844,7 +907,8 @@
             "catalog": "Crafting",
             "attributes": "REA/AGI",
             "description": "Make, maintain and repair items; Repair Gear, Forge Weapon.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "f0c9c7db4943ae36"
         },
@@ -857,7 +921,8 @@
             "catalog": "Investigation",
             "attributes": "REA/AWA",
             "description": "Search clues, reconstruct events, uncover patterns.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "37fe0888b9ee4aea"
         },
@@ -870,7 +935,8 @@
             "catalog": "Perception",
             "attributes": "AWA",
             "description": "Notice concealed threats, details or ambushes.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "79656754b4b7db3a"
         },
@@ -883,7 +949,8 @@
             "catalog": "Arcana",
             "attributes": "REA",
             "description": "Identify or shape magic; learn offensive and utility spells.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "ae6ed633efa4b742"
         },
@@ -941,7 +1008,17 @@
             "baseRange": 10,
             "self": false,
             "tags": "ranged",
-            "damageType": "fire"
+            "damageType": "fire",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "a851ab7a241c6a80"
         },
@@ -965,7 +1042,17 @@
             "baseRange": 10,
             "self": false,
             "tags": "ranged",
-            "damageType": "fire"
+            "damageType": "fire",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "e963759d749d6a5b"
         },
@@ -988,7 +1075,17 @@
             "area": false,
             "baseRange": 5,
             "self": false,
-            "tags": ""
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "5328a1d58903d696"
         },
@@ -1004,7 +1101,7 @@
             "thrownRange": 0,
             "tags": "grapple",
             "weaponType": "Unarmed",
-            "skill": "Unarmed Combat",
+            "skill": "Melee Combat",
             "kind": "physical",
             "area": false,
             "damageType": "bludgeoning",
@@ -1059,7 +1156,8 @@
           "mh": 0
         },
         "healthLog": {},
-        "starterChosen": true
+        "starterChosen": true,
+        "startingTier": "Novice"
       },
       "items": [
         {
@@ -1071,7 +1169,8 @@
             "catalog": "Medicine",
             "attributes": "REA/AWA",
             "description": "Stabilize, treat injuries, prepare antidotes.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "0ccb2486a29b7ebd"
         },
@@ -1084,7 +1183,8 @@
             "catalog": "Religion",
             "attributes": "AWA/REA",
             "description": "Rituals, spiritual guidance, healing and protection.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "3d7944aa39c01730"
         },
@@ -1097,7 +1197,8 @@
             "catalog": "Insight",
             "attributes": "AWA",
             "description": "Read intent, recognize manipulation, assess emotion.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "5689c23b21ae8a18"
         },
@@ -1110,7 +1211,8 @@
             "catalog": "Resolve",
             "attributes": "AWA/END",
             "description": "Resist fear or influence; Focus, Center Mind.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "c70a09cf505b39d4"
         },
@@ -1123,7 +1225,8 @@
             "catalog": "Animal Handling",
             "attributes": "AWA/PRE",
             "description": "Soothe, guide or command animals.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "14e94e458b95b9ed"
         },
@@ -1182,8 +1285,15 @@
             "self": false,
             "tags": "",
             "props": {
-              "V": 0
-            }
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "marks": 10
           },
           "_id": "0d129f67badb029e"
         },
@@ -1208,8 +1318,15 @@
             "self": false,
             "tags": "medical-kit",
             "props": {
-              "V": 0
-            }
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "marks": 10
           },
           "_id": "289a95f498f0edf9"
         },
@@ -1234,8 +1351,15 @@
             "self": false,
             "tags": "",
             "props": {
-              "V": 0
-            }
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "marks": 10
           },
           "_id": "a4722b3373d8fd7f"
         },
@@ -1251,7 +1375,7 @@
             "thrownRange": 0,
             "tags": "grapple",
             "weaponType": "Unarmed",
-            "skill": "Unarmed Combat",
+            "skill": "Melee Combat",
             "kind": "physical",
             "area": false,
             "damageType": "bludgeoning",
@@ -1336,7 +1460,8 @@
           "mh": 0
         },
         "healthLog": {},
-        "starterChosen": true
+        "starterChosen": true,
+        "startingTier": "Novice"
       },
       "items": [
         {
@@ -1347,8 +1472,9 @@
             "key": "acrobatics",
             "catalog": "Acrobatics",
             "attributes": "AGI",
-            "description": "Balance, fall safely, evade; Tumble, Dodge.",
-            "tags": ""
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "tags": "",
+            "marks": 10
           },
           "_id": "e5c3ee4d19a785b2"
         },
@@ -1361,7 +1487,8 @@
             "catalog": "Melee Combat",
             "attributes": "MIG/AGI",
             "description": "Attack in melee; see Swordsmanship (p. 8).",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "cdbc01dd6aaabd5c"
         },
@@ -1374,7 +1501,8 @@
             "catalog": "Ranged Combat",
             "attributes": "AGI",
             "description": "Shoot or throw; Aimed Shot, Pinning Shot.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "48050c9f3f69492d"
         },
@@ -1387,7 +1515,8 @@
             "catalog": "Survival",
             "attributes": "AWA/END",
             "description": "Track creatures; find shelter, predict weather.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "2156aefd8062e764"
         },
@@ -1400,7 +1529,8 @@
             "catalog": "Arcana",
             "attributes": "REA",
             "description": "Identify or shape magic; learn offensive and utility spells.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "e5099fa1efd8b72c"
         },
@@ -1460,25 +1590,30 @@
           "_id": "dbdbc907ed6d62d4"
         },
         {
-          "name": "Dodge",
+          "name": "Quick Footwork",
           "type": "ability",
           "img": "icons/svg/aura.svg",
           "system": {
-            "key": "dodge",
-            "catalog": "Dodge",
-            "cost": 1,
-            "reaction": true,
+            "key": "quick-footwork",
+            "catalog": "Quick Footwork",
             "attributes": "AGI",
-            "description": "Eligible physical defense; highest eligible die +1 sets CR.",
-            "allowed": "PQ",
-            "prerequisite": "Acrobatics",
-            "prereqRank": 0,
+            "description": "Move carefully or recover your footing; on a full success the GM allows up to 5 ft. of safe repositioning, paying normal movement costs as appropriate.",
             "parent": "Acrobatics",
-            "kind": "defense",
-            "area": false,
+            "kind": "utility",
+            "cost": 1,
+            "allowed": "PQ",
             "baseRange": 5,
-            "self": false,
-            "tags": ""
+            "self": true,
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "772ad530a1b886f9"
         },
@@ -1501,7 +1636,17 @@
             "area": false,
             "baseRange": 5,
             "self": false,
-            "tags": ""
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "eff578aab9dfeca7"
         },
@@ -1525,7 +1670,17 @@
             "baseRange": 5,
             "self": false,
             "tags": "",
-            "damageType": "force"
+            "damageType": "force",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "1c1874b6554a4fea"
         },
@@ -1541,7 +1696,7 @@
             "thrownRange": 0,
             "tags": "grapple",
             "weaponType": "Unarmed",
-            "skill": "Unarmed Combat",
+            "skill": "Melee Combat",
             "kind": "physical",
             "area": false,
             "damageType": "bludgeoning",
@@ -1596,7 +1751,8 @@
           "mh": 0
         },
         "healthLog": {},
-        "starterChosen": true
+        "starterChosen": true,
+        "startingTier": "Novice"
       },
       "items": [
         {
@@ -1608,7 +1764,8 @@
             "catalog": "Arcana",
             "attributes": "REA",
             "description": "Identify or shape magic; learn offensive and utility spells.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "aced6afbfc682e84"
         },
@@ -1621,7 +1778,8 @@
             "catalog": "Resolve",
             "attributes": "AWA/END",
             "description": "Resist fear or influence; Focus, Center Mind.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "789979e689e86911"
         },
@@ -1634,7 +1792,8 @@
             "catalog": "Persuasion",
             "attributes": "PRE/AWA",
             "description": "Seek cooperation, broker a truce, negotiate terms.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "6d071928bb495d59"
         },
@@ -1647,7 +1806,8 @@
             "catalog": "Performance",
             "attributes": "PRE/AGI",
             "description": "Entertain, distract, rally or convey emotion.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "e37d4c9b23b6d136"
         },
@@ -1660,7 +1820,8 @@
             "catalog": "Leadership",
             "attributes": "PRE/AWA",
             "description": "Coordinate allies, direct groups, inspire morale.",
-            "tags": ""
+            "tags": "",
+            "marks": 10
           },
           "_id": "3c244187b6c1cfc3"
         },
@@ -1717,7 +1878,17 @@
             "area": false,
             "baseRange": 5,
             "self": false,
-            "tags": ""
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "32eb763fbe8b68dd"
         },
@@ -1740,7 +1911,17 @@
             "area": false,
             "baseRange": 5,
             "self": false,
-            "tags": ""
+            "tags": "",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "8533a912f49898f8"
         },
@@ -1764,7 +1945,17 @@
             "baseRange": 5,
             "self": false,
             "tags": "",
-            "damageType": "psychic"
+            "damageType": "psychic",
+            "marks": 10,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            }
           },
           "_id": "8e26ef2f7b75bcfe"
         },
@@ -1780,7 +1971,7 @@
             "thrownRange": 0,
             "tags": "grapple",
             "weaponType": "Unarmed",
-            "skill": "Unarmed Combat",
+            "skill": "Melee Combat",
             "kind": "physical",
             "area": false,
             "damageType": "bludgeoning",

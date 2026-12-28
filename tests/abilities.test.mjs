@@ -25,7 +25,7 @@ assert.equal(custom({name:"Pinning Shot"}).system.catalog,"Custom power");
 const catalog=JSON.parse(await fs.readFile(new URL("../data/catalog.json",import.meta.url),"utf8"));
 const entries=catalog.filter(i=>i.type==="ability");
 const groups=A.catalogGroups(entries);
-assert.equal(groups.reduce((n,g)=>n+g.entries.length,0),172);
+assert.equal(groups.reduce((n,g)=>n+g.entries.length,0),169);
 assert.ok(groups.every(g=>g.entries.every((e,i)=>i===0||g.entries[i-1].item.name.localeCompare(e.item.name)<=0)));
 assert.ok(A.catalogGroups(entries,"physical healing").flatMap(g=>g.entries).some(e=>e.item.system.kind==="heal-ph"));
 assert.ok(A.catalogGroups(entries,"flame bolt").flatMap(g=>g.entries).some(e=>e.item.name==="Flame Bolt"));

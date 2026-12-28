@@ -14,16 +14,16 @@ export function gainHealthMark(marks,track){
 }
 export const die=(r,label="")=>({rank:clamp(r,0,4),label,sides:[4,4,6,8,10][clamp(r,0,4)]});
 export const threshold=(d,cr)=>d.rank===0?Math.max(4,cr):cr;
-export function evaluate(dice,cr){
- const faces=dice.map(d=>({...d,threshold:threshold(d,cr),success:d.value>=threshold(d,cr),near:d.value===threshold(d,cr)-1}));
+export function evaluate(dice,cr,modifier=0){
+ const faces=dice.map(d=>{const adjusted=d.value+modifier,t=modifier?cr:threshold(d,cr),success=adjusted>=t&&(d.rank!==0||d.value===4);return {...d,adjusted,modifier,threshold:t,success,near:!success&&(d.rank===0?adjusted===Math.max(cr-1,3)&&d.value<=4:adjusted===t-1)};});
  const successes=faces.filter(d=>d.success).length;return {cr,faces,successes,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
 }
-export function defenseScore(dice,bonus=0){const eligible=dice.filter(d=>d.rank!==0||d.value===4).map(d=>d.value);return eligible.length?Math.max(...eligible)+clamp(bonus,0,9):null}
+export function defenseScore(dice){const values=dice.map(d=>d.value).filter(Number.isFinite);return values.length?Math.max(...values):null}
 export const strikeCR=(base,score)=>Math.max(1,base,score==null?1:score+1);
 export function injury(current,max){const frac=max>0?(max-current)/max:1;return frac>=1?Infinity:frac>=.7?2:frac>=.3?1:0}
 export const injuryLabel=(value,max)=>{const f=(max-value)/max;return f>=1?"Incapacitated":f>=.9?"Critical":f>=.7?"Severe":f>=.5?"Injured":f>=.3?"Impaired":"Healthy"};
 export function retainedCount(pool,penalty){return Math.max(1,pool.length-Math.max(0,penalty))}
-export function retain(pool,indices,penalty){const count=retainedCount(pool,penalty);if(!Array.isArray(indices)||indices.length!==count||new Set(indices).size!==count||indices.some(i=>!Number.isInteger(i)||i<0||i>=pool.length))throw Error("Choose exactly "+count+" different retained dice.");return indices.map(i=>pool[i])}
+export function retain(pool,indices,penalty){const count=retainedCount(pool,penalty);if(!Array.isArray(indices)||indices.length<1||indices.length>count||new Set(indices).size!==indices.length||indices.some(i=>!Number.isInteger(i)||i<0||i>=pool.length))throw Error("Choose 1 to "+count+" different retained dice.");return indices.map(i=>pool[i])}
 export const defaultRetain=(pool,penalty)=>pool.map((d,i)=>({i,r:d.rank})).sort((a,b)=>b.r-a.r).slice(0,retainedCount(pool,penalty)).map(x=>x.i).sort((a,b)=>a-b);
 export const emptyProps=()=>Object.fromEntries(Object.keys(PROPS).map(k=>[k,0]));
 export function legalProps(p,{budget=4,allowed="PQRADH",damaging=true}={}){return Object.keys(PROPS).every(k=>Number.isInteger(p[k]??0)&&(p[k]??0)>=0&&(p[k]??0)<=(k==="V"?2:4)&&(!(p[k]??0)||allowed.includes(k))&& (k!=="H"||!p[k]||damaging))&&(p.Q??0)<=(p.P??0)&&Object.keys(PROPS).reduce((a,k)=>a+(p[k]??0),0)<=budget}
