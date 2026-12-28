@@ -1,0 +1,104 @@
+{
+  "id": "deedforged",
+  "title": "Deedforged",
+  "description": "Deedforged classless universal RPG, rules v0.10. Mastery-based weapon Harm, typed damage and material weaknesses, resistance, rank-based quick range, item traits and gear activation, form-specific powers and token transformations. Companion Bond, independent companion progression, editable combat trackers and corrected damage types. Includes Reedwater, starter rules, bestiary and genre expansions. Foundry v14.",
+  "version": "0.2.9",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Kurt Palmer"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/deedforged.css"
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "creature": {}
+    },
+    "Item": {
+      "skill": {},
+      "specialization": {},
+      "ability": {},
+      "weapon": {},
+      "armor": {},
+      "mode": {},
+      "gear": {},
+      "companion": {},
+      "project": {}
+    }
+  },
+  "initiative": "1d4",
+  "grid": {
+    "type": 1,
+    "distance": 5,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": "ph",
+  "secondaryTokenAttribute": "mh",
+  "socket": false,
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "type": "system",
+  "media": [],
+  "packs": [
+    {
+      "name": "starter-rules",
+      "label": "Deedforged Starter Rules",
+      "path": "packs/starter-rules",
+      "type": "JournalEntry",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "starter-adventures",
+      "label": "Free Starter Adventures",
+      "path": "packs/starter-adventures",
+      "type": "Adventure",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "expansion-library",
+      "label": "Deedforged Expansion Library",
+      "path": "packs/expansion-library",
+      "type": "Adventure",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "reedwater-heroes",
+      "label": "Reedwater Pregenerated Heroes",
+      "path": "packs/reedwater-heroes",
+      "type": "Actor",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": []
+}

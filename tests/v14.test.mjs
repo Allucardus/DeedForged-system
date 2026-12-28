@@ -1,0 +1,148 @@
+// Contract-level Foundry v14 API simulation; intentionally not a licensed Foundry runtime.
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+const manifest=JSON.parse(await fs.readFile(new URL("../system.json",import.meta.url),"utf8"));
+const hooks=new Map(),register=[],settings=[],menus=[],messages=[],routes=[],warnings=[];
+globalThis.Hooks={on:(k,f)=>hooks.set(k,f),once:(k,f)=>hooks.set(k,f)};
+globalThis.CONFIG={Actor:{dataModels:{}},Item:{dataModels:{}},Combat:{}};
+globalThis.ui={notifications:{warn:m=>warnings.push(m),info:()=>{}}};
+class Field{constructor(options){this.options=options}}
+class SchemaField extends Field{}
+class Sheet{constructor({document}={}){this.document=document;}async _prepareContext(){return {core:true}}}
+class ApplicationV2{}
+class DataModel{}
+class Combat{}
+let count=0;
+function collection(){const a=[];a.get=id=>a.find(x=>x.id===id);return a;}
+const folders=collection(),actors=collection(),items=collection(),journal=collection(),combats=collection();
+const materialize=(data,coll)=>{const d={...structuredClone(data),id:"id"+(++count),folder:data.folder?folders.get(data.folder):null};coll.push(d);return d;};
+const makeDoc=coll=>class{static async createDocuments(data){return data.map(d=>materialize(d,coll))}};
+const replies=[],formBodies=[];
+globalThis.game={system:{version:manifest.version,id:"deedforged"},user:{id:"gm",isGM:true},users:{activeGM:{id:"gm"}},folders,actors,items,journal,combats,combat:null,settings:{register:(...a)=>settings.push(a),registerMenu:(...a)=>menus.push(a),get:()=>"test",set:async()=>{}}};
+globalThis.foundry={
+ data:{fields:{StringField:Field,NumberField:Field,BooleanField:Field,SchemaField,ObjectField:Field,ArrayField:Field}},
+ abstract:{TypeDataModel:DataModel},
+ utils:{getRoute:p=>"/prefix/"+p,deepClone:structuredClone},
+ applications:{api:{ApplicationV2,HandlebarsApplicationMixin:Base=>class extends Base{},DialogV2:{prompt:async d=>{formBodies.push(d.content);return replies.shift();},wait:async()=>replies.shift()}},sheets:{ActorSheetV2:Sheet,ItemSheetV2:Sheet},apps:{DocumentSheetConfig:{registerSheet:(...a)=>register.push(a)}}},
+ documents:{Combat,Actor:makeDoc(actors),Item:makeDoc(items),JournalEntry:makeDoc(journal),Folder:{create:async d=>materialize(d,folders)},ChatMessage:{getSpeaker:({actor})=>({alias:actor.name}),applyMode:(d,mode)=>({...d,mode:mode??"gm"}),create:async d=>{messages.push(d);return d}}}
+};
+globalThis.fetch=async path=>{
+ routes.push(path);
+ const name=path.split("/").at(-1);return {ok:true,json:async()=>JSON.parse(await fs.readFile(new URL("../data/"+name,import.meta.url),"utf8"))};
+};
+await import("../scripts/main.mjs");
+const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
+await hooks.get("init")();
+assert.equal(manifest.version,"0.2.9");assert.equal(manifest.compatibility.verified,"14.371");
+assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
+assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
+assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
+assert.equal(register.length,2);assert.equal(settings.length,10);assert.equal(menus.length,2);assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
+assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
+for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
+for(const type of Object.values(CONFIG.Item.dataModels))assert.ok(type.defineSchema().props);
+for(const [doc,scope,sheet,options] of register){assert.equal(scope,manifest.id);assert.equal(options.makeDefault,true);for(const part of Object.values(sheet.PARTS))await fs.access(new URL("../"+part.template.split("/").slice(2).join("/"),import.meta.url));}
+await fs.access(new URL("../templates/content.hbs",import.meta.url));
+let patch;hooks.get("preCreateActor")({type:"character",updateSource:p=>patch=p},{});
+assert.equal(patch["prototypeToken.actorLink"],true);assert.equal(patch["prototypeToken.bar1.attribute"],"ph");assert.equal(patch["prototypeToken.bar2.attribute"],"mh");
+hooks.get("preCreateActor")({type:"creature",updateSource:p=>patch=p},{prototypeToken:{bar1:{attribute:"guard"}}});
+assert.equal(patch["prototypeToken.actorLink"],false);assert.equal(patch["prototypeToken.bar1.attribute"],undefined);assert.equal(patch["prototypeToken.bar2.attribute"],"mh");
+console.log("PASS v14 registration, data models, sheet/menu parts and token defaults.");
+await Promise.all([hooks.get("ready")(),E.loadCatalog(),E.loadCatalog()]);
+assert.equal(routes.length,3);assert.ok(routes.every(r=>r.startsWith("/prefix/systems/deedforged/data/")));
+assert.equal(E.catalog.length,573);assert.equal(E.actorCatalog.length,68);assert.equal(E.journals.length,11);
+replies.push({creatures:"on",heroes:"on",items:"on",journals:"on"});
+await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,573);assert.equal(journal.length,11);
+const creature=actors.find(a=>a.type==="creature"),hero=actors.find(a=>a.type==="character");assert.equal(creature.prototypeToken.actorLink,false);assert.equal(hero.prototypeToken.actorLink,true);assert.equal(hero.prototypeToken.bar1.attribute,"ph");
+assert.equal(journal.find(j=>j.name.includes("GM walkthrough")).ownership.default,0);
+assert.equal(journal.find(j=>j.flags?.deedforged?.starterRules).ownership.default,2);
+assert.equal(journal.find(j=>j.flags?.deedforged?.starterRules).pages.length,5);
+for(const a of actors){
+ const src=E.actorCatalog.find(x=>x.name===a.name);assert.equal(a.img,src.img);assert.equal(a.prototypeToken.texture.src,src.prototypeToken.texture.src);
+ assert.match(a.img,/\/(?:portraits\/.+|creatures\/.+-portrait)\.webp$/);assert.match(a.prototypeToken.texture.src,/\/(?:tokens\/.+|creatures\/.+-token)\.webp$/);
+}
+assert.equal(typeof game.deedforged.refreshStockArtwork,"function");
+const folderCount=folders.length;
+replies.push({creatures:"on",heroes:"on",items:"on",journals:"on"});
+await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,573);assert.equal(journal.length,11);assert.equal(folders.length,folderCount);
+console.log("PASS prefix-aware catalog and all 652 documents imported exactly once.");
+// Standalone hero import recognizes heroes already imported via any method.
+assert.equal(typeof game.deedforged.importPregeneratedHeroes,"function");
+assert.equal(await E.importPregeneratedHeroes(),0);
+const removedHero=actors.find(a=>a.name==="Elin Moss");
+actors.splice(actors.indexOf(removedHero),1);
+const renamed=actors.find(a=>a.name==="Sella Vale");
+renamed.name="Sella (campaign)";
+renamed.system.ph={value:6,max:11};
+assert.equal(await E.importPregeneratedHeroes(),1);
+assert.equal(actors.length,68);
+assert.equal(actors.find(a=>a.name==="Elin Moss").folder.name,"Reedwater Pregenerated Heroes");
+assert.equal(renamed.system.ph.value,6);
+assert.equal(await E.importPregeneratedHeroes(),0);
+game.user.isGM=false;
+await assert.rejects(E.importPregeneratedHeroes,/GM only/);
+game.user.isGM=true;
+
+assert.deepEqual(S.markProgress(11),{rank:1,marks:11,next:30,stage:1,stageMax:20,maxed:false});
+assert.equal(S.markProgress(250,"stat").maxed,true);assert.equal(S.markProgress(54,"movement").stage,19);
+// Exercise the actual application context generation, with Foundry-style model fields.
+const actor={name:"Test hero",img:"icons/svg/mystery-man.svg",type:"character",isOwner:true,
+ system:{stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,{marks:0}])),ph:{value:10,max:10},mh:{value:8,max:10},guard:{value:0,max:0,armor:"clothing"},action:{max:3,value:3,reaction:1,reserve:0},conditions:{},movement:{marks:7},weaponMarks:{}},
+ items:[{id:"skill",name:"Swordsmanship",sort:0,img:"icons/svg/book.svg",type:"specialization",system:{marks:9,modeMarks:0,props:R.emptyProps(),tags:"",attributes:"MIG",cost:1,baseRange:5}}]};
+const aSheet=new S.DeedActorSheet({document:actor}),ctx=await aSheet._prepareContext({});
+assert.equal(ctx.stats.length,6);assert.equal(ctx.hp.length,2);assert.equal(ctx.movementSpeed,10);assert.equal(ctx.movementProgress.stage,7);assert.equal(ctx.groups[0].items[0].progress.next,10);assert.equal(ctx.groups[0].items[0].progress.stage,9);
+const item={name:"Flame",type:"ability",isOwner:true,system:{marks:10,props:R.emptyProps(),kind:"physical"}};
+const iSheet=new S.DeedItemSheet({document:item}),ictx=await iSheet._prepareContext({});
+assert.equal(ictx.pending,1);
+await E.chat(actor,"Test","<p>Test</p>",{},[],"blind");assert.equal(messages.at(-1).mode,"blind");
+await E.chat(actor,"Exchange","<p>Test</p>");assert.equal(messages.at(-1).mode,undefined);
+assert.equal(warnings.length,0);
+console.log("PASS actor/item sheet contexts, rank progress, v14 chat visibility.");
+
+// Starting selection: choose five distinct general skills and three separate eligible powers at RP.
+const starterItems=collection();
+const fresh={type:"character",name:"Fresh",isOwner:true,system:{starterChosen:false},items:starterItems,async update(ch){this.system.starterChosen=ch["system.starterChosen"]??this.system.starterChosen;},async createEmbeddedDocuments(type,data){const d=data.map(x=>materialize(x,starterItems));return d;}};
+await E.seedSkills(fresh);assert.equal(starterItems.length,1);assert.equal(starterItems[0].name,"Unarmed");
+replies.push({skill0:"Athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Stealth",power0:"Flame Bolt",power1:"Flame Bolt",name1:"Variant 2",power2:"Dodge"});
+await assert.rejects(E.chooseStarter(fresh),/distinct starting skills/);assert.equal(starterItems.length,1);
+replies.push({skill0:"athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Melee Combat"});
+replies.push({name:"Flame Bolt",kind:"physical",stat:"REA",cost:"1",range:"15",ranged:"on"});
+replies.push({name:"Longreach Flame",kind:"physical",stat:"REA",cost:"2",range:"30",ranged:"on"});
+replies.push({name:"Star Needle",kind:"physical",stat:"REA",cost:"1",range:"5",description:"A touch-range needle of light."});
+await E.chooseStarter(fresh);
+assert.ok(formBodies.filter(x=>x?.includes("What does it do?")).length>=3);assert.ok(formBodies.every(x=>!x?.includes("df-start-powers")));
+assert.equal(starterItems.filter(i=>i.type==="skill").length,5);
+assert.equal(starterItems.filter(i=>i.type==="ability").length,3);
+assert.equal(new Set(starterItems.filter(i=>i.type==="ability").map(i=>i.name)).size,3);
+assert.ok(starterItems.filter(i=>["skill","ability"].includes(i.type)).every(i=>i.system.marks===0));
+assert.equal(fresh.system.starterChosen,true);
+await assert.rejects(E.chooseStarter(fresh),/already recorded/);
+for(const hero of E.actorCatalog.filter(a=>a.type==="character")){
+ assert.equal(hero.items.filter(i=>i.type==="skill").length,5);
+ assert.equal(hero.items.filter(i=>i.type==="ability").length,3);
+ assert.equal(hero.system.starterChosen,true);
+}
+console.log("PASS chosen starter skills, duplicate named power variants, zero Marks, six matching pregens.");
+assert.equal(fresh.items.find(i=>i.name==="Star Needle").system.kind,"physical");
+assert.equal(fresh.items.find(i=>i.name==="Star Needle").system.catalog,"Custom power");
+replies.push({name:"Lightning Palm",kind:"mental",stat:"AWA",cost:"2",range:"10",ranged:"on",rangeUpgrade:"on"});
+await E.createCustomAbility(fresh);
+assert.equal(fresh.items.find(i=>i.name==="Lightning Palm").system.allowed,"PQRH");
+replies.push({category:"all",query:"Dagger"});
+const available=E.catalog.filter(i=>i.type==="weapon");
+replies.push({entry:String(available.findIndex(x=>x.name==="Dagger"))});
+replies.push({});
+await E.learn(fresh,{types:["weapon"]});
+assert.ok(fresh.items.some(i=>i.type==="weapon"&&i.name==="Dagger"));
+assert.equal(ctx.groups.find(g=>g.title==="Weapons").addTypes[0].type,"weapon");
+console.log("PASS custom starting power, independent custom ability, section-filtered catalog and sheet buttons.");
+// A broad power category refines by effect. Page forward, back, and return
+// from the review without creating a document. Cancel leaves all items unchanged.
+const beforeMenu=fresh.items.length;
+replies.push({category:"type:ability",query:""},{refinement:"group:ability:Utility / other",query:""},{nav:"next"},{nav:"prev"},null);
+await E.learn(fresh);
+assert.equal(fresh.items.length,beforeMenu);
+replies.push({category:"type:weapon",query:"Dagger"},{entry:String(E.catalog.filter(i=>i.type!=="skill"||!E.skillItem(fresh,i.name,"skill")).findIndex(i=>i.type==="weapon"&&i.name==="Dagger"))},{nav:"results"},null);
+await E.learn(fresh);
+assert.equal(fresh.items.length,beforeMenu);
+console.log("PASS categorized catalog refine, pagination, back and safe cancellation.");

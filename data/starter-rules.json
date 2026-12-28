@@ -1,0 +1,98 @@
+{
+  "_id": "da90e7bcb7ae239a",
+  "name": "Deedforged • Starter Rules",
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 2
+  },
+  "flags": {
+    "deedforged": {
+      "starterRules": true
+    }
+  },
+  "pages": [
+    {
+      "_id": "c1a6aac1b4a4fa8c",
+      "name": "01 • Make a hero & roll dice",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "text": {
+        "format": 1,
+        "content": "<div style=\"border-left:5px solid #27776c;padding:10px;background:#e6f1ea;color:#14392d\"><b>Companion Bond (current rule).</b> Choose this as one of your three starter abilities, or learn it later with GM approval. In Companions create a sheet: two skills, one ability, all tracks at Raw Potential, PH 10, MH 10, speed 10 ft. The owner and one active companion share three actions and one reaction; the companion earns its own Marks from meaningful use. No free active companion or separate turn.</div><section style=\"font-size:1.05em;line-height:1.55\"><h1 style=\"color:#235455;border-bottom:2px solid #b0884d\">Make a hero &amp; roll dice</h1><p><a href=\"systems/deedforged/assets/rules/Deedforged_Starter_Rules.pdf\" target=\"_blank\" rel=\"noopener\">Open or print the complete 4-page Starter Rules PDF</a></p><p>In Deedforged, you play a hero in a shared story. The Game Master (GM) describes the world. You say what you do. Roll dice when the outcome is in doubt.</p><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Make your hero</h2><ul><li>Pick a name, a look, and a short story for your hero. You do not pick a class.</li><li>Choose 5 skills and 3 powers. A specialty requires its parent among your picks. Ask the GM to help you set up each power. A power may be magic, a trick, or a special move.</li><li>You start with 10 Physical Health, 10 Mental Health, and a move of 10 feet. All dice start at Raw Potential (RP). All Marks start at 0.</li><li>Choose your starting gear with the GM. Your gear does not give you free skill ranks.</li></ul><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Six stats</h2><table style=\"width:100%\"><tr><th style=\"background:#234f50;color:#fff;padding:6px\">Stat</th><th style=\"background:#234f50;color:#fff;padding:6px\">Use it for</th></tr><tr><td style=\"padding:6px\">Might (MIG)</td><td style=\"padding:6px\">Strength, lifting, sword strikes</td></tr><tr><td style=\"padding:6px\">Agility (AGI)</td><td style=\"padding:6px\">Speed, aim, dodging</td></tr><tr><td style=\"padding:6px\">Endurance (END)</td><td style=\"padding:6px\">Stamina and tough tasks</td></tr><tr><td style=\"padding:6px\">Reason (REA)</td><td style=\"padding:6px\">Thinking, learning, magic</td></tr><tr><td style=\"padding:6px\">Awareness (AWA)</td><td style=\"padding:6px\">Spotting danger, sensing, magic</td></tr><tr><td style=\"padding:6px\">Presence (PRE)</td><td style=\"padding:6px\">Talk, lead, charm</td></tr></table><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Make a check</h2><ul><li>Say what you want to do. The GM gives you a target number (CR). A normal CR is 3.</li><li>Roll one stat die and one skill die, or roll one stat die and the dice for your power.</li><li>Each die that meets or beats the CR gives 1 success. Do not add the dice together.</li><li>Raw Potential: roll a d4. Only a natural 4 can pass, and only if the CR is 4 or less.</li></ul><aside style=\"background:#f7f4ea;color:#222e30;border-left:4px solid #a57a36;padding:10px;margin:10px 0\"><b>Example:</b> You try to climb a wall at CR 3. Roll Might RP and Athletics RP. You roll 4 and 2. You have 1 success.</aside></section><section class=\"df-orc-notice\" style=\"background:#f6efe0;color:#272e32;border:1px solid #ad9361;border-radius:7px;padding:14px;margin:12px 0\"><h2 style=\"margin-top:0;color:#734920\">ORC License &amp; Attribution</h2><p><strong>ORC Notice:</strong> This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein.</p><p><strong>Attribution:</strong> If you use our Licensed Material in your own published works, please credit us as follows: Deedforged (Universal Roleplaying System), © 2026 Kurt Palmer. Game design by Kurt Palmer. No upstream ORC-licensed game material is identified in this work.</p><p><strong>Licensed Material:</strong> The functional game rules, mechanics, procedures, progression systems, and functional portions of game stat blocks are Licensed Material under the ORC License, to the extent of the licensor's rights.</p><p><strong>Reserved Material:</strong> The Deedforged name and logos, trade dress, product titles, artwork (including illustrations, maps, and tokens), original distinctive characters, setting lore, story arcs and adventure narrative are Reserved Material as defined in the ORC License. This reservation does not exclude functional game mechanics or restrict rights granted by the ORC License. Third-party rights remain unchanged.</p><p><strong>Expressly Designated Licensed Material:</strong> No additional material is expressly designated as Licensed Material beyond the material defined as Licensed Material by the ORC License.</p><p><strong>Software:</strong> This notice applies to game rules and other Licensed Material. It is not a separate software license for the source code or implementation; existing third-party rights and licenses remain unchanged.</p><p><a href=\"https://paizo.com/orclicense\" target=\"_blank\" rel=\"noopener\" style=\"color:#215e65;font-weight:bold\">Read the full ORC License</a></p></section>"
+      }
+    },
+    {
+      "_id": "cae78db9bbfd4291",
+      "name": "02 • Take your turn",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "text": {
+        "format": 1,
+        "content": "<section style=\"font-size:1.05em;line-height:1.55\"><h1 style=\"color:#235455;border-bottom:2px solid #b0884d\">Take your turn</h1><p>You get 3 actions on your turn. You also get 1 reaction each round. Pay the actions when you try, even if you fail.</p><table style=\"width:100%\"><tr><th style=\"background:#234f50;color:#fff;padding:6px\">Action</th><th style=\"background:#234f50;color:#fff;padding:6px\">Cost</th></tr><tr><td style=\"padding:6px\">Move (Stride)</td><td style=\"padding:6px\">1 action: move up to your speed</td></tr><tr><td style=\"padding:6px\">Basic weapon attack</td><td style=\"padding:6px\">1 action, or more for long shots</td></tr><tr><td style=\"padding:6px\">Skill or power</td><td style=\"padding:6px\">Its listed cost, from 1 to 3 actions</td></tr><tr><td style=\"padding:6px\">Help or use an item</td><td style=\"padding:6px\">Usually 1 action; follow its rules</td></tr></table><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Attack and defend</h2><ul><li>Pick your target. Choose a weapon or power. Choose the right stat and skill. Pay the actions and roll.</li><li>First attack against you each round: pick Parry (MIG), Dodge (AGI), Brace (END), Counter (REA), Read Intent (AWA), or Defy (PRE). Roll for free; keep the highest die that counts (RP counts only on 4).</li><li>Keep the base defense score all round. Each attack may grant +1 or −2 based on your defense choice. Add 1 to the adjusted score; use the higher of that or base CR. No eligible die: base CR.</li><li>Use your reaction to roll the same defense again for one attack (keep the higher score), OR switch to a new type of defense and keep its new score for the rest of the round.</li></ul><aside style=\"background:#f7f4ea;color:#222e30;border-left:4px solid #a57a36;padding:10px;margin:10px 0\"><b>Defense example:</b> Dodge rolls 4. A normal strike faces CR 5; a ranged single-target shot faces CR 6; an area attack faces CR 3 or base CR, whichever is higher. See the six-defense table in the equipment guide.</aside><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Deal Harm</h2><ul><li>Spend 1 full success to deal 1 + your Harm rank. Extra successes buy other legal effects, not more damage to the same target.</li><li>Add the Harm rank only once per attacker and target each round. Later hits deal 1 before armor. Share one Harm bonus if an area power hits many targets.</li><li>Armor reduces physical Harm by its rating (light 1, medium 2, heavy 3). A damaging hit still deals at least 1. Armor does not stop mental Harm. Matching resistance cuts Harm; matching weakness adds Harm.</li></ul><aside style=\"background:#f7f4ea;color:#222e30;border-left:4px solid #a57a36;padding:10px;margin:10px 0\"><b>Example:</b> Your Swordsmanship rank is 2. A hit deals 3 Harm. Armor 1 cuts it to 2. If you hit that foe again this round, you deal 1 Harm.</aside></section>"
+      }
+    },
+    {
+      "_id": "647e5f5fb2f91ec6",
+      "name": "03 • Range, boosts & outcomes",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "text": {
+        "format": 1,
+        "content": "<section style=\"font-size:1.05em;line-height:1.55\"><h1 style=\"color:#235455;border-bottom:2px solid #b0884d\">Range, boosts &amp; outcomes</h1><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Get in reach</h2><ul><li>Touch means within 5 feet. Each melee weapon or power has a set reach. You must be close enough to use it.</li><li>A ranged weapon or power has a normal range. Past that range, add 1 to base CR for each extra 5 feet, or part of 5 feet.</li><li>Quick range is 20 feet + 5 feet per skill or power die rank. Past quick range costs at least 2 actions. Reactions cannot go past it. Long Range weapons cannot shoot with a hostile foe within 5 feet unless a rule allows it.</li></ul><aside style=\"background:#f7f4ea;color:#222e30;border-left:4px solid #a57a36;padding:10px;margin:10px 0\"><b>Range example:</b> Your bow has a range of 30 feet. A target is 35 feet away. Spend at least 2 actions and add 1 to the base CR.</aside><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Spend more actions to boost</h2><p>Each extra action above the required cost buys one boost for that roll. Use an allowed boost. You cannot spend more than 3 actions in total. A boost goes away after the roll.</p><table style=\"width:100%\"><tr><th style=\"background:#234f50;color:#fff;padding:6px\">Roll</th><th style=\"background:#234f50;color:#fff;padding:6px\">Boost choices (each costs 1 extra action)</th></tr><tr><td style=\"padding:6px\">Normal skill</td><td style=\"padding:6px\">Step up the stat die or skill die.</td></tr><tr><td style=\"padding:6px\">Weapon attack</td><td style=\"padding:6px\">Step up the stat or skill die; add 1 Harm; add 5 feet to normal range if ranged or thrown.</td></tr><tr><td style=\"padding:6px\">Power</td><td style=\"padding:6px\">Step up the stat die or raise one legal power part, such as Power, Range, Harm, or Recovery.</td></tr><tr><td style=\"padding:6px\">Rolled pet command</td><td style=\"padding:6px\">Step up the command die or the pet die.</td></tr></table><p>The die steps are RP, d4, d6, d8, d10. Harm cannot go above 4. A required range action is not a boost. Free defense rolls, reactions, and initiative do not get these boosts.</p><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">What did you roll?</h2><table style=\"width:100%\"><tr><th style=\"background:#234f50;color:#fff;padding:6px\">Result</th><th style=\"background:#234f50;color:#fff;padding:6px\">What happens</th></tr><tr><td style=\"padding:6px\">Full success</td><td style=\"padding:6px\">At least 1 die passes. Each passing die gives a success to spend.</td></tr><tr><td style=\"padding:6px\">Minor success</td><td style=\"padding:6px\">No die passes, but one misses its target by exactly 1. Get a small story benefit. In a fight, you may move 5 feet if legal or make an Opening for an ally.</td></tr><tr><td style=\"padding:6px\">Failure</td><td style=\"padding:6px\">No die passes or comes close. The GM tells you what goes wrong. Try a new plan.</td></tr></table><p>A Minor Success never deals Harm, heals health, or adds points to a task goal. An Opening lets the next different ally reroll one failed die against that foe this round, once per target.</p></section>"
+      }
+    },
+    {
+      "_id": "131c02ba99303c37",
+      "name": "04 • Grow, heal & play",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 400000,
+      "ownership": {
+        "default": -1
+      },
+      "text": {
+        "format": 1,
+        "content": "<section style=\"font-size:1.05em;line-height:1.55\"><h1 style=\"color:#235455;border-bottom:2px solid #b0884d\">Grow, heal &amp; play</h1><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Earn Marks and level up</h2><ul><li>When you use a skill or power in a real challenge, earn 1 Mark for each action spent. A rolled reaction earns 1 Mark. Your stat earns 1 Mark per check. A related parent skill earns 1 per check.</li><li>Gear earns no Marks. Weapon Harm uses the matching specialty rank. Mark it per action, and its parent once. Martial powers use mastery; other powers may buy H.</li><li>Ground move, each special move type, Physical Health and Mental Health can earn 1 Mark each per real challenge when the use fits. Routine moves, safe practice and simply taking damage do not count.</li><li>Keep your total Marks. When you reach a new rank, finish the check first, then level up. Pick one lasting upgrade for a power. The same named power can have separate builds and Marks.</li></ul><table style=\"width:100%\"><tr><th style=\"background:#234f50;color:#fff;padding:6px\">Total Marks</th><th style=\"background:#234f50;color:#fff;padding:6px\">Rank 1</th><th style=\"background:#234f50;color:#fff;padding:6px\">Rank 2</th><th style=\"background:#234f50;color:#fff;padding:6px\">Rank 3</th><th style=\"background:#234f50;color:#fff;padding:6px\">Rank 4</th></tr><tr><td style=\"padding:6px\">Skill / specialty / power</td><td style=\"padding:6px\">10</td><td style=\"padding:6px\">30</td><td style=\"padding:6px\">60</td><td style=\"padding:6px\">100</td></tr><tr><td style=\"padding:6px\">Stats</td><td style=\"padding:6px\">25</td><td style=\"padding:6px\">75</td><td style=\"padding:6px\">150</td><td style=\"padding:6px\">250</td></tr><tr><td style=\"padding:6px\">Move / health tracks</td><td style=\"padding:6px\">8</td><td style=\"padding:6px\">20</td><td style=\"padding:6px\">35</td><td style=\"padding:6px\">55</td></tr><tr><td style=\"padding:6px\">Die rank</td><td style=\"padding:6px\">d4</td><td style=\"padding:6px\">d6</td><td style=\"padding:6px\">d8</td><td style=\"padding:6px\">d10</td></tr><tr><td style=\"padding:6px\">Move speed (ft.)</td><td style=\"padding:6px\">15</td><td style=\"padding:6px\">20</td><td style=\"padding:6px\">25</td><td style=\"padding:6px\">30</td></tr><tr><td style=\"padding:6px\">Health max (each)</td><td style=\"padding:6px\">11</td><td style=\"padding:6px\">12</td><td style=\"padding:6px\">13</td><td style=\"padding:6px\">14</td></tr></table><p>Stats and skills step up their dice. A weapon gets +1 Harm per matching specialty rank. Power ranks buy one legal upgrade each. Start at rank 0. In Foundry, open Growth → Choose upgrade to spend a power rank.</p><h2 style=\"color:#235455;border-bottom:1px solid #b0884d\">Health and recovery</h2><ul><li>Physical Harm affects body rolls. Mental Harm affects mind rolls. At 10 health, lose 1 die at 3–6 damage and 2 at 7–9. Keep at least 1 die. At any health max, use 30% and 70% damage limits.</li><li>At 0 in either health track, you cannot take normal actions. You do not die at once. A friend can help you.</li><li>Healing: pay the stated cost and roll. Each full success heals 1. A healing power may add its Recovery rank (max 2) once on success. A target gets up to 2 tries per track per challenge; stop after the first success. Potions share this limit.</li><li>Safe rest heals both tracks: 10 minutes restores 1 (once between challenges); a night restores 3; a full day restores 6 instead of a night.</li></ul><aside style=\"background:#f7f4ea;color:#222e30;border-left:4px solid #a57a36;padding:10px;margin:10px 0\"><b>Try your first turn:</b> Move (1 action), strike (1), then strike again or boost the first strike (1). When combat ends, Foundry restores your actions.</aside></section>"
+      }
+    },
+    {
+      "_id": "970cb2c5afa70c3c",
+      "name": "Printable Starter Rules PDF",
+      "type": "pdf",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "sort": 500000,
+      "ownership": {
+        "default": -1
+      },
+      "src": "systems/deedforged/assets/rules/Deedforged_Starter_Rules.pdf"
+    }
+  ]
+}

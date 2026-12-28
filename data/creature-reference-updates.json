@@ -1,0 +1,3891 @@
+{
+  "version": 1,
+  "profiles": {
+    "Cave Rat": [
+      {
+        "name": "Cave Rat",
+        "defense": {
+          "old": "Dodge · AGI + RP Acrobatics",
+          "new": "Dodge · AGI + RP Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Nip",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "The rat snaps at exposed skin. Piercing PH Harm (1 success)."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "piercing"
+              }
+            }
+          },
+          {
+            "name": "Scurry",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "CR 3: move 5 ft. through a narrow gap on success.",
+                "new": "It darts toward a gap or cover. CR 3: move 5 ft. through a narrow gap on success."
+              }
+            }
+          },
+          {
+            "name": "Climb",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Climb for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Forest Prowler": [
+      {
+        "name": "Forest Prowler",
+        "defense": {
+          "old": "Dodge · AGI + RP Acrobatics",
+          "new": "Dodge · AGI + RP Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Bite",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "The creature lunges and closes its jaws. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Warning Growl",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or distract for 1 success.",
+                "new": "It growls to unsettle the target. Psychic MH Harm (1 success) or distract for 1 success."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Wild Boar": [
+      {
+        "name": "Wild Boar",
+        "defense": {
+          "old": "Brace · END + RP Stamina",
+          "new": "Brace · END + RP Stamina"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Tusks",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage; or push 5 ft. for 1.",
+                "new": "The boar drives its tusks forward. Piercing PH Harm (1 success); or push 5 ft. for 1."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "piercing"
+              }
+            }
+          },
+          {
+            "name": "Rush",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Before attack, move 5 ft.; spend 2 successes to knock prone or buy damage.",
+                "new": "It charges and strikes with its weight. Before attack, move 5 ft.; spend 2 successes to knock prone or buy Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Giant Spider": [
+      {
+        "name": "Giant Spider",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "poison": 1
+        },
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Fangs",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It strikes with sharp fangs. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Silk Cast",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "2 successes restrict voluntary movement (0 ft.) until end of target next turn; 1 success distracts.",
+                "new": "It casts a strand of sticky silk. 2 successes restrict voluntary movement (0 ft.) until the end of the target’s next turn; 1 success distracts."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "Climb",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Climb for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Brown Bear": [
+      {
+        "name": "Brown Bear",
+        "defense": {
+          "old": "Brace · END + RP Stamina",
+          "new": "Brace · END + RP Stamina"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Claw",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It rakes with a claw. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Maul",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage, or spend 2 successes to knock prone.",
+                "new": "It bears down with its weight. Bludgeoning PH Harm (1 success), or spend 2 successes to knock prone."
+              }
+            }
+          },
+          {
+            "name": "Climb",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Climb for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          },
+          {
+            "name": "Swim",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Swim for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Dire Wolf": [
+      {
+        "name": "Dire Wolf",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Bite",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "The creature lunges and closes its jaws. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Pack Takedown",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or 2 successes to knock prone.",
+                "new": "It lunges low to bring a foe down. Bludgeoning PH Harm (1 success) or 2 successes to knock prone."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Giant Scorpion": [
+      {
+        "name": "Giant Scorpion",
+        "defense": {
+          "old": "Shell Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {
+          "poison": 1
+        },
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Pincer",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage or spend 2 successes to restrain movement until end of target next turn.",
+                "new": "It snaps its pincers around a foe. Bludgeoning PH Harm (1 success) or spend 2 successes to restrain movement until the end of the target’s next turn."
+              }
+            }
+          },
+          {
+            "name": "Sting",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or spend 2 successes for remove 1 physical die until end of target next turn.",
+                "new": "It strikes with a venomous tail. Poison PH Harm (1 success) or spend 2 successes for remove 1 physical die until the end of the target’s next turn. Poison is the damage type; impairment still costs 2 successes."
+              },
+              "damageType": {
+                "old": "piercing",
+                "new": "poison"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Giant Ape": [
+      {
+        "name": "Giant Ape",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Heavy Fist",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage; push 5 ft. for 1.",
+                "new": "It swings a heavy fist. Bludgeoning PH Harm (1 success); push 5 ft. for 1."
+              }
+            }
+          },
+          {
+            "name": "Boulder Hurl",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or 2 successes to knock prone. Needs a loose stone.",
+                "new": "It hurls a loose stone. Bludgeoning PH Harm (1 success) or 2 successes to knock prone. Needs a loose stone."
+              }
+            }
+          },
+          {
+            "name": "Climb",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Climb for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Goblin Scout": [
+      {
+        "name": "Goblin Scout",
+        "defense": {
+          "old": "Dodge · AGI + RP Acrobatics",
+          "new": "Dodge · AGI + RP Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Short Spear",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It thrusts a spear forward. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Distracting Shout",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or distract for 1 success.",
+                "new": "It shouts to break focus. Psychic MH Harm (1 success) or distract for 1 success."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Kobold Trapper": [
+      {
+        "name": "Kobold Trapper",
+        "defense": {
+          "old": "Dodge · AGI + RP Acrobatics",
+          "new": "Dodge · AGI + RP Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Sling",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It slings a stone at the target. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Snare Line",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "2 successes restrict movement until end of target next turn; needs a prepared line.",
+                "new": "It pulls a prepared snare tight. 2 successes restrain movement until the end of the target’s next turn; needs a prepared line."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Roadside Bandit": [
+      {
+        "name": "Roadside Bandit",
+        "defense": {
+          "old": "Dodge · AGI + RP Acrobatics",
+          "new": "Dodge · AGI + RP Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Sword",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It swings a sword. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Menace",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Ment damage or distract for 1.",
+                "new": "It threatens the target with words and gestures. Psychic MH Harm (1 success) or distract for 1."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Orc Warrior": [
+      {
+        "name": "Orc Warrior",
+        "defense": {
+          "old": "Parry · MIG + d4 Melee Combat",
+          "new": "Parry · MIG + d4 Melee Combat"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Melee Combat",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Attack in melee; see Swordsmanship (p. 8)."
+              }
+            }
+          },
+          {
+            "name": "Axe",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It chops with an axe. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Challenge",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or distract; a display of resolve.",
+                "new": "It challenges the target to shake their resolve. Psychic MH Harm (1 success) or distract; a display of resolve."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Veteran Guard": [
+      {
+        "name": "Veteran Guard",
+        "defense": {
+          "old": "Shield Block · MIG + d4 Shield Combat",
+          "new": "Parry · MIG + d4 Melee Combat"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Shield Combat",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Shield Combat for relevant risky tasks. Roll a fitting attribute and this skill die."
+              }
+            }
+          },
+          {
+            "name": "Spear",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It thrusts a spear. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Hold the Line",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or knock prone for 2 successes.",
+                "new": "It steps into the foe with a firm strike. Bludgeoning PH Harm (1 success) or knock prone for 2 successes."
+              }
+            }
+          },
+          {
+            "name": "Melee Combat",
+            "type": "skill",
+            "create": {
+              "_id": "1fe75e8dbc8c4de7",
+              "type": "skill",
+              "name": "Melee Combat",
+              "img": "icons/svg/book.svg",
+              "system": {
+                "key": "melee-combat",
+                "catalog": "Melee Combat",
+                "attributes": "MIG",
+                "marks": 10,
+                "tags": "",
+                "description": "Attack in melee; see Swordsmanship (p. 8)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Cave Ogre": [
+      {
+        "name": "Cave Ogre",
+        "defense": {
+          "old": "Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Club",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage; push 5 ft. for 1.",
+                "new": "It swings a club. Bludgeoning PH Harm (1 success); push 5 ft. for 1."
+              }
+            }
+          },
+          {
+            "name": "Sweeping Blow",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice in advance among reachable targets; Phys damage or prone for 2 per target.",
+                "new": "It sweeps a wide arc through nearby foes. Allocate dice in advance among reachable targets; Bludgeoning PH Harm (1 success) or prone for 2 per target."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Moss Troll": [
+      {
+        "name": "Moss Troll",
+        "defense": {
+          "old": "Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {},
+        "weaknesses": {
+          "fire": 2
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Claw",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It rakes with a claw. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Mend Flesh",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "CR 3; heal PH successes + V; shared limit; cannot use after taking fire damage this round.",
+                "new": "It focuses on knitting its wounds. CR 3; heal PH successes + V; shared limit; cannot use after taking fire damage this round."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Hill Giant": [
+      {
+        "name": "Hill Giant",
+        "defense": {
+          "old": "Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Great Club",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage; push 5 ft. for 1.",
+                "new": "It swings its massive club. Bludgeoning PH Harm (1 success); push 5 ft. for 1."
+              }
+            }
+          },
+          {
+            "name": "Rock Barrage",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice among targets in area before defense; Phys damage or prone for 2 per target. Needs loose stones.",
+                "new": "It hurls stones into an area. Allocate dice among targets in area before defense; Bludgeoning PH Harm (1 success) or prone for 2 per target. Needs loose stones."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Restless Skeleton": [
+      {
+        "name": "Restless Skeleton",
+        "defense": {
+          "old": "Parry · AGI + RP Melee Combat",
+          "new": "Parry · MIG + RP Melee Combat"
+        },
+        "resistances": {
+          "piercing": 1
+        },
+        "weaknesses": {
+          "bludgeoning": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Melee Combat",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Attack in melee; see Swordsmanship (p. 8)."
+              }
+            }
+          },
+          {
+            "name": "Rusted Blade",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It cuts with a rusted blade. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Rattle",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or distract for 1 success.",
+                "new": "Its bones clatter to unsettle the foe. Psychic MH Harm (1 success) or distract for 1 success."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Shambling Corpse": [
+      {
+        "name": "Shambling Corpse",
+        "defense": {
+          "old": "Brace · END + RP Stamina",
+          "new": "Brace · END + RP Stamina"
+        },
+        "resistances": {
+          "poison": 1
+        },
+        "weaknesses": {
+          "radiant": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Grasp",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It reaches out to seize the target. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Clutch",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "2 successes restrict movement until end of target next turn; or buy damage.",
+                "new": "It clamps onto the target. 2 successes restrain movement until the end of the target’s next turn; or buy Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Grave Ghoul": [
+      {
+        "name": "Grave Ghoul",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "necrotic": 1
+        },
+        "weaknesses": {
+          "radiant": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Claws",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It rakes with sharp claws. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Grave Chill",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or 2 successes for physical impairment (remove 1 die) through target next turn.",
+                "new": "It draws heat from the target. Cold PH Harm (1 success) or 2 successes for physical impairment (remove 1 die) until the end of the target’s next turn."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "cold"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Lonely Ghost": [
+      {
+        "name": "Lonely Ghost",
+        "defense": {
+          "old": "Fade · AGI + d4 Dodge",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "slashing": 1,
+          "bludgeoning": 1,
+          "piercing": 1
+        },
+        "weaknesses": {
+          "radiant": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Dodge",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Dodge for relevant risky tasks. Roll a fitting attribute and this skill die."
+              }
+            }
+          },
+          {
+            "name": "Cold Touch",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "A cold hand reaches out. Cold PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Lament",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or distract for 1.",
+                "new": "It wails in anguish. Psychic MH Harm (1 success) or distract for 1."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "Flight",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Flight for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "create": {
+              "_id": "bb6fde52263e2a3e",
+              "type": "skill",
+              "name": "Acrobatics",
+              "img": "icons/svg/book.svg",
+              "system": {
+                "key": "acrobatics",
+                "catalog": "Acrobatics",
+                "attributes": "AGI",
+                "marks": 10,
+                "tags": "",
+                "description": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Barrow Wight": [
+      {
+        "name": "Barrow Wight",
+        "defense": {
+          "old": "Parry · MIG + d4 Melee Combat",
+          "new": "Parry · MIG + d4 Melee Combat"
+        },
+        "resistances": {
+          "necrotic": 1
+        },
+        "weaknesses": {
+          "radiant": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Melee Combat",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Attack in melee; see Swordsmanship (p. 8)."
+              }
+            }
+          },
+          {
+            "name": "Grave Sword",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It swings its grave blade. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Hollow Command",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or spend 2 successes to impair target mental checks and defense through its next turn.",
+                "new": "It speaks a hollow command. Psychic MH Harm (1 success) or spend 2 successes to impair target mental checks and defense until the end of its next turn."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Vampire": [
+      {
+        "name": "Vampire",
+        "defense": {
+          "old": "Dodge · AGI + d6 Acrobatics",
+          "new": "Dodge · AGI + d6 Acrobatics"
+        },
+        "resistances": {
+          "necrotic": 1
+        },
+        "weaknesses": {
+          "radiant": 2,
+          "silver": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Fangs",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It strikes with sharp fangs. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Compelling Gaze",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or 2 successes for mental impairment until end of target next turn (not mind control).",
+                "new": "It fixes the target with an unnerving gaze. Psychic MH Harm (1 success) or 2 successes for mental impairment until the end of the target’s next turn (not mind control)."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "Blood Mend",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "CR 3; restore PH successes + V; shared limit; only after bite damage this encounter.",
+                "new": "It uses energy gained from feeding. CR 3; restore PH successes + V; shared limit; only after bite damage this encounter."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Tomb Mummy": [
+      {
+        "name": "Tomb Mummy",
+        "defense": {
+          "old": "Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {
+          "poison": 1
+        },
+        "weaknesses": {
+          "fire": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Wrapped Fist",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It strikes with a wrapped fist. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Funerary Curse",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or 2 successes impair mental checks and defense until end of target next turn.",
+                "new": "It speaks a curse. Psychic MH Harm (1 success) or 2 successes impair mental checks and defense until the end of the target’s next turn."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Lich": [
+      {
+        "name": "Lich",
+        "defense": {
+          "old": "Ward · REA + d6 Warding",
+          "new": "Counter · REA + d6 Investigation"
+        },
+        "resistances": {
+          "necrotic": 2
+        },
+        "weaknesses": {
+          "radiant": 2
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Warding",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Warding for relevant risky tasks. Roll a fitting attribute and this skill die."
+              }
+            }
+          },
+          {
+            "name": "Deathly Ray",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage; warded energy, not an instant death effect.",
+                "new": "It projects a beam of withering energy. Necrotic PH Harm (1 success); warded energy, not an instant death effect."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "Dread Wave",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice per target; Ment damage or 2 successes for mental impairment per target.",
+                "new": "It sends dread through an area. Allocate dice per target; Psychic MH Harm (1 success) or 2 successes for mental impairment per target."
+              }
+            }
+          },
+          {
+            "name": "Soul Beacon",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "CR 3; restore MH successes + V; shared limit; active anchor required.",
+                "new": "It draws strength from its anchor. CR 3; restore MH successes + V; shared limit; active anchor required."
+              }
+            }
+          },
+          {
+            "name": "Investigation",
+            "type": "skill",
+            "create": {
+              "_id": "cff00f3db57f721c",
+              "type": "skill",
+              "name": "Investigation",
+              "img": "icons/svg/book.svg",
+              "system": {
+                "key": "investigation",
+                "catalog": "Investigation",
+                "attributes": "REA",
+                "marks": 30,
+                "tags": "",
+                "description": "Search clues, reconstruct events, uncover patterns."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Clockwork Beetle": [
+      {
+        "name": "Clockwork Beetle",
+        "defense": {
+          "old": "Dodge · AGI + RP Acrobatics",
+          "new": "Dodge · AGI + RP Acrobatics"
+        },
+        "resistances": {
+          "poison": 2
+        },
+        "weaknesses": {
+          "lightning": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Pincer",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It snaps its pincers around a foe. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Alarm Click",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "CR 3; one success alerts nearby linked constructs, not an attack.",
+                "new": "It clicks to alert linked constructs. CR 3; one success alerts nearby linked constructs, not an attack."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Animated Armor": [
+      {
+        "name": "Animated Armor",
+        "defense": {
+          "old": "Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {
+          "poison": 2
+        },
+        "weaknesses": {
+          "lightning": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Gauntlet",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It punches with a metal gauntlet. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Shield Ram",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or push 5 ft. for 1 success.",
+                "new": "It drives a shield into the foe. Bludgeoning PH Harm (1 success) or push 5 ft. for 1 success."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Living Vine": [
+      {
+        "name": "Living Vine",
+        "defense": {
+          "old": "Brace · END + RP Stamina",
+          "new": "Brace · END + RP Stamina"
+        },
+        "resistances": {
+          "bludgeoning": 1
+        },
+        "weaknesses": {
+          "fire": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Thorn Lash",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It lashes with a thorny vine. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Binding Tendril",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Spend 2 successes to restrict movement through target next turn or buy damage.",
+                "new": "A vine wraps around the target. Spend 2 successes to restrict movement until the end of the target’s next turn or buy Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Climb",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Climb for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Clay Guardian": [
+      {
+        "name": "Clay Guardian",
+        "defense": {
+          "old": "Brace · END + RP Stamina",
+          "new": "Brace · END + RP Stamina"
+        },
+        "resistances": {
+          "poison": 2
+        },
+        "weaknesses": {
+          "cold": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Slam",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It slams a heavy limb down. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Mud Grip",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "2 successes restrict movement through target next turn; or Phys damage.",
+                "new": "Clay or mud sticks to the target. 2 successes restrain movement until the end of the target’s next turn; or Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Ancient Stone Guardian": [
+      {
+        "name": "Ancient Stone Guardian",
+        "defense": {
+          "old": "Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {
+          "poison": 2
+        },
+        "weaknesses": {
+          "sonic": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Crush",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage; heavy: spend 1 extra success to bypass 2 armor reduction.",
+                "new": "It strikes with its stone mass. Bludgeoning PH Harm (1 success); heavy: spend 1 extra success to bypass 2 armor reduction."
+              }
+            }
+          },
+          {
+            "name": "Ground Slam",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice among adjacent targets; Phys damage or prone for 2 per target.",
+                "new": "It slams the ground around it. Allocate dice among adjacent targets; Bludgeoning PH Harm (1 success) or prone for 2 per target."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Fire Elemental": [
+      {
+        "name": "Fire Elemental",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "fire": 3
+        },
+        "weaknesses": {
+          "cold": 2
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Cinder Lash",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys fire damage.",
+                "new": "It lashes out with fire. Fire PH Harm (1 success)."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "fire"
+              }
+            }
+          },
+          {
+            "name": "Flare",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice per target before defense; Phys fire damage.",
+                "new": "It sends flames around it. Allocate dice per target before defense; Fire PH Harm (1 success)."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "fire"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Water Elemental": [
+      {
+        "name": "Water Elemental",
+        "defense": {
+          "old": "Flow · AGI + d4 Dodge",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "cold": 1,
+          "fire": 1
+        },
+        "weaknesses": {
+          "lightning": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Dodge",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Dodge for relevant risky tasks. Roll a fitting attribute and this skill die."
+              }
+            }
+          },
+          {
+            "name": "Surge",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage or push 5 ft. per success.",
+                "new": "It sends a surge of water into a foe. Bludgeoning PH Harm (1 success) or push 5 ft. per success."
+              }
+            }
+          },
+          {
+            "name": "Water Grasp",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or 2 successes restrict movement through target next turn.",
+                "new": "Water reaches out to grab a foe. Bludgeoning PH Harm (1 success) or 2 successes restrain movement until the end of the target’s next turn."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "Swim",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Swim for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "create": {
+              "_id": "810034cc64b54496",
+              "type": "skill",
+              "name": "Acrobatics",
+              "img": "icons/svg/book.svg",
+              "system": {
+                "key": "acrobatics",
+                "catalog": "Acrobatics",
+                "attributes": "AGI",
+                "marks": 10,
+                "tags": "",
+                "description": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Iron Golem": [
+      {
+        "name": "Iron Golem",
+        "defense": {
+          "old": "Brace · END + d6 Stamina",
+          "new": "Brace · END + d6 Stamina"
+        },
+        "resistances": {
+          "slashing": 1,
+          "piercing": 1,
+          "poison": 2
+        },
+        "weaknesses": {
+          "lightning": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Iron Fist",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage or push 5 ft. for 1.",
+                "new": "It swings its heavy metal fist. Bludgeoning PH Harm (1 success) or push 5 ft. for 1."
+              }
+            }
+          },
+          {
+            "name": "Hammer Sweep",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice among adjacent targets; Phys damage or prone for 2 per target.",
+                "new": "It sweeps a heavy arm across nearby foes. Allocate dice among adjacent targets; Bludgeoning PH Harm (1 success) or prone for 2 per target."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Harpy": [
+      {
+        "name": "Harpy",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Talons",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It strikes with its talons. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Discordant Song",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or spend 2 successes for mental impairment through target next turn.",
+                "new": "It sings a jarring note. Sonic MH Harm (1 success) or spend 2 successes for mental impairment until the end of the target’s next turn."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              },
+              "damageType": {
+                "old": "psychic",
+                "new": "sonic"
+              }
+            }
+          },
+          {
+            "name": "Flight",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Flight for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Giant Eagle": [
+      {
+        "name": "Giant Eagle",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Talons",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It strikes with its talons. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Diving Strike",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "May first descend 5 ft.; Phys damage or 2 successes to knock prone.",
+                "new": "It dives at its target. May first descend 5 ft.; Bludgeoning PH Harm (1 success) or 2 successes to knock prone."
+              }
+            }
+          },
+          {
+            "name": "Flight",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Flight for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Griffin": [
+      {
+        "name": "Griffin",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Beak",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It pecks or snaps with its beak. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Wing Buffet",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or push 5 ft. per success.",
+                "new": "It beats its wings into the foe. Bludgeoning PH Harm (1 success) or push 5 ft. per success."
+              }
+            }
+          },
+          {
+            "name": "Flight",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Flight for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Pegasus": [
+      {
+        "name": "Pegasus",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Hooves",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage or push 5 ft. per success.",
+                "new": "It kicks with its hooves. Bludgeoning PH Harm (1 success) or push 5 ft. per success."
+              }
+            }
+          },
+          {
+            "name": "Rallying Whinny",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "CR 3; spend each success to grant one ally +1 to its next eligible defense score (max +1 per ally, next defense only).",
+                "new": "It calls to steady allies. CR 3; spend each success to grant one ally +1 to its next eligible defense score (max +1 per ally, next defense only)."
+              }
+            }
+          },
+          {
+            "name": "Flight",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Flight for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Manticore": [
+      {
+        "name": "Manticore",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Claw",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It rakes with a claw. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Tail Spines",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It launches sharp tail spines. Piercing PH Harm (1 success)."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "piercing"
+              }
+            }
+          },
+          {
+            "name": "Pounce",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Move 5 ft. before attack; Phys damage or prone for 2.",
+                "new": "It leaps onto a foe. Move 5 ft. before attack; Bludgeoning PH Harm (1 success) or prone for 2."
+              }
+            }
+          },
+          {
+            "name": "Flight",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Flight for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Wyvern": [
+      {
+        "name": "Wyvern",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "poison": 1
+        },
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Bite",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "The creature lunges and closes its jaws. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Venom Tail",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or spend 2 successes for physical impairment (remove 1 die) through target next turn.",
+                "new": "It strikes with a venomous tail. Poison PH Harm (1 success) or spend 2 successes for physical impairment (remove 1 die) until the end of the target’s next turn. Poison is the damage type; impairment still costs 2 successes."
+              }
+            }
+          },
+          {
+            "name": "Flight",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Flight for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Chimera": [
+      {
+        "name": "Chimera",
+        "defense": {
+          "old": "Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {
+          "fire": 1
+        },
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Raking Claws",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It rakes the foe with claws. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Flame Breath",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys fire damage.",
+                "new": "It breathes a short blast of flame. Fire PH Harm (1 success)."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "Many-Headed Snap",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage; or 2 successes to knock prone.",
+                "new": "Its heads snap at a single foe. Piercing PH Harm (1 success); or 2 successes to knock prone."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "piercing"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Ancient Dragon": [
+      {
+        "name": "Ancient Dragon",
+        "defense": {
+          "old": "Brace · END + d6 Stamina",
+          "new": "Brace · END + d6 Stamina"
+        },
+        "resistances": {
+          "fire": 2
+        },
+        "weaknesses": {
+          "cold": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Jaws",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It bites with its great jaws. Piercing PH Harm (1 success)."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "piercing"
+              }
+            }
+          },
+          {
+            "name": "Ember Breath",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice before defense among targets in the area; Phys fire damage.",
+                "new": "It sends fire across nearby targets. Allocate dice before defense among targets in the area; Fire PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Terrifying Roar",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or spend 2 successes for mental impairment through target next turn.",
+                "new": "It roars to shake courage. Psychic MH Harm (1 success) or spend 2 successes for mental impairment until the end of the target’s next turn."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "Flight",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Flight for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Giant Toad": [
+      {
+        "name": "Giant Toad",
+        "defense": {
+          "old": "Dodge · AGI + RP Acrobatics",
+          "new": "Dodge · AGI + RP Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Bite",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "The creature lunges and closes its jaws. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Tongue Pull",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Pull target 5 ft. per success toward toad, or Phys damage.",
+                "new": "Its tongue lashes out and pulls. Pull target 5 ft. per success toward toad, or Bludgeoning PH Harm (1 success)."
+              },
+              "tags": {
+                "old": "",
+                "new": "reach"
+              }
+            }
+          },
+          {
+            "name": "Swim",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Swim for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Gray Ooze": [
+      {
+        "name": "Gray Ooze",
+        "defense": {
+          "old": "Brace · END + RP Stamina",
+          "new": "Brace · END + RP Stamina"
+        },
+        "resistances": {
+          "acid": 2
+        },
+        "weaknesses": {
+          "cold": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Corrosive Touch",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage; spend 1 success to bypass 2 armor reduction.",
+                "new": "It presses acid against the target. Acid PH Harm (1 success); spend 1 success to bypass 2 armor reduction."
+              }
+            }
+          },
+          {
+            "name": "Clinging Mass",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "2 successes restrict movement through target next turn or buy damage.",
+                "new": "Its mass spreads around the target. 2 successes restrain movement until the end of the target’s next turn or buy Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Marsh Serpent": [
+      {
+        "name": "Marsh Serpent",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Bite",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "The creature lunges and closes its jaws. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Coil",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or 2 successes restrict movement through target next turn.",
+                "new": "It loops its body around the foe. Bludgeoning PH Harm (1 success) or 2 successes restrain movement until the end of the target’s next turn."
+              }
+            }
+          },
+          {
+            "name": "Swim",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Swim for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Giant Octopus": [
+      {
+        "name": "Giant Octopus",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Arm Lash",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage or pull 5 ft. per success.",
+                "new": "It lashes with a long arm. Bludgeoning PH Harm (1 success) or pull 5 ft. per success."
+              }
+            }
+          },
+          {
+            "name": "Grasp",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "2 successes restrict movement through target next turn; or Phys damage.",
+                "new": "It reaches out to seize the target. 2 successes restrain movement until the end of the target’s next turn; or Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Ink Cloud",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "CR 3 while submerged; on success, area obscured through next turn (+1 CR to visually aimed checks).",
+                "new": "It releases a dark cloud of ink. CR 3 while submerged; on success, area obscured through next turn (+1 CR to visually aimed checks)."
+              }
+            }
+          },
+          {
+            "name": "Swim",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Swim for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "River Kelpie": [
+      {
+        "name": "River Kelpie",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {
+          "coldiron": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Hooves",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It kicks with its hooves. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Luring Call",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or distract for 1; does not force suicidal action.",
+                "new": "It calls to draw the target closer. Psychic MH Harm (1 success) or distract for 1; does not force suicidal action."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "River Drag",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Pull 5 ft. per success toward self, or Phys damage.",
+                "new": "It pulls the target toward itself. Pull 5 ft. per success toward self, or Bludgeoning PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Swim",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Swim for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Swamp Hag": [
+      {
+        "name": "Swamp Hag",
+        "defense": {
+          "old": "Ward · REA + d4 Warding",
+          "new": "Counter · REA + d4 Investigation"
+        },
+        "resistances": {
+          "psychic": 1
+        },
+        "weaknesses": {
+          "coldiron": 1
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Warding",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Warding for relevant risky tasks. Roll a fitting attribute and this skill die."
+              }
+            }
+          },
+          {
+            "name": "Hex",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage or 2 successes for mental impairment through target next turn.",
+                "new": "It sends a curse at the target. Psychic MH Harm (1 success) or 2 successes for mental impairment until the end of the target’s next turn."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              }
+            }
+          },
+          {
+            "name": "Claw",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It rakes with a claw. Slashing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Bog Mist",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "CR 3; one success obscures area through next turn (+1 CR to visually aimed checks).",
+                "new": "It raises fog from the bog. CR 3; one success obscures area through next turn (+1 CR to visually aimed checks)."
+              }
+            }
+          },
+          {
+            "name": "Terrain Stride (bog)",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Terrain Stride (bog) for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          },
+          {
+            "name": "Investigation",
+            "type": "skill",
+            "create": {
+              "_id": "5b1457223bd0a21c",
+              "type": "skill",
+              "name": "Investigation",
+              "img": "icons/svg/book.svg",
+              "system": {
+                "key": "investigation",
+                "catalog": "Investigation",
+                "attributes": "REA",
+                "marks": 10,
+                "tags": "",
+                "description": "Search clues, reconstruct events, uncover patterns."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Sea Serpent": [
+      {
+        "name": "Sea Serpent",
+        "defense": {
+          "old": "Brace · END + d4 Stamina",
+          "new": "Brace · END + d4 Stamina"
+        },
+        "resistances": {
+          "cold": 1
+        },
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Jaws",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "It bites with its great jaws. Piercing PH Harm (1 success)."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "piercing"
+              }
+            }
+          },
+          {
+            "name": "Tail Sweep",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice among reachable targets; Phys damage or prone for 2 per target.",
+                "new": "It sweeps its tail through nearby foes. Allocate dice among reachable targets; Bludgeoning PH Harm (1 success) or prone for 2 per target."
+              }
+            }
+          },
+          {
+            "name": "Swim",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Swim for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Deep Leviathan": [
+      {
+        "name": "Deep Leviathan",
+        "defense": {
+          "old": "Brace · END + d6 Stamina",
+          "new": "Brace · END + d6 Stamina"
+        },
+        "resistances": {
+          "cold": 1
+        },
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Massive Jaws",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "Its huge jaws close on a foe. Piercing PH Harm (1 success)."
+              },
+              "damageType": {
+                "old": "bludgeoning",
+                "new": "piercing"
+              }
+            }
+          },
+          {
+            "name": "Crushing Surge",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice per target; Phys damage or push 5 ft. per success.",
+                "new": "It surges through an area. Allocate dice per target; Bludgeoning PH Harm (1 success) or push 5 ft. per success."
+              }
+            }
+          },
+          {
+            "name": "Deep Resonance",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Ment damage; spend 2 successes to impair mental checks and defense through target next turn.",
+                "new": "A deep pulse shakes the mind. Sonic MH Harm (1 success); spend 2 successes to impair mental checks and defense until the end of the target’s next turn."
+              },
+              "tags": {
+                "old": "",
+                "new": "ranged"
+              },
+              "damageType": {
+                "old": "psychic",
+                "new": "sonic"
+              }
+            }
+          },
+          {
+            "name": "Swim",
+            "type": "mode",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Use Swim for its listed purpose. Follow the rules and limits shown on this entry."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Tutorial Guardian": [
+      {
+        "name": "Tutorial Guardian",
+        "defense": {
+          "old": "Brace · END + RP Stamina",
+          "new": "Brace · END + RP Stamina"
+        },
+        "resistances": {
+          "poison": 1
+        },
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Stamina",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist fatigue, poison and hardship; Second Wind."
+              }
+            }
+          },
+          {
+            "name": "Stone Fist",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Touch; 1 PH packet.",
+                "new": "It swings a stone fist. Touch; 1 PH Harm before reductions (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Lantern Sweep",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Allocate dice among adjacent targets before defense; H1 shared; 2 successes buy prone.",
+                "new": "It sweeps a lantern-lit arc around itself. Allocate dice among adjacent targets before defense; H1 shared; 2 successes buy prone."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Salvage Beetle": [
+      {
+        "name": "Salvage Beetle",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "poison": 2
+        },
+        "weaknesses": {
+          "lightning": 1
+        },
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Clamp",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "It closes a mechanical clamp. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Survey Probe": [
+      {
+        "name": "Survey Probe",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "poison": 2
+        },
+        "weaknesses": {
+          "lightning": 1
+        },
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Sensor Ping",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "It sends a disruptive sensor pulse. Psychic MH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Security Automaton": [
+      {
+        "name": "Security Automaton",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "poison": 3
+        },
+        "weaknesses": {
+          "lightning": 1
+        },
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Pulse Shot",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "It fires an energy pulse. Energy PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Crystal Grazier": [
+      {
+        "name": "Crystal Grazier",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "piercing": 1
+        },
+        "weaknesses": {
+          "sonic": 1
+        },
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Head Push",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "It strikes with its crystalline head. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Rift Stalker": [
+      {
+        "name": "Rift Stalker",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "energy": 1
+        },
+        "weaknesses": {
+          "radiant": 1
+        },
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Talon",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "It strikes with a sharp talon. Slashing PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Maintenance Walker": [
+      {
+        "name": "Maintenance Walker",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "poison": 2
+        },
+        "weaknesses": {
+          "lightning": 1
+        },
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Grasping Arm",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "A machine arm closes on the target. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Lantern Echo": [
+      {
+        "name": "Lantern Echo",
+        "defense": {
+          "old": "Resist · AWA + RP Resolve",
+          "new": "Read Intent · AWA + RP Insight"
+        },
+        "resistances": {
+          "necrotic": 1
+        },
+        "weaknesses": {
+          "radiant": 1
+        },
+        "items": [
+          {
+            "name": "Resolve",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist mental strain and recover composure."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Cold Whisper",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "A cold whisper chills the mind. Cold MH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Insight",
+            "type": "skill",
+            "create": {
+              "_id": "88c95ccb815ecfa9",
+              "type": "skill",
+              "name": "Insight",
+              "img": "icons/svg/book.svg",
+              "system": {
+                "key": "insight",
+                "catalog": "Insight",
+                "attributes": "AWA",
+                "marks": 0,
+                "tags": "",
+                "description": "Read emotions and offer nonmagical mental support."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Hollow Coat": [
+      {
+        "name": "Hollow Coat",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "piercing": 1
+        },
+        "weaknesses": {
+          "fire": 1
+        },
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Clutch",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "It clamps onto the target. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Marsh Hound": [
+      {
+        "name": "Marsh Hound",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {},
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Bite",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "The creature lunges and closes its jaws. Piercing PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Shadow Archivist": [
+      {
+        "name": "Shadow Archivist",
+        "defense": {
+          "old": "Resist · AWA + d4 Resolve",
+          "new": "Read Intent · AWA + d4 Insight"
+        },
+        "resistances": {
+          "psychic": 1
+        },
+        "weaknesses": {
+          "radiant": 1
+        },
+        "items": [
+          {
+            "name": "Resolve",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist mental strain and recover composure."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Murmur",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "It murmurs a troubling thought. Psychic MH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Insight",
+            "type": "skill",
+            "create": {
+              "_id": "4718a41cde33f70e",
+              "type": "skill",
+              "name": "Insight",
+              "img": "icons/svg/book.svg",
+              "system": {
+                "key": "insight",
+                "catalog": "Insight",
+                "attributes": "AWA",
+                "marks": 10,
+                "tags": "",
+                "description": "Read emotions and offer nonmagical mental support."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Porcelain Watcher": [
+      {
+        "name": "Porcelain Watcher",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {
+          "poison": 1
+        },
+        "weaknesses": {
+          "bludgeoning": 1
+        },
+        "items": [
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Grip",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "It grips the target with porcelain hands. Bludgeoning PH Harm (1 success)."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Mothbound Guardian": [
+      {
+        "name": "Mothbound Guardian",
+        "defense": {
+          "old": "Resist · AWA + d6 Resolve",
+          "new": "Read Intent · AWA + d6 Insight"
+        },
+        "resistances": {
+          "psychic": 1
+        },
+        "weaknesses": {
+          "radiant": 1
+        },
+        "items": [
+          {
+            "name": "Resolve",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Resist mental strain and recover composure."
+              }
+            }
+          },
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Dread Toll",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Creature attack, fixed Harm; use usual opposed check.",
+                "new": "A dreadful toll shakes the mind. Sonic MH Harm (1 success)."
+              },
+              "damageType": {
+                "old": "psychic",
+                "new": "sonic"
+              }
+            }
+          },
+          {
+            "name": "Insight",
+            "type": "skill",
+            "create": {
+              "_id": "c3dddd3b1376b2e1",
+              "type": "skill",
+              "name": "Insight",
+              "img": "icons/svg/book.svg",
+              "system": {
+                "key": "insight",
+                "catalog": "Insight",
+                "attributes": "AWA",
+                "marks": 30,
+                "tags": "",
+                "description": "Read emotions and offer nonmagical mental support."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Werewolf": [
+      {
+        "name": "Werewolf",
+        "defense": {
+          "old": "Dodge · AGI + d4 Acrobatics",
+          "new": "Dodge · AGI + d4 Acrobatics"
+        },
+        "resistances": {},
+        "weaknesses": {
+          "silver": 2
+        },
+        "items": [
+          {
+            "name": "Perception",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Notice concealed threats, details or ambushes."
+              }
+            }
+          },
+          {
+            "name": "Acrobatics",
+            "type": "skill",
+            "fields": {
+              "description": {
+                "old": "",
+                "new": "Balance, fall safely, evade; Tumble, Dodge."
+              }
+            }
+          },
+          {
+            "name": "Bite",
+            "type": "weapon",
+            "fields": {
+              "description": {
+                "old": "Phys damage.",
+                "new": "The creature lunges and closes its jaws. Piercing PH Harm (1 success)."
+              }
+            }
+          },
+          {
+            "name": "Pack Takedown",
+            "type": "ability",
+            "fields": {
+              "description": {
+                "old": "Phys damage or 2 successes to knock prone.",
+                "new": "It lunges low to bring a foe down. Bludgeoning PH Harm (1 success) or 2 successes to knock prone."
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

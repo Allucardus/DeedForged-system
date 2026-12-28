@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {createOrOpenLanding,cleanBoard,landingMarkup,ownedCharacters,findPlayerGuide,handleLandingAction,editCampaignBoard,DEFAULT_BOARD,LANDING_ART,LANDING_LEVEL_ID,ensureLandingArtwork,isLandingScene} from "../scripts/landing.mjs";
+let id=0,reads=0,views=0,activations=0,opened=[],lastViewedLevel=null;
+const materialize=(data,arr)=>{
+ const d=structuredClone(data);d.id="doc"+(++id);
+ d.getFlag=(scope,k)=>d.flags?.[scope]?.[k];
+ d.pages=d.pages?.map(p=>({...p,id:"page"+(++id),testUserPermission:()=>true}))??[];
+ if(arr===sceneList){
+  const levelDoc=l=>({...l,id:l._id??"level"+(++id),update:async function(changes){if("background.src" in changes)this.background={...this.background,src:changes["background.src"]};return this;}});
+  // Model the v14 embedded Level collection and dotted field updates.
+  d.levels=(d.levels??[]).map(levelDoc);d.levels.get=function(id){return this.find(l=>l.id===id)};
+  Object.defineProperty(d,"firstLevel",{get:()=>d.levels[0]});
+  d.createEmbeddedDocuments=async (type,sources)=>{assert.equal(type,"Level");const levels=sources.map(levelDoc);d.levels.push(...levels);return levels;};
+  d.update=async changes=>{Object.assign(d,changes);return d;};
+ }
+ d.view=async options=>{views++;lastViewedLevel=options?.level;return d};
+ d.activate=async()=>{activations++};
+ d.testUserPermission=()=>d.ownership?.default>=2;
+ d.sheet={render:(...args)=>opened.push([d.name,...args])};
+ arr.push(d);return d;
+};
+const sceneList=[],journals=[],actors=[];
+const docs={Scene:{create:async d=>materialize(d,sceneList)},JournalEntry:{create:async d=>materialize(d,journals)}};
+let board=DEFAULT_BOARD, formReply=null;
+globalThis.foundry={documents:docs,utils:{getRoute:p=>"/prefix/"+p},applications:{api:{ApplicationV2:class{},DialogV2:{prompt:async()=>formReply,confirm:async()=>true}}}};
+globalThis.ui={notifications:{info:()=>{},warn:()=>{}}};
+globalThis.game={user:{isGM:true},scenes:sceneList,journal:journals,actors,world:{title:"Test Campaign"},system:{version:"0.1.8"},settings:{get:()=>board,set:async(_scope,_key,value)=>{board=value}}};
+globalThis.fetch=async p=>{reads++;assert.equal(p,"/prefix/systems/deedforged/data/landing.json");return {ok:true,json:async()=>JSON.parse(await fs.readFile(new URL("../data/landing.json",import.meta.url),"utf8"))}};
+const a=await createOrOpenLanding();const b=await createOrOpenLanding();
+assert.equal(a,b);assert.equal(reads,1);assert.equal(sceneList.length,1);assert.equal(journals.length,1);assert.equal(views,2);assert.equal(activations,0);
+assert.ok(isLandingScene(a));assert.ok(!("background" in a),"v14 must store art on Level");assert.equal(a.levels[0].background.src,LANDING_ART);assert.equal(a.initialLevel,LANDING_LEVEL_ID);assert.equal(lastViewedLevel,LANDING_LEVEL_ID);assert.equal(a.width,1920);assert.equal(a.height,1080);assert.equal(a.grid.type,0);
+assert.equal(a.notes[0].entryId,journals[0].id);assert.ok(journals[0].pages.some(p=>p.id===a.notes[0].pageId));assert.equal(journals[0].ownership.default,2);
+assert.equal(journals[0].pages.length,3);await fs.access(new URL("../"+LANDING_ART.replace("systems/deedforged/",""),import.meta.url));
+// Repair an existing migrated/blank scene in place; retain its journal and notes.
+const sceneId=a.id,journalId=a.journal,note=a.notes[0];
+a.levels[0].background.src=null;
+await createOrOpenLanding();
+assert.equal(a.levels[0].background.src,LANDING_ART);
+assert.equal(a.id,sceneId);assert.equal(a.journal,journalId);assert.equal(a.notes[0],note);
+a.levels[0].background.src="worlds/test/custom-home.webp";
+await createOrOpenLanding();
+assert.equal(a.levels[0].background.src,"worlds/test/custom-home.webp","do not overwrite custom art when opening normally");
+globalThis.canvas={scene:a};
+await handleLandingAction("restore");
+assert.equal(a.levels[0].background.src,LANDING_ART);
+a.levels.splice(0);a.initialLevel=null;
+await createOrOpenLanding();
+assert.equal(a.levels.length,1);assert.equal(a.initialLevel,a.levels[0].id);assert.equal(a.levels[0].background.src,LANDING_ART);
+assert.equal(a.id,sceneId);assert.equal(sceneList.length,1);assert.equal(journals.length,1);
+await assert.rejects(ensureLandingArtwork({}),/Open the landing scene/);
+const privateGuide=materialize({name:"Reedwater • Player guide",ownership:{default:0}},journals);
+const hero=materialize({name:"Orrin",type:"character",ownership:{default:0}},actors);hero.isOwner=true;
+const hidden=materialize({name:"Unowned",type:"character",ownership:{default:0}},actors);hidden.isOwner=false;
+game.user.isGM=false;game.user.character=hero;assert.deepEqual(ownedCharacters(),[hero]);assert.equal(findPlayerGuide(),null);
+await assert.rejects(createOrOpenLanding,/GM only/);await assert.rejects(editCampaignBoard,/GM only/);await assert.rejects(handleLandingAction("character",hidden.id),/assign/);await assert.rejects(handleLandingAction("reedwater"),/not imported/);await assert.rejects(handleLandingAction("activate"),/GM only/);await assert.rejects(handleLandingAction("restore"),/GM only/);
+await handleLandingAction("character",hero.id);assert.equal(opened.at(-1)[0],"Orrin");
+await handleLandingAction("rules");assert.equal(opened.at(-1)[0],journals[0].name);assert.equal(opened.at(-1)[2].pageId,journals[0].pages.find(x=>x.name==="Quick rules").id);
+privateGuide.ownership.default=2;assert.equal(findPlayerGuide(),privateGuide);await handleLandingAction("reedwater");assert.equal(opened.at(-1)[0],privateGuide.name);
+game.user.isGM=true;formReply={campaign:"<b>Test</b>",objective:" a quest ",nextSession:"Sat 6 PM",notice:" Bring dice "};await editCampaignBoard();assert.equal(board.objective,"a quest");
+const html=landingMarkup({board,worldTitle:"Ignored",actors:[{id:hero.id,name:"<img onerror=x>"}],assignedId:hero.id,isGM:false,guide:true,version:"0.1.8"});
+assert.ok(html.includes("&lt;b&gt;Test&lt;/b&gt;"));assert.ok(html.includes("&lt;img onerror=x&gt;"));assert.ok(!html.includes("<img onerror=x>"));assert.ok(!html.includes('data-df-home="activate"'));assert.ok(!html.includes('data-df-home="edit"'));assert.ok(!html.includes('data-df-home="restore"'));
+assert.ok(landingMarkup({board,isGM:true}).includes('data-df-home="restore"'));
+assert.equal(cleanBoard({objective:"x".repeat(1000)}).objective.length,420);
+console.log("PASS v14 Level artwork creation, existing blank scene repair, custom artwork preservation, GM-only restore, public journal and player access.");

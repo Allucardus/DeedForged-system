@@ -1,0 +1,110 @@
+[
+  [
+    "Sword fighter",
+    "Melee Combat",
+    "Swordsmanship",
+    "Power Strike; Guarded Strike (once eligible); custom sword technique"
+  ],
+  [
+    "Archer or hunter",
+    "Ranged Combat",
+    "Archery; Crossbows",
+    "Ranged weapon attack; custom aimed shot; later Aimed Shot"
+  ],
+  [
+    "Brawler",
+    "Unarmed Combat",
+    "Grappling; Striking",
+    "Takedown; custom grapple"
+  ],
+  [
+    "Defender",
+    "Acrobatics; Melee Combat",
+    "Evasion; Shield Combat",
+    "Dodge; custom shield defense"
+  ],
+  [
+    "Fire magic",
+    "Arcana",
+    "Pyromancy",
+    "Flame Bolt; Light; custom flame trick"
+  ],
+  [
+    "Ice or storm magic",
+    "Arcana",
+    "Cryomancy; Lightning",
+    "Frost Touch; custom spark; later Lightning Strike"
+  ],
+  [
+    "Illusion or force magic",
+    "Arcana",
+    "Illusion; Telekinesis",
+    "Illusion; Force Push; Magical Barrier"
+  ],
+  [
+    "Healing magic",
+    "Religion",
+    "Restoration; Purification",
+    "Healing Touch; custom protective blessing"
+  ],
+  [
+    "Field healer",
+    "Medicine",
+    "First Aid; Herbalism; Surgery",
+    "Treat Injury; Stabilize; later Herbal Remedy"
+  ],
+  [
+    "Mental support",
+    "Insight; Resolve; Leadership",
+    "Empathy; Counseling; Meditation",
+    "Calm Mind; Focus; Inspiring Words; Comforting Presence"
+  ],
+  [
+    "Nature & beasts",
+    "Survival; Animal Handling",
+    "Tracking; Beast Training",
+    "Custom animal calming or plant power"
+  ],
+  [
+    "Scout or infiltrator",
+    "Stealth; Thievery; Acrobatics",
+    "Infiltration; Lockpicking",
+    "Tumble; custom hidden step"
+  ],
+  [
+    "Inventor or alchemist",
+    "Crafting; Engineering",
+    "Alchemy; Medical Equipment",
+    "Repair Gear; custom tool or remedy"
+  ],
+  [
+    "Diplomat or leader",
+    "Persuasion; Leadership",
+    "Diplomacy",
+    "Battle Cry; Inspiring Words; custom negotiation power"
+  ],
+  [
+    "Scholar or explorer",
+    "Lore; Investigation; Navigation",
+    "Research; Cartography",
+    "Light; custom clue or travel technique"
+  ],
+  [
+    "Survivor",
+    "Stamina; Survival",
+    "Physical Conditioning; Resistance",
+    "Second Wind; custom endurance technique"
+  ],
+  [
+    "Mind magic",
+    "Resolve; Arcana",
+    "Mental Defense; Illusion",
+    "Focus; custom mental ward; later Psychic Blast"
+  ],
+  [
+    "Future genre hero",
+    "Crafting; Engineering",
+    "Artifice; new GM-approved skill",
+    "Reskin Flame Bolt as energy shot; Healing Touch as medical tech"
+  ]
+]

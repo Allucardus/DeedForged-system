@@ -1,0 +1,233 @@
+import * as CP from "./companion-profile.mjs";
+import * as G from "./equipment.mjs";
+import {openEntryDetails} from "./entry-details.mjs";
+import * as GA from "./gear-actions.mjs";
+import {grantFreeMove} from "./movement.mjs";
+import * as R from "./rules.mjs";
+import * as U from "./ux-policy.mjs";
+import {placeCompanion} from "./companion-marker.mjs";
+import * as E from "./engine.mjs";
+import * as X from "./expansions.mjs";
+import * as A from "./abilities.mjs";
+import {toneFor} from "./choices.mjs";
+const { api,sheets }=foundry.applications;
+const safe=fn=>async function(event,target){try{await fn.call(this,event,target)}catch(e){E.warn(e)}};
+const getItem=(sheet,target)=>sheet.document.items.get(target.dataset.itemId??target.closest("[data-item-id]")?.dataset.itemId);
+export async function runItem(a,i){
+ E.owned(a);if(!i)throw Error("Choose an item.");
+ if(CP.isBond(i))return CP.open(a,i);
+ if(i.type==="ability"&&i.system.kind==="defense")throw Error("Choose this power when defending against an attack.");
+ if(E.isConsumable(i))return E.declareConsumable(a,i);
+ if(i.type==="weapon"||i.type==="ability"&&(["physical","mental","control"].includes(i.system.kind)||R.supportKind(i.system.kind)))return E.declareAttack(a,i);
+ return E.ordinary(a,i);
+}
+export async function endControlledTurn(a){
+ E.owned(a);const combat=E.combatFor(a);
+ if(!combat||!E.activeTurn(a))throw Error("Not this actor's turn.");
+ const pending=(game.messages?.contents??[]).some(m=>m.getFlag(E.ID,"request")?.actorUuid===a.uuid&&["pending","committing"].includes(m.getFlag(E.ID,"status")));
+ if(pending)throw Error("Finish or cancel the pending attack before ending this turn.");
+ if(game.user.isGM)return combat.nextTurn();
+ await E.chat(a,"End turn requested","<p>GM: advance to the next combatant.</p>",{endTurnRequest:{actor:a.uuid,combat:combat.id,turn:E.currentTurnKey(a)}});
+}
+export function actionReason(a,i=null){
+ if(i&&!G.formAvailable(a,i))return "Not available in this form";
+ if(i?.system.exceptional&&a.system.activeExceptional!==i.id)return "Select exceptional item in Gear";
+ if(E.incapacitated(a))return "Incapacitated";
+ if(!E.combatFor(a))return "";
+ if(i?.system.kind==="defense"&&i.type==="ability")return "Choose when defending";
+ if(!E.activeTurn(a)&&!i?.system.reaction)return "Wait for your turn";
+ if(i?.system.reaction&&!a.system.action.reaction)return "No reaction left";
+ if(i?.type==="weapon"&&i.system.tags.includes("reload")&&!i.system.loaded)return "Reload first";
+ if(!i?.system.reaction&&a.system.action.value<(i?.system.cost??1))return "Not enough actions";
+ return "";
+}
+export async function editNamedNote(a,key=null){
+ E.owned(a);const old=key?a.system.namedNotes?.[key]:null;if(key&&!old)throw Error("Note not found.");
+ const f=await E.form(old?"Edit note • "+old.name:"Add note",E.field("Section name",'<input name="name" required maxlength="100" value="'+E.esc(old?.name??"")+'" placeholder="e.g. Quest clues">')+E.field("Note",'<textarea class="df-note-editor" name="text" rows="14" placeholder="Write your notes here...">'+E.esc(old?.text??"")+'</textarea>'),"Save note");
+ if(!f?.name?.trim())return;const id=key??foundry.utils.randomID();
+ await a.update({["system.namedNotes."+id]:{name:f.name.trim(),text:String(f.text??"")}});
+}
+export async function popNote(a,key){const note=a.system.namedNotes?.[key];if(!note)throw Error("Note not found.");if(a.isOwner||game.user.isGM)return editNamedNote(a,key);return E.form(note.name,'<div class="df-note-reading">'+E.esc(note.text).replace(/\n/g,"<br>")+"</div>","Close");}
+const actorActions={
+ itemInfo:safe(async function(e,t){await openEntryDetails(this.document,getItem(this,t))}),
+ noteAdd:safe(async function(){await editNamedNote(this.document)}),
+ noteOpen:safe(async function(e,t){await popNote(this.document,t.dataset.key)}),
+ noteRemove:safe(async function(e,t){const a=this.document,key=t.dataset.key;E.owned(a);if(await E.confirmation("Remove note","<p>Delete this note section?</p>"))await a.update({["system.namedNotes.-="+key]:null});}),
+ notesOpen:safe(async function(){const a=this.document;const can=a.isOwner||game.user.isGM;if(!can)return E.form("Identity, equipment & notes",'<div class="df-note-reading">'+E.esc(a.system.biography).replace(/\n/g,"<br>")+"</div>","Close");const f=await E.form("Identity, equipment & notes",E.field("Notes",'<textarea class="df-note-editor" name="text" rows="15">'+E.esc(a.system.biography)+'</textarea>'),"Save");if(f)await a.update({"system.biography":f.text});}),
+ conditionsOpen:safe(async function(){const a=this.document;await E.form("Conditions • "+a.name,"<div class=\"df-note-reading\">"+Object.entries(a.system.conditions??{}).map(([k,v])=>"<p><b>"+E.esc(k)+"</b> • "+E.esc(v.turns)+" turn(s), "+E.esc(v.track??"")+"</p>").join("")+(a.system.stabilized?"<p>Stabilized</p>":"")+"</div>","Close");}),
+ formOpen:safe(async function(){const a=this.document;await E.form("Saved forms • "+a.name,"<p><b>Current form:</b> "+E.esc(a.system.activeForm||"Normal")+"</p>"+Object.values(a.system.forms??{}).map(x=>'<div class="df-panel"><b>'+E.esc(x.name)+'</b><p>'+E.esc(x.cost)+' action(s)</p>'+(x.image?'<img style="width:140px;max-height:140px;object-fit:contain" src="'+E.esc(x.image)+'" alt="">':"")+'</div>').join(""),"Close");}),
+ gmOpen:safe(async function(){const a=this.document;E.requireGM();const fields=["tier","defense","traits","habitat","behavior","hook"];const labels={tier:"Tier",defense:"Default defense",traits:"Traits",habitat:"Habitat",behavior:"Behavior",hook:"Adventure hook"};const f=await E.form("Creature details • "+a.name,fields.map(k=>E.field(labels[k],'<textarea class="df-note-editor" name="'+k+'" rows="4">'+E.esc(a.system[k]??"")+'</textarea>')).join(""),"Save");if(f)await a.update(Object.fromEntries(fields.map(k=>["system."+k,f[k]??""])));}),
+
+ formSave:safe(async function(){await GA.configureForm(this.document)}),formChange:safe(async function(){await GA.chooseForm(this.document)}),damageDefenses:safe(async function(){await GA.defenses(this.document)}),gearUse:safe(async function(e,t){await GA.useGear(this.document,getItem(this,t))}),major:safe(async function(e,t){await GA.selectExceptional(this.document,getItem(this,t))}),
+ editMarks:safe(async function(e,t){const item=getItem(this,t);if(item)await editEntryMarks(this.document,item);}),
+ editMode:safe(async function(){this.dfEditing=!this.dfEditing;this.activateUX();}),
+ favorite:safe(async function(e,t){const a=this.document,i=getItem(this,t);E.owned(a);if(!i)return;const set=new Set(a.getFlag?.(E.ID,"favorites")??[]);set.has(i.id)?set.delete(i.id):set.add(i.id);await a.setFlag(E.ID,"favorites",[...set]);this.render({force:true});}),
+ stat:safe(async function(e,t){await E.ordinary(this.document,null,{stat:t.dataset.stat})}),
+ endTurn:safe(async function(){await endControlledTurn(this.document)}),
+ movementPreview:safe(async function(){const a=this.document,p=E.strideState(a),rate=E.movementPlan(a,0).rate;await E.form("Movement budget • "+a.name,"<p>"+p.remaining.toFixed(1)+" ft. prepaid. "+rate+" ft. per Stride for current mode.</p>"+U.movementBudget({speed:rate,prepaid:p.remaining,actions:E.combatFor(a)?a.system.action.value:3}).map(x=>'<div class="df-move-band df-move-'+x.n+'"><b>'+x.feet+' ft.</b> • '+x.n+' additional action(s)</div>').join(""),"Close")}),
+
+ adjustResources:safe(async function(){const a=this.document;E.owned(a);const s=a.system;const f=await E.form("Adjust combat resources • "+a.name,E.field("Actions remaining",E.number("actions",s.action.value,0,s.action.max))+E.field("Reaction remaining",E.number("reaction",s.action.reaction,0,1))+E.field("Physical health remaining",E.number("ph",s.ph.value,0,s.ph.max))+E.field("Mental health remaining",E.number("mh",s.mh.value,0,s.mh.max))+"<p>Manual correction only. No actions or Marks are spent. Normal round and turn resets still apply.</p>","Save");if(!f)return;const vals=[["actions",s.action.max],["reaction",1],["ph",s.ph.max],["mh",s.mh.max]];for(const [k,m] of vals)if(f[k]===""||!Number.isInteger(Number(f[k]))||Number(f[k])<0||Number(f[k])>m)throw Error("Enter valid whole numbers within the trackers.");await E.actionMutation(a,()=>a.update({"system.action.value":Number(f.actions),"system.action.reaction":Number(f.reaction),"system.ph.value":Number(f.ph),"system.mh.value":Number(f.mh)}));globalThis.Hooks?.callAll?.("deedforgedActionsChanged",a)}),
+ companionSheet:safe(async function(e,t){const i=getItem(this,t);await CP.open(this.document,i)}),
+ companionActivateNew:safe(async function(e,t){await CP.activate(this.document,getItem(this,t))}),
+ companionCommandNew:safe(async function(e,t){await CP.command(this.document,getItem(this,t))}),
+ companionLearn:safe(async function(e,t){await CP.learn(this.document,getItem(this,t))}),
+ companionGrowth:safe(async function(e,t){await CP.upgrade(this.document,getItem(this,t))}),
+ companionHardship:safe(async function(e,t){await CP.recordHardship(this.document,getItem(this,t))}),
+ companionAdopt:safe(async function(e,t){await CP.adoptLegacy(this.document,getItem(this,t))}),
+ companionMarker:safe(async function(e,t){await placeCompanion(this.document,getItem(this,t))}),
+ companionActivate:safe(async function(e,t){await X.activate(this.document,getItem(this,t))}),
+ companionCommand:safe(async function(e,t){await X.command(this.document,getItem(this,t))}),
+ companionCare:safe(async function(e,t){await X.care(this.document,getItem(this,t))}),
+ companionTrain:safe(async function(e,t){await X.train(this.document,getItem(this,t))}),
+ projectWork:safe(async function(e,t){await X.work(this.document,getItem(this,t))}),
+ projectClaim:safe(async function(e,t){await X.claim(this.document,getItem(this,t))}),
+ craftDay:safe(async function(){await X.nextDay()}),
+ roll:safe(async function(e,t){const i=getItem(this,t);if(i?.type==="ability"&&i.system.kind==="defense")throw Error("Choose this power for the free first defense, or spend your reaction to reinforce or switch.");if(i?.type==="weapon"||i?.type==="ability"&&(["physical","mental","control"].includes(i.system.kind)||R.supportKind(i.system.kind)))await E.declareAttack(this.document,i);else await E.ordinary(this.document,i);}),
+ ideas:safe(async function(){await E.showStarterIdeas()}),
+ recovery:safe(async function(){await E.manualRecovery(this.document)}),
+ consume:safe(async function(e,t){await E.declareConsumable(this.document,getItem(this,t))}),
+ learn:safe(async function(e,t){await E.learn(this.document,{types:t?.dataset.types?.split(",")??null})}),
+ ability:safe(async function(){await E.createCustomAbility(this.document)}),
+ starter:safe(async function(){await E.chooseStarter(this.document)}),
+ healthMark:safe(async function(){await E.manualHealthMark(this.document)}),
+ newitem:safe(async function(e,t){
+  E.owned(this.document);const type=t?.dataset.type;
+  if(type==="ability"){await E.createCustomAbility(this.document);return;}
+  if(type==="companion")throw Error("Choose Companion Bond as an ability, then complete its sheet on the Companions tab.");
+  const f=await E.form(type?"Add "+A.TYPES[type]:"Custom entry",
+   E.field("Name",'<input name="name" required maxlength="100">')+
+   (type?"":E.field("Type",E.select("type",Object.entries(A.TYPES).filter(([k])=>k!=="companion").map(([k,v])=>E.option(k,v)))))+(type==="weapon"?E.field("Damage type",E.select("damageType",[E.option("","Auto from weapon name"),...Object.entries(G.DAMAGE_TYPES).map(([k,v])=>E.option(k,v))])):""),"Create");
+  if(!f||!f.name?.trim())return;
+  const itemType=type??f.type;if(!Object.hasOwn(A.TYPES,itemType))throw Error("Choose an entry type.");
+  if(itemType==="companion")throw Error("Choose Companion Bond as an ability first.");
+  if(itemType==="ability"){
+   const data=await E.customAbilityDraft(this.document,{name:f.name.trim()});if(!data)return;
+   if(A.hasName(this.document,data.name))throw Error("Give each ability a distinct name.");
+   await this.document.createEmbeddedDocuments("Item",[data]);return;
+  }
+  if(["skill","specialization"].includes(itemType)&&A.hasName(this.document,f.name,itemType))throw Error("That skill is already learned.");
+  const data={name:f.name.trim(),type:itemType};
+  if(itemType==="weapon")data.system={kind:"physical",weaponType:f.name.trim(),damageType:G.DAMAGE_TYPES[f.damageType]?f.damageType:G.damageType({name:f.name.trim()})};
+  if(itemType==="armor")data.system={equipped:false};
+  const [i]=await this.document.createEmbeddedDocuments("Item",[data]);i.sheet.render({force:true});
+ }),
+
+ editItem:safe(async function(e,t){getItem(this,t)?.sheet.render({force:true})}),
+ deleteItem:safe(async function(e,t){const i=getItem(this,t);if(i&&await E.confirmation("Remove "+i.name,"<p>This removes this entry. Mastery belongs to the character’s specialization.</p>"))await i.delete()}),
+ variant:safe(async function(e,t){const i=getItem(this,t);if(!i||i.type!=="ability")return;if(CP.isBond(i))throw Error("Learn a new Companion Bond instead; do not duplicate an existing companion sheet.");const f=await E.form("New independent variant",E.field("Name",`<input name="name" value="${E.esc(i.name+" Variant")}">`),"Learn at RP");if(!f||!f.name.trim())return;const d=i.toObject();delete d._id;d.name=f.name.trim();if(A.hasName(this.document,d.name))throw Error("Give each independent variant a distinct name.");d.system={...d.system,marks:0,props:R.emptyProps(),key:R.slug(f.name)};await this.document.createEmbeddedDocuments("Item",[d]);}),
+ upgrade:safe(async function(e,t){await E.upgrade(getItem(this,t))}),
+ equip:safe(async function(e,t){const i=getItem(this,t);if(i.type==="armor")await E.equipArmor(this.document,i);else await i.update({"system.equipped":!i.system.equipped})}),
+ reload:safe(async function(e,t){const i=getItem(this,t);if(!i?.system.tags.includes("reload"))return;if(i.system.loaded)throw Error("Already loaded.");await E.spend(this.document,1);await i.update({"system.loaded":true});await E.chat(this.document,"Reload","<p>"+E.actionSummary(this.document,1)+"; weapon loaded.</p>")}),
+ stride:safe(async function(){await E.move(this.document)}),freeMove:safe(async function(){grantFreeMove(this.document)}),
+ simple:safe(async function(e,t){await E.simpleAction(this.document,t.dataset.kind)}),
+ rest:safe(async function(){await E.rest(this.document)}),
+ reset:safe(async function(){E.requireGM();if(await E.confirmation("Reset resources","<p>Refresh actions and reactions; restore armor display. Does not reset health or Marks. Intended for GM adjudication outside the automatic combat sequence.</p>"))await E.resetEncounter(this.document)}),
+ challenge:safe(async function(){await E.newChallenge()}),
+ import:safe(async function(){await E.importContent()}),
+ initiative:safe(async function(){const a=this.document;if(!game.combat)throw Error("Create a combat encounter first.");await a.rollInitiative({createCombatants:false,rerollInitiative:true})}),
+ condition:safe(async function(){E.requireGM();const a=this.document,f=await E.form("Adjudicate condition",E.field("Condition",E.select("kind",["prone","restrained","disarmed","impaired","staggered","distracted","obscured","frightened","poisoned","burning"].map(x=>E.option(x,x))))+E.field("Track",E.select("track",[E.option("ph","Physical"),E.option("mh","Mental")]))+E.field("Turns remaining",E.number("turns",1,1,99))+E.check("remove","Remove this condition"),"Update");if(!f)return;if(f.remove)await a.update({["system.conditions.-="+f.kind]:null});else await a.update({["system.conditions."+f.kind]:{track:f.track,turns:Number(f.turns)}})}),
+ assistGrant:safe(async function(){E.requireGM();const a=this.document;await a.update({"system.assist":{key:E.roundKey(a),used:false,source:"GM"}});ui.notifications.info("Assist reroll granted.")}),
+
+ help:safe(async function(){await E.form("Deedforged v0.10 • Quick reference","<p><b>Roll:</b> Stat + skill or ability; each die ≥ CR, RP needs natural 4 and CR ≤ 4. One-below threshold with no full successes = Minor Success.</p><p><b>Combat:</b> target a token, click a weapon or power die, and Roll now. The attacker rolls and pays actions immediately; the defender owner (or GM) chooses a free first defense or uses a reaction. The system compares stored dice. Assisted mode lets the attacker choose normal damage or request custom effects; the GM applies the result. Damage is one packet of 1+H. Armor reduces physical hits. Matching resistance reduces typed damage; matching weakness adds Harm. Minimum 1 on a damaging hit. First defense sets the round base CR; each matchup applies +1 or −2, and all six basic defenses apply against any attack. One reaction can reinforce one hit or switch defense. Damage bonuses are limited once per target per round. Three actions and one reaction per round. Drag your token on your turn to spend movement actions automatically. Stride on the sheet prepays distance, so moving it does not charge twice. The token badge shows the current round defense CR and clears at the next round.</p><p><b>Healing:</b> 1 per full success + shared V (max 2). Two attempts per recipient/track, stop on success. Rest 1/3/6 per track; GM confirms long rests.</p><p><b>Marks:</b> skill/specialization/ability 10/30/60/100; stat 25/75/150/250; MOV, PH and MH each 8/20/35/55. PH/MH +1 maximum per rank from true hardship (one per track/challenge). Choose an unspent ability property after a breakthrough. Read the included user guide for installation, workflows, and limits.</p>","Close")})
+};
+// Direct owner edits are independent of action spending and meaningful-use awards.
+export function markEntry(a,i){
+ const type=i.type,key=R.slug(i.system.weaponType||i.name);
+ if(type==="mode")return {marks:i.system.modeMarks,max:55,kind:"movement",field:"system.modeMarks",doc:i};
+ if(type==="weapon")throw Error("Weapons do not earn Marks. Edit the matching skill or specialization.");
+ if(["skill","specialization","ability","companion"].includes(type))return {marks:i.system.marks,max:100,kind:"skill",field:"system.marks",doc:i};
+ throw Error("This entry has no Marks tracker.");
+}
+export async function editEntryMarks(a,i){
+ E.owned(a);const entry=markEntry(a,i),f=await E.form("Edit Marks • "+i.name,
+  "<p>Set the total earned Marks. This changes rank immediately. You may add or subtract Marks to correct the tracker; this does not spend actions.</p>"+
+  E.field("Cumulative Marks",E.number("marks",entry.marks,0,entry.max))+
+  "<p>Rank thresholds: "+R.THRESHOLDS[entry.kind].slice(1).join(" / ")+".</p>","Save Marks");
+ if(!f)return;
+ const n=Number(f.marks);if(String(f.marks??"").trim()===""||!Number.isInteger(n)||n<0||n>entry.max)throw Error("Enter a whole number from 0 to "+entry.max+".");
+ if(markEntry(a,i).marks!==entry.marks)throw Error("Marks changed while editing. Reopen the tracker.");
+ const patch={[entry.field]:n};
+ if(i.type==="ability"&&R.rank(n)<E.propertyCount(i.system.props)){
+  if(!await E.confirmation("Reassign power upgrades?","<p>These Marks support fewer upgrades than are currently assigned. Saving will reset the permanent power upgrades, and you can choose the remaining earned upgrades again on the Growth tab.</p>"))return;
+  patch["system.props"]=R.emptyProps();
+ }
+ if(markEntry(a,i).marks!==entry.marks)throw Error("Marks changed while editing. Reopen the tracker.");
+ await entry.doc.update(patch);
+}
+export const SHEET_SECTIONS=["combat","skills","powers","inventory","companions","craft","advancement","notes"];
+export function showSheetSection(root,tab){
+ if(!SHEET_SECTIONS.includes(tab))tab="combat";
+ for(const el of root.querySelectorAll("[data-df-tab]")){
+  const visible=el.dataset.dfTab.split(" ").includes(tab);el.hidden=!visible;
+  // A blank, closed details group is still opened on navigation so Add is visible.
+  if(visible&&el.tagName==="DETAILS")el.open=true;
+ }
+ for(const el of root.querySelectorAll("[data-df-nav]")){
+  const chosen=el.dataset.dfNav===tab;el.classList.toggle("df-selected",chosen);
+  if(el.getAttribute("role")==="tab")el.setAttribute("aria-selected",String(chosen));
+ }
+ return tab;
+}
+export function markProgress(marks,kind="skill"){
+ const levels=R.THRESHOLDS[kind],rank=R.rank(marks,kind),maxed=rank===4;
+ return {rank,marks,next:levels[Math.min(4,rank+1)],stage:maxed?1:marks-levels[rank],stageMax:maxed?1:levels[rank+1]-levels[rank],maxed};
+}
+function summarizeItem(a,i){
+ const s=i.system,r=E.itemRank(i),p=s.props,mode=R.rank(s.modeMarks,"movement"),key=R.slug(s.weaponType||i.name);
+ const progress=i.type==="mode"?markProgress(s.modeMarks,"movement"):i.type==="weapon"?markProgress(s.creatureBasic?s.marks:a.system.weaponMarks[key]??0):markProgress(s.marks);
+ return {progress,bond:CP.isBond(i),legacyBondId:s.legacyBondId,companion:i.type==="companion",project:i.type==="project",sourceBook:X.bookName(s.sourceBook),price:s.price,activeCompanion:a.system.activeCompanion===i.id,vit:s.vit,vitMax:s.vitMax,commandSkill:s.commandSkill,modeText:s.modeText,learnedTricks:s.learnedTricks,companionSpeed:R.speed(r),recipeRank:s.recipeRank,recipeCR:s.recipeCR,recipeGoal:s.recipeGoal,projectPoints:s.projectPoints,projectPaid:s.projectPaid,projectClaimed:s.projectClaimed,workHours:s.workHours,materialCost:s.materialCost,traitBadges:G.traitBadges(i),damageType:G.DAMAGE_TYPES[G.damageType(i)],mastery:G.specializationName(i),formOnly:s.formOnly,formAvailable:G.formAvailable(a,i),exceptional:s.exceptional,majorActive:a.system.activeExceptional===i.id,itemUse:s.itemUse,itemUses:s.itemUses,trackMarks:["skill","specialization","ability","mode","companion"].includes(i.type),id:i.id,name:i.name,img:i.img,sort:i.sort??0,type:i.type,desc:s.description,rank:r,rankName:R.RANKS[r],die:R.DICE[r],marks:s.marks,next:R.THRESHOLDS.skill[Math.min(4,r+1)],attributes:s.attributes,parent:s.parent,prereq:s.prerequisite,kind:s.kind,ability:i.type==="ability",weapon:i.type==="weapon",armor:i.type==="armor",mode:i.type==="mode",gear:i.type==="gear",consumable:E.isConsumable(i),quantity:s.quantity,equipped:s.equipped,loaded:s.loaded,reload:s.tags.includes("reload"),cost:i.type==="ability"&&s.kind==="defense"?"Defense":s.reaction?"Reaction":s.cost+" action(s)",properties:i.type==="ability"?U.propertySummary(p):"",abilityDice:i.type==="ability"?((p.Q+1)+" × "+R.DICE[p.P]):"",pending:i.type==="ability"&&!CP.isBond(i)?Math.max(0,r-E.propertyCount(p)):0,range:s.baseRange+(p?.R??0)*5,weaponRange:E.usesWeaponRange(i),harm:["ability","weapon"].includes(i.type)?1+E.savedH(a,i):0,damage:["physical","mental"].includes(s.kind),tags:s.tags,guard:s.guard,modeSpeed:R.speed(mode),modeMarks:s.modeMarks,modeRank:mode,creatureBasic:s.creatureBasic};
+}
+export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2){
+ static DEFAULT_OPTIONS={classes:["deedforged","df-actor"],position:{width:860,height:790},window:{resizable:true},form:{submitOnChange:true,closeOnSubmit:false},actions:actorActions};
+ static PARTS={main:{template:"systems/deedforged/templates/actor.hbs",scrollable:[".df-scroll"]}};
+ activateUX(){
+  const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
+  this.dfTab=showSheetSection(root,this.dfTab??"combat");
+  if(!root.dataset.dfNavWired){
+   root.dataset.dfNavWired="1";
+   root.addEventListener("click",event=>{
+    const button=event.target.closest?.("[data-df-nav]");
+    if(!button||!root.contains(button))return;
+    event.preventDefault();event.stopPropagation();
+    this.dfTab=showSheetSection(root,button.dataset.dfNav);
+    const pane=root.querySelector(".df-tab-scroll");if(pane)pane.scrollTop=0;
+    this.refreshTargetingHints();
+   });
+  }
+  root.classList.toggle("df-editing",!!this.dfEditing);
+  const edit=root.querySelector("[data-action=editMode]");if(edit)edit.textContent=this.dfEditing?"Done editing":"Edit details";
+  for(const el of root.querySelectorAll("[data-df-edit-only]"))el.hidden=!this.dfEditing;
+  const query=root.querySelector("[data-df-search]");if(query){query.value=this.dfQuery??"";const filter=()=>{this.dfQuery=query.value;for(const row of root.querySelectorAll("[data-df-search-row]"))row.hidden=!row.textContent.toLowerCase().includes(this.dfQuery.toLowerCase().trim());};if(!query.dataset.wired){query.dataset.wired="1";query.addEventListener("input",filter);}filter();}
+ }
+ refreshActionTracker(){
+  const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
+  const a=this.document,s=a.system.action;
+  const count=root.querySelector("[data-df-actions-count]");if(count)count.textContent=s.value+" / "+s.max;
+  const reaction=root.querySelector("[data-df-reactions-count]");if(reaction)reaction.textContent=s.reaction+" / 1";
+  for(const [j,pip] of [...root.querySelectorAll("[data-df-action-pip]")].entries())pip.classList.toggle("on",j<s.value);
+ }
+ refreshTargetingHints(){
+  const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
+  for(const el of root.querySelectorAll("[data-df-range-hint]")){
+   const item=getItem(this,el);const hint=E.attackRangeHint(this.document,item);
+   el.textContent=hint?.text??"";el.dataset.state=hint?.state??"neutral";el.hidden=!hint;
+  }
+ }
+ _onRender(context,options){super._onRender(context,options);this.activateUX();this.refreshActionTracker();this.refreshTargetingHints();}
+
+ async _prepareContext(options){
+  const ctx=await super._prepareContext(options),a=this.document,s=a.system,items=a.items.map(i=>summarizeItem(a,i)).sort((x,y)=>x.sort-y.sort||x.name.localeCompare(y.name));const groups=[["Skills & specializations",["skill","specialization"],"skills"],["Powers & techniques",["ability"],"powers"],["Weapons",["weapon"],"inventory"],["Movement modes",["mode"],"skills"],["Armor & gear",["armor","gear"],"inventory"],["Companions & familiars",["companion"],"companions"],["Artisan projects",["project"],"craft"]].map(([title,types,tab])=>({title,tab,companionGroup:types.includes("companion"),types:types.join(","),addTypes:types.filter(type=>type!=="companion").map(type=>({type,label:A.TYPES[type]})),items:items.filter(i=>types.includes(i.type))}));
+  const statRows=Object.entries(R.STATS).map(([key,name])=>{const marks=s.stats[key].marks,r=R.rank(marks,"stat");return {key,name,marks,rank:r,die:R.DICE[r],...markProgress(marks,"stat")}});
+  const hp=["ph","mh"].map(k=>({key:k,label:k==="ph"?"Physical health":"Mental health",value:s[k].value,max:s[k].max,pct:Math.floor(100*s[k].value/s[k].max),state:R.injuryLabel(s[k].value,s[k].max),healing:E.healingStatus(E.healingState(a,"heal-"+k)),dice:!s[k].value?"No actions":R.injury(s[k].value,s[k].max)+" dice removed",progress:markProgress(s.healthMarks?.[k]??0,"health")}));
+  const favorites=a.getFlag?.(E.ID,"favorites")??[];
+  const quick=items.filter(i=>i.formAvailable&&(i.weapon||i.ability&&i.kind!=="defense"&&!i.bond||i.consumable)).map(i=>({...i,favorite:favorites.includes(i.id),reason:actionReason(a,a.items.get(i.id)),canReload:i.reload&&!i.loaded,quickAction:i.consumable?"consume":"roll"})).sort((x,y)=>Number(y.favorite)-Number(x.favorite)||x.name.localeCompare(y.name));
+  const pending=items.filter(i=>i.pending>0);
+  return {...ctx,quick,pending,bonds:a.items.filter(CP.isBond).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:p?.skills,abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};}),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:E.activeTurn(a),doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!E.combatFor(a),roundDefense:E.currentDefense(a),defenseCR:E.currentDefense(a)?.score==null?"Base CR":E.currentDefense(a).score+1,showStarter:a.type==="character"&&!s.starterChosen&&a.items.filter(i=>i.type==="skill").length<=5&&a.items.filter(i=>i.type==="ability").length<=3,stats:statRows,hp,groups,actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:R.rank(s.movement.marks,"movement"),movementSpeed:R.speed(R.rank(s.movement.marks,"movement"))-(s.guard.armor==="heavy"?5:0),conditions:Object.entries(s.conditions).map(([k,v])=>({key:k,...v})),rankNames:R.RANKS,movementProgress:markProgress(s.movement.marks,"movement")};
+ }
+}
+const itemActions={upgrade:safe(async function(){await E.upgrade(this.document)})};
+export class DeedItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSheetV2){
+ static DEFAULT_OPTIONS={classes:["deedforged","df-item"],position:{width:560,height:700},window:{resizable:true},form:{submitOnChange:true,closeOnSubmit:false},actions:itemActions};
+ static PARTS={main:{template:"systems/deedforged/templates/item.hbs",scrollable:[".df-scroll"]}};
+ async _prepareContext(options){const ctx=await super._prepareContext(options),i=this.document,s=i.system,r=E.itemRank(i);return {...ctx,damageTypes:Object.entries(G.DAMAGE_TYPES).map(([key,label])=>({key,label,selected:key===G.damageType(i)})),useModes:["","passive","at-will","challenge","charged","consumable"].map(key=>({key,selected:key===s.itemUse})),gear:i.type==="gear",doc:i,sys:s,owner:i.isOwner,gm:game.user.isGM,companion:i.type==="companion",project:i.type==="project",animationModes:[{key:"target",label:"At target",selected:s.animationMode!=="projectile"},{key:"projectile",label:"From attacker to target",selected:s.animationMode==="projectile"}],sourceBook:X.bookName(s.sourceBook),ability:i.type==="ability",weapon:i.type==="weapon",armor:i.type==="armor",mode:i.type==="mode",skill:["skill","specialization"].includes(i.type),rank:R.RANKS[r],die:R.DICE[r],pending:Math.max(0,r-E.propertyCount(s.props)),properties:Object.entries(R.PROPS).map(([key,label])=>({key,label,value:s.props[key]??0,max:key==="V"?2:4})),kinds:["utility","physical","mental","control","heal-ph","heal-mh","stabilize","cleanse","defense","bond"].map(k=>({key:k,label:A.KINDS[k],tone:toneFor(k),selected:k===s.kind}))};}
+}

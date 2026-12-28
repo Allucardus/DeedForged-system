@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+const read=async p=>JSON.parse(await fs.readFile(new URL("../"+p,import.meta.url),"utf8"));
+const manifest=await read("system.json"),entry=await read("data/starter-rules.json"),journals=await read("data/journals.json");
+const pack=manifest.packs.find(x=>x.name==="starter-rules");
+assert.equal(pack.type,"JournalEntry");assert.equal(pack.ownership.PLAYER,"OBSERVER");assert.equal(entry.ownership.default,2);
+assert.equal(entry.pages.length,5);
+const pdf=entry.pages[4];assert.equal(pdf.type,"pdf");assert.ok(pdf.src.endsWith("Deedforged_Starter_Rules.pdf"));
+const bytes=await fs.readFile(new URL("../"+pdf.src.split("/").slice(2).join("/"),import.meta.url));
+assert.equal(bytes.subarray(0,4).toString(),"%PDF");
+const world=journals.find(j=>j.flags?.deedforged?.starterRules);assert.equal(world.pages.length,5);assert.equal(world.pages[4].src,pdf.src);
+const prose=entry.pages.map(p=>p.text?.content??"").join(" ");
+for(const phrase of ["Raw Potential","5 skills and 3 powers","3 actions on your turn","Weapon Harm","Choose upgrade","Free defense rolls","Foundry restores your actions"])assert.ok(prose.includes(phrase),phrase);
+assert.equal(new Set(entry.pages.map(p=>p._id)).size,5);
+assert.ok(prose.includes(pdf.src));
+const landing=await fs.readFile(new URL("../scripts/landing.mjs",import.meta.url),"utf8");assert.ok(landing.includes(entry._id));
+await fs.access(new URL("../"+pack.path+"/CURRENT",import.meta.url));
+console.log("PASS player-readable starter journal with four text pages and PDF, world import source, landing shortcut and bundled pack.");

@@ -1,0 +1,294 @@
+{
+  "items": [
+    {
+      "name": "Stamina",
+      "type": "skill",
+      "before": {
+        "description": "Withstand poison, fatigue, harsh conditions; Second Wind."
+      },
+      "after": {
+        "description": "Resist fatigue, poison and hardship; Second Wind."
+      }
+    },
+    {
+      "name": "Survival",
+      "type": "skill",
+      "before": {
+        "description": "Track creatures; find shelter, predict weather."
+      },
+      "after": {
+        "description": "Find useful plants, shelter and give basic field care."
+      }
+    },
+    {
+      "name": "Crafting",
+      "type": "skill",
+      "before": {
+        "description": "Make, maintain and repair items; Repair Gear, Forge Weapon."
+      },
+      "after": {
+        "description": "Make and repair gear, remedies and medical tools."
+      }
+    },
+    {
+      "name": "Medicine",
+      "type": "skill",
+      "before": {
+        "description": "Stabilize, treat injuries, prepare antidotes."
+      },
+      "after": {
+        "description": "Diagnose injuries, give basic care, prepare remedies and treat physical harm."
+      }
+    },
+    {
+      "name": "Religion",
+      "type": "skill",
+      "before": {
+        "description": "Rituals, spiritual guidance, healing and protection."
+      },
+      "after": {
+        "description": "Rituals, healing magic, purification and spiritual protection."
+      }
+    },
+    {
+      "name": "Insight",
+      "type": "skill",
+      "before": {
+        "description": "Read intent, recognize manipulation, assess emotion."
+      },
+      "after": {
+        "description": "Read emotions and offer nonmagical mental support."
+      }
+    },
+    {
+      "name": "Resolve",
+      "type": "skill",
+      "before": {
+        "description": "Resist fear or influence; Focus, Center Mind."
+      },
+      "after": {
+        "description": "Resist mental strain and recover composure."
+      }
+    },
+    {
+      "name": "Leadership",
+      "type": "skill",
+      "before": {
+        "description": "Coordinate allies, direct groups, inspire morale."
+      },
+      "after": {
+        "description": "Guide allies, inspire courage and restore morale."
+      }
+    },
+    {
+      "name": "First Aid",
+      "type": "specialization",
+      "before": {
+        "description": "Focused Medicine discipline."
+      },
+      "after": {
+        "description": "Field medicine: give immediate care, bind wounds and protect injured allies."
+      }
+    },
+    {
+      "name": "Second Wind",
+      "type": "ability",
+      "before": {
+        "description": "Heal self 1 physical per success; recovery limits apply. P, Q.",
+        "allowed": "PQ"
+      },
+      "after": {
+        "description": "Self: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+        "allowed": "PQV"
+      }
+    },
+    {
+      "name": "Focus",
+      "type": "ability",
+      "before": {
+        "description": "Heal self 1 mental per success; recovery limits apply. P, Q.",
+        "allowed": "PQ"
+      },
+      "after": {
+        "description": "Self: restore 1 MH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+        "allowed": "PQV"
+      }
+    },
+    {
+      "name": "Healing Touch",
+      "type": "ability",
+      "before": {
+        "description": "Restore 1 physical per success; recovery limits apply. P, Q, R.",
+        "allowed": "PQR"
+      },
+      "after": {
+        "description": "Touch: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+        "allowed": "PQRV"
+      }
+    },
+    {
+      "name": "Calm Mind",
+      "type": "ability",
+      "before": {
+        "description": "Restore 1 mental per success; recovery limits apply. P, Q, R.",
+        "allowed": "PQR"
+      },
+      "after": {
+        "description": "Touch: restore 1 MH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+        "allowed": "PQRV"
+      }
+    },
+    {
+      "name": "Stabilize",
+      "type": "ability",
+      "before": {
+        "description": "One success stabilizes an incapacitated recipient without healing. P, R.",
+        "kind": "utility",
+        "cost": 2
+      },
+      "after": {
+        "description": "One full success protects an incapacitated ally from worsening due to the existing injury. No health restored; fresh harm ends protection.",
+        "kind": "stabilize",
+        "cost": 1
+      }
+    },
+    {
+      "name": "Purification",
+      "type": "ability",
+      "before": {
+        "description": "1 success cancels a minor supernatural impairment; 2 for a significant one. P, Q, R.",
+        "kind": "utility"
+      },
+      "after": {
+        "description": "Remove one eligible supernatural condition: 1 success for minor, 2 for significant (GM chooses). No health restored.",
+        "kind": "cleanse"
+      }
+    },
+    {
+      "name": "Treat Injury",
+      "type": "ability",
+      "before": {
+        "description": "Restore physical damage 1 per success; recovery limits apply. P, Q.",
+        "allowed": "PQ",
+        "tags": ""
+      },
+      "after": {
+        "description": "Touch: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success. Medical kit required.",
+        "allowed": "PQV",
+        "tags": "medical-kit"
+      }
+    },
+    {
+      "name": "Relentless Endurance",
+      "type": "ability",
+      "before": {
+        "description": "Self restore physical 1 per success.",
+        "allowed": "PQ"
+      },
+      "after": {
+        "description": "Self: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+        "allowed": "PQV"
+      }
+    }
+  ],
+  "landingBefore": [
+    {
+      "name": "Campaign notes",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "content": "<div class=\"df-reedwater-journal\"><h2>Campaign notes</h2><p>Your GM can use this journal for the party’s shared story, quests, contacts, and session notes.</p><h2>Current quest</h2><p>Ask your GM what the party will do next.</p><h2>Session log</h2><p>No session notes yet.</p></div>",
+        "format": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "sort": 0
+    },
+    {
+      "name": "Quick rules",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "content": "<div class=\"df-reedwater-journal\" style=\"background:#fcfbf4;color:#263238;border:1px solid #c5d0c6;border-radius:8px;padding:16px 20px;line-height:1.55;font-size:1em;\"><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Keep this beside your dice</p><p>Keep this page by your dice. Learn the other rules when the GM introduces them.</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">1 | Say what you want to do</h2><p>Tell the GM your goal. Choose one stat and one skill or power. The GM sets the Challenge Rating (CR), usually 3. If there is no real risk, you may not need dice.</p><p>Stats: Might (MIG) = strength; Agility (AGI) = balance; Endurance (END) = toughness; Reason (REA) = thinking; Awareness (AWA) = senses; Presence (PRE) = influence.</p><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">2 | Roll and count</h2><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Raw Potential</p><p>At the start, both dice are Raw Potential (RP): roll two d4s. Each RP die needs at least a 4, or the CR if higher. At <strong>CR 5</strong>, RP cannot fully succeed. Normal dice need the CR. Count successes; do not add the faces.</p></blockquote><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Example at <strong>CR 3</strong> (two RP dice)</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">What happens</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>4 and 4</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>2 successes: achieve the task and get an extra legal benefit.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>4 and 2</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>1 success: achieve the task.</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>3 and 2</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Minor Success: a hint or small benefit, not the full task.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>2 and 1</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Failure: the GM describes a problem; try a new plan.</span></td></tr></tbody></table><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">3 | Take your turn</h2><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Cost</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">What you can do</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong><strong>1 action</strong></strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Move 10 feet (2 squares), make a basic attack or skill check, use an item, draw a weapon, stand, help an ally, or save an extra defense.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>1-<strong>3 actions</strong></strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Use a power at its listed cost. Spend extra actions to boost it for this use; no more than 3 total.</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>1 reaction per round</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Defend when attacked. This does not use your <strong>3 actions</strong>. Refill at the start of each round (after everyone has taken a turn).</span></td></tr></tbody></table><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">4 | Grow by trying</h2><blockquote class=\"df-rw-callout df-rw-advance\" style=\"background:#e7f3de;color:#263238;border:0;border-left:5px solid #50864c;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#2c5e2b;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Earn Marks</p><p>Mark 1 per meaningful action spent on a rolled skill or power, even if you fail; mark the stat once per check. A basic attack also marks the weapon’s Harm. A power marks its parent skill once. No marks for safe, repeated or no-roll actions (except qualifying movement and hardship). At <strong>10 Marks</strong> a skill or power grows; stats need 25.</p></blockquote><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Your sheet</p><p>Start with PH 10 and MH 10, damage 0 on both. MOV is 10 ft. For a health tracker, count damage taken, not health left. If you have 3 damage out of 10, 7 health remains. See p. 27 for attack, defense, injury, Guard and all advancement thresholds.</p></blockquote></div>",
+        "format": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "sort": 100000
+    },
+    {
+      "name": "Rules at a glance",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "content": "<div class=\"df-reedwater-journal\" style=\"background:#fcfbf4;color:#263238;border:1px solid #c5d0c6;border-radius:8px;padding:16px 20px;line-height:1.55;font-size:1em;\"><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">After the basics</p><p>Use this after learning the basics on p. 19. CR is the number a die must meet.</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">Attack and defend</h2><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Step</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">What to do</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>1. Declare</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Pick a target in range, stat + skill or power, actions and boosts. Remove injury dice. For area attacks assign each die to a target before defenses.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>2. Defend</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Spend a reaction if desired. Roll legal defense dice; keep highest eligible face (RP counts only on 4). Strike CR = higher of base CR and defense score + 1. No score: base CR.</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>3. Roll</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Count dice meeting their thresholds. Spend successes below. Only one packet per target per use. If no die succeeds but at least one is 1 below its threshold, take one legal 5-ft. move or Opening.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>4. Finish</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Apply harm/effects, then Marks. Guard absorbs PH damage; MH ignores it. Guard and reactions refill each round. Reserve Defense: <strong>1 action</strong> for extra reaction until your next turn.</span></td></tr></tbody></table><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">Spend full successes</h2><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Spend full successes</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Legal effects</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>1</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>One damage packet (1 + Harm rank), move/push 5 ft., distract, or bypass 2 Guard on a damaging hit.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>2</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Prone, disarm, restrained or impaired.</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>3</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Stagger (lose <strong>1 action</strong> next turn).</span></td></tr></tbody></table><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Bonus, Opening and Assist</p><p>H bonus: once per attacker/target/round, even if Guard stops it (H0 does not use it). Share one H bonus across area targets. Opening: next different ally rerolls one failed attack die by round end; one per target/round. Assist: <strong>1 action</strong> before ally’s check for one failed-die reroll. Never combine.</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">Injury and recovery</h2><blockquote class=\"df-rw-callout df-rw-hazard\" style=\"background:#fae9e4;color:#263238;border:0;border-left:5px solid #a64d41;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#85392f;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Injury and recovery</p><p>Physical harm affects MIG, AGI and END; mental harm affects REA, AWA and PRE. Damage below 30% of max: no penalty. 30% to below 70%: remove 1 die; 70% to below 100%: remove 2 (keep at least one). At 100% on either track, no normal actions. Healing restores 1 per success; one attempt per recipient and track per encounter or meaningful downtime, even on failure. Rest safely once between encounters: remove 1 damage from each track.</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">When do I rank up?</h2><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Track</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Total Marks to reach ranks 1 / 2 / 3 / 4</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>Skill, power, weapon Harm</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>10 / 30 / 60 / 100 (one per meaningful action; one per reaction)</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>Dice stat</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>25 / 75 / 150 / 250 (one per check)</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>MOV, movement mode, PH, MH</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>8 / 20 / 35 / 55 (at most one per eligible track per challenge)</span></td></tr></tbody></table><blockquote class=\"df-rw-callout df-rw-advance\" style=\"background:#e7f3de;color:#263238;border:0;border-left:5px solid #50864c;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#2c5e2b;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Advancement and powers</p><p>Skills and dice stats grow from RP to d4, d6, d8, d10. A power rank buys ONE permitted property: P = larger die; Q = extra ability die (Q rank ≤ P rank); R = +5 ft.; A = area; D = duration; H = +1 damage. Rank cap 4. MOV gains 5 ft. per rank. Health gains +1 maximum and +1 remaining (a track at zero stays at zero). Damage stays the same unless remaining health is already zero. Genuine hardship only, not damage alone. All Marks are cumulative; rank up after the entire action or exchange.</p></blockquote></div>",
+        "format": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "sort": 200000
+    }
+  ],
+  "landingAfter": [
+    {
+      "name": "Campaign notes",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "content": "<div class=\"df-reedwater-journal\"><h2>Campaign notes</h2><p>Your GM can use this journal for the party’s shared story, quests, contacts, and session notes.</p><h2>Current quest</h2><p>Ask your GM what the party will do next.</p><h2>Session log</h2><p>No session notes yet.</p></div>",
+        "format": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "sort": 0
+    },
+    {
+      "name": "Quick rules",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "content": "<div class=\"df-reedwater-journal\" style=\"background:#fcfbf4;color:#263238;border:1px solid #c5d0c6;border-radius:8px;padding:16px 20px;line-height:1.55;font-size:1em;\"><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Keep this beside your dice</p><p>Keep this page by your dice. Learn the other rules when the GM introduces them.</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">1 | Say what you want to do</h2><p>Tell the GM your goal. Choose one stat and one skill or power. The GM sets the Challenge Rating (CR), usually 3. If there is no real risk, you may not need dice.</p><p>Stats: Might (MIG) = strength; Agility (AGI) = balance; Endurance (END) = toughness; Reason (REA) = thinking; Awareness (AWA) = senses; Presence (PRE) = influence.</p><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">2 | Roll and count</h2><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Raw Potential</p><p>At the start, both dice are Raw Potential (RP): roll two d4s. Each RP die needs at least a 4, or the CR if higher. At <strong>CR 5</strong>, RP cannot fully succeed. Normal dice need the CR. Count successes; do not add the faces.</p></blockquote><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Example at <strong>CR 3</strong> (two RP dice)</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">What happens</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>4 and 4</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>2 successes: achieve the task and get an extra legal benefit.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>4 and 2</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>1 success: achieve the task.</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>3 and 2</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Minor Success: a hint or small benefit, not the full task.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>2 and 1</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Failure: the GM describes a problem; try a new plan.</span></td></tr></tbody></table><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">3 | Take your turn</h2><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Cost</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">What you can do</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong><strong>1 action</strong></strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Move 10 feet (2 squares), make a basic attack or skill check, use an item, draw a weapon, stand, help an ally, or save an extra defense.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>1-<strong>3 actions</strong></strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Use a power at its listed cost. Spend extra actions to boost it for this use; no more than 3 total.</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>1 reaction per round</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Defend when attacked. This does not use your <strong>3 actions</strong>. Refill at the start of each round (after everyone has taken a turn).</span></td></tr></tbody></table><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">4 | Grow by trying</h2><blockquote class=\"df-rw-callout df-rw-advance\" style=\"background:#e7f3de;color:#263238;border:0;border-left:5px solid #50864c;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#2c5e2b;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Earn Marks</p><p>Mark 1 per meaningful action spent on a rolled skill or power, even if you fail; mark the stat once per check. A basic attack also marks the weapon’s Harm. A power marks its parent skill once. No marks for safe, repeated or no-roll actions (except qualifying movement and hardship). At <strong>10 Marks</strong> a skill or power grows; stats need 25.</p></blockquote><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Your sheet</p><p>Start with PH 10 and MH 10, damage 0 on both. MOV is 10 ft. For a health tracker, count damage taken, not health left. If you have 3 damage out of 10, 7 health remains. See p. 27 for attack, defense, injury, Guard and all advancement thresholds.</p></blockquote></div>",
+        "format": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "sort": 100000
+    },
+    {
+      "name": "Rules at a glance",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "content": "<div class=\"df-reedwater-journal\" style=\"background:#fcfbf4;color:#263238;border:1px solid #c5d0c6;border-radius:8px;padding:16px 20px;line-height:1.55;font-size:1em;\"><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">After the basics</p><p>Use this after learning the basics on p. 19. CR is the number a die must meet.</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">Attack and defend</h2><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Step</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">What to do</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>1. Declare</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Pick a target in range, stat + skill or power, actions and boosts. Remove injury dice. For area attacks assign each die to a target before defenses.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>2. Defend</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Spend a reaction if desired. Roll legal defense dice; keep highest eligible face (RP counts only on 4). Strike CR = higher of base CR and defense score + 1. No score: base CR.</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>3. Roll</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Count dice meeting their thresholds. Spend successes below. Only one packet per target per use. If no die succeeds but at least one is 1 below its threshold, take one legal 5-ft. move or Opening.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>4. Finish</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Apply harm/effects, then Marks. Guard absorbs PH damage; MH ignores it. Guard and reactions refill each round. Reserve Defense: <strong>1 action</strong> for extra reaction until your next turn.</span></td></tr></tbody></table><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">Spend full successes</h2><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Spend full successes</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Legal effects</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>1</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>One damage packet (1 + Harm rank), move/push 5 ft., distract, or bypass 2 Guard on a damaging hit.</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>2</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Prone, disarm, restrained or impaired.</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>3</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>Stagger (lose <strong>1 action</strong> next turn).</span></td></tr></tbody></table><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Bonus, Opening and Assist</p><p>H bonus: once per attacker/target/round, even if Guard stops it (H0 does not use it). Share one H bonus across area targets. Opening: next different ally rerolls one failed attack die by round end; one per target/round. Assist: <strong>1 action</strong> before ally’s check for one failed-die reroll. Never combine.</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">Injury and recovery</h2><blockquote class=\"df-rw-callout df-rw-hazard\" style=\"background:#fae9e4;color:#263238;border:0;border-left:5px solid #a64d41;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#85392f;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Injury and recovery</p><p>Physical harm affects MIG, AGI and END; mental harm affects REA, AWA and PRE. Damage below 30% of max: no penalty. 30% to below 70%: remove 1 die; 70% to below 100%: remove 2 (keep at least one). At 100% on either track, no normal actions. Healing restores successes + V (max 2) once, only on a full success. Two attempts per recipient/track per encounter or real recovery scene, stop on success. Potions count as success. Safe rest: 10 minutes +1 each; night +3; full day +6.</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">When do I rank up?</h2><table class=\"df-rw-table\" style=\"width:100%;border-collapse:collapse;margin:.75em 0 1em;table-layout:auto;\"><thead><tr><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Track</th><th scope=\"col\" style=\"background:#284f50;color:#fff;text-align:left;border:1px solid #527575;padding:9px 10px;font-weight:700;\">Total Marks to reach ranks 1 / 2 / 3 / 4</th></tr></thead><tbody><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>Skill, power, weapon Harm</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>10 / 30 / 60 / 100 (one per meaningful action; one per reaction)</span></td></tr><tr><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>Dice stat</strong></td><td style=\"background:#e9efeb;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>25 / 75 / 150 / 250 (one per check)</span></td></tr><tr><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><strong>MOV, movement mode, PH, MH</strong></td><td style=\"background:#f5f8f5;color:#253439;border:1px solid #c6d1ce;padding:9px 10px;vertical-align:top;\"><span>8 / 20 / 35 / 55 (at most one per eligible track per challenge)</span></td></tr></tbody></table><blockquote class=\"df-rw-callout df-rw-advance\" style=\"background:#e7f3de;color:#263238;border:0;border-left:5px solid #50864c;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#2c5e2b;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Advancement and powers</p><p>Skills and dice stats grow from RP to d4, d6, d8, d10. A power rank buys ONE permitted property: P = larger die; Q = extra ability die (Q rank ≤ P rank); R = +5 ft.; A = area; D = duration; H = +1 damage; V = +1 recovery once (cap 2). Rank cap 4. MOV gains 5 ft. per rank. Health gains +1 maximum and +1 remaining (a track at zero stays at zero). Damage stays the same unless remaining health is already zero. Genuine hardship only, not damage alone. All Marks are cumulative; rank up after the entire action or exchange.</p></blockquote><h2>Healing and recovery • core v0.8</h2><blockquote style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;padding:10px 12px\"><h3>Two chances; stop on success</h3><p>Give each recipient two tries on PH and two on MH per encounter or meaningful recovery scene. Stop on the first successful heal on each track. A potion counts as a successful attempt. Self-healing and other healers share the same limit.</p></blockquote><p>Roll stat + skill OR power at CR 3, apply injury penalties. A willing ally does not defend. Per full success restore 1 health, plus V once on a successful healing power. V is capped at 2 even with boosts; share it among successful area targets. A minor success heals nothing.</p><p>At 0 on either track, no normal actions. Stabilize protects a downed ally until fresh harm; no restored health or slot used. Both tracks must be above zero to act. No automatic death.</p><p>Basic downtime care: 10 minutes with appropriate supplies/support, stat + Medicine/Resolve/Insight/Leadership at CR 3, heal 1 per success, no V. GM records treatment on the injured actor. Rest 10 min +1 each, night 8 hours +3 each, or full day 24 hours +6 each instead of night. No Marks for ordinary rest or potions. GM renews limits only when time and stakes actually change.</p><table style=\"border-collapse:collapse;width:100%;margin:1em 0\"><thead><tr><th style=\"background:#315c58;color:#fff;padding:6px\">Item</th><th style=\"background:#315c58;color:#fff;padding:6px\">Use</th></tr></thead><tbody><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Healing Potion</td><td style=\"border:1px solid #b9c9c2;padding:6px\">1 action, restore 2 PH without a roll; shared recipient limit. One dose.</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Calming Potion</td><td style=\"border:1px solid #b9c9c2;padding:6px\">1 action, restore 2 MH without a roll; shared recipient limit. One dose.</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Greater Healing Potion</td><td style=\"border:1px solid #b9c9c2;padding:6px\">1 action, restore 4 PH without a roll; shared recipient limit. One dose.</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Medical Kit</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Reusable tools required for Treat Injury and Emergency Treatment.</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Prepared Herbal Remedy</td><td style=\"border:1px solid #b9c9c2;padding:6px\">One dose consumed by Herbal Remedy, even on failure.</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Antidote Dose</td><td style=\"border:1px solid #b9c9c2;padding:6px\">One dose for Antidote ability; can also use the dose directly for a matching poison, GM confirms.</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Bandages</td><td style=\"border:1px solid #b9c9c2;padding:6px\">1 action: assist basic stabilization; one dose; no health restored.</td></tr></tbody></table></div>",
+        "format": 1
+      },
+      "ownership": {
+        "default": -1
+      },
+      "sort": 200000
+    }
+  ]
+}
