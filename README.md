@@ -1,3 +1,5 @@
+> **Latest playtest release:** [Deedforged v0.3.5 — complete Foundry system, updated PDF collection, and artwork audit](releases/v0.3.5/README.md). The root development checkout is still v0.3.2; install the v0.3.5 release archive for the latest playtest.
+
 # Deedforged v0.3.2 — resumable starter builds and power builder
 
 - **Save skills & design powers** adds all five starter skills immediately, with the selected tier and attributes. Each completed power is saved separately. Cancel an unfinished power, then select **Resume starter build** to continue without choosing the saved skills again.

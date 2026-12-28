@@ -19,4 +19,13 @@ The joined archive contains the complete system source, native Item and Adventur
 
 Foundry v14. Manifest verified version 14.371; automated tests 57/57 passed. Live multiplayer Foundry testing is still needed. Back up your world, close Foundry, extract the joined ZIP, replace the existing `Data/systems/deedforged` folder with the extracted one, then restart. Import the new adventures from Free Starter Adventures. No catalog.json fallback. The programmer branch is unchanged.
 
-Separate PDF downloads and image provenance audit will follow.
+## Books and artwork review
+
+All 17 game books and the full official ORC License are individually downloadable in [books](./books/).
+
+- [The Silent Signal](./books/Deedforged_The_Silent_Signal.pdf) (36 pages)
+- [The Museum After Midnight](./books/Deedforged_The_Museum_After_Midnight.pdf) (36 pages)
+- [Artwork and licensing audit](./audit/Deedforged_Artwork_and_Licensing_Audit.pdf)
+- [Page-by-page artwork inventory](./audit/Deedforged_Artwork_Inventory.csv)
+
+The audit covers the images in the current 17 books, not every Foundry asset. No obvious identifying third-party marks were found; this is not legal clearance. See the report for provenance gaps and a recommended review of the survey-probe artwork.
