@@ -1,3 +1,11 @@
+# Deedforged v0.3.1 — post-playtest rules and contributor integration
+
+This release starts from the merged GitHub contribution c5ff2bdeecf86825523970a4e428ea548ce307a5 (merge 19046b4a2aa6418111263fa8d8ade7b3b0438daf). Its compact expandable rows, A–Z display sorting, always-visible owner edit/delete controls and description correction are retained exactly. No contributor-edited source files were changed.
+
+- Optional Novice one-shot: GM approves 40 bonus Marks at character creation, capped at 20 per chosen skill/power and 25 per attribute. Spend no more than 40 total; no gear, movement, PH/MH or specialty Marks. Unspent points vanish. Existing pregens use the Marks editor and select pending power upgrades.
+- **Standard critical success:** a trained die shows its natural maximum and passes the adjusted CR. RP, initiative and defense do not trigger criticals. Use final dice after any reroll. One activation can earn one extra H or V within H4/V2 and the existing shared budget/recipient limits, or a small story benefit or task progress. No exploding dice, extra success, extra packet, extra action, extra Mark. The engine increases the available shared H/V budget by one when eligible; if the extra budget is not used, choose a narrative benefit with the GM. Ordinary skill checks show the critical reminder in chat. Existing armor, resistance and weakness still apply.
+- Full updated PDF rulebooks are distributed separately in the Library; the bundled book PDFs are also refreshed. Already imported journals may need re-importing from Compendiums. Back up worlds first. Automated tests are not a substitute for testing on a live Foundry server.
+
 # Deedforged v0.3.0 — character creation & combat quality-of-life
 
 Read [the current playtest rules](PLAYTEST_v0.3.0.md) before using the older sections below. This release introduces 25 base skills, four starter tiers, separate native compendiums, scrollable libraries, deletable sheet entries, token condition synchronization, optional die removal, stable initiative tie-breaking, and fixed round defense. Bundled PDFs are historical; current Foundry rules take precedence.

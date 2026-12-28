@@ -16,7 +16,7 @@ export const die=(r,label="")=>({rank:clamp(r,0,4),label,sides:[4,4,6,8,10][clam
 export const threshold=(d,cr)=>d.rank===0?Math.max(4,cr):cr;
 export function evaluate(dice,cr,modifier=0){
  const faces=dice.map(d=>{const adjusted=d.value+modifier,t=modifier?cr:threshold(d,cr),success=adjusted>=t&&(d.rank!==0||d.value===4);return {...d,adjusted,modifier,threshold:t,success,near:!success&&(d.rank===0?adjusted===Math.max(cr-1,3)&&d.value<=4:adjusted===t-1)};});
- const successes=faces.filter(d=>d.success).length;return {cr,faces,successes,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
+ const successes=faces.filter(d=>d.success).length;const critical=faces.some(d=>d.success&&d.rank>0&&d.value===[4,4,6,8,10][d.rank]&&d.label!=="Equipment d4");return {cr,faces,successes,critical,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
 }
 export function defenseScore(dice){const values=dice.map(d=>d.value).filter(Number.isFinite);return values.length?Math.max(...values):null}
 export const strikeCR=(base,score)=>Math.max(1,base,score==null?1:score+1);
@@ -71,6 +71,12 @@ export function healingState(log,key){
  return {key,attempts:0,success:false};
 }
 export const canHeal=state=>!state.success&&state.attempts<2;
+// One bonus per activation, shared across all targets; normal H/V limits remain.
+export function criticalBudget(base,cap,critical){return clamp(base+(critical&&base<cap?1:0),0,cap)}
+export function validateStarterBonus(items,stats){
+ if([...items,...stats].some(n=>!Number.isInteger(n)||n<0)||items.some(n=>n>20)||stats.some(n=>n>25)||[...items,...stats].reduce((a,b)=>a+b,0)>40)throw Error("Allocate at most 40 bonus Marks; up to 20 per chosen skill/power and 25 per stat.");
+ return true;
+}
 export function healingAmount(successes,recovery=0){return successes>0?successes+clamp(recovery,0,2):0}
 export function nextHealing(state,success){if(!canHeal(state))throw Error("Recipient already had a successful heal or two healing attempts this challenge.");return {...state,attempts:state.attempts+1,success:!!success}}
 export function splitRecovery(n){const first=Math.ceil(n/3),second=Math.ceil((n-first)/2);return [first,second,n-first-second]}

@@ -33,7 +33,7 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.3.0");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.3.1");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
@@ -90,7 +90,7 @@ const actor={name:"Test hero",img:"icons/svg/mystery-man.svg",type:"character",i
  system:{stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,{marks:0}])),ph:{value:10,max:10},mh:{value:8,max:10},guard:{value:0,max:0,armor:"clothing"},action:{max:3,value:3,reaction:1,reserve:0},conditions:{},movement:{marks:7},weaponMarks:{}},
  items:[{id:"skill",name:"Swordsmanship",sort:0,img:"icons/svg/book.svg",type:"specialization",system:{marks:9,modeMarks:0,props:R.emptyProps(),tags:"",attributes:"MIG",cost:1,baseRange:5}}]};
 const aSheet=new S.DeedActorSheet({document:actor}),ctx=await aSheet._prepareContext({});
-assert.equal(ctx.stats.length,6);assert.equal(ctx.hp.length,2);assert.equal(ctx.movementSpeed,10);assert.equal(ctx.movementProgress.stage,7);assert.equal(ctx.groups.find(g=>g.title==="Specializations").items[0].progress.next,10);assert.equal(ctx.groups.find(g=>g.title==="Specializations").items[0].progress.stage,9);
+assert.equal(ctx.stats.length,6);assert.equal(ctx.hp.length,2);assert.equal(ctx.movementSpeed,10);assert.equal(ctx.movementProgress.stage,7);assert.equal(ctx.groups.find(g=>g.title==="Skills & specializations").items[0].progress.next,10);assert.equal(ctx.groups.find(g=>g.title==="Skills & specializations").items[0].progress.stage,9);
 const item={name:"Flame",type:"ability",isOwner:true,system:{marks:10,props:R.emptyProps(),kind:"physical"}};
 const iSheet=new S.DeedItemSheet({document:item}),ictx=await iSheet._prepareContext({});
 assert.equal(ictx.pending,1);

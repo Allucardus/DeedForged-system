@@ -263,7 +263,7 @@ export async function rollPool(pool){const rolls=[],dice=[];for(const d of pool)
  if(!Number.isInteger(r.total)||r.total<1||r.total>d.sides)throw Error("Foundry returned an invalid die result.");
  rolls.push(r);dice.push({...d,value:r.total});
  }return {rolls,dice}}
-export const showDice=(res)=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}" class="df-die ${d.success?"yes":d.near?"near":""}">${R.DICE[d.rank]}<b>${d.value}${d.modifier?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>`;
+export const showDice=(res,{critical=true}={})=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}" class="df-die ${d.success?"yes":d.near?"near":""}">${R.DICE[d.rank]}<b>${d.value}${d.modifier?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>${critical&&res.critical?'<p><b>Critical success!</b> One bonus for the whole check: +1 Harm or Recovery within normal limits, or a useful story benefit / extra progress.</p>':""}`;
 export async function getSkill(a,name){return skillItem(a,name,"skill")??skillItem(a,name,"specialization")??null}
 export async function ensureSkill(a,name){if(SK.isGeneralCheck(name)||!String(name??"").trim())return null;let i=skillItem(a,name,"skill");if(i)return i;await loadCatalog();i=skillItem(a,name,"skill");if(i)return i;const data=catalog.find(c=>c.type==="skill"&&c.name===name)??{name,type:"skill",system:{attributes:"MIG"}};[i]=await a.createEmbeddedDocuments("Item",[foundry.utils.deepClone(data)]);return i}
 const statOptions=(defaultStat,attrs=Object.keys(R.STATS))=>attrs.map(k=>option(k,R.STATS[k]+" ("+k+")",k===defaultStat,{group:["MIG","AGI","END"].includes(k)?"Physical attributes":"Mental attributes"}));
@@ -905,7 +905,7 @@ async function resolveRequest(message,{auto=false}={}){
   const comparison=rows.map(({t,d,res})=>({name:t.name,cr:res.cr,score:d.effectiveScore,baseScore:d.score,matchup:d.matchup,attackModifier:d.attackModifier,successes:res.successes,outcome:res.outcome}));
   await message.setFlag(ID,"comparison",comparison);
  }
- const hasFull=rows.some(r=>r.res.successes>0),hasMinor=!hasFull&&rows.some(r=>r.res.minor),rawH=damaging?p.H:0;
+ const hasFull=rows.some(r=>r.res.successes>0),hasMinor=!hasFull&&rows.some(r=>r.res.minor),critical=rows.some(r=>r.res.critical),rawH=damaging?R.criticalBudget(p.H,4,critical):0;
  let used=Object.keys(a.system.harmUsed??{}).filter(k=>a.system.harmUsed[k]===roundKey(a));
  let remain=rawH;const allocation=[];let minor=null;
  const swordSpec=skillItem(a,"Swordsmanship","specialization"),isSword=!!swordSpec&&(/longsword|greatsword|rapier|sword/i.test(i.system.weaponType)||i.system.parent==="Swordsmanship"||skill?.name==="Swordsmanship");
@@ -961,7 +961,7 @@ async function resolveRequest(message,{auto=false}={}){
  const m=await form("Minor Success",`<p>No full successes across this activation. Choose one benefit only.</p>`+field("Benefit",select("minor",opts)),"Resolve");if(!m)return;minor=m.minor;}
  R.validateAllocations(allocation,rawH,used);
  if(healing){
-  const successful=rows.filter(r=>r.res.successes>0),budget=p?.V??0;
+  const successful=rows.filter(r=>r.res.successes>0),budget=R.criticalBudget(p?.V??0,2,critical);
   if(successful.length===1)successful[0].recoveryBonus=budget;
   else if(successful.length>1&&budget){
    const split=await form("Share Recovery bonus",successful.map((r,k)=>field(r.t.name,number("bonus"+k,k===0?budget:0,0,budget))).join("")+"<p>Divide the single V bonus among successful recipients. Unspent bonus is lost.</p>","Apply");
@@ -981,6 +981,7 @@ async function resolveRequest(message,{auto=false}={}){
  let patch={};if(!support&&combatFor(a)){patch["system.action.attacks"]=a.system.action.attacks+1;if(f.agile&&i.system.tags.includes("agile")&&a.system.action.attacks>0&&!a.system.action.agileUsed)patch["system.action.agileUsed"]=true;}
  if(assistUsed)patch["system.assist"]={...a.system.assist,used:true};
  const hUsed={...a.system.harmUsed};const lines=[];
+ if(critical){const spentH=allocation.reduce((sum,x)=>sum+x.bonus,0),spentV=rows.reduce((sum,x)=>sum+(x.recoveryBonus??0),0);const numerical=damaging&&spentH>(p?.H??0)||healing&&spentV>(p?.V??0);lines.push("<p><b>Critical success:</b> "+(numerical?"One bonus included in the shared Harm/Recovery total.":"No numerical critical bonus used; choose one useful story benefit or extra task progress with the GM.")+"</p>");}
  for(const alloc of allocation){
   const {row:{t,d,res,reroll},damage,bonus,bypass,condition,note}=alloc;
   await commitDefense(t,d,f.meaningful);
@@ -1284,7 +1285,7 @@ export async function chooseStarter(a){
  if(existingSkills.length>5||existingPowers.length>powerCap)throw Error("Existing selections exceed the starter limit. Remove unwanted entries first.");
  const skills=broadSkills().filter(x=>!existingSkills.some(y=>y.name.toLowerCase()===x.name.toLowerCase())),needSkills=5-existingSkills.length,needPowers=powerCap-existingPowers.length;
  let fields='<p>Pick five different base skills and three powers. All start at the selected tier. Specializations unlock during play at parent rank 2. Other base skills can still be used at Raw Potential.</p>'+
- field("Starting tier",select("tier",SK.START_TIERS.map(t=>option(t.name,t.name+" • Rank "+t.rank+" • "+R.DICE[t.rank]+" • "+t.marks+" Marks",t.rank===1))))+
+ field("Starting tier",select("tier",SK.START_TIERS.map(t=>option(t.name,t.name+" • Rank "+t.rank+" • "+R.DICE[t.rank]+" • "+t.marks+" Marks",t.rank===1))))+check("oneShotMarks","Optional Novice one-shot: GM approved 40 bonus Marks")+
  '<p class="df-help">Higher tiers also start attributes at one rank below the selected tier. Health and movement stay at normal starting values.</p>'+
  '<datalist id="df-start-skills">'+skills.map(x=>'<option value="'+esc(x.name)+'"></option>').join("")+'</datalist><details open><summary>Available base skills ('+skills.length+')</summary><p>'+skills.map(x=>esc(x.name)).join(" · ")+'</p></details>';
  for(let i=0;i<needSkills;i++)fields+=field("Starting skill "+(i+1),'<input name="skill'+i+'" list="df-start-skills" placeholder="Type a base skill" required autocomplete="off">');
@@ -1294,15 +1295,16 @@ export async function chooseStarter(a){
  if(selectedSkills.some(x=>!x)||new Set(selectedSkills).size!==selectedSkills.length)throw Error("Choose five distinct listed base skills.");
  if(existingSkills.some(x=>!SK.BASE_SKILLS.includes(x.name)))throw Error("Only base skills may be chosen in the starter build. Remove retired or custom skills first.");
  if(bond&&!existingSkills.some(x=>x.name===bond.system.commandSkill)&&!selectedSkills.some(x=>x.name===bond.system.commandSkill))throw Error("Choose the bonded companion’s command skill among the five starting skills.");
+ if(f.oneShotMarks&&tier.rank!==1)throw Error("The optional 40 Marks are for Novice heroes only.");
  const data=selectedSkills.map(x=>{const d=foundry.utils.deepClone(x);d.system={...d.system,marks:tier.marks};return d;});
  const names=new Set(existingPowers.map(x=>x.name.toLowerCase()));
- async function startingProps(power){
+ async function startingProps(power,rank=tier.rank){
   if(power.system.kind==="bond")return R.emptyProps();
-  const defaultProps={...R.emptyProps(),P:tier.rank},allowed=String(power.system.allowed??"");
+  const defaultProps={...R.emptyProps(),P:rank},allowed=String(power.system.allowed??"");
   const fields=Object.keys(R.PROPS).filter(k=>allowed.includes(k)).map(k=>field(R.PROPS[k],number(k,defaultProps[k],0,k==="V"?2:4))).join("");
-  const up=await form("Starting upgrades • "+power.name,"<p>Spend exactly "+tier.rank+" property point(s). Default: improve Power to the selected rank. Quantity cannot exceed Power.</p>"+fields,"Set starting upgrades");if(!up)return null;
+  const up=await form("Starting upgrades • "+power.name,"<p>Spend exactly "+rank+" property point(s). Default: improve Power to the selected rank. Quantity cannot exceed Power.</p>"+fields,"Set starting upgrades");if(!up)return null;
   const props=R.emptyProps();for(const k of Object.keys(props))if(allowed.includes(k))props[k]=Number(up[k]??0);
-  if(!SK.validStartProps(props,power.system,tier.rank))throw Error("Spend exactly the available points on legal upgrades.");return props;
+  if(!SK.validStartProps(props,power.system,rank))throw Error("Spend exactly the available points on legal upgrades.");return props;
  }
  const updates=[];
  for(const x of existingSkills)updates.push({_id:x.id,"system.marks":Math.max(x.system.marks,tier.marks)});
@@ -1314,9 +1316,26 @@ export async function chooseStarter(a){
   const props=await startingProps(power);if(!props)return;
   names.add(power.name.toLowerCase());power.system={...power.system,key:R.slug(power.name),marks:tier.marks,props};data.push(power);
  }
+ const statPatch=Object.fromEntries(Object.keys(R.STATS).map(k=>["system.stats."+k+".marks",Math.max(tier.statMarks,a.system.stats?.[k]?.marks??0)]));
+ if(f.oneShotMarks){
+  const entries=[...data.map(x=>({x,newItem:true})),...existingSkills.concat(existingPowers).map(x=>({x,newItem:false,update:updates.find(y=>y._id===x.id)}))];
+  const keys=Object.keys(R.STATS);
+  const bonus=await form("Novice one-shot • 40 bonus Marks","<p>Spend at most 40 in total. Limit: 20 on each chosen skill or power, 25 on each attribute. Unspent Marks are lost. No extra actions or slots.</p>"+entries.map(({x},j)=>field(x.name,number("item"+j,0,0,20))).join("")+keys.map(k=>field(R.STATS[k],number("stat"+k,0,0,25))).join(""),"Allocate Marks");
+  if(!bonus)return;
+  const im=entries.map((_,j)=>Number(bonus["item"+j]??0)),sm=keys.map(k=>Number(bonus["stat"+k]??0));R.validateStarterBonus(im,sm);
+  for(const [j,{x,newItem,update}] of entries.entries()){
+   const before=newItem?x.system.marks:update["system.marks"],after=R.mark(before,im[j]);
+   if(x.type==="ability"&&R.rank(after)>R.rank(before)&&x.system.kind!=="bond"){
+    const props=await startingProps(x,R.rank(after));if(!props)return;
+    if(newItem)x.system.props=props;else update["system.props"]=props;
+   }
+   if(newItem)x.system.marks=after;else update["system.marks"]=after;
+  }
+  keys.forEach((k,j)=>{const path="system.stats."+k+".marks";statPatch[path]=R.mark(statPatch[path],sm[j],"stat")});
+ }
  if(data.length)await a.createEmbeddedDocuments("Item",data);
  if(updates.length)await a.updateEmbeddedDocuments("Item",updates);
- await seedSkills(a);const statPatch=Object.fromEntries(Object.keys(R.STATS).map(k=>["system.stats."+k+".marks",Math.max(tier.statMarks,a.system.stats?.[k]?.marks??0)]));
+ await seedSkills(a);
  await a.update({...statPatch,"system.starterChosen":true,"system.startingTier":tier.name});ui.notifications.info(tier.name+" starting choices saved.");
 }
 // Import only the six stock player characters, leaving existing builds (including
