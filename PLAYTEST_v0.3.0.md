@@ -25,7 +25,7 @@ Spend one property point per starting power rank. Default is Power (die size); o
 ## Combat
 Initiative: highest actual face first, then second-highest face, then a random tie draw stored for that initiative roll. No extra 100 points for a natural four.
 
-On your first incoming attack of a round, choose a defense. Its highest actual die is the defense score, even if it is Raw Potential 1–3. Attacks must beat it and meet the task CR. The badge shows the score. Matchups add -1 or +2 to each attack die for that attack only; they never change the defender's round score. Raw Potential still needs a natural four for full success. One reaction can reinforce a single attack or switch the round defense. 
+On your first incoming attack of a round, choose a defense. Its highest actual die is the defense score, even if it is Raw Potential 1–3. Attacks must beat it and meet the task CR. The badge shows the score. Matchups add -1 or +1 to each attack die for that attack only; they never change the defender's round score. Raw Potential still needs a natural four for full success. One reaction can reinforce a single attack or switch the round defense. 
 
 | Defense | Attribute | Base skill |
 |---|---|---|

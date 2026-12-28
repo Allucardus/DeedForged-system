@@ -40,7 +40,7 @@ export function matchup(choice,ctx={}){
   case "read":plus=ctx.mental;minus=ctx.area;break;
   case "defy":plus=ctx.control;minus=ctx.physical;break;
  }
- const mod=minus?-2:plus?1:0;
+ const mod=minus?-1:plus?1:0;
  return {mod,label:mod?d.label+" "+(mod>0?"+":"")+mod+" ("+(mod>0?d.advantage:d.disadvantage)+")":d.label};
 }
 export function effectiveDefense(score,choice,ctx){const m=matchup(choice,ctx);return {...m,score:Number.isFinite(score)?score:null,attackModifier:Number.isFinite(score)?-m.mod:0};}

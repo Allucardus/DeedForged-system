@@ -1,9 +1,10 @@
 <div class="df-scroll">
   <header class="df-hero"><div><div class="df-kicker">DEEDFORGED • GM ONLY</div><h2>Campaign desk</h2><small>{{genre}} · {{mode}} combat</small></div></header>
   <div class="df-start"><b>{{count}} unresolved exchange(s)</b><button data-action="inbox" type="button">Review</button></div>
-  <h2>Party</h2>
+  <h2>Shared points <small>(public)</small></h2><div class="df-start"><b>{{pointPools.playerName}}: {{pointPools.player}} · {{pointPools.gmName}}: {{pointPools.gm}}</b><button type="button" data-action="points">Manage points / rewards</button></div>
+  <h2>Party</h2><button data-action="portal" type="button"><i class="fa-solid fa-door-open"></i> Portal memory Marks (optional)</button>
   {{#each actors}}
-  <div class="df-quick-row"><img src="{{img}}" alt=""><div class="df-itembody"><b>{{name}}</b><div><small>PH {{ph.value}}/{{ph.max}} · MH {{mh.value}}/{{mh.max}} · {{actions}} actions · {{reaction}} reaction</small></div>{{#if conditions}}<small>Conditions: {{conditions}}</small>{{/if}}{{#if pending}} <span class="df-badge">{{pending}} breakthroughs</span>{{/if}}</div><button type="button" data-action="open" data-uuid="{{uuid}}">Open</button></div>
+  <div class="df-quick-row"><img src="{{img}}" alt=""><div class="df-itembody"><b>{{name}}</b><div><small>PH {{ph.value}}/{{ph.max}} · MH {{mh.value}}/{{mh.max}} · {{actions}} actions · {{reaction}} reaction</small><br><small>Defense {{#if defense}}{{defense}}{{else}}—{{/if}} {{defenseLabel}} · PH heal {{healPH}} · MH heal {{healMH}}</small></div>{{#if conditions}}<small>Conditions: {{conditions}}</small>{{/if}}{{#if pending}} <span class="df-badge">{{pending}} breakthroughs</span>{{/if}}</div><button type="button" data-action="open" data-uuid="{{uuid}}">Open</button></div>
   {{else}}<p>No heroes yet. Create or import one below.</p>{{/each}}
   <h2>Play &amp; recovery</h2>
   <div class="df-desk-grid">
@@ -21,7 +22,7 @@
     <button type="button" data-action="creature">Build creature</button><button type="button" data-action="encounter">Plan encounter</button>
     <button type="button" data-action="importHeroes">Import Reedwater heroes</button>
     <button type="button" data-action="importContent">Import library content</button>
-    <button type="button" data-action="landing">Campaign landing page</button>
+    <button type="button" data-action="landing">Campaign landing page</button><button type="button" data-action="bossArena">Fractured Horizon boss arenas</button>
     <button type="button" data-action="modules">Check optional modules</button>
   </div>
   <p><small>Import the starter adventure from Free Starter Adventures in the Compendium tab. Use the token toolbar die for quick play and the clipboard for this desk.</small></p>

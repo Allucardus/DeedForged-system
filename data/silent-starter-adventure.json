@@ -2609,6 +2609,19 @@
           "ownership": {
             "default": -1
           }
+        },
+        {
+          "_id": "eb75c80eeae991e7",
+          "name": "0.4.0 • Points and reward events",
+          "type": "text",
+          "sort": 99999900,
+          "text": {
+            "format": 1,
+            "content": "<section class=\"df-reedwater-journal\"><h2>Adventure point rewards</h2><p>One point per player to start each pool. Cap twice the party. Carry between sessions. Claim each event once. No double rewards.</p><ul><li><b>Party +1</b> — Restore a safe signal</li><li><b>Party +1</b> — Evacuate a trapped survivor</li><li><b>Party +2</b> — Disable the source without losing the rescue team</li><li><b>GM +1</b> — The signal infects another system</li><li><b>GM +1</b> — A rescue route loses power</li></ul><p>GM Desk → Manage points / rewards. Choose Start new adventure / reset; select this adventure. Use Award event when a milestone occurs.</p><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Make contact</b> — Establish reliable communication with a survivor.</li><li><b>Engineer of hope</b> — Repair a vital system.</li><li><b>First responder</b> — Bring a survivor to safety.</li><li><b>Truth seeker</b> — Recover proof of the signal's origin.</li></ul><div style=\"background:#e4f0e8;color:#233b3a;padding:12px\"><h2>0.4.0: Criticals, points and boss roles</h2><p>Matching natural retained trained dice trigger criticals. Each group of n matching adds n−1 to every retained die in that target pool. If no die succeeds, one matching trained die succeeds. RP and Equipment d4 cannot trigger. No critical for initiative or defense; no extra Harm, healing, actions or Marks. Defense remains raw; matchups modify attack dice by +1 or −1.</p><p>Both shared pools start at 1 per player and cap at twice the party size. Carry across sessions in the same adventure; reset at a new adventure or campaign volume, not combat. The totals are public; GM records events and manual adjustments. No automatic spend rules. One named event reward per adventure, one personal goal reward per hero. No duplicate reward for the same deed. Award 1 for a meaningful sacrifice, accepted consequence, teamwork or a distinct story goal.</p><p>Mob: fragile foe, PH1–3, H0, no reaction; optional groups share three actions. Encounter: normal rules. Solo: explicit objective, phase or telegraphed hazard, never automatic extra turns. Use Boss Battles. New maps use 100 px per 5 ft and exact diagonals.</p></div></section>"
+          },
+          "ownership": {
+            "default": -1
+          }
         }
       ],
       "flags": {}
@@ -2651,6 +2664,19 @@
             "level": 1
           },
           "sort": 1000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "1188a891d1b9e028",
+          "name": "0.4.0 • Choose a personal goal",
+          "type": "text",
+          "sort": 99999900,
+          "text": {
+            "format": 1,
+            "content": "<section class=\"df-reedwater-journal\"><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Make contact</b> — Establish reliable communication with a survivor.</li><li><b>Engineer of hope</b> — Repair a vital system.</li><li><b>First responder</b> — Bring a survivor to safety.</li><li><b>Truth seeker</b> — Recover proof of the signal's origin.</li></ul></section>"
+          },
           "ownership": {
             "default": -1
           }

@@ -27,14 +27,14 @@ test("Optional dice removal and compulsory minimum",()=>{
 });
 test("Defense raw face, separate attack modifiers and shield availability",()=>{
  assert.equal(R.defenseScore([{rank:0,value:1},{rank:0,value:3}]),3);
- const d=D.effectiveDefense(3,["AGI","Dodge",""],{area:true});assert.equal(d.score,3);assert.equal(d.attackModifier,2);
+ const d=D.effectiveDefense(3,["AGI","Dodge",""],{area:true});assert.equal(d.score,3);assert.equal(d.attackModifier,1);
  assert.equal(R.evaluate([{rank:1,value:2}],4,2).successes,1);
  assert.equal(R.evaluate([{rank:0,value:3}],4,2).successes,0);
  assert.equal(R.evaluate([{rank:0,value:4}],5,2).successes,1);
  const a={type:"character",system:{},items:[]};assert.ok(!E.defenseChoices(a,"physical").some(x=>x.key==="shield"));
  a.items.push({name:"Shield",type:"armor",system:{tags:"shield",equipped:true}});assert.ok(E.defenseChoices(a,"physical").some(x=>x.key==="shield"));
  assert.equal(D.effectiveDefense(3,["MIG","Shield Block",""],{weapon:true,physical:true}).attackModifier,-1);
- assert.equal(D.effectiveDefense(3,["MIG","Shield Block",""],{area:true}).attackModifier,2);
+ assert.equal(D.effectiveDefense(3,["MIG","Shield Block",""],{area:true}).attackModifier,1);
 });
 test("Initiative orders primary, second face then persistent random lot",()=>{
  const c=(id,initiative,second,lot)=>({id,initiative,flags:{deedforged:{initiativeTie:{second,lot}}}});

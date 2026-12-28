@@ -1,12 +1,10 @@
-# Current release: 0.3.8
+# Deedforged 0.4.0 playtest
 
-[Install the complete Foundry system](releases/v0.3.8/README.md) · [Release notes and test limitations](RELEASE_0.3.8.md) · [Standalone PDF library](https://github.com/Allucardus/Deedforge-PDF-s).
+See [release notes](RELEASE_0.4.0.md) and [complete install package](releases/v0.4.0/README.md). [PDF library](https://github.com/Allucardus/Deedforge-PDF-s).
 
-The programmer’s native compendium browser is integrated into this release. Older entries below are historical.
+# Current release: 0.3.7
 
-# Previous release: 0.3.7
-
-For installation, see the [playtest instructions](GITHUB_PLAYTEST.md). See [release notes](RELEASE_0.3.7.md). The [PDF library](https://github.com/Allucardus/Deedforge-PDF-s) is a separate repository. Older entries below are historical.
+See [release notes](RELEASE_0.3.7.md). The [PDF library](https://github.com/Allucardus/Deedforge-PDF-s) is a separate repository. Older entries below are historical.
 
 # Deedforged 0.3.4 — private compendium-only build
 

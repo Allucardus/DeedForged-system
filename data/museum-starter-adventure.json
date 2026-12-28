@@ -2601,6 +2601,19 @@
           "ownership": {
             "default": -1
           }
+        },
+        {
+          "_id": "6a4bb2ea6536cb7d",
+          "name": "0.4.0 • Points and reward events",
+          "type": "text",
+          "sort": 99999900,
+          "text": {
+            "format": 1,
+            "content": "<section class=\"df-reedwater-journal\"><h2>Adventure point rewards</h2><p>One point per player to start each pool. Cap twice the party. Carry between sessions. Claim each event once. No double rewards.</p><ul><li><b>Party +1</b> — Overcome a supernatural fear and return to the task</li><li><b>Party +1</b> — Recover an exhibit or witness safely</li><li><b>Party +2</b> — End the haunting without sacrificing a visitor</li><li><b>GM +1</b> — An exhibit awakens after a warning</li><li><b>GM +1</b> — A ward fails and blocks a safe route</li></ul><p>GM Desk → Manage points / rewards. Choose Start new adventure / reset; select this adventure. Use Award event when a milestone occurs.</p><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Conquer the dark</b> — Face a fear and help a companion.</li><li><b>Preserve history</b> — Recover an exhibit without damage.</li><li><b>Witness</b> — Learn why the haunting began.</li><li><b>Escort</b> — Guide a frightened visitor to safety.</li></ul><div style=\"background:#e4f0e8;color:#233b3a;padding:12px\"><h2>0.4.0: Criticals, points and boss roles</h2><p>Matching natural retained trained dice trigger criticals. Each group of n matching adds n−1 to every retained die in that target pool. If no die succeeds, one matching trained die succeeds. RP and Equipment d4 cannot trigger. No critical for initiative or defense; no extra Harm, healing, actions or Marks. Defense remains raw; matchups modify attack dice by +1 or −1.</p><p>Both shared pools start at 1 per player and cap at twice the party size. Carry across sessions in the same adventure; reset at a new adventure or campaign volume, not combat. The totals are public; GM records events and manual adjustments. No automatic spend rules. One named event reward per adventure, one personal goal reward per hero. No duplicate reward for the same deed. Award 1 for a meaningful sacrifice, accepted consequence, teamwork or a distinct story goal.</p><p>Mob: fragile foe, PH1–3, H0, no reaction; optional groups share three actions. Encounter: normal rules. Solo: explicit objective, phase or telegraphed hazard, never automatic extra turns. Use Boss Battles. New maps use 100 px per 5 ft and exact diagonals.</p></div></section>"
+          },
+          "ownership": {
+            "default": -1
+          }
         }
       ],
       "flags": {}
@@ -2643,6 +2656,19 @@
             "level": 1
           },
           "sort": 1000,
+          "ownership": {
+            "default": -1
+          }
+        },
+        {
+          "_id": "e96115f8a8da8f1b",
+          "name": "0.4.0 • Choose a personal goal",
+          "type": "text",
+          "sort": 99999900,
+          "text": {
+            "format": 1,
+            "content": "<section class=\"df-reedwater-journal\"><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Conquer the dark</b> — Face a fear and help a companion.</li><li><b>Preserve history</b> — Recover an exhibit without damage.</li><li><b>Witness</b> — Learn why the haunting began.</li><li><b>Escort</b> — Guide a frightened visitor to safety.</li></ul></section>"
+          },
           "ownership": {
             "default": -1
           }

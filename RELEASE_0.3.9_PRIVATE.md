@@ -1,0 +1,9 @@
+# Deedforged 0.3.9 — private playtest build
+Base: main 7f8b6e4e9795bfc64e04cb97558f2aafc15f33a8. Programmer feature/compendium-browser b242307f9c657e59a6d4f4780b7bfe7495d931f5 (zero commits ahead at comparison). Compendium browser implementation and template preserved.
+- Defender advantage -1 to attacker dice; disadvantage +1. Stored defense stays raw. Existing trained maximum-face critical remains; doubles are not implemented.
+- Projects gate actual Crafting ranks; tier 2/3/4 need specialty rank 1/2/4, and designated recipes need supporting knowledge. Existing owned project state and item IDs preserved. 92 stock recipes; system project sheet and book index share requirements.
+- Optional Sequencer attack visuals: cast/impact/miss/critical, cast delay, exact declared token when available, public resolved messages only, hidden tokens skipped. World-level disable/reduced effect switch. No external art or code bundled. Requires real multi-client Foundry testing; fog of war and individual client reduced-motion behavior need follow-up.
+- GM desk shows current healing attempts/slot status and defense; optional campaign memory preview and bounded, once-per-crossing grants. On a partial grant, inspect the pending actor flag before any correction. No other fields are replaced. This campaign-only rule does not change the ordinary core advancement.
+- Automated tests: 80 passing, including native catalog/expansion/registration mocks, defense, crafting, portal and URL/visibility checks. No live Foundry test. Update a backed-up test world before real play.
+- Remaining: animation presets, action-by-action gear/skill/movement/transformation effects, persistent condition visuals, individual playback permissions, robust undo/cleanup, advancement history and campaign portability tooling, full encounter dashboard and live multi-client tests. Five campaign books are drafts, not Foundry adventure compendiums yet.
+- PDFs are separate. No GitHub write/commit/push.

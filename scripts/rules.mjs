@@ -14,9 +14,17 @@ export function gainHealthMark(marks,track){
 }
 export const die=(r,label="")=>({rank:clamp(r,0,4),label,sides:[4,4,6,8,10][clamp(r,0,4)]});
 export const threshold=(d,cr)=>d.rank===0?Math.max(4,cr):cr;
-export function evaluate(dice,cr,modifier=0){
- const faces=dice.map(d=>{const adjusted=d.value+modifier,t=modifier?cr:threshold(d,cr),success=adjusted>=t&&(d.rank!==0||d.value===4);return {...d,adjusted,modifier,threshold:t,success,near:!success&&(d.rank===0?adjusted===Math.max(cr-1,3)&&d.value<=4:adjusted===t-1)};});
- const successes=faces.filter(d=>d.success).length;const critical=faces.some(d=>d.success&&d.rank>0&&d.value===[4,4,6,8,10][d.rank]&&d.label!=="Equipment d4");return {cr,faces,successes,critical,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
+// Natural matching trained dice, calculated independently per retained target pool.
+// Each face group contributes n-1. No damage or additional dice are created.
+export function criticalMatches(dice){
+ const groups=new Map();for(const d of dice){if(d.rank<1||d.rank>4||d.label==="Equipment d4"||!Number.isInteger(d.value)||d.value<1||d.value>[4,4,6,8,10][d.rank])continue;groups.set(d.value,(groups.get(d.value)??0)+1)}
+ return [...groups].filter(([,n])=>n>=2).map(([face,count])=>({face,count,boost:count-1}));
+}
+export function evaluate(dice,cr,modifier=0,{allowCritical=true}={}){
+ const matches=allowCritical?criticalMatches(dice):[],criticalBoost=matches.reduce((sum,m)=>sum+m.boost,0),critical=criticalBoost>0;
+ const faces=dice.map(d=>{const adjusted=d.value+modifier+criticalBoost,t=modifier||criticalBoost?cr:threshold(d,cr),success=adjusted>=t&&(d.rank!==0||d.value===4);return {...d,adjusted,modifier,criticalBoost,threshold:t,success,forcedCritical:false,near:!success&&(d.rank===0?adjusted===Math.max(cr-1,3)&&d.value<=4:adjusted===t-1)};});
+ if(critical&&!faces.some(d=>d.success)){const first=faces.find(d=>d.rank>0&&d.label!=="Equipment d4"&&matches.some(m=>m.face===d.value));if(first){first.success=true;first.near=false;first.forcedCritical=true;}}
+ const successes=faces.filter(d=>d.success).length;return {cr,faces,successes,critical,criticalBoost,matches,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
 }
 // Defensive dice always roll as at least a trained d4; this is roll-only, not advancement.
 export const defensePool=pool=>pool.map(d=>d.rank===0?{...d,rank:1,sides:4}:d);
@@ -73,8 +81,8 @@ export function healingState(log,key){
  return {key,attempts:0,success:false};
 }
 export const canHeal=state=>!state.success&&state.attempts<2;
-// One bonus per activation, shared across all targets; normal H/V limits remain.
-export function criticalBudget(base,cap,critical){return clamp(base+(critical&&base<cap?1:0),0,cap)}
+// Critical bonuses modify rolls only. Keep legacy helper for consumers; no direct H/V bonus.
+export function criticalBudget(base,cap){return clamp(base,0,cap)}
 export function validateStarterBonus(items,stats){
  if([...items,...stats].some(n=>!Number.isInteger(n)||n<0)||items.some(n=>n>20)||stats.some(n=>n>25)||[...items,...stats].reduce((a,b)=>a+b,0)>40)throw Error("Allocate at most 40 bonus Marks; up to 20 per chosen skill/power and 25 per stat.");
  return true;

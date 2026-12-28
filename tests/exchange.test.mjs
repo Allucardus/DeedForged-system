@@ -249,7 +249,7 @@ t.system.ph.value=10;t.system.guard.max=0;t.system.action.reaction=0;t.system.ro
 rolls.push(1,6);replies.push({stat:"MIG",cr:"3",skill:skill.id,distance0:"5",meaningful:"on",agiFree:"on",boost0:"S",boost1:"H"});
 const boosted=await E.declareAttack(a,dagger);assert.equal(a.system.action.value,0);
 assert.equal(boosted.rolls[1].formula,"1d6");assert.match(boosted.content,/Temporary boosts/);await E.waitForExchangeQueue();
-assert.equal(status(boosted),"resolved",warnings.join("; "));assert.equal(t.system.ph.value,7);assert.equal(a.system.action.value,0);assert.equal(skill.system.marks,13);assert.equal(a.system.weaponMarks.dagger,0);
+assert.equal(status(boosted),"resolved",warnings.join("; "));assert.equal(t.system.ph.value,8);assert.equal(a.system.action.value,0);assert.equal(skill.system.marks,13);assert.equal(a.system.weaponMarks.dagger,0);
 console.log("PASS weapon Skill and Harm boosts, one fixed damage packet and three actions paid once.");
 
 // Display the defender's real native roll before the primary GM resolves damage.

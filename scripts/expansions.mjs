@@ -1,3 +1,4 @@
+import {recipePlan,recipeEligibility,recipeSummary} from "./crafting-rules.mjs";
 import * as G from "./equipment.mjs";
 import * as D from "./defense-rules.mjs";
 import * as R from "./rules.mjs";
@@ -74,7 +75,7 @@ export async function command(a,i){
  }
  const steps=R.actionBoosts(boosts,{minimum,actions:cost,reaction:def,allowed:["S","C"],ranks:{S:R.rank(skill.system.marks),C:r}});
  const pen=companionPenalty(a.system.mh,s.vit,s.vitMax),pool=await E.pickDice([R.die(R.boostedRank(R.rank(skill.system.marks),steps.S??0),skill.name),R.die(R.boostedRank(r,steps.C??0),i.name)],pen,"Companion injury");if(!pool)return;
- const turn=E.currentTurnKey(a),roll=await E.rollPool(pool);await E.spend(a,cost,def,{expectedTurn:turn});const match=D.effectiveDefense(defense.score,defense.state?.choice??(defense.stat?[defense.stat,defense.skillName,defense.item?.type==="ability"?defense.item.id:""]:null),ctx);const cr=R.strikeCR(R.clamp(f.cr,1,20),match.score),res=R.evaluate(roll.dice,cr,match.attackModifier-(defense.bonus??0));
+ const turn=E.currentTurnKey(a),roll=await E.rollPool(pool);await E.spend(a,cost,def,{expectedTurn:turn});const match=D.effectiveDefense(defense.score,defense.state?.choice??(defense.stat?[defense.stat,defense.skillName,defense.item?.type==="ability"?defense.item.id:""]:null),ctx);const cr=R.strikeCR(R.clamp(f.cr,1,20),match.score),res=R.evaluate(roll.dice,cr,match.attackModifier-(defense.bonus??0),{allowCritical:!def});
  let damage=false,track=kind==="spark"&&f.sparkTrack==="mh"?"mh":"ph",description="";
  if(attack&&res.successes&&(kind!=="opposed")){
   const choice=await E.form("Spend companion successes",E.showDice(res)+E.check("damage","Buy one damage packet",true)+"<p>Extra successes never buy a second packet. Pounce can instead spend 2 successes for the listed condition if legal.</p>","Resolve");damage=!!choice&&yes(choice,"damage");
@@ -112,10 +113,11 @@ export async function work(a,i){
  const s=i.system;if(s.projectClaimed||s.projectPoints>=s.recipeGoal)throw Error("Project complete. Claim the item or start a new project.");
  const day=String(game.settings.get(E.ID,"artisanDay")),hours=s.workHours===8?8:s.workHours===1?1:4,log=a.system.craftLog??{};
  if(!workLimit(log,day,hours))throw Error("No work period left today. GM advances downtime when the next day begins.");
- const opts=a.items.filter(x=>["skill","specialization"].includes(x.type));
- const f=await E.form("Work project • "+i.name,"<p>Required rank "+s.recipeRank+" • CR "+s.recipeCR+" • "+s.projectPoints+"/"+s.recipeGoal+" points • "+hours+" hours. The GM confirms the chosen skill, tools, workspace and time. Only pay materials once.</p>"+E.field("Skill",E.select("skill",opts.map(x=>E.option(x.id,x.name+" · "+R.DICE[R.rank(x.system.marks)],x.name===s.parent))))+E.field("Stat",E.select("stat",Object.keys(R.STATS).map(k=>E.option(k,R.STATS[k],k==="REA"))))+
+ const eligibility=recipeEligibility(a,s);if(!eligibility.ok)throw Error("Training needed: "+eligibility.missing.join(", "));const plan=eligibility.plan;
+ const opts=a.items.filter(x=>plan.specialty?x.type==="specialization"&&x.name===plan.specialty&&x.system.parent==="Crafting":x.type==="skill"&&x.name==="Crafting"||x.type==="specialization"&&x.system.parent==="Crafting");
+ const f=await E.form("Work project • "+i.name,"<p>Required training: "+E.esc(recipeSummary(s))+" • CR "+s.recipeCR+" • "+s.projectPoints+"/"+s.recipeGoal+" points • "+hours+" hours. The GM confirms the chosen skill, tools, workspace and time. Only pay materials once.</p>"+E.field("Skill",E.select("skill",[...(!plan.specialty?[E.option("","Crafting (RP if unlearned)",!opts.length)]:[]),...opts.map(x=>E.option(x.id,x.name+" · "+R.DICE[R.rank(x.system.marks)],x.name===(plan.specialty||"Crafting")))]))+E.field("Stat",E.select("stat",Object.keys(R.STATS).map(k=>E.option(k,R.STATS[k],k==="REA"))))+
  (!s.projectPaid?E.field("Materials "+s.materialCost+"c",E.select("pay",[E.option("coins","Spend tracked coins"),E.option("external","GM confirms materials supplied")])):"")+E.check("tools","Suitable tools and workspace confirmed",false)+E.check("improvise","Improvised tools: +1 CR")+E.check("meaningful","Real uncertain work; not safe farming",true),"Work");
- if(!f)return;if(!yes(f,"tools"))throw Error("Confirm tools/workspace first.");const skill=opts.find(x=>x.id===f.skill);if(!skill||R.rank(skill.system.marks)<s.recipeRank)throw Error("Recipe rank not met. Choose the matching trained skill or specialization.");if(!R.STATS[f.stat])throw Error("Choose a fitting stat.");
+ if(!f)return;if(!yes(f,"tools"))throw Error("Confirm tools/workspace first.");const skill=opts.find(x=>x.id===f.skill)??(!plan.specialty&&!f.skill?await E.ensureSkill(a,"Crafting"):null);if(!skill||!recipeEligibility(a,s,skill).ok)throw Error("Recipe training or selected workshop skill does not match.");if(!R.STATS[f.stat])throw Error("Choose a fitting stat.");
  if(!yes(f,"meaningful"))throw Error("Routine safe work may finish as agreed without a roll or Marks; GM may edit project progress manually.");
  if(!s.projectPaid&&f.pay==="coins"&&a.system.coins<s.materialCost)throw Error("Not enough coins for materials.");
  const pool=await E.pickDice(E.poolFor(a,f.stat,skill),E.penalty(a,f.stat,["MIG","AGI","END"].includes(f.stat)?"ph":"mh",false));if(!pool)return;
@@ -124,7 +126,7 @@ export async function work(a,i){
  const patch={"system.craftLog":{day,periods:(log.day===day?log.periods??0:0)+1,long:hours===8}};
  if(!s.projectPaid&&f.pay==="coins")patch["system.coins"]=a.system.coins-s.materialCost;
  await a.update(patch);await i.update({"system.projectPaid":true,"system.projectPoints":points});
- await E.award(a,f.stat,skill,hours===1?1:2,{meaningful:true});
+ await E.award(a,f.stat,skill,hours===1?1:2,{meaningful:true,parents:skill.type==="specialization"?["Crafting"]:[]});
  await E.chat(a,"Artisan project • "+i.name,E.showDice(res)+"<p>"+points+"/"+s.recipeGoal+" points • "+hours+" hours spent. "+(points===s.recipeGoal?"Complete; claim the item.":"Only full successes add project points.")+"</p>",{},roll.rolls);
 }
 export async function claim(a,i){

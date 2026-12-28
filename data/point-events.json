@@ -1,0 +1,769 @@
+[
+  {
+    "id": "reedwater",
+    "title": "The Lantern at Reedwater",
+    "theme": "fantasy",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Light the ferry lantern safely",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Rescue a stranded traveler",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Restore the gatehouse route",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "The flood cuts the safe path",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "The lantern fails during a rescue",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Bring the ferry home",
+        "description": "Help the ferry crew reach the safe bank."
+      },
+      {
+        "id": "goal2",
+        "title": "Debt to the village",
+        "description": "Repair or return a needed tool."
+      },
+      {
+        "id": "goal3",
+        "title": "No one left behind",
+        "description": "Rescue a person at risk."
+      },
+      {
+        "id": "goal4",
+        "title": "Keeper of the light",
+        "description": "Restore the lantern or protect its keeper."
+      }
+    ]
+  },
+  {
+    "id": "silent",
+    "title": "The Silent Signal",
+    "theme": "scifi",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Restore a safe signal",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Evacuate a trapped survivor",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Disable the source without losing the rescue team",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "The signal infects another system",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "A rescue route loses power",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Make contact",
+        "description": "Establish reliable communication with a survivor."
+      },
+      {
+        "id": "goal2",
+        "title": "Engineer of hope",
+        "description": "Repair a vital system."
+      },
+      {
+        "id": "goal3",
+        "title": "First responder",
+        "description": "Bring a survivor to safety."
+      },
+      {
+        "id": "goal4",
+        "title": "Truth seeker",
+        "description": "Recover proof of the signal's origin."
+      }
+    ]
+  },
+  {
+    "id": "museum",
+    "title": "The Museum After Midnight",
+    "theme": "horror",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Overcome a supernatural fear and return to the task",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Recover an exhibit or witness safely",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "End the haunting without sacrificing a visitor",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "An exhibit awakens after a warning",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "A ward fails and blocks a safe route",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Conquer the dark",
+        "description": "Face a fear and help a companion."
+      },
+      {
+        "id": "goal2",
+        "title": "Preserve history",
+        "description": "Recover an exhibit without damage."
+      },
+      {
+        "id": "goal3",
+        "title": "Witness",
+        "description": "Learn why the haunting began."
+      },
+      {
+        "id": "goal4",
+        "title": "Escort",
+        "description": "Guide a frightened visitor to safety."
+      }
+    ]
+  },
+  {
+    "id": "bell",
+    "title": "The Bell of the Broken Pass",
+    "theme": "fantasy",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Protect a traveler in the pass",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Recover the cause of the bell",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Open a safe route through the pass",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "The mountain path collapses",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "The bell summons a new threat",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Guide",
+        "description": "Find a safe route."
+      },
+      {
+        "id": "goal2",
+        "title": "Rescuer",
+        "description": "Protect a traveler."
+      },
+      {
+        "id": "goal3",
+        "title": "History keeper",
+        "description": "Learn the bell's story."
+      },
+      {
+        "id": "goal4",
+        "title": "Repairer",
+        "description": "Restore a key object."
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "title": "Last Train to Sundown",
+    "theme": "western",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Save stranded passengers",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Stop a dangerous pursuit",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Bring the train to a safe stop",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "A route becomes blocked",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "The train's danger clock reaches its final warning",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Rail hand",
+        "description": "Restore safe travel."
+      },
+      {
+        "id": "goal2",
+        "title": "Protector",
+        "description": "Rescue a passenger."
+      },
+      {
+        "id": "goal3",
+        "title": "Tracker",
+        "description": "Find the threat's route."
+      },
+      {
+        "id": "goal4",
+        "title": "Peacemaker",
+        "description": "Settle a dispute without harm."
+      }
+    ]
+  },
+  {
+    "id": "ashes",
+    "title": "Water Beneath the Ashes",
+    "theme": "postapocalyptic",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Secure a viable water source",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Share essential supplies with survivors",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Restore a safe route to shelter",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "A water source becomes unsafe",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "A storm or threat cuts a route",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Water keeper",
+        "description": "Secure clean water."
+      },
+      {
+        "id": "goal2",
+        "title": "Builder",
+        "description": "Repair a useful facility."
+      },
+      {
+        "id": "goal3",
+        "title": "Scout",
+        "description": "Find safe shelter."
+      },
+      {
+        "id": "goal4",
+        "title": "Community",
+        "description": "Win a survivor's trust."
+      }
+    ]
+  },
+  {
+    "id": "orbit",
+    "title": "The Quiet Orbit",
+    "theme": "scifi",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Restore life support",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Recover a lost crew member",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Return safely from the central threat",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "A critical system shuts down",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "The station threat reaches a new area",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Technician",
+        "description": "Repair a critical system."
+      },
+      {
+        "id": "goal2",
+        "title": "Navigator",
+        "description": "Plot a safe route."
+      },
+      {
+        "id": "goal3",
+        "title": "Medic",
+        "description": "Bring an injured crew member to safety."
+      },
+      {
+        "id": "goal4",
+        "title": "Investigator",
+        "description": "Find the cause of the crisis."
+      }
+    ]
+  },
+  {
+    "id": "glass",
+    "title": "The City of Glass",
+    "theme": "superhero",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Protect a group of civilians",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Prevent destruction of a key site",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Resolve the villain's central threat",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "A villain objective advances",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "A public safe zone becomes endangered",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "City protector",
+        "description": "Lead civilians to safety."
+      },
+      {
+        "id": "goal2",
+        "title": "Truth",
+        "description": "Expose the scheme."
+      },
+      {
+        "id": "goal3",
+        "title": "Mercy",
+        "description": "Thwart an enemy without lethal force."
+      },
+      {
+        "id": "goal4",
+        "title": "Shield",
+        "description": "Protect a threatened site."
+      }
+    ]
+  },
+  {
+    "id": "horizon1",
+    "title": "The Door Under the Mountain",
+    "theme": "fantasy",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Rescue the bucket worker",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Free Nell from the lower lift",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Save the workers and close the sluice",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "The flood cuts off the west exit",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "The Gate Ram activates its warned surge",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "The village's promise",
+        "description": "Return Nell safely to Tessa."
+      },
+      {
+        "id": "goal2",
+        "title": "Stone friend",
+        "description": "Earn Alder's trust with proof."
+      },
+      {
+        "id": "goal3",
+        "title": "Practical hero",
+        "description": "Build the rope line across the gap."
+      },
+      {
+        "id": "goal4",
+        "title": "Water keeper",
+        "description": "Complete valve progress."
+      }
+    ]
+  },
+  {
+    "id": "horizon2",
+    "title": "The Iron Road to Nowhere",
+    "theme": "western",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Rescue trapped crew at the hoist",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Recover Hart's evidence",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Stop the runaway engine with passengers safe",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "The engine clock reaches its final warning",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "Steam blocks a safe car exit",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Safe passage",
+        "description": "Escort passengers to the safe siding."
+      },
+      {
+        "id": "goal2",
+        "title": "Master mechanic",
+        "description": "Make brake progress."
+      },
+      {
+        "id": "goal3",
+        "title": "Justice",
+        "description": "Recover Hart's proof without coercion."
+      },
+      {
+        "id": "goal4",
+        "title": "Rider",
+        "description": "Reach the switch using a mount."
+      }
+    ]
+  },
+  {
+    "id": "horizon3",
+    "title": "The City That Forgot the Sun",
+    "theme": "horror",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Overcome a horror effect and rejoin the task",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Restore a lost name using a witness's consent",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Restore the anchors and save the lower street",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "The memory clock reaches its final warning",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "A marked exit closes",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "Never forgotten",
+        "description": "Restore a name."
+      },
+      {
+        "id": "goal2",
+        "title": "Light in darkness",
+        "description": "Help someone face supernatural fear."
+      },
+      {
+        "id": "goal3",
+        "title": "Keeper of secrets",
+        "description": "Recover a historical record."
+      },
+      {
+        "id": "goal4",
+        "title": "Break the cycle",
+        "description": "Resolve a supernatural clash without violence."
+      }
+    ]
+  },
+  {
+    "id": "horizon4",
+    "title": "The Last Light of Aster Station",
+    "theme": "scifi",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Restore life support",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Rescue the crew in the debris",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Disable the reactor or safely evacuate",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "Life support clock reaches its final warning",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "The Avatar announces a reactor pulse",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "First responder",
+        "description": "Rescue a crew member."
+      },
+      {
+        "id": "goal2",
+        "title": "Engineer",
+        "description": "Restore a relay."
+      },
+      {
+        "id": "goal3",
+        "title": "Pilot",
+        "description": "Move the vehicle crew safely across debris."
+      },
+      {
+        "id": "goal4",
+        "title": "Proof of life",
+        "description": "Win Oriel's trust."
+      }
+    ]
+  },
+  {
+    "id": "horizon5",
+    "title": "The War of Five Dawns",
+    "theme": "superhero",
+    "events": [
+      {
+        "id": "p1",
+        "side": "player",
+        "title": "Protect a refuge with an ally",
+        "points": 1
+      },
+      {
+        "id": "p2",
+        "side": "player",
+        "title": "Stabilize three world anchors",
+        "points": 1
+      },
+      {
+        "id": "p3",
+        "side": "player",
+        "title": "Give all worlds a fair choice at the final engine",
+        "points": 2
+      },
+      {
+        "id": "g1",
+        "side": "gm",
+        "title": "The merger clock reaches its final warning",
+        "points": 1
+      },
+      {
+        "id": "g2",
+        "side": "gm",
+        "title": "A warned merging lane cuts a route",
+        "points": 1
+      }
+    ],
+    "goals": [
+      {
+        "id": "goal1",
+        "title": "My home",
+        "description": "Keep a prior bond safe."
+      },
+      {
+        "id": "goal2",
+        "title": "Bridge builder",
+        "description": "Repair two anchor stations."
+      },
+      {
+        "id": "goal3",
+        "title": "Peace",
+        "description": "Convince Venn with evidence."
+      },
+      {
+        "id": "goal4",
+        "title": "Never alone",
+        "description": "Ask and support a returning ally."
+      }
+    ]
+  }
+]

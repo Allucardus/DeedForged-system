@@ -46,7 +46,7 @@ class DeedCombat extends foundry.documents.Combat{
    const lot=new Uint32Array(1);globalThis.crypto.getRandomValues(lot);
    updates.push({_id:c.id,initiative:best,"flags.deedforged.initiativeTie":{second,lot:lot[0]}});
    await E.award(a,"AWA",skill,1,{meaningful:true});
-   await E.chat(a,"Initiative",E.showDice(R.evaluate(roll.dice,3),{critical:false})+`<p>Initiative ${best}; tie die ${second||"none"}. Exact ties use a stable random draw.</p>`,{},roll.rolls,messageMode);
+   await E.chat(a,"Initiative",E.showDice(R.evaluate(roll.dice,3,0,{allowCritical:false}),{critical:false})+`<p>Initiative ${best}; tie die ${second||"none"}. Exact ties use a stable random draw.</p>`,{},roll.rolls,messageMode);
   }
   if(updates.length)await this.updateEmbeddedDocuments("Combatant",updates);
   if(updateTurn&&current&&this.turns.length){const next=this.turns.findIndex(x=>x.id===current);if(next>=0&&next!==this.turn)await this.update({turn:next});}

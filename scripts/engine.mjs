@@ -278,7 +278,7 @@ export async function rollPool(pool){const rolls=[],dice=[];for(const d of pool)
  if(!Number.isInteger(r.total)||r.total<1||r.total>d.sides)throw Error("Foundry returned an invalid die result.");
  rolls.push(r);dice.push({...d,value:r.total});
  }return {rolls,dice}}
-export const showDice=(res,{critical=true}={})=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}" class="df-die ${d.success?"yes":d.near?"near":""}">${R.DICE[d.rank]}<b>${d.value}${d.modifier?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>${critical&&res.critical?'<p><b>Critical success!</b> One bonus for the whole check: +1 Harm or Recovery within normal limits, or a useful story benefit / extra progress.</p>':""}`;
+export const showDice=(res,{critical=true}={})=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}" class="df-die ${d.success?"yes":d.near?"near":""}">${R.DICE[d.rank]}<b>${d.value}${d.modifier||d.criticalBoost?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>${critical&&res.critical?`<p><b>Critical success!</b> +${res.criticalBoost} to each retained face in this target pool; one automatic full success if none pass. Natural matches: ${res.matches.map(m=>m.count+" × "+m.face).join(", ")}. No direct Harm/Recovery bonus.</p>`:""}`;
 export async function getSkill(a,name){return skillItem(a,name,"skill")??skillItem(a,name,"specialization")??null}
 export async function ensureSkill(a,name){if(SK.isGeneralCheck(name)||!String(name??"").trim())return null;let i=skillItem(a,name,"skill");if(i)return i;await loadCatalog();i=skillItem(a,name,"skill");if(i)return i;const data=catalog.find(c=>c.type==="skill"&&c.name===name)??{name,type:"skill",system:{attributes:"MIG"}};[i]=await a.createEmbeddedDocuments("Item",[foundry.utils.deepClone(data)]);return i}
 const statOptions=(defaultStat,attrs=Object.keys(R.STATS))=>attrs.map(k=>option(k,R.STATS[k]+" ("+k+")",k===defaultStat,{group:["MIG","AGI","END"].includes(k)?"Physical attributes":"Mental attributes"}));
@@ -617,10 +617,10 @@ function rolledDefense(a,kind,d,scores,dice,bonus,healthMark,reinforceFirst=fals
 function defenseForm(a,kind,heading="",ctx=null){
  const prior=currentDefense(a),defs=defenseChoices(a,kind);
  const label=prior?prior.label+" • "+(prior.score==null?"no active score":"Defense "+prior.score+" (CR "+(prior.score+1)+")"):"Not set yet";
- const intro=prior?`<p>Current round defense: <b>${esc(label)}</b>. Keep it without rolling, or spend your one reaction to reinforce (same choice) or switch (different choice).</p>`:"<p>First attack this round: set a free defense. Its base score stays until the next round; attacker faces get the matching −1 or +2 per attack. Every basic defense can oppose every attack. Defense dice are at least d4, even at Raw Potential. Ties favor the defender.</p>";
+ const intro=prior?`<p>Current round defense: <b>${esc(label)}</b>. Keep it without rolling, or spend your one reaction to reinforce (same choice) or switch (different choice).</p>`:"<p>First attack this round: set a free defense. Its base score stays until the next round; attacker faces get the matching −1 or +1 per attack. Every basic defense can oppose every attack. Defense dice are at least d4, even at Raw Potential. Ties favor the defender.</p>";
  const remembered=a.getFlag?.(ID,"preferredDefense")?.[defenseDomain(kind)];
  const rememberedIndex=remembered?defs.findIndex(d=>d.stat&&sameChoice(d,remembered)):-1;
- const choices=defs.map((d,k)=>option(k,k===0?(prior?"Keep current defense • free"+(ctx&&prior.choice?" • "+D.matchup(prior.choice,ctx).label:""):"No active defense"):d.label+(ctx&&d.stat?(" • "+(D.matchup(defenseChoiceKey(d),ctx).mod>0?"attacker −1":D.matchup(defenseChoiceKey(d),ctx).mod<0?"attacker +2":"normal")):"")+(prior?(sameChoice(d,prior.choice)?" • Reinforce (1 reaction)":" • Switch (1 reaction)"):" • free first roll"),prior?k===0:k===(rememberedIndex>0?rememberedIndex:1),{group:k===0?"No new roll":d.item?.type==="ability"?"Learned defense powers":"Basic defenses",tone:k===0?"neutral":"defense"}));
+ const choices=defs.map((d,k)=>option(k,k===0?(prior?"Keep current defense • free"+(ctx&&prior.choice?" • "+D.matchup(prior.choice,ctx).label:""):"No active defense"):d.label+(ctx&&d.stat?(" • "+(D.matchup(defenseChoiceKey(d),ctx).mod>0?"attacker −1":D.matchup(defenseChoiceKey(d),ctx).mod<0?"attacker +1":"normal")):"")+(prior?(sameChoice(d,prior.choice)?" • Reinforce (1 reaction)":" • Switch (1 reaction)"):" • free first roll"),prior?k===0:k===(rememberedIndex>0?rememberedIndex:1),{group:k===0?"No new roll":d.item?.type==="ability"?"Learned defense powers":"Basic defenses",tone:k===0?"neutral":"defense"}));
  return {defs,body:heading+intro+field(prior?"Keep, reinforce or switch":"Choose defense",select("def",choices))+
  (!prior&&reactionAvailable(a)?check("reinforceFirst","Also spend reaction to roll twice for THIS attack only (first roll is the round defense)"):"")+
  details("Defense options • equipment, armor & hardship",check("remember","Remember selected defense as the free first-defense preference")+check("gear","Eligible defensive equipment adds 1d4")+check("adjustDice","Remove additional dice")+
@@ -928,13 +928,13 @@ async function resolveRequest(message,{auto=false}={}){
   allRolls.push(...d.rolls,...rolled.rolls);
   let res=R.evaluate(rolled.dice,cr,d.attackModifier),reroll=null;
   if(!support){const rr=await optionalReroll(a,t,res,allRolls,cr,assistUsed,locked?message:null,k);res=rr.res;reroll=rr.reroll;if(reroll==="assist")assistUsed=true;}
-  rows.push({t,d,res,reroll});
+  rows.push({t,d,res,reroll,targetUuid:f.targets[rows.length]});
  }
  if(locked){
   const comparison=rows.map(({t,d,res})=>({name:t.name,cr:res.cr,score:d.effectiveScore,baseScore:d.score,matchup:d.matchup,attackModifier:d.attackModifier,successes:res.successes,outcome:res.outcome}));
   await message.setFlag(ID,"comparison",comparison);
  }
- const hasFull=rows.some(r=>r.res.successes>0),hasMinor=!hasFull&&rows.some(r=>r.res.minor),critical=rows.some(r=>r.res.critical),rawH=damaging?R.criticalBudget(p.H,4,critical):0;
+ const hasFull=rows.some(r=>r.res.successes>0),hasMinor=!hasFull&&rows.some(r=>r.res.minor),critical=rows.some(r=>r.res.critical),rawH=damaging?R.criticalBudget(p.H,4):0;
  let used=Object.keys(a.system.harmUsed??{}).filter(k=>a.system.harmUsed[k]===roundKey(a));
  let remain=rawH;const allocation=[];let minor=null;
  const swordSpec=skillItem(a,"Swordsmanship","specialization"),isSword=!!swordSpec&&(/longsword|greatsword|rapier|sword/i.test(i.system.weaponType)||i.system.parent==="Swordsmanship"||skill?.name==="Swordsmanship");
@@ -990,7 +990,7 @@ async function resolveRequest(message,{auto=false}={}){
  const m=await form("Minor Success",`<p>No full successes across this activation. Choose one benefit only.</p>`+field("Benefit",select("minor",opts)),"Resolve");if(!m)return;minor=m.minor;}
  R.validateAllocations(allocation,rawH,used);
  if(healing){
-  const successful=rows.filter(r=>r.res.successes>0),budget=R.criticalBudget(p?.V??0,2,critical);
+  const successful=rows.filter(r=>r.res.successes>0),budget=R.criticalBudget(p?.V??0,2);
   if(successful.length===1)successful[0].recoveryBonus=budget;
   else if(successful.length>1&&budget){
    const split=await form("Share Recovery bonus",successful.map((r,k)=>field(r.t.name,number("bonus"+k,k===0?budget:0,0,budget))).join("")+"<p>Divide the single V bonus among successful recipients. Unspent bonus is lost.</p>","Apply");
@@ -1011,7 +1011,7 @@ async function resolveRequest(message,{auto=false}={}){
  let patch={};if(!support&&combatFor(a)){patch["system.action.attacks"]=a.system.action.attacks+1;if(f.agile&&i.system.tags.includes("agile")&&a.system.action.attacks>0&&!a.system.action.agileUsed)patch["system.action.agileUsed"]=true;}
  if(assistUsed)patch["system.assist"]={...a.system.assist,used:true};
  const hUsed={...a.system.harmUsed};const lines=[];
- if(critical){const spentH=allocation.reduce((sum,x)=>sum+x.bonus,0),spentV=rows.reduce((sum,x)=>sum+(x.recoveryBonus??0),0);const numerical=damaging&&spentH>(p?.H??0)||healing&&spentV>(p?.V??0);lines.push("<p><b>Critical success:</b> "+(numerical?"One bonus included in the shared Harm/Recovery total.":"No numerical critical bonus used; choose one useful story benefit or extra task progress with the GM.")+"</p>");}
+ if(critical)lines.push("<p><b>Matching-dice critical:</b> roll boosts applied separately per target. Normal H/V and success costs remain.</p>");
  for(const alloc of allocation){
   const {row:{t,d,res,reroll},damage,bonus,bypass,condition,note}=alloc;
   await commitDefense(t,d,f.meaningful);
@@ -1041,9 +1041,8 @@ async function resolveRequest(message,{auto=false}={}){
  await award(a,f.stat,ability?i:(skill??(a.system.advance?await ensureSkill(a,f.skillName):null)),f.actions,{meaningful:f.meaningful,weapon:!ability&&!f.thrown?i:null,parents:!ability&&skill?.type==="specialization"?[skill.system.parent]:[],extra:isSword&&!f.thrown?[swordSpec]:[],masteryWeaponId:f.weaponId});
  
  Undo.finish(undo);
- if(globalThis.Hooks?.callAll)Hooks.callAll("deedforgedAttackResolved",{message,actor:a,item:i,rows});
  await message.setFlag(ID,"finalSummary",lines.map(x=>x.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()));
- await message.setFlag(ID,"status","resolved");await chat(a,"Resolved • "+i.name,lines.join("")+(minor==="reposition"?"<p>Minor Success: reposition 5 ft. manually.</p>":"")+`<p>${f.meaningful?"Meaningful Marks recorded after the exchange.":"Practice: no Marks."} • ${actionSummary(a,f.actions,f.reaction)}</p>`,{},allRolls);
+ await message.setFlag(ID,"status","resolved");if(globalThis.Hooks?.callAll)Hooks.callAll("deedforgedAttackResolved",{message,actor:a,item:i,rows,request:f});await chat(a,"Resolved • "+i.name,lines.join("")+(minor==="reposition"?"<p>Minor Success: reposition 5 ft. manually.</p>":"")+`<p>${f.meaningful?"Meaningful Marks recorded after the exchange.":"Practice: no Marks."} • ${actionSummary(a,f.actions,f.reaction)}</p>`,{},allRolls);
  }catch(e){if(committed){try{await message.setFlag(ID,"status","error")}catch{};warn(Error("Exchange partially committed; GM reconcile manually. "+e.message))}else warn(e);}
  finally{resolving.delete(message.id)}
 }

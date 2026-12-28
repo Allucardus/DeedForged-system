@@ -2,7 +2,7 @@
   "id": "deedforged",
   "title": "Deedforged",
   "description": "Deedforged universal classless RPG. Native item compendiums and browser, map watches, token art and seven genre playtests; Foundry v14.",
-  "version": "0.3.8",
+  "version": "0.4.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -40,7 +40,8 @@
   "grid": {
     "type": 1,
     "distance": 5,
-    "units": "ft"
+    "units": "ft",
+    "diagonals": 1
   },
   "primaryTokenAttribute": "ph",
   "secondaryTokenAttribute": "mh",
@@ -144,5 +145,19 @@
       }
     }
   ],
-  "packFolders": []
+  "packFolders": [],
+  "relationships": {
+    "requires": [
+      {
+        "id": "sequencer",
+        "type": "module",
+        "reason": "Automatic visual effects playback"
+      },
+      {
+        "id": "JB2A_DnD5e",
+        "type": "module",
+        "reason": "Free animated assets; no assets bundled"
+      }
+    ]
+  }
 }
