@@ -1,3 +1,5 @@
+import {captureView,restoreView,PreserveView} from "./view-state.mjs";
+import * as SB from "./starter-builder.mjs";
 import * as CP from "./companion-profile.mjs";
 import * as G from "./equipment.mjs";
 import {openEntryDetails} from "./entry-details.mjs";
@@ -187,8 +189,11 @@ function summarizeItem(a,i){
 export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2){
  static DEFAULT_OPTIONS={classes:["deedforged","df-actor"],position:{width:860,height:790},window:{resizable:true},form:{submitOnChange:true,closeOnSubmit:false},actions:actorActions};
  static PARTS={main:{template:"systems/deedforged/templates/actor.hbs",scrollable:[".df-scroll"]}};
- activateUX(){
+ rememberTabView(){const root=this.element?.querySelector?.(".df-actor-layout");if(root){this.dfTabViews??=new Map();this.dfTabViews.set(this.dfTab??"combat",captureView(root));}}
+ async _preRender(context,options){this.rememberTabView();await super._preRender?.(context,options);}
+ activateUX({rerender=false}={}){
   const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
+  if(!rerender)this.rememberTabView();
   this.dfTab=showSheetSection(root,this.dfTab??"combat");
   if(!root.dataset.dfNavWired){
    root.dataset.dfNavWired="1";
@@ -196,8 +201,9 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
     const button=event.target.closest?.("[data-df-nav]");
     if(!button||!root.contains(button))return;
     event.preventDefault();event.stopPropagation();
-    this.dfTab=showSheetSection(root,button.dataset.dfNav);
-    const pane=root.querySelector(".df-tab-scroll");if(pane)pane.scrollTop=0;
+    if(button.dataset.dfNav===this.dfTab)return;
+    this.rememberTabView();this.dfTab=showSheetSection(root,button.dataset.dfNav);
+    const saved=this.dfTabViews?.get(this.dfTab);if(saved)restoreView(root,saved);else{const pane=root.querySelector(".df-tab-scroll");if(pane)pane.scrollTop=0;}
     this.refreshTargetingHints();
    });
   }
@@ -205,6 +211,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
   const edit=root.querySelector("[data-action=editMode]");if(edit)edit.textContent=this.dfEditing?"Done editing":"Edit details";
   for(const el of root.querySelectorAll("[data-df-edit-only]"))el.hidden=!this.dfEditing;
   const query=root.querySelector("[data-df-search]");if(query){query.value=this.dfQuery??"";const filter=()=>{this.dfQuery=query.value;for(const row of root.querySelectorAll("[data-df-search-row]"))row.hidden=!row.textContent.toLowerCase().includes(this.dfQuery.toLowerCase().trim());};if(!query.dataset.wired){query.dataset.wired="1";query.addEventListener("input",filter);}filter();}
+  restoreView(root,this.dfTabViews?.get(this.dfTab));
  }
  refreshActionTracker(){
   const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
@@ -220,7 +227,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
    el.textContent=hint?.text??"";el.dataset.state=hint?.state??"neutral";el.hidden=!hint;
   }
  }
- _onRender(context,options){super._onRender(context,options);this.activateUX();this.refreshActionTracker();this.refreshTargetingHints();}
+ async _onRender(context,options){await super._onRender?.(context,options);this.activateUX({rerender:true});this.refreshActionTracker();this.refreshTargetingHints();}
 
  async _prepareContext(options){
   const ctx=await super._prepareContext(options),a=this.document,s=a.system,items=a.items.map(i=>summarizeItem(a,i)).sort(byName);const groups=[["Skills & specializations",["skill","specialization"],"skills"],["Powers & techniques",["ability"],"powers"],["Weapons",["weapon"],"inventory"],["Movement modes",["mode"],"skills"],["Armor & gear",["armor","gear"],"inventory"],["Companions & familiars",["companion"],"companions"],["Artisan projects",["project"],"craft"]].map(([title,types,tab])=>({title,tab,compactGroup:types.includes("skill")||types.includes("ability"),companionGroup:types.includes("companion"),types:types.join(","),addTypes:types.filter(type=>type!=="companion").map(type=>({type,label:A.TYPES[type]})),items:items.filter(i=>types.includes(i.type))}));
@@ -229,11 +236,11 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
   const favorites=a.getFlag?.(E.ID,"favorites")??[];
   const quick=items.filter(i=>i.formAvailable&&(i.weapon||i.ability&&i.kind!=="defense"&&!i.bond||i.consumable)).map(i=>({...i,favorite:favorites.includes(i.id),reason:actionReason(a,a.items.get(i.id)),canReload:i.reload&&!i.loaded,quickAction:i.consumable?"consume":"roll"}));
   const pending=items.filter(i=>i.pending>0);
-  return {...ctx,quick,pending,bonds:a.items.filter(CP.isBond).sort(byName).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:[...(p?.skills??[])].sort(byName),abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})).sort(byName),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};}),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})).sort(byName),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:E.activeTurn(a),doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!E.combatFor(a),roundDefense:E.currentDefense(a),defenseCR:E.currentDefense(a)?.score==null?"Base CR":E.currentDefense(a).score+1,showStarter:a.type==="character"&&!s.starterChosen&&a.items.filter(i=>i.type==="skill").length<=5&&a.items.filter(i=>i.type==="ability").length<=3,stats:statRows,hp,groups,actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:R.rank(s.movement.marks,"movement"),movementSpeed:R.speed(R.rank(s.movement.marks,"movement"))-(s.guard.armor==="heavy"?5:0),conditions:Object.entries(s.conditions).map(([k,v])=>({key:k,...v})),rankNames:R.RANKS,movementProgress:markProgress(s.movement.marks,"movement")};
+  return {...ctx,quick,pending,bonds:a.items.filter(CP.isBond).sort(byName).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:[...(p?.skills??[])].sort(byName),abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})).sort(byName),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};}),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})).sort(byName),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:E.activeTurn(a),doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!E.combatFor(a),roundDefense:E.currentDefense(a),defenseCR:E.currentDefense(a)?.score==null?"Base CR":E.currentDefense(a).score+1,showStarter:a.isOwner&&a.type==="character"&&!s.starterChosen,starterProgress:SB.starterProgress(a),stats:statRows,hp,groups,actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:R.rank(s.movement.marks,"movement"),movementSpeed:R.speed(R.rank(s.movement.marks,"movement"))-(s.guard.armor==="heavy"?5:0),conditions:Object.entries(s.conditions).map(([k,v])=>({key:k,...v})),rankNames:R.RANKS,movementProgress:markProgress(s.movement.marks,"movement")};
  }
 }
 const itemActions={upgrade:safe(async function(){await E.upgrade(this.document)})};
-export class DeedItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSheetV2){
+export class DeedItemSheet extends PreserveView(api.HandlebarsApplicationMixin(sheets.ItemSheetV2)){
  static DEFAULT_OPTIONS={classes:["deedforged","df-item"],position:{width:560,height:700},window:{resizable:true},form:{submitOnChange:true,closeOnSubmit:false},actions:itemActions};
  static PARTS={main:{template:"systems/deedforged/templates/item.hbs",scrollable:[".df-scroll"]}};
  async _prepareContext(options){const ctx=await super._prepareContext(options),i=this.document,s=i.system,r=E.itemRank(i);return {...ctx,damageTypes:Object.entries(G.DAMAGE_TYPES).map(([key,label])=>({key,label,selected:key===G.damageType(i)})),useModes:["","passive","at-will","challenge","charged","consumable"].map(key=>({key,selected:key===s.itemUse})),gear:i.type==="gear",doc:i,sys:s,owner:i.isOwner,gm:game.user.isGM,companion:i.type==="companion",project:i.type==="project",animationModes:[{key:"target",label:"At target",selected:s.animationMode!=="projectile"},{key:"projectile",label:"From attacker to target",selected:s.animationMode==="projectile"}],sourceBook:X.bookName(s.sourceBook),ability:i.type==="ability",weapon:i.type==="weapon",armor:i.type==="armor",mode:i.type==="mode",skill:["skill","specialization"].includes(i.type),rank:R.RANKS[r],die:R.DICE[r],pending:Math.max(0,r-E.propertyCount(s.props)),properties:Object.entries(R.PROPS).map(([key,label])=>({key,label,value:s.props[key]??0,max:key==="V"?2:4})),kinds:["utility","physical","mental","control","heal-ph","heal-mh","stabilize","cleanse","defense","bond"].map(k=>({key:k,label:A.KINDS[k],tone:toneFor(k),selected:k===s.kind}))};}

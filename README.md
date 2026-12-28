@@ -1,3 +1,12 @@
+# Deedforged v0.3.2 — resumable starter builds and power builder
+
+- **Save skills & design powers** adds all five starter skills immediately, with the selected tier and attributes. Each completed power is saved separately. Cancel an unfinished power, then select **Resume starter build** to continue without choosing the saved skills again.
+- A compact color-coded power form shows the required fields, a live summary, legal action cost and reach, and the missing-field checklist. Invalid saves stay open. The default starter allocation is Power; open the optional customization section to choose other legal upgrades. Companion Bond hides unneeded attack details.
+- Optional Novice one-shot Marks are saved only after a valid allocation and any required power upgrades. Reopening an interrupted build never grants the bonus twice.
+- Sheet controls keep scroll position, expanded entries and the active tab; returning to a previously visited tab restores its view. System-managed item, GM desk and content windows preserve their scroll on re-render.
+- This release extends the contributor's compact rows, A–Z sorting and edit/delete actions without replacing them. No tabletop rule or book changes.
+- Back up your Foundry world before installing. Test both GM and player ownership on a live v14 server; the included tests simulate the Foundry API rather than running a live world.
+
 # Deedforged v0.3.1 — post-playtest rules and contributor integration
 
 This release starts from the merged GitHub contribution c5ff2bdeecf86825523970a4e428ea548ce307a5 (merge 19046b4a2aa6418111263fa8d8ade7b3b0438daf). Its compact expandable rows, A–Z display sorting, always-visible owner edit/delete controls and description correction are retained exactly. No contributor-edited source files were changed.

@@ -23,7 +23,7 @@ globalThis.foundry={
  data:{fields:{StringField:Field,NumberField:Field,BooleanField:Field,SchemaField,ObjectField:Field,ArrayField:Field}},
  abstract:{TypeDataModel:DataModel},
  utils:{getRoute:p=>"/prefix/"+p,deepClone:structuredClone},
- applications:{api:{ApplicationV2,HandlebarsApplicationMixin:Base=>class extends Base{},DialogV2:{prompt:async d=>{formBodies.push(d.content);return replies.shift();},wait:async()=>replies.shift()}},sheets:{ActorSheetV2:Sheet,ItemSheetV2:Sheet},apps:{DocumentSheetConfig:{registerSheet:(...a)=>register.push(a)}}},
+ applications:{api:{ApplicationV2,HandlebarsApplicationMixin:Base=>class extends Base{},DialogV2:{prompt:async d=>{formBodies.push(d.content);return replies.shift();},wait:async d=>{formBodies.push(d.content);return replies.shift()}}},sheets:{ActorSheetV2:Sheet,ItemSheetV2:Sheet},apps:{DocumentSheetConfig:{registerSheet:(...a)=>register.push(a)}}},
  documents:{Combat,Actor:makeDoc(actors),Item:makeDoc(items),JournalEntry:makeDoc(journal),Folder:{create:async d=>materialize(d,folders)},ChatMessage:{getSpeaker:({actor})=>({alias:actor.name}),applyMode:(d,mode)=>({...d,mode:mode??"gm"}),create:async d=>{messages.push(d);return d}}}
 };
 globalThis.fetch=async path=>{
@@ -33,7 +33,7 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.3.1");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.3.2");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
@@ -99,24 +99,38 @@ await E.chat(actor,"Exchange","<p>Test</p>");assert.equal(messages.at(-1).mode,u
 assert.equal(warnings.length,0);
 console.log("PASS actor/item sheet contexts, rank progress, v14 chat visibility.");
 
-// Starting selection: choose five distinct general skills and three separate eligible powers at RP.
-const starterItems=collection();
-const fresh={type:"character",name:"Fresh",isOwner:true,system:{starterChosen:false},items:starterItems,async update(ch){this.system.starterChosen=ch["system.starterChosen"]??this.system.starterChosen;},async createEmbeddedDocuments(type,data){const d=data.map(x=>materialize(x,starterItems));return d;}};
+// Starting skills are persisted before powers open; canceled/invalid designs
+// never consume a slot. Resume from stored selections rather than a blank form.
+function applyPatch(obj,ch){for(const [k,v] of Object.entries(ch)){const keys=k.split(".");let target=obj;for(const part of keys.slice(0,-1))target=target[part]??={};target[keys.at(-1)]=structuredClone(v);}}
+function newHero(name){const ownItems=collection();return {type:"character",name,isOwner:true,system:{starterChosen:false,starterDraft:{},stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,{marks:0}]))},items:ownItems,async update(ch){applyPatch(this,ch)},async createEmbeddedDocuments(type,data){return data.map(x=>materialize(x,ownItems));},async updateEmbeddedDocuments(type,data){for(const {_id,...patch} of data)applyPatch(ownItems.get(_id),patch);return data;}};}
+const fresh=newHero("Fresh"),starterItems=fresh.items;
+const picks={tier:"Novice",skill0:"Athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Melee Combat"};
+const makePower=(name,extra={})=>({name,kind:"physical",stat:"REA",cost:"1",target:"ranged",range:"15",damageType:"fire",description:"A bolt of flame.",...extra});
 await E.seedSkills(fresh);assert.equal(starterItems.length,1);assert.equal(starterItems[0].name,"Unarmed");
-replies.push({skill0:"Athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Stealth",power0:"Flame Bolt",power1:"Flame Bolt",name1:"Variant 2",power2:"Dodge"});
-await assert.rejects(E.chooseStarter(fresh),/distinct listed base skills/);assert.equal(starterItems.length,1);
-replies.push({skill0:"athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Melee Combat"});
-replies.push({name:"Flame Bolt",kind:"physical",stat:"REA",cost:"1",range:"15",ranged:"on"},{P:1});
-replies.push({name:"Longreach Flame",kind:"physical",stat:"REA",cost:"2",range:"30",ranged:"on"},{P:1});
-replies.push({name:"Star Needle",kind:"physical",stat:"REA",cost:"1",range:"5",description:"A touch-range needle of light."},{P:1});
+replies.push({...picks,skill4:"Stealth"},null);await E.chooseStarter(fresh);assert.equal(starterItems.length,1);
+replies.push(picks,null);await E.chooseStarter(fresh);
+assert.equal(starterItems.filter(i=>i.type==="skill").length,5);
+assert.equal(starterItems.filter(i=>i.type==="ability").length,0);
+assert.equal(fresh.system.starterDraft.skillsSaved,true);assert.equal(fresh.system.starterChosen,false);
+replies.push(makePower("Flame Bolt",{description:""}),makePower("Flame Bolt"),null);await E.chooseStarter(fresh);
+assert.equal(starterItems.filter(i=>i.type==="ability").length,1);
+assert.equal(fresh.system.starterChosen,false);
+replies.push(makePower("Flame Bolt"),makePower("Longreach Flame",{cost:"2",range:"30",customUpgrades:"on",prop_P:"0",prop_R:"1"}),makePower("Star Needle",{target:"touch",damageType:"piercing",description:"A touch-range needle of light."}));
 await E.chooseStarter(fresh);
 assert.ok(formBodies.filter(x=>x?.includes("What does it do?")).length>=3);assert.ok(formBodies.every(x=>!x?.includes("df-start-powers")));
 assert.equal(starterItems.filter(i=>i.type==="skill").length,5);
 assert.equal(starterItems.filter(i=>i.type==="ability").length,3);
 assert.equal(new Set(starterItems.filter(i=>i.type==="ability").map(i=>i.name)).size,3);
 assert.ok(starterItems.filter(i=>["skill","ability"].includes(i.type)).every(i=>i.system.marks===10));
+assert.equal(fresh.items.find(i=>i.name==="Longreach Flame").system.props.R,1);
 assert.equal(fresh.system.starterChosen,true);
 await assert.rejects(E.chooseStarter(fresh),/already recorded/);
+const oneShot=newHero("One-shot");
+replies.push({...picks,oneShotMarks:"on"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
+await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,false);assert.equal(oneShot.items.filter(i=>i.type==="ability").length,3);
+replies.push({item0:"20",item5:"20",statMIG:"25"},{item0:"20",item5:"20"},{prop_P:"2"});
+await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,true);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.marks,30);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.props.P,2);
+assert.equal(oneShot.items.filter(i=>i.type==="skill"&&i.system.marks===30).length,1);
 for(const hero of E.actorCatalog.filter(a=>a.type==="character")){
  assert.equal(hero.items.filter(i=>i.type==="skill").length,5);
  assert.equal(hero.items.filter(i=>i.type==="ability").length,3);
@@ -125,7 +139,7 @@ for(const hero of E.actorCatalog.filter(a=>a.type==="character")){
 console.log("PASS chosen starter skills, duplicate named power variants, Rank 1, six matching pregens.");
 assert.equal(fresh.items.find(i=>i.name==="Star Needle").system.kind,"physical");
 assert.equal(fresh.items.find(i=>i.name==="Star Needle").system.catalog,"Custom power");
-replies.push({name:"Lightning Palm",kind:"mental",stat:"AWA",cost:"2",range:"10",ranged:"on",rangeUpgrade:"on"});
+replies.push(makePower("Lightning Palm",{kind:"mental",stat:"AWA",cost:"2",range:"10",damageType:"psychic",description:"A flash of mental energy."}));
 await E.createCustomAbility(fresh);
 assert.equal(fresh.items.find(i=>i.name==="Lightning Palm").system.allowed,"PQRH");
 replies.push({category:"all",query:"Dagger"});

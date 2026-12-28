@@ -1,3 +1,4 @@
+import {PreserveView} from "./view-state.mjs";
 import * as G from "./equipment.mjs";
 import * as SK from "./skill-system.mjs";
 import * as CN from "./conditions.mjs";
@@ -67,9 +68,9 @@ function changedCombat(c,change){
  queues.set(c.id,next);return next;
 }
 const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
-class ContentMenu extends HandlebarsApplicationMixin(ApplicationV2){
+class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)){
  static DEFAULT_OPTIONS={classes:["deedforged","df-content-menu"],window:{title:"Deedforged Content"},position:{width:440,height:"auto"},actions:{refreshCombat:async function(){try{await refreshCombatContent()}catch(e){E.warn(e)}},importHeroes:async function(){try{await E.importPregeneratedHeroes()}catch(e){E.warn(e)}},refreshArtwork:async function(){try{await refreshStockArtwork()}catch(e){E.warn(e)}},importContent:async function(){try{await E.importContent()}catch(e){E.warn(e)}},refreshReedwater:async function(){try{await refreshReedwaterJournals()}catch(e){E.warn(e)}},refreshReedwaterWalls:async function(){try{await refreshReedwaterSceneBoundaries()}catch(e){E.warn(e)}},refreshHealing:async function(){try{await E.refreshHealingContent()}catch(e){E.warn(e)}},openLanding:async function(){try{await createOrOpenLanding()}catch(e){E.warn(e)}}}};
- static PARTS={main:{template:"systems/deedforged/templates/content.hbs"}};
+ static PARTS={main:{template:"systems/deedforged/templates/content.hbs",scrollable:[".df-scroll"]}};
 }
 Hooks.once("init",()=>{
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;

@@ -8,7 +8,7 @@ import {findMarker} from "./companion-marker.mjs";
 export const isBond=i=>i?.type==="ability"&&i.system.kind==="bond";
 export const BONDTEXT="An approved pet, familiar or other companion. One active companion shares your actions and reaction; it starts with two skills, one ability, and its own stats, PH, MH and movement. Meaningful use advances the bond and companion.";
 export const bondDraft=(name="Companion Bond")=>({name,type:"ability",img:"icons/svg/pawprint.svg",system:{kind:"bond",key:R.slug(name),attributes:"PRE",cost:1,allowed:"",description:BONDTEXT,marks:0,props:R.emptyProps(),companionProfile:{}}});
-export const newProfile=(name,kind,skills,power)=>({name,kind,skills:skills.map(x=>({name:x,marks:10})),abilities:[{name:power.name,system:{...power.system,marks:10,props:{...R.emptyProps(),P:1}}}],stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,0])),ph:{value:10,max:10,marks:0},mh:{value:10,max:10,marks:0},movement:0,movementLog:[],healthLog:{},notes:"",commandSkill:kind==="Familiar"?"Arcana":"Animal Handling"});
+export const newProfile=(name,kind,skills,power)=>({name,kind,skills:skills.map(x=>({name:x,marks:10})),abilities:[{name:power.name,system:{...power.system,marks:10,props:SK.validStartProps(power.system.props??{},power.system,1)?{...power.system.props}:{...R.emptyProps(),P:1}}}],stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,0])),ph:{value:10,max:10,marks:0},mh:{value:10,max:10,marks:0},movement:0,movementLog:[],healthLog:{},notes:"",commandSkill:kind==="Familiar"?"Arcana":"Animal Handling"});
 export const profile=i=>i?.system?.companionProfile?.name?i.system.companionProfile:null;
 const clone=p=>JSON.parse(JSON.stringify(p));
 const esc=E.esc,field=E.field,num=E.number;
@@ -25,7 +25,7 @@ export async function configure(a,i){
  field("First skill",E.select("skill1",SK.BASE_SKILLS.map(n=>E.option(n,n,n==="Perception"))))+field("Second skill",E.select("skill2",SK.BASE_SKILLS.map(n=>E.option(n,n,n==="Athletics")))),"Design one ability");
  if(!f)return;
  const n=f.name.trim(),skills=[f.skill1?.trim(),f.skill2?.trim()];if(!n||skills.some(x=>!SK.BASE_SKILLS.includes(x))||skills[0].toLowerCase()===skills[1].toLowerCase())throw Error("Enter a name and two different skills.");
- const power=await E.customAbilityDraft(a,{starterSlot:"1 of 1 (companion)",extraSkills:SK.BASE_SKILLS,excludeBond:true,companionOnly:true});if(!power)return;
+ const power=await E.customAbilityDraft(a,{starterSlot:"1 of 1 (companion)",startingRank:1,extraSkills:SK.BASE_SKILLS,excludeBond:true,companionOnly:true});if(!power)return;
  if(power.system.kind==="bond")throw Error("Companions cannot gain another companion.");
  if(power.system.parent&&!SK.BASE_SKILLS.includes(power.system.parent))throw Error("Choose a base skill or leave it blank.");
  if(profile(i))throw Error("This bond already has a companion sheet.");
@@ -62,7 +62,7 @@ export async function learn(a,i){
  ensure(a,i);const p=profile(i);if(!p)return configure(a,i);
  const f=await E.form("Learn • "+p.name,text("Learn more through play with GM approval; this is not a new starter choice.")+field("Learn",E.select("type",[E.option("skill","Specialization (parent rank 2)"),E.option("ability","Ability")]))+E.check("approved","GM approved this learning",game.user.isGM),"Continue");if(!f)return;if(!game.user.isGM&&!f.approved)throw Error("GM approval is required.");
  const q={...clone(p),skills:SK.companionSkillList(p.skills)};
- if(f.type==="ability"){const b=await E.customAbilityDraft(a,{extraSkills:SK.companionSkillList(p.skills).map(s=>s.name),excludeBond:true,companionOnly:true});if(!b)return;if(b.system.kind==="bond"||q.abilities.some(x=>x.name.toLowerCase()===b.name.toLowerCase()))throw Error("Choose a distinct ability other than a bond.");if(b.system.parent&&!SK.companionSkillList(q.skills).some(s=>s.name===b.system.parent))throw Error("Use one of the companion's skills or leave parent blank.");q.abilities.push({name:b.name,system:b.system});}
+ if(f.type==="ability"){const b=await E.customAbilityDraft(a,{extraSkills:SK.companionSkillList(p.skills).map(s=>s.name),excludeBond:true,companionOnly:true,existingNames:p.abilities.map(x=>x.name)});if(!b)return;if(b.system.kind==="bond"||q.abilities.some(x=>x.name.toLowerCase()===b.name.toLowerCase()))throw Error("Choose a distinct ability other than a bond.");if(b.system.parent&&!SK.companionSkillList(q.skills).some(s=>s.name===b.system.parent))throw Error("Use one of the companion's skills or leave parent blank.");q.abilities.push({name:b.name,system:b.system});}
  else{await E.loadCatalog();const available=E.catalog.filter(x=>x.type==="specialization"&&!q.skills.some(s=>s.name===x.name)&&R.rank(q.skills.find(s=>s.name===x.system.parent)?.marks??0)>=2);if(!available.length)throw Error("Train a base skill to rank 2 (30 Marks) to unlock its specializations. All base skills are already available.");const v=await E.form("Learn specialization",field("Specialization",E.select("name",available.map(x=>E.option(x.name,x.name+" • "+x.system.parent)))),"Learn at RP");if(!v)return;const spec=available.find(x=>x.name===v.name);if(!spec)throw Error("Choose an eligible specialization.");q.skills.push({name:spec.name,parent:spec.system.parent,marks:0});}
  await save(i,q);
 }

@@ -1,3 +1,6 @@
+import {validatedDialog} from "./validated-dialog.mjs";
+import * as PB from "./power-builder.mjs";
+import * as SB from "./starter-builder.mjs";
 import * as D from "./defense-rules.mjs";
 import * as SK from "./skill-system.mjs";
 import * as CN from "./conditions.mjs";
@@ -1170,27 +1173,11 @@ export async function finishCombat(combatId,participants=[]){
  return refreshed;
 }
 export async function newChallenge(){if(!game.user.isGM)throw Error("GM only.");const f=await form("New meaningful challenge",field("Label",'<input name="label" placeholder="e.g. Washed road crossing">'),"Begin");if(!f)return;await game.settings.set(ID,"challenge",foundry.utils.randomID()+" • "+(f.label||"New challenge"));ui.notifications.info("Deedforged: new challenge — movement and healing limits renewed outside combat.");}
-export async function customAbilityDraft(a,{name="",extraSkills=[],starterSlot="",excludeBond=false,companionOnly=false}={}){
+export async function customAbilityDraft(a,{name="",extraSkills=[],starterSlot="",excludeBond=false,companionOnly=false,startingRank=0,existingNames=[]}={}){
  owned(a);await loadCatalog();
- const skills=[...new Set([...a.items.filter(i=>["skill","specialization"].includes(i.type)).map(i=>i.name),...catalog.filter(i=>i.type==="skill").map(i=>i.name),...extraSkills])].filter(x=>typeof x==="string"&&x.trim()&&!SK.isGeneralCheck(x)).sort((x,y)=>x.localeCompare(y));
- const f=await form((starterSlot?"Starting ability "+starterSlot:"Create ability")+" • "+a.name,
-  '<p>Give your power any name. Pick the rules it uses. Newly learned powers begin at Raw Potential; starting powers use your chosen starting tier. Agree on its effect and limits with your GM. Choose Companion Bond to give one of your ability picks to a pet or familiar; its sheet appears in Companions.</p>'+
-  field("Name",`<input name="name" required maxlength="100" value="${esc(name)}" placeholder="e.g. Frost Blade">`)+
-  field("Effect type",select("kind",Object.entries(A.KINDS).filter(([k])=>!excludeBond||k!=="bond").map(([k,v])=>option(k,v,k==="utility",{group:["physical","mental","control","defense"].includes(k)?"Combat":R.supportKind(k)?"Recovery & support":"Other effects"}))))+
-  field("Damage type (if damaging)",select("damageType",Object.entries(G.DAMAGE_TYPES).map(([k,v])=>option(k,v,k==="bludgeoning"))))+
-  field("Attribute",select("stat",statOptions("MIG")))+
-  field("Actions (1–3)",number("cost",1,1,3))+
-  field("Base range (ft.; touch = 5)",'<input name="range" type="number" min="5" max="10000" step="5" value="5">')+
-  field("Related skill (optional)",'<input name="parent" list="df-power-parents" placeholder="Type a skill name"><datalist id="df-power-parents">'+skills.map(x=>'<option value="'+esc(x)+'"></option>').join("")+'</datalist>')+
-  field("What does it do? What are its limits?",'<textarea name="description" rows="3" placeholder="Describe the effect agreed with the GM."></textarea>')+
-  '<details><summary>Optional traits & upgrade paths</summary>'+
-  check("ranged","Ranged (range penalties still apply)")+check("longRange","Long-range (close-range restriction applies)")+
-  check("self","Self only")+check("reaction","Reaction (one action equivalent)")+check("area","Innate area (at least 2 actions)")+
-  check("rangeUpgrade","Allow Range upgrades")+check("areaUpgrade","Allow Area upgrades")+check("duration","Allow Duration upgrades")+'</details>'+
-  '<p class="df-help">Healing and cleansing cost at least 2 actions; the first defense each round is free; a reaction can reinforce or switch. Attacks can improve Harm and healing can improve Recovery. Range beyond touch needs the Ranged trait. No free upgrades. Special narrative effects need GM adjudication.</p>'+
-  (!game.user.isGM?check("approved","My GM approved this design"):""),starterSlot?"Continue":"Create at Raw Potential");
- if(!f)return null;
- if(excludeBond&&f.kind==="bond")throw Error("Companions cannot choose Companion Bond.");const data=A.buildAbility(f,{gm:game.user.isGM,skills:companionOnly?extraSkills:skills});if(SK.isBasicDefenseName(data.name)||SK.isGeneralCheck(data.name)||catalog.some(x=>["skill","specialization"].includes(x.type)&&x.name.toLowerCase()===data.name.toLowerCase()))throw Error("That name is a skill or basic defense. Choose a distinct power name.");if(["physical","mental"].includes(data.system.kind)){data.system.damageType=G.DAMAGE_TYPES[f.damageType]?f.damageType:G.damageType(data);const spec=catalog.find(x=>x.type==="specialization"&&x.name===data.system.parent&&["Melee Combat","Ranged Combat"].includes(x.system.parent));if(!companionOnly&&(spec||["Melee Combat","Ranged Combat","Unarmed Combat"].includes(data.system.parent))){data.system.masterySkill=spec?.name??"weapon";data.system.allowed=data.system.allowed.replaceAll("H","");}}return data;
+ const skills=[...new Set(companionOnly?extraSkills:[...a.items.filter(x=>["skill","specialization"].includes(x.type)).map(x=>x.name),...catalog.filter(x=>["skill","specialization"].includes(x.type)).map(x=>x.name),...extraSkills])].filter(x=>x&&(!startingRank||SK.BASE_SKILLS.includes(x))).sort((x,y)=>x.localeCompare(y));
+ const ctx={gm:game.user.isGM,skills,catalog,excludeBond,companionOnly,startingRank,slot:starterSlot,names:()=>companionOnly?existingNames:a.items.filter(i=>i.type==="ability").map(i=>i.name)};
+ return validatedDialog({title:(starterSlot?"Design starting power "+starterSlot:"Create power")+" • "+a.name,label:startingRank?"Save power":"Create power",width:700,initial:{name},content:raw=>PB.powerFormHTML(raw,ctx),validate:raw=>PB.validatePower(raw,ctx),wire:(root,form)=>PB.wirePowerForm(root,form,ctx)});
 }
 export async function createCustomAbility(a){
  const data=await customAbilityDraft(a);if(!data)return;
@@ -1276,67 +1263,86 @@ export async function showStarterIdeas(){
  const r=await fetch(foundry.utils.getRoute("systems/deedforged/data/starter-ideas.json"));if(!r.ok)throw Error("Could not load starter ideas.");
  const ideas=await r.json();await form("Character creation • ideas",'<p>Pick five base skills and three powers. No starting specializations. A theme is not a class or free power. Specializations unlock after the parent reaches rank 2; check each power prerequisite.</p><table><thead><tr><th>Theme</th><th>Broad skills</th><th>Later focus</th><th>Power ideas</th></tr></thead><tbody>'+ideas.map(row=>"<tr>"+row.map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("")+"</tbody></table>","Close");
 }
+// Starting choices are committed in small steps. A canceled dialog cannot
+// erase a previous step, and reopening the wizard resumes from actual items.
+const starterLocks=new WeakSet();
+async function startingUpgrade(power,rank){
+ if(power.system.kind==="bond")return R.emptyProps();
+ const props=Object.fromEntries(Object.keys(R.PROPS).map(k=>[k,Number(power.system.props?.[k]??0)]));
+ const used=propertyCount(props);
+ if(R.legalProps(props,{budget:rank,allowed:power.system.allowed,damaging:isDamage(power)})&&used<=rank)props.P+=rank-used;
+ else Object.assign(props,R.emptyProps(),{P:rank});
+ const initial=Object.fromEntries(Object.entries(props).map(([k,v])=>["prop_"+k,v]));
+ return validatedDialog({title:"Starting upgrades • "+power.name,label:"Save upgrades",width:540,initial,content:raw=>'<div class="df-builder-panel df-tone-skills"><h3>Assign '+rank+' upgrade points</h3><p>Quantity cannot exceed Power. Existing upgrades are kept in the suggested allocation.</p><div class="df-builder-props">'+Object.keys(R.PROPS).filter(k=>String(power.system.allowed??"").includes(k)).map(k=>'<label><span>'+esc(R.PROPS[k])+'</span><input type="number" name="prop_'+k+'" value="'+esc(raw["prop_"+k]??0)+'" min="0" max="'+(k==="V"?2:4)+'" step="1"></label>').join("")+'</div></div>',validate:raw=>PB.validateUpgrade(raw,power,rank)});
+}
 export async function chooseStarter(a){
  owned(a);if(a.type!=="character")throw Error("Starter choices are for new characters.");
  if(a.system.starterChosen)throw Error("Starting choices already recorded.");
- await loadCatalog();
- const existingSkills=a.items.filter(x=>x.type==="skill"&&!SK.isGeneralCheck(x.name)),existingPowers=a.items.filter(x=>x.type==="ability"),bond=a.items.find(x=>x.type==="companion"&&!x.system.legacyBondId),powerCap=bond?2:3;
- if(a.items.some(x=>x.type==="specialization"))throw Error("Remove starting specializations first; they are learned once the parent reaches rank 2.");
- if(existingSkills.length>5||existingPowers.length>powerCap)throw Error("Existing selections exceed the starter limit. Remove unwanted entries first.");
- const skills=broadSkills().filter(x=>!existingSkills.some(y=>y.name.toLowerCase()===x.name.toLowerCase())),needSkills=5-existingSkills.length,needPowers=powerCap-existingPowers.length;
- let fields='<p>Pick five different base skills and three powers. All start at the selected tier. Specializations unlock during play at parent rank 2. Other base skills can still be used at Raw Potential.</p>'+
- field("Starting tier",select("tier",SK.START_TIERS.map(t=>option(t.name,t.name+" • Rank "+t.rank+" • "+R.DICE[t.rank]+" • "+t.marks+" Marks",t.rank===1))))+check("oneShotMarks","Optional Novice one-shot: GM approved 40 bonus Marks")+
- '<p class="df-help">Higher tiers also start attributes at one rank below the selected tier. Health and movement stay at normal starting values.</p>'+
- '<datalist id="df-start-skills">'+skills.map(x=>'<option value="'+esc(x.name)+'"></option>').join("")+'</datalist><details open><summary>Available base skills ('+skills.length+')</summary><p>'+skills.map(x=>esc(x.name)).join(" · ")+'</p></details>';
- for(let i=0;i<needSkills;i++)fields+=field("Starting skill "+(i+1),'<input name="skill'+i+'" list="df-start-skills" placeholder="Type a base skill" required autocomplete="off">');
- fields+='<p>Next, design your '+needPowers+' remaining powers. A Companion Bond takes one ability slot. Nothing is saved until all choices are complete.</p>';
- const f=await form("Choose starting skills",fields,needPowers?"Design abilities":"Save starter choices");if(!f)return;
- const tier=SK.startTier(f.tier),selectedSkills=Array.from({length:needSkills},(_,i)=>skills.find(x=>x.name.toLowerCase()===String(f["skill"+i]??"").trim().toLowerCase()));
- if(selectedSkills.some(x=>!x)||new Set(selectedSkills).size!==selectedSkills.length)throw Error("Choose five distinct listed base skills.");
- if(existingSkills.some(x=>!SK.BASE_SKILLS.includes(x.name)))throw Error("Only base skills may be chosen in the starter build. Remove retired or custom skills first.");
- if(bond&&!existingSkills.some(x=>x.name===bond.system.commandSkill)&&!selectedSkills.some(x=>x.name===bond.system.commandSkill))throw Error("Choose the bonded companion’s command skill among the five starting skills.");
- if(f.oneShotMarks&&tier.rank!==1)throw Error("The optional 40 Marks are for Novice heroes only.");
- const data=selectedSkills.map(x=>{const d=foundry.utils.deepClone(x);d.system={...d.system,marks:tier.marks};return d;});
- const names=new Set(existingPowers.map(x=>x.name.toLowerCase()));
- async function startingProps(power,rank=tier.rank){
-  if(power.system.kind==="bond")return R.emptyProps();
-  const defaultProps={...R.emptyProps(),P:rank},allowed=String(power.system.allowed??"");
-  const fields=Object.keys(R.PROPS).filter(k=>allowed.includes(k)).map(k=>field(R.PROPS[k],number(k,defaultProps[k],0,k==="V"?2:4))).join("");
-  const up=await form("Starting upgrades • "+power.name,"<p>Spend exactly "+rank+" property point(s). Default: improve Power to the selected rank. Quantity cannot exceed Power.</p>"+fields,"Set starting upgrades");if(!up)return null;
-  const props=R.emptyProps();for(const k of Object.keys(props))if(allowed.includes(k))props[k]=Number(up[k]??0);
-  if(!SK.validStartProps(props,power.system,rank))throw Error("Spend exactly the available points on legal upgrades.");return props;
- }
- const updates=[];
- for(const x of existingSkills)updates.push({_id:x.id,"system.marks":Math.max(x.system.marks,tier.marks)});
- for(const x of existingPowers){const marks=Math.max(x.system.marks,tier.marks);let props=x.system.props;if(R.rank(x.system.marks)<tier.rank&&(!propertyCount(props)||x.system.kind==="bond")){props=await startingProps(x);if(!props)return;}updates.push({_id:x.id,"system.marks":marks,"system.props":props});}
- for(let i=0;i<needPowers;i++){
-  const power=await customAbilityDraft(a,{starterSlot:(existingPowers.length+i+1)+" of "+powerCap,extraSkills:data.filter(x=>x.type==="skill").map(x=>x.name)});
-  if(!power)return;
-  if(names.has(power.name.toLowerCase()))throw Error("Give duplicate power variants different names.");
-  const props=await startingProps(power);if(!props)return;
-  names.add(power.name.toLowerCase());power.system={...power.system,key:R.slug(power.name),marks:tier.marks,props};data.push(power);
- }
- const statPatch=Object.fromEntries(Object.keys(R.STATS).map(k=>["system.stats."+k+".marks",Math.max(tier.statMarks,a.system.stats?.[k]?.marks??0)]));
- if(f.oneShotMarks){
-  const entries=[...data.map(x=>({x,newItem:true})),...existingSkills.concat(existingPowers).map(x=>({x,newItem:false,update:updates.find(y=>y._id===x.id)}))];
-  const keys=Object.keys(R.STATS);
-  const bonus=await form("Novice one-shot • 40 bonus Marks","<p>Spend at most 40 in total. Limit: 20 on each chosen skill or power, 25 on each attribute. Unspent Marks are lost. No extra actions or slots.</p>"+entries.map(({x},j)=>field(x.name,number("item"+j,0,0,20))).join("")+keys.map(k=>field(R.STATS[k],number("stat"+k,0,0,25))).join(""),"Allocate Marks");
-  if(!bonus)return;
-  const im=entries.map((_,j)=>Number(bonus["item"+j]??0)),sm=keys.map(k=>Number(bonus["stat"+k]??0));R.validateStarterBonus(im,sm);
-  for(const [j,{x,newItem,update}] of entries.entries()){
-   const before=newItem?x.system.marks:update["system.marks"],after=R.mark(before,im[j]);
-   if(x.type==="ability"&&R.rank(after)>R.rank(before)&&x.system.kind!=="bond"){
-    const props=await startingProps(x,R.rank(after));if(!props)return;
-    if(newItem)x.system.props=props;else update["system.props"]=props;
-   }
-   if(newItem)x.system.marks=after;else update["system.marks"]=after;
+ if(starterLocks.has(a))return;starterLocks.add(a);
+ try{
+  await loadCatalog();
+  let existing=SB.starterSkills(a),cap=SB.powerCap(a),draft=a.system.starterDraft??{};
+  if(a.items.some(x=>x.type==="specialization"))throw Error("Remove starting specializations first; they are learned once the parent reaches rank 2.");
+  if(existing.length>5||SB.starterPowers(a).length>cap)throw Error("Existing selections exceed the starter limit. Remove unwanted entries first.");
+  if(!draft.tier||!draft.skillsSaved||existing.length!==5){
+   const ctx={existing,available:broadSkills().filter(x=>!existing.some(y=>y.name.toLowerCase()===x.name.toLowerCase())),lockedTier:draft.tier??"",oneShot:!!draft.oneShot,bond:SB.legacyBond(a)};
+   const selection=await validatedDialog({title:"Choose starting skills • "+a.name,label:"Save skills & design powers",width:720,content:raw=>SB.skillsHTML(raw,ctx),validate:raw=>SB.validateSkills(raw,ctx),wire:(root,form)=>SB.wireSkills(root,form,ctx)});
+   if(!selection)return;
+   const {tier,oneShot,picked}=selection;
+   if(SB.starterSkills(a).map(x=>x.id).join()!==existing.map(x=>x.id).join())throw Error("Skills changed while the wizard was open. Reopen it to continue.");
+   draft={...draft,tier:tier.name,oneShot,skillsSaved:false};
+   const statPatch=Object.fromEntries(Object.keys(R.STATS).map(k=>["system.stats."+k+".marks",Math.max(tier.statMarks,a.system.stats?.[k]?.marks??0)]));
+   await a.update({...statPatch,"system.startingTier":tier.name,"system.starterDraft":draft});
+   if(picked.length)await a.createEmbeddedDocuments("Item",picked.map(x=>{const d=foundry.utils.deepClone(x);delete d._id;d.system={...d.system,marks:tier.marks};return d;}));
+   const upgrades=existing.filter(x=>x.system.marks<tier.marks).map(x=>({_id:x.id,"system.marks":tier.marks}));
+   if(upgrades.length)await a.updateEmbeddedDocuments("Item",upgrades);
+   if(SB.starterSkills(a).length!==5)throw Error("Not all skills could be saved. Reopen the starter build to finish the remaining choices.");
+   draft={...draft,skillsSaved:true};await a.update({"system.starterDraft":draft});
+   await seedSkills(a);ui.notifications.info("Five starting skills saved. Design powers now, or resume later.");
   }
-  keys.forEach((k,j)=>{const path="system.stats."+k+".marks";statPatch[path]=R.mark(statPatch[path],sm[j],"stat")});
- }
- if(data.length)await a.createEmbeddedDocuments("Item",data);
- if(updates.length)await a.updateEmbeddedDocuments("Item",updates);
- await seedSkills(a);
- await a.update({...statPatch,"system.starterChosen":true,"system.startingTier":tier.name});ui.notifications.info(tier.name+" starting choices saved.");
+  const tier=SK.startTier(draft.tier);
+  for(const x of SB.starterPowers(a)){
+   const marks=Math.max(x.system.marks,tier.marks),rank=R.rank(marks);
+   if(x.system.kind==="bond"){if(marks!==x.system.marks)await a.updateEmbeddedDocuments("Item",[{_id:x.id,"system.marks":marks}]);continue;}
+   const props=Object.fromEntries(Object.keys(R.PROPS).map(k=>[k,Number(x.system.props?.[k]??0)]));
+   if(marks!==x.system.marks||!SK.validStartProps(props,x.system,rank)){
+    const next=await startingUpgrade(x,rank);if(!next)return;
+    await a.updateEmbeddedDocuments("Item",[{_id:x.id,"system.marks":marks,"system.props":next}]);
+   }
+  }
+  while(SB.starterPowers(a).length<cap){
+   const count=SB.starterPowers(a).length;
+   const power=await customAbilityDraft(a,{starterSlot:(count+1)+" of "+cap,startingRank:tier.rank});
+   if(!power){ui.notifications.info("Your saved skills and powers are kept. Resume the starter build when ready.");return;}
+   if(SB.starterPowers(a).length!==count||A.hasName(a,power.name))throw Error("Powers changed while the wizard was open. Reopen it to continue.");
+   const made=await a.createEmbeddedDocuments("Item",[power]);if(!made?.length)throw Error("Power was not saved. Reopen the starter build to retry.");
+   ui.notifications.info(power.name+" saved to your character sheet.");
+  }
+  if(draft.oneShot){
+   let plan=draft.bonusPlan;
+   if(!plan){
+    const entries=[...SB.starterSkills(a),...SB.starterPowers(a)],keys=Object.keys(R.STATS);
+    const bonus=await validatedDialog({title:"Optional one-shot • 40 bonus Marks",label:"Save bonus Marks",width:650,content:raw=>SB.bonusHTML(raw,entries),validate:raw=>SB.validateBonus(raw,entries),wire:SB.wireBonus});
+    if(!bonus)return;
+    const items=[];
+    for(const [j,x] of entries.entries()){
+     if(!bonus.items[j])continue;
+     const marks=R.mark(x.system.marks,bonus.items[j]),patch={id:x.id,marks};
+     if(x.type==="ability"&&x.system.kind!=="bond"&&R.rank(marks)>R.rank(x.system.marks)){const props=await startingUpgrade(x,R.rank(marks));if(!props)return;patch.props=props;}
+     items.push(patch);
+    }
+    const stats=Object.fromEntries(keys.map((k,j)=>[k,R.mark(a.system.stats?.[k]?.marks??0,bonus.stats[j],"stat")]));
+    plan={items,stats};draft={...draft,bonusPlan:plan};await a.update({"system.starterDraft":draft});
+   }
+   // Absolute values make interrupted writes repeatable without granting Marks twice.
+   if(plan.items.some(x=>!a.items.some(i=>i.id===x.id)))throw Error("A bonus Mark target was deleted. Ask the GM to review the saved build.");
+   if(plan.items.length)await a.updateEmbeddedDocuments("Item",plan.items.map(x=>({_id:x.id,"system.marks":x.marks,...(x.props?{"system.props":x.props}:{})})));
+   await a.update(Object.fromEntries(Object.entries(plan.stats).map(([k,v])=>["system.stats."+k+".marks",v])));
+  }
+  await seedSkills(a);
+  await a.update({"system.starterChosen":true,"system.startingTier":tier.name,"system.starterDraft":{}});
+  ui.notifications.info(tier.name+" starting choices saved.");
+ }finally{starterLocks.delete(a);}
 }
 // Import only the six stock player characters, leaving existing builds (including
 // heroes already imported from the starter adventure or Actor pack) untouched.

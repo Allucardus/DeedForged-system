@@ -1,3 +1,4 @@
+import {PreserveView} from "./view-state.mjs";
 import * as E from "./engine.mjs";
 import * as R from "./rules.mjs";
 import * as U from "./ux-policy.mjs";
@@ -95,7 +96,7 @@ async function encounterPlanner(){
   const prior=plan.find(x=>x.creature.name===c.name);if(prior)prior.qty=Math.min(12,prior.qty+qty);else plan.push({creature:c,qty});
  }
 }
-class GMDesk extends HandlebarsApplicationMixin(ApplicationV2){
+class GMDesk extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)){
  static DEFAULT_OPTIONS={id:"deedforged-gm-desk",classes:["deedforged","df-gm-desk"],window:{title:"Deedforged • GM desk"},position:{width:620,height:650},actions:{
   open:safe(async(_e,t)=>{E.requireGM();(await actorById(t.dataset.uuid))?.sheet.render({force:true})}),
   tutorial:safe(async()=>E.form("First session • Reedwater walkthrough","<ol><li>Open the Compendium sidebar → Free Starter Adventures → import The Lantern at Reedwater.</li><li>Import Reedwater heroes from this desk and assign each player OWNER access. Or create a new hero.</li><li>Open the Lantern Square scene and let players try a general check. Use Request check from this desk when ready.</li><li>At the washed road, show the Move budget and a meaningful movement challenge. Confirm terrain with the GM.</li><li>When combat begins, select a token, target an opponent, and use its Play tab or the token toolbar die. Review actions, range, and first defense.</li><li>Let players pick standard damage or ask for special effects. Show the automatic health and Marks updates.</li><li>At the end, use rest and advancement snapshot. Follow the adventure journals for actual encounter details.</li></ol>","Close")),

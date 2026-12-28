@@ -320,3 +320,40 @@
   .df-compact summary .df-icons {grid-column:3;grid-row:2 / 4}
   .df-compact summary .df-count::after {content:" marks"}
 }
+
+/* v0.3.2: resumable creation and validated, compact power forms. */
+.df-validated{gap:7px;padding:0 3px 3px;--df-builder-ink:#f1e9dc;--df-builder-muted:#c3c6cd;color:var(--df-builder-ink);color-scheme:dark}
+.df-validated [hidden]{display:none!important}
+.df-validated .df-validation{position:sticky;top:0;z-index:5;border:1px solid #c18b49;border-left:4px solid #e0b36c;border-radius:5px;background:#30291f;color:#ffe1ae;padding:7px 10px;box-shadow:0 3px 8px #0006}
+.df-validated .df-validation[data-state=ready]{border-color:#68b6a1;background:#203b34;color:#d1f8e8}
+.df-validation-title{font-weight:700;font-size:13px}
+.df-validation ul{display:flex;flex-wrap:wrap;gap:2px 20px;padding-left:18px;margin:4px 0 0;font-size:11px;line-height:1.35}
+.df-validation ul:empty{display:none}
+.df-power-builder,.df-starter-builder{display:grid;gap:7px}
+.df-builder-lead{display:flex;justify-content:space-between;gap:7px;align-items:baseline;flex-wrap:wrap;padding:2px 1px;font-size:13px}
+.df-builder-lead>span{font-size:11px;color:var(--df-builder-muted)}
+.df-builder-panel{--df-choice-accent:#8e9ba5;border:1px solid #53616a;border-left:3px solid var(--df-choice-accent);border-radius:5px;background:#28333b;padding:8px 10px;color:var(--df-builder-ink)}
+.df-builder-panel.df-tone-power{--df-choice-accent:#b797ed}.df-builder-panel.df-tone-skills{--df-choice-accent:#d7ad5b}.df-builder-panel.df-tone-control{--df-choice-accent:#e0b36c}.df-builder-panel.df-tone-movement{--df-choice-accent:#69c7d5}.df-builder-panel.df-tone-defense{--df-choice-accent:#78acd9}
+.df-builder-panel h3,.df-builder-options summary{font-size:13px;font-weight:700;color:var(--df-choice-accent);margin:0 0 5px;border:0;line-height:1.35;letter-spacing:.02em}
+.df-builder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.df-builder-field{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;font-size:12px;line-height:1.25}
+.df-builder-field:has(textarea){grid-column:1/-1}
+.df-builder-field>span{font-weight:600}
+.df-validated input:not([type=checkbox]),.df-validated select,.df-validated textarea{width:100%;min-width:0;box-sizing:border-box;color:#f0ece5;background:#19232b;border:1px solid #63717f;border-radius:4px;min-height:29px;font-size:12px;padding:4px 6px}
+.df-validated textarea{min-height:52px;resize:vertical}
+.df-validated [aria-invalid=true]{border-color:#ff9677!important;outline:1px solid #ff9677}
+.df-required{color:#f5b997;font-weight:bold}.df-builder-help{font-size:11px;line-height:1.35;color:var(--df-builder-muted);margin:4px 0 0}
+.df-builder-readout{background:#202c33;border:1px solid #53616a;border-radius:4px;padding:6px 8px;font-size:12px;color:#d9e7ec}
+.df-builder-check,.df-skill-check{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.3;margin:2px 0}
+.df-validated input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:#c5a576}
+.df-builder-check-grid,.df-bonus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+.df-builder-props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 0}
+.df-builder-props>label{display:grid;gap:2px;font-size:12px}.df-builder-props small{font-size:10px;color:var(--df-builder-muted)}
+.df-starter-skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.df-skill-check{margin:0;padding:6px;border:1px solid #53616a;border-radius:4px;background:#1e2a32;cursor:pointer}
+.df-skill-check:has(input:checked){background:#54452c;border-color:#d7ad5b;color:#fff1cf}
+.df-count-chip{float:right;border:1px solid #7e735f;background:#312c24;padding:1px 7px;border-radius:10px;color:#ffdca0;font-size:11px}
+.df-validated [data-state=ready]:not(.df-validation){color:#98e3c2}.df-validated [data-state=missing]:not(.df-validation){color:#ffd49a}
+.df-bonus-grid label{display:grid;grid-template-columns:1fr 58px;align-items:center;gap:5px;font-size:12px}
+.df-validated-window .dialog-buttons{position:relative;flex-shrink:0}
+@media(max-width:550px){.df-starter-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.df-builder-grid,.df-builder-check-grid,.df-bonus-grid{grid-template-columns:1fr}.df-builder-props{grid-template-columns:repeat(2,minmax(0,1fr))}}
