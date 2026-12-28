@@ -51,7 +51,7 @@
       {{#if activeTurn}}<button type="button" data-action="endTurn" class="df-end-turn">End turn</button>{{/if}}
     </div>
     {{/if}}
-    <h2>Weapons &amp; powers <small>Favorites first</small></h2>
+    <h2>Weapons &amp; powers <small>A–Z</small></h2>
     {{#each quick}}
     <div class="df-quick-row" data-item-id="{{id}}" data-df-search-row>
       <img src="{{img}}" alt="">
@@ -81,7 +81,51 @@
   {{#each groups}}
     <details data-df-tab="{{tab}}" class="df-group" hidden {{#if items}}open{{/if}}><summary>{{title}} <span>{{items.length}}</span></summary>
     {{#if ../owner}}<div class="df-section-actions">{{#each addTypes}}<button type="button" data-action="newitem" data-type="{{type}}"><i class="fa-solid fa-plus"></i> Add {{label}}</button>{{/each}}{{#unless companionGroup}}<button type="button" data-action="learn" data-types="{{types}}"><i class="fa-solid fa-book-open"></i> Browse library</button>{{/unless}}</div>{{/if}}
+    {{#if compactGroup}}<div class="df-columns"><strong>Name</strong><span>Rank</span><span>Marks</span><span>Actions</span></div>{{/if}}
     {{#each items}}
+      {{#if compact}}
+      <details class="df-itemrow df-compact" data-item-id="{{id}}" data-df-search-row>
+        <summary title="Show or hide details">
+          <strong>{{name}}{{#if pending}} <em class="df-badge">{{pending}} upgrade!</em>{{/if}}</strong>
+          <span class="df-rank" title="Rank {{rank}}">{{rankName}} · {{die}}</span>
+          <span class="df-mark-cell">
+            {{#if ../../owner}}
+              <button type="button" class="df-count" data-action="editMarks" title="Edit marks for {{name}}">{{marks}} / {{#if progress.maxed}}Max{{else}}{{progress.next}}{{/if}}</button>
+            {{else}}
+              <span class="df-count">{{marks}} / {{#if progress.maxed}}Max{{else}}{{progress.next}}{{/if}}</span>
+            {{/if}}
+            <progress class="df-marks" value="{{progress.stage}}" max="{{progress.stageMax}}" aria-label="{{name}} advancement"></progress>
+          </span>
+          <span class="df-icons">
+            {{#if ../../owner}}<button type="button" data-action="editItem" title="Edit {{name}}" aria-label="Edit {{name}}"><i class="fa-solid fa-pen"></i></button>{{/if}}
+            <button type="button" data-action="itemInfo" title="Info for {{name}}" aria-label="Info for {{name}}"><i class="fa-solid fa-circle-info"></i></button>
+            {{#if ../../owner}}
+              <button type="button" data-action="roll" title="Roll {{name}}" aria-label="Roll {{name}}"><i class="fa-solid fa-dice-d20"></i></button>
+              <button type="button" data-action="deleteItem" title="Remove {{name}}" aria-label="Remove {{name}}"><i class="fa-solid fa-trash"></i></button>
+            {{/if}}
+          </span>
+        </summary>
+        <div class="df-expanded">
+          {{#if ability}}
+            {{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}}{{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}
+          {{else}}
+            {{attributes}}{{#if parentLabel}} · {{parentLabel}}{{/if}}
+          {{/if}}
+          {{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}
+          {{#if formOnly}} · Form: {{formOnly}}{{/if}}
+          {{#if exceptional}} · {{#if majorActive}}Active exceptional{{else}}Exceptional{{/if}}{{/if}}
+          {{#if sourceBook}} · {{sourceBook}}{{/if}}{{#if price}} · {{price}}c{{/if}}
+          {{#if desc}}<div>{{desc}}</div>{{/if}}
+          {{#if ../../owner}}
+            {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}
+            {{#if ability}}
+              <button type="button" data-action="variant">New variant</button>
+              {{#if pending}}<button type="button" class="df-primary" data-action="upgrade">Purchase permanent property</button>{{/if}}
+            {{/if}}
+          {{/if}}
+        </div>
+      </details>
+      {{else}}
       <div class="df-itemrow" data-item-id="{{id}}" data-df-search-row>
         <img src="{{img}}" alt=""><div class="df-itembody"><div class="df-itemname">{{name}} {{#if pending}}<span class="df-badge">{{pending}} upgrade!</span>{{/if}}</div>
         {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
@@ -98,9 +142,10 @@
           {{#if bond}}<button type="button" data-action="companionSheet">Open companion</button>{{else if companion}}{{#if legacyBondId}}<small>Archived (converted)</small>{{else}}<button type="button" data-action="companionAdopt">Convert to Companion Bond</button>{{/if}}{{else if project}}{{#unless projectClaimed}}<button type="button" data-action="projectWork">Work</button><button type="button" data-action="projectClaim">Claim</button>{{/unless}}{{else if mode}}{{else if armor}}<button type="button" data-action="equip" title="Equip / toggle"><i class="fa-solid fa-shield"></i></button>{{else if gear}}<button type="button" data-action="equip">{{#if equipped}}Unequip{{else}}Equip{{/if}}</button>{{#if itemUse}}<button type="button" data-action="gearUse">Use / details</button>{{/if}}{{#if consumable}}<button type="button" data-action="consume" title="Use one dose"><i class="fa-solid fa-flask"></i> Use</button>{{/if}}{{else}}<button type="button" data-action="roll" title="Roll now"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
           {{#if weapon}}{{#if reload}}<button type="button" data-action="reload" title="Reload"><i class="fa-solid fa-rotate"></i></button>{{/if}}{{/if}}
           {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}{{#if ability}}{{#unless bond}}<button type="button" data-action="variant" title="New independent variant"><i class="fa-solid fa-copy"></i></button>{{#if pending}}<button type="button" class="df-primary" data-action="upgrade" title="Purchase permanent property"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}{{/unless}}{{/if}}
-          <button type="button" data-df-edit-only hidden data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-df-edit-only hidden data-action="deleteItem" title="Remove"><i class="fa-solid fa-trash"></i></button>
+          <button type="button" data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="deleteItem" title="Remove"><i class="fa-solid fa-trash"></i></button>
         </div>{{/if}}
       </div>
+      {{/if}}
     {{else}}<div class="df-empty">No entries yet.</div>{{/each}}
     </details>
   {{/each}}

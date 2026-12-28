@@ -269,3 +269,54 @@
 .df-match-minus{background:#e4f2df;color:#23532a;border-color:#a5c79d}
 .df-match-neutral{background:#f2f4f5;color:#354751}
 @media(max-width:450px){.df-info-basics,.df-match-grid{grid-template-columns:1fr}}
+
+/* Learned skills, specializations and powers */
+.df-actor-layout .df-group:has(> .df-columns) {container-type:inline-size}
+.df-group .df-compact {display:block;padding:0;min-height:0}
+.df-group .df-columns, .df-group .df-compact > summary {
+  display:grid;grid-template-columns:14px minmax(0,1fr) 140px 90px 124px;
+  align-items:center;gap:6px;padding:3px 10px;background:transparent;
+  color:var(--df-ink);font-size:13px;font-weight:400;list-style:none;
+}
+.df-group .df-columns {
+  padding-block:5px;background:#202a30;color:var(--df-muted);
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+}
+.df-columns::before,.df-compact > summary::before {content:""}
+.df-compact > summary::before {
+  width:6px;height:6px;border:solid var(--df-brass);border-width:0 2px 2px 0;
+  transform:rotate(-45deg);
+}
+.df-compact[open] > summary::before {transform:rotate(45deg)}
+.df-group .df-compact > summary:hover,.df-compact[open] > summary {background:#34454d}
+.df-compact strong {overflow-wrap:anywhere}
+.df-group .df-compact summary span {float:none;color:inherit}
+.df-group .df-columns span,.df-group .df-compact summary .df-count {text-align:center}
+.df-group .df-columns span:first-of-type {text-align:left}
+.df-group .df-compact summary .df-count {
+  font-size:12px;color:var(--df-teal);font-variant-numeric:tabular-nums;
+}
+.df-compact .df-icons {display:flex;gap:3px;justify-content:center}
+.deedforged .df-compact summary button {width:28px;height:28px;min-width:0;padding:0;margin:0}
+.deedforged .df-compact summary button.df-count {width:100%;background:transparent;border-color:transparent}
+.deedforged .df-compact summary button.df-count:hover {border-color:currentColor}
+.df-compact .df-icons i {margin:0}
+.df-compact .df-icons [data-action=deleteItem]:hover {background:#8a3737}
+.df-compact .df-expanded {padding:6px 12px 10px 30px;line-height:1.5;font-size:12px;overflow-wrap:anywhere}
+.df-compact .df-mark-cell {display:grid;align-items:center;min-width:0}
+.df-compact .df-mark-cell > * {grid-area:1 / 1}
+.df-group .df-compact summary .df-mark-cell .df-count {
+  display:block;box-sizing:border-box;height:28px;line-height:18px;padding:0 0 8px;
+}
+.deedforged .df-mark-cell .df-marks {
+  width:calc(100% - 10px);margin:0 5px 3px;align-self:end;pointer-events:none;
+}
+@container (max-width: 530px) {
+  .df-actor-layout .df-group .df-columns {display:none}
+  .df-actor-layout .df-group .df-compact > summary {grid-template-columns:12px 1fr auto;gap:2px 5px}
+  .df-compact summary strong {grid-column:2 / 4}
+  .df-compact summary .df-rank {grid-column:2}
+  .df-compact summary .df-mark-cell {grid-column:2;grid-row:3;width:min(100%, 100px)}
+  .df-compact summary .df-icons {grid-column:3;grid-row:2 / 4}
+  .df-compact summary .df-count::after {content:" marks"}
+}
