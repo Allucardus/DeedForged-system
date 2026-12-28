@@ -95,7 +95,10 @@ const actorActions={
  ideas:safe(async function(){await E.showStarterIdeas()}),
  recovery:safe(async function(){await E.manualRecovery(this.document)}),
  consume:safe(async function(e,t){await E.declareConsumable(this.document,getItem(this,t))}),
- learn:safe(async function(e,t){await E.learn(this.document,{types:t?.dataset.types?.split(",")??null})}),
+ learn:safe(async function(e,t){
+  const {openCompendiumBrowser}=await import("./compendium-browser.mjs");
+  await openCompendiumBrowser(this.document,t?.dataset.types?.split(",")??[]);
+ }),
  ability:safe(async function(){await E.createCustomAbility(this.document)}),
  starter:safe(async function(){await E.chooseStarter(this.document)}),
  healthMark:safe(async function(){await E.manualHealthMark(this.document)}),

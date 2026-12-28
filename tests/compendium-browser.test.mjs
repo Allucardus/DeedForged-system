@@ -1,0 +1,94 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readPackFixtures} from "./pack-fixtures.mjs";
+import * as E from "../scripts/engine.mjs";
+import {actorState, browserEntries, openCompendiumBrowser} from "../scripts/compendium-browser.mjs";
+
+let reply;
+globalThis.game={packs:await readPackFixtures(),user:{id:"player",isGM:false}};
+globalThis.foundry={
+  utils:{getRoute:p=>p,deepClone:structuredClone},
+  applications:{api:{DialogV2:{wait:async()=>reply}}}
+};
+globalThis.fetch=async path=>{
+  assert.match(path,/data\/(actors|journals)\.json$/);
+  return {ok:true,json:async()=>[{}]};
+};
+await E.loadCatalog();
+const entries=browserEntries(E.catalog);
+const stock=name=>E.catalog.find(i=>i.name===name);
+const row=name=>entries.find(x=>x.n===name);
+function hero(){
+  return {name:"Test hero",items:[],isOwner:true,
+    async createEmbeddedDocuments(type,items){
+      assert.equal(type,"Item");
+      this.items.push(...items);
+      return items;
+    }
+  };
+}
+test("browser indexes all three packs and leaves creation data intact",()=>{
+  assert.equal(entries.length,E.catalog.length);
+  assert.equal(new Set(entries.map(x=>x.key)).size,entries.length);
+  assert.equal(new Set(entries.map(x=>x.t)).size,8);
+  assert.equal(row("Aimed Shot").v.Range,"Weapon");
+  assert.equal(row("Dagger").v.Damage,"Piercing");
+  assert.ok(row("Dagger").search.includes("concealable"));
+});
+test("actor rank and ownership drive availability",async()=>{
+  const a=hero();
+  assert.match(actorState(a,entries).issue(row("Aimed Shot")),/Ranged Combat/);
+  reply={};
+  await assert.rejects(E.reviewCatalogItem(a,stock("Aimed Shot")),/Prerequisite/);
+  const training=await E.reviewCatalogItem(a,stock("Ranged Combat"));
+  training.system.marks=10;
+  assert.equal(actorState(a,entries).issue(row("Aimed Shot")),"");
+  await E.reviewCatalogItem(a,stock("Aimed Shot"));
+  assert.ok(actorState(a,entries).owned.has(row("Aimed Shot").id));
+  await assert.rejects(E.reviewCatalogItem(a,stock("Ranged Combat")),/already learned/);
+  reply={variant:"Foxglove's aim"};
+  const variant=await E.reviewCatalogItem(a,stock("Aimed Shot"));
+  assert.equal(variant.name,reply.variant);
+  assert.equal(stock("Aimed Shot").name,"Aimed Shot");
+});
+test("cancel, back, obsolete entries and denied access cannot create an Item",async()=>{
+  const a=hero(),item=stock("Dagger");
+  reply=null;
+  assert.equal(await E.reviewCatalogItem(a,item),undefined);
+  reply={nav:"results"};
+  assert.equal(await E.reviewCatalogItem(a,item),null);
+  await assert.rejects(E.reviewCatalogItem(a,structuredClone(item)),/no longer/);
+  a.isOwner=false;
+  await assert.rejects(openCompendiumBrowser(a),/own that actor/);
+  await assert.rejects(E.reviewCatalogItem(a,item),/own that actor/);
+  assert.equal(a.items.length,0);
+});
+test("movement and recipes still need the system's approval confirmation",async()=>{
+  const a=hero();
+  for(const type of ["mode","project"]){
+    const item=E.catalog.find(i=>i.type===type);
+    reply={};
+    await assert.rejects(E.reviewCatalogItem(a,item),/GM/);
+    reply={override:"on"};
+    await E.reviewCatalogItem(a,item);
+  }
+  assert.equal(a.items.length,2);
+});
+test("origin trait requirements agree in search, eligibility and final review",async()=>{
+  const a=hero(),power=structuredClone(stock("Aimed Shot"));
+  power.system.originTrait="Night vision";
+  E.catalog.push(power);
+  try {
+    const rows=browserEntries(E.catalog),entry=rows.at(-1);
+    assert.ok(entry.search.includes("night vision"));
+    assert.match(actorState(a,rows).issue(entry),/Requires origin trait: Night vision/);
+    reply={override:"on"};
+    await assert.rejects(E.reviewCatalogItem(a,power),/Requires origin trait/);
+    assert.equal(a.items.length,0);
+    a.system={originTrait1:"Night Vision",originSource1:"ancestry"};
+    assert.match(actorState(a,rows).issue(entry),/Ranged Combat/);
+    assert.equal((await E.reviewCatalogItem(a,power)).name,"Aimed Shot");
+  } finally {
+    E.catalog.pop();
+  }
+});
