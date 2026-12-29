@@ -5,7 +5,7 @@ import {registerChatSpeaker} from "./chat-speaker.mjs";
 import {assertTraitAccess,validateOrigin} from "./identity.mjs";
 import {previewMigration} from "./catalog-migration.mjs";
 import {registerChatTools} from "./chat-tools.mjs";
-import {registerDiceTray} from "./dice-tray.mjs";
+import {registerChatDice,registerChatDiceSettings} from "./chat-dice.mjs";
 import {registerImageHover} from "./image-hover.mjs";
 import {PreserveView} from "./view-state.mjs";
 import * as G from "./equipment.mjs";
@@ -32,7 +32,7 @@ import {refreshReedwaterJournals,refreshReedwaterSceneBoundaries} from "./reedwa
 import {refreshStockArtwork} from "./artwork.mjs";
 import {registerLanding,createOrOpenLanding,editCampaignBoard,renderLandingHub,onLandingCanvasReady,removeLandingHub} from "./landing.mjs";
 const ID=E.ID;
-registerSceneZoom();registerChatTools();registerChatSpeaker();registerMapCounters();registerDiceTray();registerImageHover();
+registerSceneZoom();registerChatTools();registerChatSpeaker();registerMapCounters();registerChatDice();registerImageHover();
 class DeedCombat extends foundry.documents.Combat{
  _sortCombatants(a,b){return SK.initiativeOrder(a,b)}
  async rollInitiative(ids,{updateTurn=true,messageMode="default"}={}){
@@ -84,6 +84,7 @@ class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)
 }
 Hooks.once("init",()=>{
  registerSceneZoomSettings();
+ registerChatDiceSettings();
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;

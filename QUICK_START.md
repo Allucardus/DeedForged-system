@@ -57,7 +57,7 @@ Choose **Create your starter build**. First choose five broad skills, then creat
 
 ## Optional add-ons
 Use Setup → Add-on Modules → Install Module, then enable in the world. Check Optional modules in the GM desk to see what is installed/enabled.
-- Dice So Nice!, Quick Insert, Carousel Combat Tracker, Chat Portrait, Dice Tray: try individually; no dependency.
+- Dice So Nice!, Quick Insert, Carousel Combat Tracker, Chat Portrait: try individually; no dependency. Deedforged has its own compact free-dice controls below chat; the separate Dice Tray module is optional and takes precedence if enabled.
 - Monk's Active Tile Triggers and FXMaster: use to enhance scenes; they must not bypass action/check rules.
 - Sequencer + JB2A Free or Eskie Effects Free: enable **Optional Sequencer animations** in System Settings. Open a weapon or ability's item sheet, expand Optional animation, pick a local WebM or enter a valid Sequencer database key, and choose target or projectile. A successful resolved attack can play this optional visual. No linked visual asset means no effect; effects never alter dice or damage.
 - Health Estimate can use the PH token attribute; native PH/MH bars remain the authoritative health. Token Magic FX is optional visual enhancement.

@@ -6,5 +6,5 @@ export function tokenArt(t,user){if(!t||t.isVisible===false||t.visible===false||
 export function registerImageHover(){
  Hooks.on("hoverToken",(token,hovered)=>{if(!hovered)return clear();const art=tokenArt(token,game.user);if(art)show(art,token.name);});
  Hooks.on("canvasTearDown",clear);
- if(typeof document!=="undefined"){document.addEventListener("pointerover",e=>{const im=e.target.closest?.(".deedforged img");if(!im||im.closest(".df-native-tray"))return;show(im.getAttribute("src"),im.alt||im.title||"Artwork");});document.addEventListener("pointerout",e=>{if(e.target.closest?.(".deedforged img"))clear();});document.addEventListener("keydown",e=>{if(e.key==="Escape")clear();});}
+ if(typeof document!=="undefined"){document.addEventListener("pointerover",e=>{const im=e.target.closest?.(".deedforged img");if(!im||im.closest(".df-chat-dice"))return;show(im.getAttribute("src"),im.alt||im.title||"Artwork");});document.addEventListener("pointerout",e=>{if(e.target.closest?.(".deedforged img"))clear();});document.addEventListener("keydown",e=>{if(e.key==="Escape")clear();});}
 }

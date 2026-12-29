@@ -7,7 +7,7 @@ import * as R from "../scripts/rules.mjs";
 import * as LC from "../scripts/language-crypto.mjs";
 import {safeImagePath,isMessageRecipient} from "../scripts/chat-tools.mjs";
 import {tokenArt} from "../scripts/image-hover.mjs";
-import {diceFormula} from "../scripts/dice-tray.mjs";
+import {diceFormula} from "../scripts/chat-dice.mjs";
 import {duplicatePlan,alreadyImported} from "../scripts/catalog-migration.mjs";
 const actor={name:"Patient",system:{ph:{value:6,max:10},mh:{value:4,max:10},healingLog:{}}};
 test("Healing slots: failed PH attempt permits one retry; actual success closes PH only",()=>{
