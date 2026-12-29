@@ -1,4 +1,4 @@
-## Current defeat rules (0.4.9)
+## Current defeat rules (0.4.10)
 
 At 0 PH a hero is Downed; at 0 MH they are Overwhelmed. Either prevents normal actions, reactions or active defense. Stabilization does not restore health. Both tracks must rise above 0 to act. No automatic death, death saves or death clock. Permanent player-character death requires GM and player agreement.
 

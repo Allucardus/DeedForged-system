@@ -1,6 +1,6 @@
-# Deedforged 0.4.9 — playtest
+# Deedforged 0.4.10 — playtest
 
-**Boss creator and defeat:** GM Desk → Boss creator. At 0 PH or MH, heroes are incapacitated; no automatic death. Permanent PC death requires GM/player agreement. See [release notes](RELEASE_0.4.9.md). The [separate PDF library](https://github.com/Allucardus/Deedforge-PDF-s) contains the new handbooks and defeat reference.
+**Boss creator and defeat:** GM Desk → Boss creator. At 0 PH or MH, heroes are incapacitated; no automatic death. Permanent PC death requires GM/player agreement. See [release notes](RELEASE_0.4.10.md). The [separate PDF library](https://github.com/Allucardus/Deedforge-PDF-s) contains the new handbooks and the consolidated defeat and recovery chapter.
 
 ## v0.4.7 balance rules
 
