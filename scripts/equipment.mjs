@@ -5,7 +5,7 @@ export const WEAPON_TRAITS={
  agile:"Once per round after a prior attack, reduce the modified base CR of an eligible follow-up by 1; select Agile when rolling.",
  concealable:"Easier to hide; the GM uses a fitting check if discovery is uncertain.",
  versatile:"May be used with one or two hands; no free damage.",
- parry:"Allows a fitting parry defense; the Defensive trait or shield grants the equipment die.",
+ parry:"Allows a fitting Parry. Defensive grants an equipment d4; Shield Block instead adds a Melee Combat die.",
  defensive:"Permits one equipment d4 on a fitting defense; does not grant another reaction.",
  heavy:"With a damaging hit and one extra success, bypass 2 Armor; no stacking of bypass.",
  crushing:"May buy Impaired on a fitting hit with 2 successes, as the GM approves.",
@@ -31,18 +31,18 @@ export const OTHER_TRAITS={
  "repair-kit":"Allows repair checks with the required tools.",
  "herbal-supply":"One dose is consumed when the related remedy is attempted.",
  "antidote-supply":"One dose is consumed to treat a matching poison.",
- bandage:"One dose for stabilization; no health is restored.",
- "potion-ph-2":"One action; restore 2 PH; shared healing limit.",
- "potion-ph-4":"One action; restore 4 PH; shared healing limit.",
- "potion-mh-2":"One action; restore 2 MH; shared healing limit.",
- "potion-mh-4":"One action; restore 4 MH; shared healing limit.",
+ bandage:"Medical supplies; no separate stabilization action.",
+ "potion-ph-2":"One action; appropriate care check CR 3; restore 1 + successes, max 2 PH; shared successful-heal slot.",
+ "potion-ph-4":"One action; appropriate care check CR 3; restore 1 + successes, max 4 PH; shared successful-heal slot.",
+ "potion-mh-2":"One action; appropriate care check CR 3; restore 1 + successes, max 2 MH; shared successful-heal slot.",
+ "potion-mh-4":"One action; appropriate care check CR 3; restore 1 + successes, max 4 MH; shared successful-heal slot.",
  weatherproof:"Resists ordinary weather; no extra Armor or immunity to magic.",
  "easy-service":"May ease field repairs when the proper tools are present.",
  compact:"Easier to carry or hide; no change to actions or range.",
  "custom-fit":"Fits its intended owner; no change to armor penalties.",
  "tool-mount":"Stores a small tool; drawing it still costs normal actions.",
  climbing:"Allows a supported climbing check; an equipped matching tool may give one die step.",
- light:"Provides light in the listed area; may require fuel.",
+ light:"For lamps and similar gear, gives listed light; may need fuel. For light armor, Armor 1. An otherwise light item is easy to carry.",
  shelter:"Provides ordinary shelter when set up.",
  sealed:"Blocks the named environmental hazard while intact and supplied.",
  communication:"Permits the stated form of communication.",
@@ -82,12 +82,17 @@ export function damageType(i){
 }
 export function damageKeys(i,weapon=null){const keys=[damageType(i)];for(const t of [...tags(i),...tags(weapon)]){if(["silver","silvered"].includes(t))keys.push("silver");if(["cold-iron","coldiron"].includes(t))keys.push("coldiron");if(["magic","magical"].includes(t))keys.push("magic");}return [...new Set(keys)];}
 const rating=(obj,key)=>Math.max(0,Math.min(3,Math.trunc(Number(obj?.[key])||0)));
+export function mentalArmorRating(actor){
+ const gear=Array.from(actor.items??[]).filter(x=>x.system?.equipped&&x.system?.quantity>0&&(!x.system.exceptional||actor.system.activeExceptional===x.id));
+ return Math.max(rating(actor.system,"mentalArmor"),...gear.filter(x=>["gear","armor"].includes(x.type)).map(x=>rating(x.system,"mentalArmor")));
+}
 export function typedDefense(actor,i,weapon=null){
  const keys=damageKeys(i,weapon),rs=actor.system.resistances??{},ws=actor.system.weaknesses??{};
  const gear=Array.from(actor.items??[]).filter(x=>x.system?.equipped&&x.system?.quantity>0&&(!x.system.exceptional||actor.system.activeExceptional===x.id));
  const resistance=Math.max(0,...keys.map(k=>rating(rs,k)),...gear.flatMap(x=>keys.map(k=>rating(x.system.gearResist,k))));
  const weakness=Math.max(0,...keys.map(k=>rating(ws,k)));
- return {type:damageType(i),keys,resistance,weakness};
+ const mentalArmor=mentalArmorRating(actor);
+ return {type:damageType(i),keys,resistance,weakness,mentalArmor};
 }
 export const rangeThreshold=rank=>20+5*Math.max(0,Math.min(4,Math.trunc(rank)||0));
 export function formAvailable(a,i){const f=String(i?.system?.formOnly??"").trim().toLowerCase();if(!f)return true;const active=String(a.system.activeForm??"").toLowerCase();return f.split(/[;,]/).map(x=>x.trim()).includes(active||"normal");}
@@ -102,7 +107,8 @@ export function gearStep(a,stat,skill,i){
 
 // Present the exact same packet calculation used at commit. No extra damage roll.
 export function harmBreakdown(packet,{type="",track="ph",bypass=0}={}){
+ if(packet.perfect)return "Perfect Defense • <b>0 "+track.toUpperCase()+" Harm</b> (one hit negated).";
  const label=DAMAGE_TYPES[type]??"Damage";
- const armor=track==="mh"?0:Math.max(0,Number(packet.guard??0)-Number(bypass??0));
+ const armor=Math.max(0,Number(packet.guard??0)-Number(bypass??0));
  return label+" • Base "+packet.raw+" + weakness "+(packet.weakness??0)+" − armor "+armor+" − resistance "+(packet.resistance??0)+" = <b>"+packet.damage+" "+track.toUpperCase()+" Harm</b>"+(packet.raw+(packet.weakness??0)-armor-(packet.resistance??0)<1?" (minimum 1 on a hit)":"");
 }

@@ -152,7 +152,7 @@
   {
     "theme": "fantasy",
     "ancestry": "Halfling",
-    "name": "Shire scout",
+    "name": "Hill Scout",
     "img": "systems/deedforged/assets/character-tokens/fantasy/halfling/shire-scout-038.webp"
   },
   {
@@ -182,7 +182,7 @@
   {
     "theme": "fantasy",
     "ancestry": "Human",
-    "name": "Pathfinder",
+    "name": "Trailfinder",
     "img": "systems/deedforged/assets/character-tokens/fantasy/human/pathfinder-038.webp"
   },
   {

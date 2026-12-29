@@ -1,4 +1,4 @@
-/* Optional, non-destructive migration for previously imported Reedwater
+/* Optional, non-destructive migration for previously imported Siltmere
    journals. Only exact stock text (normalized for HTML serialization) is
    refreshed; user-edited, renamed, missing, or ambiguous pages are untouched. */
 import {ID,esc,confirmation,requireGM} from "./engine.mjs";
@@ -22,7 +22,7 @@ function uniqueMatch(items,byId,byName){
 }
 const getPage=(doc,src)=>uniqueMatch(Array.from(doc.pages??[]),p=>p.id===src.id,p=>p.name===src.name);
 export function planReedwaterRefresh(layout,entries,scenes=[]){
- if(layout?.schema!==1||layout.layoutVersion!==5||!Array.isArray(layout.journals)||!Array.isArray(layout.scenes))throw Error("Invalid Reedwater layout file.");
+ if(layout?.schema!==1||layout.layoutVersion!==5||!Array.isArray(layout.journals)||!Array.isArray(layout.scenes))throw Error("Invalid Siltmere layout file.");
  const records=[],custom=[],current=[],missing=[];
  for(const source of layout.journals){
   const docs=entries.filter(j=>j.id===source.id||source.names.includes(j.name));
@@ -72,18 +72,18 @@ export async function refreshReedwaterJournals(){
  requireGM();
  const path=foundry.utils.getRoute("systems/deedforged/data/reedwater-journal-layout.json");
  const res=await fetch(path);
- if(!res.ok)throw Error("Cannot load Reedwater journal layout ("+res.status+").");
+ if(!res.ok)throw Error("Cannot load Siltmere journal layout ("+res.status+").");
  const layout=await res.json();
  const plan=planReedwaterRefresh(layout,Array.from(game.journal),Array.from(game.scenes??[]));
  if(!plan.count){
   const msg=plan.current.length||plan.custom.length||plan.missing.length?
    "No unchanged old pages to refresh. "+plan.current.length+" current; "+plan.custom.length+" customized and "+plan.missing.length+" unmatched pages preserved.":
-   "No Reedwater journals found. Import the starter adventure from Free Starter Adventures first.";
+   "No Siltmere journals found. Import the starter adventure from Free Starter Adventures first.";
   ui.notifications.info(msg);return;
  }
  const extra=plan.custom.length?'<p><strong>Custom pages preserved:</strong> '+plan.custom.map(esc).join("; ")+"</p>":"";
- if(!await confirmation("Refresh Reedwater journals",
-  "<p>Apply the new map keys and color layout to <strong>"+plan.count+"</strong> unchanged Reedwater pages. "+plan.current.length+" already current; "+plan.custom.length+" customized; "+plan.missing.length+" unmatched.</p><p>Only page text and its layout marker change. No actors, scenes, world permissions, note pages, or other content are replaced.</p>"+extra))return;
+ if(!await confirmation("Refresh Siltmere journals",
+  "<p>Apply the new map keys and color layout to <strong>"+plan.count+"</strong> unchanged Siltmere pages. "+plan.current.length+" already current; "+plan.custom.length+" customized; "+plan.missing.length+" unmatched.</p><p>Only page text and its layout marker change. No actors, scenes, world permissions, note pages, or other content are replaced.</p>"+extra))return;
  // Re-plan after confirmation so edits made while the dialog was open are safe.
  const fresh=planReedwaterRefresh(layout,Array.from(game.journal),Array.from(game.scenes??[]));
  let done=0;
@@ -91,7 +91,7 @@ export async function refreshReedwaterJournals(){
   await record.doc.updateEmbeddedDocuments("JournalEntryPage",record.updates);
   done+=record.updates.length;
  }
- ui.notifications.info("Reedwater: "+done+" pages refreshed. "+fresh.custom.length+" customized and "+fresh.missing.length+" unmatched pages preserved.");
+ ui.notifications.info("Siltmere: "+done+" pages refreshed. "+fresh.custom.length+" customized and "+fresh.missing.length+" unmatched pages preserved.");
  return {updated:done,custom:fresh.custom.length,missing:fresh.missing.length};
 }
 
@@ -102,7 +102,7 @@ export async function refreshReedwaterJournals(){
 const wallKey=w=>JSON.stringify([Array.from(w.c??[]),w.move??20,w.sight??20,w.light??20,w.sound??20,w.door??0,w.ds??0,w.dir??0,Number(w.threshold?.light)||0,Number(w.threshold?.sight)||0,Number(w.threshold?.sound)||0]);
 const wallSet=walls=>Array.from(walls??[],wallKey).sort().join("\n");
 export function planReedwaterSceneRefresh(layout,scenes){
- if(layout?.layoutVersion!==5||!Array.isArray(layout.scenes))throw Error("Invalid Reedwater scene layout.");
+ if(layout?.layoutVersion!==5||!Array.isArray(layout.scenes))throw Error("Invalid Siltmere scene layout.");
  const records=[],current=[],custom=[],missing=[];
  for(const src of layout.scenes.filter(s=>s.addedWalls?.length)){
   const scene=uniqueMatch(scenes,s=>s.id===src.id,s=>s.name===src.name);
@@ -122,14 +122,14 @@ export function planReedwaterSceneRefresh(layout,scenes){
 export async function refreshReedwaterSceneBoundaries(){
  requireGM();
  const res=await fetch(foundry.utils.getRoute("systems/deedforged/data/reedwater-journal-layout.json"));
- if(!res.ok)throw Error("Cannot load Reedwater map layout ("+res.status+").");
+ if(!res.ok)throw Error("Cannot load Siltmere map layout ("+res.status+").");
  const layout=await res.json();
  const plan=planReedwaterSceneRefresh(layout,Array.from(game.scenes??[]));
  if(!plan.records.length){
-  ui.notifications.info("No unchanged Reedwater interior scenes need new walls. "+plan.current.length+" current; "+plan.custom.length+" customized; "+plan.missing.length+" missing.");
+  ui.notifications.info("No unchanged Siltmere interior scenes need new walls. "+plan.current.length+" current; "+plan.custom.length+" customized; "+plan.missing.length+" missing.");
   return;
  }
- if(!await confirmation("Refresh Reedwater interior walls",
+ if(!await confirmation("Refresh Siltmere interior walls",
   "<p>Add the new room-edge walls to <strong>"+plan.records.length+"</strong> unchanged interior scenes. "+plan.custom.length+" customized scenes will be left alone.</p><p>The gatehouse and lantern chamber doorways remain open. No walls, tokens, notes, lights, actors, or scene settings will be deleted or replaced.</p>"))return;
  const fresh=planReedwaterSceneRefresh(layout,Array.from(game.scenes??[]));
  let walls=0;
@@ -137,6 +137,6 @@ export async function refreshReedwaterSceneBoundaries(){
   await record.scene.createEmbeddedDocuments("Wall",record.additions,{keepId:true});
   walls+=record.additions.length;
  }
- ui.notifications.info("Reedwater: "+walls+" room-edge walls added. "+fresh.custom.length+" customized scenes preserved.");
+ ui.notifications.info("Siltmere: "+walls+" room-edge walls added. "+fresh.custom.length+" customized scenes preserved.");
  return {updated:fresh.records.length,walls,custom:fresh.custom.length};
 }

@@ -17,8 +17,8 @@ test("Separate healing pips track successful heal and failed attempts; situation
  const s={key:"encounter",attempts:0,success:false};
  const first=R.nextHealing(s,false);
  assert.equal(T.healPip(first,"heal-ph").value,1);
- assert.equal(T.healPip(first,"heal-ph").attemptText,"1/2 attempts");
- assert.equal(T.healPip(R.nextHealing(first,false),"heal-ph").value,0);
+ assert.equal(T.healPip(first,"heal-ph").attemptText,"1 failed");
+ assert.equal(T.healPip(R.nextHealing(first,false),"heal-ph").value,1);
  assert.equal(T.healPip(R.nextHealing(first,true),"heal-ph").value,0);
  assert.equal(T.healPip(s,"heal-mh").value,1);
  assert.equal(T.healPip({...first,extra:true,attempts:2},"heal-ph").value,1);
@@ -29,7 +29,7 @@ test("Ordinary check critical banner and notification report natural matches, no
  const dice=(r,value,label)=>({...R.die(r,label),value});
  const crit=R.evaluate([dice(1,2),dice(2,2),dice(1,2)],10);
  assert.equal(crit.criticalBoost,2);
- assert.equal(crit.successes,1);
+ assert.equal(crit.successes,2);
  assert.match(E.criticalMessage(crit),/Critical success! \+2/);
  assert.match(E.showDice(crit),/df-critical-result/);
  const noCrit=R.evaluate([dice(0,4),dice(1,4),dice(1,4,"Equipment d4")],3);

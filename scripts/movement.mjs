@@ -31,7 +31,7 @@ export function preMoveToken(doc,movement){
  if(E.incapacitated(a))return warn("Incapacitated: cannot move.");
  if(prior){
   if(prior.turn!==E.currentTurnKey(a))return warn("The combat turn changed.");
-  if(total(movement,prior.difficult)>prior.budget+1e-7)return warn("That path exceeds the remaining movement and actions.");
+  if(Math.max(0,Math.round((prior.rawStart+total(movement,prior.difficult))/5)*5-Math.round(prior.rawStart/5)*5)>prior.budget+1e-7)return warn("That path exceeds the remaining movement and actions.");
   if(!E.movementPending(a)){
    const remaining=Math.max(0,total(movement,prior.difficult)-prior.processed);
    try{E.requireAction(a,E.movementPlan(a,remaining).n,false,{movement:true});}catch(e){return warn(e.message);}
@@ -47,7 +47,7 @@ export function preMoveToken(doc,movement){
  }
  const plan=E.movementPlan(a,distance);
  try{E.requireAction(a,plan.n,false,{movement:true});}catch(e){return warn(e.message);}
- plans.set(id,{id,turn:E.currentTurnKey(a),difficult,budget:state.remaining+a.system.action.value*plan.rate,processed:0,queue:Promise.resolve(),created:now()});
+ plans.set(id,{id,turn:E.currentTurnKey(a),difficult,budget:state.remaining+a.system.action.value*plan.rate,rawStart:Number(state.rawMoved)||0,processed:0,queue:Promise.resolve(),created:now()});
  // Remove abandoned plans (e.g. another hook rejected movement). No points
  // have been charged, and a new move is possible when the lock expires.
  for(const [key,p] of plans)if(now()-p.created>60000)plans.delete(key);

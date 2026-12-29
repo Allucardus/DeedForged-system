@@ -11,7 +11,7 @@ export const projectAdvance=(points,goal,successes)=>Math.min(goal,points+Math.m
 const active=(a,i)=>a.system.activeCompanion===i.id;
 const skillOptions=(a,parent)=>a.items.filter(x=>["skill","specialization"].includes(x.type)&&(x.name===parent||x.system.parent===parent));
 const yes=(f,k)=>!!f[k];
-const bookName=k=>({powers:"Beyond the Ordinary",origins:"Ancestries & Origins",gm:"Game Master's Guide",scifi:"Starbound Horizons",horror:"Shadows in the Dark",artisan:"Artisan's Handbook",companions:"Companions and Familiars"}[k]??k);
+const bookName=k=>({powers:"Beyond the Ordinary",origins:"Ancestries & Origins",gm:"Game Master's Guide",scifi:"Beyond the Last Starway",horror:"Threshold of Dread",artisan:"Artisan's Handbook",companions:"Companions and Familiars"}[k]??k);
 export {bookName};
 export async function activate(a,i){
  E.owned(a);if(i?.type==="companion")throw Error("This legacy profile must be converted to a Companion Bond in the Companions tab.");if(i?.type!=="companion")throw Error("Select a companion profile.");
@@ -80,9 +80,10 @@ export async function command(a,i){
  if(attack&&res.successes&&(kind!=="opposed")){
   const choice=await E.form("Spend companion successes",E.showDice(res)+E.check("damage","Buy one damage packet",true)+"<p>Extra successes never buy a second packet. Pounce can instead spend 2 successes for the listed condition if legal.</p>","Resolve");damage=!!choice&&yes(choice,"damage");
  }
- if(target)await E.commitDefense(target,defense,yes(f,"meaningful"));
+ if(target&&!damage)await E.commitDefense(target,defense,yes(f,"meaningful"));
  if(damage){const tk=R.slug(target.uuid),bonus=kind==="fang"&&a.system.harmUsed[tk]!==E.roundKey(a)?1:0;
-  const packet=R.applyPacket({harmBonus:bonus,guard:target.system.guard.max,track,...G.typedDefense(target,attackItem)});
+  const perfect=await E.choosePerfectDefense(target,defense);if(perfect)defense.state=R.spendPerfectDefense(defense.state);await E.commitDefense(target,defense,yes(f,"meaningful"));
+  const packet=R.applyPacket({harmBonus:bonus,guard:target.system.guard.max,track,perfect,...G.typedDefense(target,attackItem)});
   await target.update({["system."+track+".value"]:Math.max(0,target.system[track].value-packet.damage),...(packet.damage?{"system.stabilized":false}:{})});
   if(bonus)await a.update({"system.harmUsed":{...a.system.harmUsed,[tk]:E.roundKey(a)}});
   description=G.harmBreakdown(packet,{type:damageType,track}).replace(/<[^>]+>/g,"")+". One packet (H"+bonus+").";
@@ -95,10 +96,10 @@ export async function command(a,i){
 export async function care(a,i){
  E.requireGM();if(i?.type!=="companion")throw Error("Select a companion.");
  const s=i.system,oldVit=s.vit,state=R.healingState(s.companionHeal,E.encounter(a)),day=String(game.settings.get(E.ID,"artisanDay")),scene=E.encounter(a);
- const f=await E.form("Vitality • "+i.name,"<p>Vit "+s.vit+"/"+s.vitMax+" • "+E.healingStatus(state)+". PH and MH share this limit. For treatment, first resolve the healer's cost and check normally; enter actual full successes or potion amount.</p>"+E.field("Care",E.select("kind",[E.option("damage","Apply damage (after Guard)"),E.option("check","Record rolled care"),E.option("potion","Record potion"),E.option("short","Safe 10-minute rest"),E.option("night","Safe 8-hour rest"),E.option("day","Safe 24-hour rest")]))+E.field("Damage / full successes / potion points",E.number("amount",1,0,10))+E.field("Healer's Recovery V (rolled care only)",E.number("v",0,0,2)),"Record");
+ const f=await E.form("Vitality • "+i.name,"<p>Vit "+s.vit+"/"+s.vitMax+" • "+E.healingStatus(state)+". PH and MH share this limit. For treatment, first resolve the healer's cost and check normally; enter the number of full successes (potion care has a minimum of 1 and maximum of 4).</p>"+E.field("Care",E.select("kind",[E.option("damage","Apply damage (after Guard)"),E.option("check","Record rolled care"),E.option("potion","Record potion"),E.option("short","Safe 10-minute rest"),E.option("night","Safe 8-hour rest"),E.option("day","Safe 24-hour rest")]))+E.field("Damage / full successes",E.number("amount",1,0,10))+E.field("Healer's Recovery V (rolled care only)",E.number("v",0,0,2)),"Record");
  if(!f)return;const amount=R.clamp(f.amount,0,10);let next=s.vit,patch={};
  if(f.kind==="damage")next=Math.max(0,next-amount);
- else if(["check","potion"].includes(f.kind)){if(s.vit===s.vitMax||!R.canHeal(state))throw Error("No eligible healing attempt.");if(f.kind==="potion"&&![2,4].includes(amount))throw Error("Use a 2- or 4-point dose.");patch["system.companionHeal"]=R.nextHealing(state,amount>0);next=Math.min(s.vitMax,next+(f.kind==="potion"?amount:R.healingAmount(amount,R.clamp(f.v,0,2))));}
+ else if(["check","potion"].includes(f.kind)){if(s.vit===s.vitMax||!R.canHeal(state))throw Error("No eligible healing attempt.");const healed=f.kind==="potion"?R.potionHealing(amount,4):R.healingAmount(amount,R.clamp(f.v,0,2));patch["system.companionHeal"]=R.nextHealing(state,healed>0);next=Math.min(s.vitMax,next+healed);}
  else if(["short","night","day"].includes(f.kind)){
   if(E.combatFor(a))throw Error("Rest is for safe downtime.");
   const rest=s.companionRest??{},key=f.kind==="short"?scene:day;

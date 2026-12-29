@@ -13,7 +13,7 @@ test("companion penalty does not stack injury; movement and marks share core ran
  assert.equal(R.rank(10),1);assert.equal(R.speed(R.rank(30)),20);
  const st=R.healingState({key:"a",attempts:1,success:false},"a");
  assert.equal(R.canHeal(R.nextHealing(st,true)),false);
- assert.equal(R.canHeal(R.nextHealing(st,false)),false);
+ assert.equal(R.canHeal(R.nextHealing(st,false)),true);
 });
 test("craft progress only full successes; two periods per day; construction uses full day",()=>{
  assert.equal(X.projectAdvance(1,3,0),1);assert.equal(X.projectAdvance(2,3,2),3);

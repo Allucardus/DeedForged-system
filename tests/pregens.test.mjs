@@ -8,7 +8,7 @@ const catalog=await read('data/actors.json');
 const manifest=await read('system.json');
 const pack=manifest.packs.find(p=>p.name==='reedwater-heroes');
 assert.equal(pack.type,'Actor');
-assert.equal(pack.label,'Reedwater Pregenerated Heroes');
+assert.equal(pack.label,'Siltmere Pregenerated Heroes');
 await fs.access(new URL('../'+pack.path+'/CURRENT',import.meta.url));
 assert.equal(source.length,6);
 const unique=new Set();

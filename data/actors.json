@@ -404,7 +404,7 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -723,7 +723,7 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -1055,7 +1055,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -2145,7 +2145,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -2193,7 +2193,7 @@
             "D": 0,
             "H": 1
           },
-          "description": "It sweeps a wide arc through nearby foes. Allocate dice in advance among reachable targets; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
+          "description": "It sweeps a wide arc through nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
           "tags": "",
           "damageType": "bludgeoning"
         }
@@ -2300,7 +2300,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -2454,7 +2454,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -2502,7 +2502,7 @@
             "D": 0,
             "H": 1
           },
-          "description": "It hurls stones into an area. Allocate dice among targets in area before defense; Bludgeoning PH Harm (1 success) or prone for 2 per target. Needs loose stones.",
+          "description": "It hurls stones into an area. Make one attack roll and compare it to each target separately before defense; Bludgeoning PH Harm (1 success) or prone for 2 per target. Needs loose stones.",
           "tags": "ranged",
           "damageType": "bludgeoning"
         }
@@ -2768,7 +2768,7 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -3182,7 +3182,7 @@
     }
   },
   {
-    "name": "Barrow Wight",
+    "name": "Moundbound Shade",
     "type": "creature",
     "img": "systems/deedforged/assets/creatures/portraits/barrow-wight.webp",
     "folderName": "Undead & spirits",
@@ -3617,7 +3617,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -3842,7 +3842,7 @@
             "D": 0,
             "H": 1
           },
-          "description": "It sends dread through an area. Allocate dice per target; Psychic MH Harm (1 success) or 2 successes for mental impairment per target.",
+          "description": "It sends dread through an area. Roll once; compare to each target; Psychic MH Harm (1 success) or 2 successes for mental impairment per target.",
           "tags": "",
           "damageType": "psychic"
         }
@@ -4136,7 +4136,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -4293,7 +4293,7 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -4462,7 +4462,7 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -4619,7 +4619,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -4667,7 +4667,7 @@
             "D": 0,
             "H": 2
           },
-          "description": "It slams the ground around it. Allocate dice among adjacent targets; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
+          "description": "It slams the ground around it. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
           "tags": "",
           "damageType": "bludgeoning"
         }
@@ -4830,7 +4830,7 @@
             "D": 0,
             "H": 1
           },
-          "description": "It sends flames around it. Allocate dice per target before defense; Fire PH Harm (1 success).",
+          "description": "It sends flames around it. Roll once; compare to each target; Fire PH Harm (1 success).",
           "tags": "",
           "damageType": "fire"
         }
@@ -5125,7 +5125,7 @@
           "attributes": "END",
           "marks": 30,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -5173,7 +5173,7 @@
             "D": 0,
             "H": 1
           },
-          "description": "It sweeps a heavy arm across nearby foes. Allocate dice among adjacent targets; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
+          "description": "It sweeps a heavy arm across nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
           "tags": "",
           "damageType": "bludgeoning"
         }
@@ -6293,7 +6293,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -6478,7 +6478,7 @@
           "attributes": "END",
           "marks": 30,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -6526,7 +6526,7 @@
             "D": 0,
             "H": 1
           },
-          "description": "It sends fire across nearby targets. Allocate dice before defense among targets in the area; Fire PH Harm (1 success).",
+          "description": "It sends fire across nearby targets. Roll once; compare to each area target; Fire PH Harm (1 success).",
           "tags": "",
           "damageType": "fire"
         }
@@ -6840,7 +6840,7 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -7757,7 +7757,7 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -7805,7 +7805,7 @@
             "D": 0,
             "H": 1
           },
-          "description": "It sweeps its tail through nearby foes. Allocate dice among reachable targets; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
+          "description": "It sweeps its tail through nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
           "tags": "",
           "damageType": "bludgeoning"
         }
@@ -7924,7 +7924,7 @@
           "attributes": "END",
           "marks": 30,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -7972,7 +7972,7 @@
             "D": 0,
             "H": 1
           },
-          "description": "It surges through an area. Allocate dice per target; Bludgeoning PH Harm (1 success) or push 5 ft. per success.",
+          "description": "It surges through an area. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or push 5 ft. per success.",
           "tags": "",
           "damageType": "bludgeoning"
         }
@@ -8033,7 +8033,7 @@
     "name": "Tutorial Guardian",
     "type": "creature",
     "img": "systems/deedforged/assets/creatures/portraits/tutorial-guardian.webp",
-    "folderName": "Reedwater",
+    "folderName": "Siltmere",
     "system": {
       "advance": false,
       "tier": "Standard",
@@ -8096,7 +8096,7 @@
           "catalog": "Stamina",
           "attributes": "END",
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Second Wind."
+          "description": "Resist fatigue, poison and hardship; Rally Breath."
         }
       },
       {
@@ -8135,7 +8135,7 @@
           },
           "marks": 60,
           "area": true,
-          "description": "It sweeps a lantern-lit arc around itself. Allocate dice among adjacent targets before defense; H1 shared; 2 successes buy prone.",
+          "description": "It sweeps a lantern-lit arc around itself. Roll once; compare to each target; H1 per eligible target; 2 successes buy prone.",
           "tags": "",
           "damageType": "bludgeoning"
         }
@@ -8156,7 +8156,7 @@
     "name": "Tamsin Reed",
     "type": "character",
     "img": "systems/deedforged/assets/heroes/portraits/tamsin-reed.webp",
-    "folderName": "Reedwater",
+    "folderName": "Siltmere",
     "system": {
       "ancestry": "Human",
       "background": "Woodcutter & volunteer",
@@ -8209,7 +8209,7 @@
           "key": "stamina",
           "catalog": "Stamina",
           "attributes": "END",
-          "description": "Withstand poison, fatigue, harsh conditions; Second Wind.",
+          "description": "Withstand poison, fatigue, harsh conditions; Rally Breath.",
           "tags": "",
           "marks": 10
         }
@@ -8334,16 +8334,16 @@
         }
       },
       {
-        "name": "Second Wind",
+        "name": "Rally Breath",
         "type": "ability",
         "img": "systems/deedforged/assets/icons/ability/second-wind.webp",
         "system": {
           "key": "second-wind",
-          "catalog": "Second Wind",
+          "catalog": "Rally Breath",
           "cost": 2,
           "reaction": false,
           "attributes": "END",
-          "description": "Self: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+          "description": "Self: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success.",
           "allowed": "PQV",
           "prerequisite": "Stamina",
           "prereqRank": 0,
@@ -8401,7 +8401,7 @@
     "name": "Bram Fen",
     "type": "character",
     "img": "systems/deedforged/assets/heroes/portraits/bram-fen.webp",
-    "folderName": "Reedwater",
+    "folderName": "Siltmere",
     "system": {
       "ancestry": "Dwarf",
       "background": "Ferry deckhand",
@@ -8467,7 +8467,7 @@
           "key": "stamina",
           "catalog": "Stamina",
           "attributes": "END",
-          "description": "Resist fatigue, poison and hardship; Second Wind.",
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
           "tags": "",
           "marks": 10
         }
@@ -8593,7 +8593,7 @@
           "cost": 2,
           "reaction": false,
           "attributes": "AWA",
-          "description": "Self: restore 1 MH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+          "description": "Self: restore 1 MH per full success plus V once. Shared limit; retry failed checks; stop on success.",
           "allowed": "PQV",
           "prerequisite": "Resolve",
           "prereqRank": 0,
@@ -8651,7 +8651,7 @@
     "name": "Elin Moss",
     "type": "character",
     "img": "systems/deedforged/assets/heroes/portraits/elin-moss.webp",
-    "folderName": "Reedwater",
+    "folderName": "Siltmere",
     "system": {
       "ancestry": "Elf",
       "background": "Hearth-magic apprentice",
@@ -8901,7 +8901,7 @@
     "name": "Sella Vale",
     "type": "character",
     "img": "systems/deedforged/assets/heroes/portraits/sella-vale.webp",
-    "folderName": "Reedwater",
+    "folderName": "Siltmere",
     "system": {
       "ancestry": "Halfling",
       "background": "Herbalist & shrine helper",
@@ -9027,7 +9027,7 @@
           "cost": 2,
           "reaction": false,
           "attributes": "AWA",
-          "description": "Touch: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+          "description": "Touch: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success.",
           "allowed": "PQRV",
           "prerequisite": "Religion",
           "prereqRank": 0,
@@ -9059,7 +9059,7 @@
           "cost": 2,
           "reaction": false,
           "attributes": "REA",
-          "description": "Touch: restore 1 PH per full success plus V once. Shared limit; 2 attempts, stop on success. Medical kit required.",
+          "description": "Touch: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success. Medical kit required.",
           "allowed": "PQV",
           "prerequisite": "Medicine",
           "prereqRank": 0,
@@ -9091,7 +9091,7 @@
           "cost": 2,
           "reaction": false,
           "attributes": "AWA",
-          "description": "Touch: restore 1 MH per full success plus V once. Shared limit; 2 attempts, stop on success.",
+          "description": "Touch: restore 1 MH per full success plus V once. Shared limit; retry failed checks; stop on success.",
           "allowed": "PQRV",
           "prerequisite": "Resolve",
           "prereqRank": 0,
@@ -9177,7 +9177,7 @@
     "name": "Orrin Pike",
     "type": "character",
     "img": "systems/deedforged/assets/heroes/portraits/orrin-pike.webp",
-    "folderName": "Reedwater",
+    "folderName": "Siltmere",
     "system": {
       "ancestry": "Human",
       "background": "Courier & trail runner",
@@ -9441,11 +9441,11 @@
     "name": "Neri Wren",
     "type": "character",
     "img": "systems/deedforged/assets/heroes/portraits/neri-wren.webp",
-    "folderName": "Reedwater",
+    "folderName": "Siltmere",
     "system": {
       "ancestry": "Gnome",
       "background": "Bell keeper & storyteller",
-      "biography": "Gnome • hopeful, resourceful • wants Reedwater’s old beacon to ring again.\nQuarterstaff (touch; defensive, versatile), clothing armor 0, bell, notebook. Basic attack: MIG or AGI + Melee Combat. Defensive staff adds one d4 to eligible parry/block defense (one equipment bonus die maximum).\nRebuke is a GM-approved custom starting power using the core mental harm archetype. It uses the same opposed roll and does not bypass defenses or cause forced behavior.",
+      "biography": "Gnome • hopeful, resourceful • wants Siltmere’s old beacon to ring again.\nQuarterstaff (touch; defensive, versatile), clothing armor 0, bell, notebook. Basic attack: MIG or AGI + Melee Combat. Defensive staff adds one d4 to eligible parry/block defense (one equipment bonus die maximum).\nRebuke is a GM-approved custom starting power using the core mental harm archetype. It uses the same opposed roll and does not bypass defenses or cause forced behavior.",
       "guard": {
         "value": 0,
         "max": 0,

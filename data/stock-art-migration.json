@@ -261,7 +261,7 @@
   {
     "type": "ability",
     "key": "divine-smite",
-    "name": "Divine Smite",
+    "name": "Dawnstrike",
     "old": "icons/svg/aura.svg",
     "new": "systems/deedforged/assets/icons/ability/divine-smite.webp"
   },
@@ -443,7 +443,7 @@
   {
     "type": "ability",
     "key": "greater-restoration",
-    "name": "Greater Restoration",
+    "name": "Renew Vitality",
     "old": "icons/svg/aura.svg",
     "new": "systems/deedforged/assets/icons/ability/greater-restoration.webp"
   },
@@ -457,14 +457,14 @@
   {
     "type": "ability",
     "key": "guardian-s-blade",
-    "name": "Guardian\u2019s Blade",
+    "name": "Guardian’s Blade",
     "old": "icons/svg/aura.svg",
     "new": "systems/deedforged/assets/icons/ability/guardian-s-blade.webp"
   },
   {
     "type": "ability",
     "key": "guardian-s-oath",
-    "name": "Guardian\u2019s Oath",
+    "name": "Guardian’s Oath",
     "old": "icons/svg/aura.svg",
     "new": "systems/deedforged/assets/icons/ability/guardian-s-oath.webp"
   },
@@ -828,7 +828,7 @@
   {
     "type": "ability",
     "key": "relentless-endurance",
-    "name": "Relentless Endurance",
+    "name": "Unbroken Resolve",
     "old": "icons/svg/aura.svg",
     "new": "systems/deedforged/assets/icons/ability/relentless-endurance.webp"
   },
@@ -926,7 +926,7 @@
   {
     "type": "ability",
     "key": "second-wind",
-    "name": "Second Wind",
+    "name": "Rally Breath",
     "old": "icons/svg/aura.svg",
     "new": "systems/deedforged/assets/icons/ability/second-wind.webp"
   },

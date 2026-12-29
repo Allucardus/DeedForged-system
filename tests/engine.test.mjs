@@ -58,7 +58,7 @@ const heal=mkItem("heal","ability","Mend",{kind:"heal-ph",attributes:"REA",react
 t.system.ph.value=7;
 const recovery=()=>({actorUuid:a.uuid,itemId:heal.id,skillId:"",skillName:"Untrained",stat:"REA",track:"mh",actions:1,reaction:false,p:R.emptyProps(),boosts:[],cr:3,range:5,meaningful:true,agiFree:true,agile:false,visual:false,targets:[t.uuid],distances:[5],engaged:false,pool:E.poolFor(a,"REA",heal),assigned:[0,0],createdRound:E.roundKey(a),createdTurn:E.currentTurnKey(a)});
 rollValues.push(4,4);const recovered=message(recovery());await E.resolveRequest(recovered);assert.equal(recovered.getFlag(E.ID,"status"),"resolved",warns.join("; "));assert.equal(t.system.ph.value,9);assert.equal(heal.system.marks,1);
-console.error=()=>{};const limited=message(recovery());await E.resolveRequest(limited);console.error=oldError;assert.equal(limited.getFlag(E.ID,"status"),"pending");assert.match(warns.pop(),/already had a healing attempt/);
+console.error=()=>{};const limited=message(recovery());await E.resolveRequest(limited);console.error=oldError;assert.equal(limited.getFlag(E.ID,"status"),"pending");assert.match(warns.pop(),/Already healed/);
 assert.equal(warns.length,0);
 // Ordinary skill check, tracked action and stat; use current player's message visibility.
 game.user.isGM=false;const previousMarks=skill.system.marks;

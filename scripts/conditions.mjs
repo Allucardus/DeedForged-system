@@ -14,10 +14,17 @@ export const CONDITIONS={
 };
 export const statusId=k=>"df-"+k;
 export function registerConditions(config){
- const additions=Object.entries(CONDITIONS).map(([k,v],n)=>({id:statusId(k),name:v.name,img:v.img,description:v.text,hud:true,order:100+n,statuses:[statusId(k)]}));
- const old=config.statusEffects??{};if(Array.isArray(old))config.statusEffects=[...old.filter(x=>!additions.some(y=>y.id===x.id)),...additions];
- else config.statusEffects={...old,...Object.fromEntries(additions.map(x=>[x.id,x]))};
+ const additions=Object.entries(CONDITIONS).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,v],n)=>({id:statusId(k),name:v.name,img:v.img,description:v.text,hud:true,order:100+n,statuses:[statusId(k)]}));
+ const old=config.statusEffects??{};
+ // Keep Foundry special statuses addressable for core/modules, but hide them
+ // from Assign Status Effects. Only the ten rules-backed entries are offered.
+ if(Array.isArray(old))config.statusEffects=[...old.filter(x=>!additions.some(y=>y.id===x.id)).map(x=>({...x,hud:false})),...additions];
+ else {for(const [id,entry] of Object.entries(old))if(!additions.some(x=>x.id===id))old[id]={...entry,hud:false};
+ for(const entry of additions)old[entry.id]=entry;config.statusEffects=old;}
 }
+export const durationLabel=v=>Number(v?.turns)>0?Number(v.turns)+" turn"+(Number(v.turns)===1?"":"s")+" remaining":"Until removed";
+export const conditionTitle=(k)=>CONDITIONS[k]?.name??k;
+export const conditionRows=(a)=>Object.entries(a?.system?.conditions??{}).filter(([k])=>Object.hasOwn(CONDITIONS,k)).map(([k,v])=>({key:k,name:conditionTitle(k),img:CONDITIONS[k].img,text:CONDITIONS[k].text,duration:durationLabel(v),track:v.track??CONDITIONS[k].track,turns:v.turns})).sort((a,b)=>a.name.localeCompare(b.name));
 export const impairment=(c,track)=>Number(!!(c?.impaired&&(!c.impaired.track||c.impaired.track===track)||c?.frightened&&track==="mh"));
 export const visualPenalty=(a,visual,auto=false)=>Number(!!(visual||auto&&a.system.conditions?.obscured));
 export const proneRate=a=>a.system.conditions?.prone?0.5:1;

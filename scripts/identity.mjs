@@ -31,3 +31,16 @@ export function validateOrigin(s){
  if(new Set(names).size!==names.length)errors.push("Choose two different traits.");
  return errors;
 }
+
+export const LANGUAGE_MARKS=10;
+export function practiceLanguage(system,name,scene){
+ const label=tidy(name),key=identityKey(label);
+ if(!label||!scene)throw Error("Choose a language and meaningful practice scene.");
+ if(knownLanguages(system).some(n=>identityKey(n)===key))throw Error("You already know this language.");
+ const study={...(system.languageStudy??{})},id="lang_"+encodeURIComponent(key).replaceAll(".","%2E"),old=study[id]??{name:label,marks:0,scene:""};
+ if(old.scene===scene)throw Error("Only one language Mark per meaningful scene.");
+ const marks=Math.min(LANGUAGE_MARKS,Math.max(0,Number(old.marks)||0)+1);
+ study[id]={name:old.name,marks,scene};
+ const completed=marks>=LANGUAGE_MARKS,known=completed?listLanguages([...listLanguages(system.knownLanguages),label]).join(", "):String(system.knownLanguages??"");
+ return {study,known,marks,completed};
+}

@@ -16,6 +16,7 @@ export function buildAbility(f,{gm=false,skills=[]}={}){
  if(!name||name.length>100)throw Error("Enter an ability name of 1–100 characters.");
  if(!gm&&!f.approved)throw Error("Confirm your GM approved this custom ability.");
  const kind=f.kind??"utility",stat=f.stat??"MIG";
+ if(kind==="stabilize")throw Error("Stabilize is retired. Use a healing or rescue power.");
  if(!Object.hasOwn(KINDS,kind)||!Object.hasOwn(R.STATS,stat))throw Error("Choose a valid effect type and attribute.");
  if(kind==="bond")return {name,type:"ability",img:"icons/svg/pawprint.svg",system:{kind:"bond",key:R.slug(name),attributes:"PRE",cost:1,allowed:"",marks:0,props:R.emptyProps(),description:"Bond with one companion, sharing your actions and reaction. Open Companions to create its sheet.",companionProfile:{}}};
  const requestedCost=integer(f.cost,1,1,3,"Action cost"),defense=kind==="defense",healing=R.healKind(kind),damaging=["physical","mental"].includes(kind);

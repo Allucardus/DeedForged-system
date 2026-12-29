@@ -147,7 +147,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -273,7 +273,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -401,7 +401,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -808,7 +808,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -827,8 +827,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice in advance among reachable targets; Phys damage or prone for 2 per target.",
-                "new": "It sweeps a wide arc through nearby foes. Allocate dice in advance among reachable targets; Bludgeoning PH Harm (1 success) or prone for 2 per target."
+                "old": "Roll once; compare to each target; Phys damage or prone for 2 per target.",
+                "new": "It sweeps a wide arc through nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target."
               }
             }
           }
@@ -863,7 +863,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -916,7 +916,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -935,8 +935,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice among targets in area before defense; Phys damage or prone for 2 per target. Needs loose stones.",
-                "new": "It hurls stones into an area. Allocate dice among targets in area before defense; Bludgeoning PH Harm (1 success) or prone for 2 per target. Needs loose stones."
+                "old": "Make one attack roll and compare it to each target separately before defense; Phys damage or prone for 2 per target. Needs loose stones.",
+                "new": "It hurls stones into an area. Make one attack roll and compare it to each target separately before defense; Bludgeoning PH Harm (1 success) or prone for 2 per target. Needs loose stones."
               }
             }
           }
@@ -1030,7 +1030,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -1211,7 +1211,7 @@
     ],
     "Barrow Wight": [
       {
-        "name": "Barrow Wight",
+        "name": "Moundbound Shade",
         "defense": {
           "old": "Parry · MIG + d4 Melee Combat",
           "new": "Parry · MIG + d4 Melee Combat"
@@ -1372,7 +1372,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -1456,8 +1456,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice per target; Ment damage or 2 successes for mental impairment per target.",
-                "new": "It sends dread through an area. Allocate dice per target; Psychic MH Harm (1 success) or 2 successes for mental impairment per target."
+                "old": "Roll once; compare to each target; Ment damage or 2 successes for mental impairment per target.",
+                "new": "It sends dread through an area. Roll once; compare to each target; Psychic MH Harm (1 success) or 2 successes for mental impairment per target."
               }
             }
           },
@@ -1579,7 +1579,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -1636,7 +1636,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -1703,7 +1703,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -1760,7 +1760,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -1779,8 +1779,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice among adjacent targets; Phys damage or prone for 2 per target.",
-                "new": "It slams the ground around it. Allocate dice among adjacent targets; Bludgeoning PH Harm (1 success) or prone for 2 per target."
+                "old": "Roll once; compare to each target; Phys damage or prone for 2 per target.",
+                "new": "It slams the ground around it. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target."
               }
             }
           }
@@ -1844,8 +1844,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice per target before defense; Phys fire damage.",
-                "new": "It sends flames around it. Allocate dice per target before defense; Fire PH Harm (1 success)."
+                "old": "Roll once; compare to each target; Phys fire damage.",
+                "new": "It sends flames around it. Roll once; compare to each target; Fire PH Harm (1 success)."
               },
               "damageType": {
                 "old": "bludgeoning",
@@ -1978,7 +1978,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -1997,8 +1997,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice among adjacent targets; Phys damage or prone for 2 per target.",
-                "new": "It sweeps a heavy arm across nearby foes. Allocate dice among adjacent targets; Bludgeoning PH Harm (1 success) or prone for 2 per target."
+                "old": "Roll once; compare to each target; Phys damage or prone for 2 per target.",
+                "new": "It sweeps a heavy arm across nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target."
               }
             }
           }
@@ -2435,7 +2435,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -2510,7 +2510,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -2533,8 +2533,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice before defense among targets in the area; Phys fire damage.",
-                "new": "It sends fire across nearby targets. Allocate dice before defense among targets in the area; Fire PH Harm (1 success)."
+                "old": "Roll once; compare to each area target; Phys fire damage.",
+                "new": "It sends fire across nearby targets. Roll once; compare to each area target; Fire PH Harm (1 success)."
               }
             }
           },
@@ -2662,7 +2662,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -3031,7 +3031,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -3054,8 +3054,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice among reachable targets; Phys damage or prone for 2 per target.",
-                "new": "It sweeps its tail through nearby foes. Allocate dice among reachable targets; Bludgeoning PH Harm (1 success) or prone for 2 per target."
+                "old": "Roll once; compare to each target; Phys damage or prone for 2 per target.",
+                "new": "It sweeps its tail through nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target."
               }
             }
           },
@@ -3100,7 +3100,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -3123,8 +3123,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice per target; Phys damage or push 5 ft. per success.",
-                "new": "It surges through an area. Allocate dice per target; Bludgeoning PH Harm (1 success) or push 5 ft. per success."
+                "old": "Roll once; compare to each target; Phys damage or push 5 ft. per success.",
+                "new": "It surges through an area. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or push 5 ft. per success."
               }
             }
           },
@@ -3187,7 +3187,7 @@
             "fields": {
               "description": {
                 "old": "",
-                "new": "Resist fatigue, poison and hardship; Second Wind."
+                "new": "Resist fatigue, poison and hardship; Rally Breath."
               }
             }
           },
@@ -3206,8 +3206,8 @@
             "type": "ability",
             "fields": {
               "description": {
-                "old": "Allocate dice among adjacent targets before defense; H1 shared; 2 successes buy prone.",
-                "new": "It sweeps a lantern-lit arc around itself. Allocate dice among adjacent targets before defense; H1 shared; 2 successes buy prone."
+                "old": "Roll once; compare to each target; H1 per eligible target; 2 successes buy prone.",
+                "new": "It sweeps a lantern-lit arc around itself. Roll once; compare to each target; H1 per eligible target; 2 successes buy prone."
               }
             }
           }

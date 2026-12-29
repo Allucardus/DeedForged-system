@@ -2,7 +2,7 @@
   "id": "deedforged",
   "title": "Deedforged",
   "description": "Deedforged universal classless RPG. Native item compendiums and browser, map watches, token art and seven genre playtests; Foundry v14.",
-  "version": "0.4.10",
+  "version": "0.4.13",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -91,7 +91,7 @@
     },
     {
       "name": "reedwater-heroes",
-      "label": "Reedwater Pregenerated Heroes",
+      "label": "Siltmere Pregenerated Heroes",
       "path": "packs/reedwater-heroes",
       "type": "Actor",
       "system": "deedforged",
@@ -147,7 +147,7 @@
   ],
   "packFolders": [],
   "relationships": {
-    "requires": [
+    "recommends": [
       {
         "id": "sequencer",
         "type": "module",

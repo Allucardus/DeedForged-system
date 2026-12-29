@@ -6,7 +6,7 @@ import {defeatState,defeatText} from "../scripts/defeat-rules.mjs";
 import {profile,sampleParty,simulate} from "../scripts/encounter-math.mjs";
 test("zero health is incapacitation, not automatic death",()=>{
  for(const ph of [0,1,7])for(const mh of [0,1,7])for(const stabilized of [true,false]){
- const d=defeatState({ph:{value:ph},mh:{value:mh},stabilized}); assert.equal(d.down,ph===0||mh===0);assert.equal(d.stable,stabilized&&d.down);
+ const d=defeatState({ph:{value:ph},mh:{value:mh},stabilized}); assert.equal(d.down,ph===0||mh===0);assert.equal(d.stable,false);
  }
  assert.match(defeatText,/Only the player and GM together/);
 });

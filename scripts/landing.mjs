@@ -32,7 +32,7 @@ export function ownedCharacters(){
  }
  return a;
 }
-export const findPlayerGuide=()=>collection(game.journal).find(j=>j.name==="Reedwater • Player guide"&&readable(j))??null;
+export const findPlayerGuide=()=>collection(game.journal).find(j=>["Siltmere • Player guide","Reedwater • Player guide"].includes(j.name)&&readable(j))??null;
 function findPage(j,n){return collection(j?.pages).find(p=>p.name===n)??null}
 // Foundry v14 stores the background on an embedded Level, not the Scene.
 function landingLevelSource(){return {_id:LANDING_LEVEL_ID,name:"Home",elevation:{bottom:0,top:10},background:{src:LANDING_ART}}}
@@ -130,7 +130,7 @@ export function landingMarkup({board,worldTitle="",actors=[],assignedId="",guide
    ${button("character",chosen?"My character":"My character",chosen?chosen.name:"No character assigned",!chosen)}
    ${button("rules","Quick rules","Checks, turns and advancement",!journal)}
    ${button("notes","Campaign notes","Quests and session log",!journal)}
-   ${button("reedwater","Starter adventure",guide?"Reedwater player guide":isGM?"Open starter adventure library":"Not imported yet",!guide&&!isGM)}
+   ${button("reedwater","Starter adventure",guide?"Siltmere player guide":isGM?"Open starter adventure library":"Not imported yet",!guide&&!isGM)}
    ${button("license","ORC license","Credits & rules reuse")}
   </div>
   ${canContinue?`<div class="df-home-continue">${button("continue","Return to play","View the active scene")}</div>`:""}
@@ -171,7 +171,7 @@ export async function handleLandingAction(action,actorId=""){
    if(!game.user.isGM)throw Error("Your GM has not imported the starter adventure.");
    const pack=game.packs?.get("deedforged.starter-adventures");
    if(pack?.getDocument){const adventure=await pack.getDocument("2ce568a00789b8ca");if(adventure)return openSheet(adventure);}
-   ui.notifications.info("Open Compendium Packs → Free Starter Adventures → The Lantern at Reedwater.");
+   ui.notifications.info("Open Compendium Packs → Free Starter Adventures → The Beacon at Siltmere.");
    return;
   }
   case "continue":{

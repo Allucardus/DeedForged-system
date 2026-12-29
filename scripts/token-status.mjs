@@ -1,3 +1,4 @@
+import {conditionRows} from "./conditions.mjs";
 import {defeatState} from "./defeat-rules.mjs";
 import {badgeText} from "./healing-tracker.mjs";
 import * as E from "./engine.mjs";
@@ -5,7 +6,7 @@ import * as R from "./rules.mjs";
 const overlays=new WeakMap();
 function remove(t){const b=overlays.get(t);if(!b)return;try{b.parent?.removeChild(b);b.destroy({children:true})}catch{}overlays.delete(t);}
 export function statusText(a,own){
- const conditions=Object.entries(a.system.conditions??{}).map(([k,v])=>k+" "+v.turns);
+ const conditions=conditionRows(a).map(v=>v.name+" "+(v.turns||"∞"));
  const defeat=defeatState(a.system),incapacitated=defeat.down,healed=badgeText(a.system.healingLog,E.healingEncounter(a)),suffix=healed?" · "+healed:"";
  if(own)return (incapacitated?(defeat.label+(defeat.stable?" · Stable":"")):a.system.action.value+"A · "+a.system.action.reaction+"R")+(conditions.length?" · "+conditions.join(", "):"")+suffix;
  return (incapacitated?(defeat.label+(defeat.stable?" · Stable":"")):R.injuryLabel(a.system.ph.value,a.system.ph.max))+suffix;

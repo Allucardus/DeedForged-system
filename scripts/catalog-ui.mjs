@@ -1,6 +1,6 @@
 import * as A from "./abilities.mjs";
 import {esc,option,toneFor} from "./choices.mjs";
-export const BOOKS={powers:"Beyond the Ordinary",origins:"Ancestries & Origins",gm:"Game Master's Guide",scifi:"Starbound Horizons / Science Fiction",horror:"Shadows in the Dark / Horror",artisan:"Artisan's Handbook",companions:"Companions and Familiars"};
+export const BOOKS={powers:"Beyond the Ordinary",origins:"Ancestries & Origins",gm:"Game Master's Guide",scifi:"Beyond the Last Starway / Science Fiction",horror:"Threshold of Dread / Horror",artisan:"Artisan's Handbook",companions:"Companions and Familiars"};
 export const TYPE_LABELS={skill:"Skills",specialization:"Specializations",ability:"Powers & techniques",weapon:"Weapons",armor:"Armor",gear:"Gear & supplies",mode:"Movement modes",companion:"Companions & familiars",project:"Artisan projects"};
 const low=s=>String(s??"").trim().toLowerCase();
 export function subgroup(i){

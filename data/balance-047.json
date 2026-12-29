@@ -33,7 +33,7 @@
       "attribute": "REA",
       "role": "",
       "sources": [
-        "The Museum After Midnight",
+        "The Alderwick Exhibit",
         "museum-starter-adventure"
       ]
     },
@@ -124,11 +124,11 @@
       "attribute": "",
       "role": "",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
-      "name": "Barrow Wight",
+      "name": "Moundbound Shade",
       "old": [
         15,
         14
@@ -178,7 +178,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -196,7 +196,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -341,7 +341,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -431,7 +431,7 @@
       "attribute": "",
       "role": "Solo",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -449,7 +449,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "Starbound Horizons",
+        "Beyond the Last Starway",
         "actors",
         "expansion-adventures"
       ]
@@ -469,7 +469,7 @@
       "attribute": "MIG",
       "role": "",
       "sources": [
-        "The Silent Signal",
+        "Vesper's Last Signal",
         "silent-starter-adventure"
       ]
     },
@@ -542,7 +542,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -578,7 +578,7 @@
       "attribute": "REA",
       "role": "",
       "sources": [
-        "The Silent Signal",
+        "Vesper's Last Signal",
         "silent-starter-adventure"
       ]
     },
@@ -597,7 +597,7 @@
       "attribute": "AWA",
       "role": "",
       "sources": [
-        "The Museum After Midnight",
+        "The Alderwick Exhibit",
         "museum-starter-adventure"
       ]
     },
@@ -616,7 +616,7 @@
       "attribute": "MIG",
       "role": "",
       "sources": [
-        "The Museum After Midnight",
+        "The Alderwick Exhibit",
         "museum-starter-adventure"
       ]
     },
@@ -654,7 +654,7 @@
       "attribute": "",
       "role": "",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -690,7 +690,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Silent Signal",
+        "Vesper's Last Signal",
         "silent-starter-adventure"
       ]
     },
@@ -709,7 +709,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -763,7 +763,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Lantern at Reedwater",
+        "The Beacon at Siltmere",
         "actors",
         "reedwater-adventure"
       ]
@@ -891,7 +891,7 @@
       "attribute": "",
       "role": "Solo",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -1017,7 +1017,7 @@
       "attribute": "",
       "role": "Mob",
       "sources": [
-        "Shadows in the Dark",
+        "Threshold of Dread",
         "actors",
         "expansion-adventures"
       ]
@@ -1037,7 +1037,7 @@
       "attribute": "",
       "role": "",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -1127,7 +1127,7 @@
       "attribute": "AGI",
       "role": "",
       "sources": [
-        "The Silent Signal",
+        "Vesper's Last Signal",
         "silent-starter-adventure"
       ]
     },
@@ -1164,7 +1164,7 @@
       "attribute": "",
       "role": "",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -1182,7 +1182,7 @@
       "attribute": "",
       "role": "Mob",
       "sources": [
-        "Shadows in the Dark",
+        "Threshold of Dread",
         "actors",
         "expansion-adventures"
       ]
@@ -1202,7 +1202,7 @@
       "attribute": "REA",
       "role": "",
       "sources": [
-        "The Museum After Midnight",
+        "The Alderwick Exhibit",
         "museum-starter-adventure"
       ]
     },
@@ -1311,7 +1311,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Museum After Midnight",
+        "The Alderwick Exhibit",
         "museum-starter-adventure"
       ]
     },
@@ -1330,7 +1330,7 @@
       "attribute": "",
       "role": "",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -1366,7 +1366,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "Starbound Horizons",
+        "Beyond the Last Starway",
         "actors",
         "expansion-adventures"
       ]
@@ -1422,7 +1422,7 @@
       "attribute": "AGI",
       "role": "",
       "sources": [
-        "The Silent Signal",
+        "Vesper's Last Signal",
         "silent-starter-adventure"
       ]
     },
@@ -1441,7 +1441,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "Shadows in the Dark",
+        "Threshold of Dread",
         "actors",
         "expansion-adventures"
       ]
@@ -1479,7 +1479,7 @@
       "attribute": "PRE",
       "role": "",
       "sources": [
-        "The Museum After Midnight",
+        "The Alderwick Exhibit",
         "museum-starter-adventure"
       ]
     },
@@ -1498,7 +1498,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -1534,7 +1534,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "Shadows in the Dark",
+        "Threshold of Dread",
         "actors",
         "expansion-adventures"
       ]
@@ -1572,7 +1572,7 @@
       "attribute": "",
       "role": "",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -1627,7 +1627,7 @@
       "attribute": "AWA",
       "role": "",
       "sources": [
-        "The Silent Signal",
+        "Vesper's Last Signal",
         "silent-starter-adventure"
       ]
     },
@@ -1664,7 +1664,7 @@
       "attribute": "",
       "role": "",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -1773,7 +1773,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Silent Signal",
+        "Vesper's Last Signal",
         "silent-starter-adventure"
       ]
     },
@@ -1810,7 +1810,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Museum After Midnight",
+        "The Alderwick Exhibit",
         "museum-starter-adventure"
       ]
     },
@@ -1829,7 +1829,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "Shadows in the Dark",
+        "Threshold of Dread",
         "actors",
         "expansion-adventures"
       ]
@@ -1885,7 +1885,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -1921,7 +1921,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "Starbound Horizons",
+        "Beyond the Last Starway",
         "actors",
         "expansion-adventures"
       ]
@@ -1977,7 +1977,7 @@
       "attribute": "AGI",
       "role": "",
       "sources": [
-        "The Museum After Midnight",
+        "The Alderwick Exhibit",
         "museum-starter-adventure"
       ]
     },
@@ -2014,7 +2014,7 @@
       "attribute": "REA",
       "role": "",
       "sources": [
-        "The Silent Signal",
+        "Vesper's Last Signal",
         "silent-starter-adventure"
       ]
     },
@@ -2033,7 +2033,7 @@
       "attribute": "",
       "role": "Mob",
       "sources": [
-        "Starbound Horizons",
+        "Beyond the Last Starway",
         "actors",
         "expansion-adventures"
       ]
@@ -2053,7 +2053,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -2107,7 +2107,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "Starbound Horizons",
+        "Beyond the Last Starway",
         "actors",
         "expansion-adventures"
       ]
@@ -2127,7 +2127,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -2182,7 +2182,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "Shadows in the Dark",
+        "Threshold of Dread",
         "actors",
         "expansion-adventures"
       ]
@@ -2238,7 +2238,7 @@
       "attribute": "",
       "role": "",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -2274,7 +2274,7 @@
       "attribute": "",
       "role": "Mob",
       "sources": [
-        "Starbound Horizons",
+        "Beyond the Last Starway",
         "actors",
         "expansion-adventures"
       ]
@@ -2312,7 +2312,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The City of Glass"
+        "The Resonant Spire"
       ]
     },
     {
@@ -2367,7 +2367,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {
@@ -2403,7 +2403,7 @@
       "attribute": "",
       "role": "Solo",
       "sources": [
-        "The Lantern at Reedwater",
+        "The Beacon at Siltmere",
         "actors",
         "reedwater-adventure"
       ]
@@ -2441,7 +2441,7 @@
       "attribute": "",
       "role": "Encounter",
       "sources": [
-        "The Quiet Orbit"
+        "Crisis at Kestrel"
       ]
     },
     {

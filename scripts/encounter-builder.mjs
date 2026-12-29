@@ -40,7 +40,7 @@ export class EncounterBuilder extends PreserveView(HandlebarsApplicationMixin(Ap
   report:safe(async function(){if(!this.result)throw Error("Run the simulation first.");foundry.utils.saveDataToFile(JSON.stringify(this.report,null,2),"application/json","deedforged-encounter-estimate.json");})
  }};
  static PARTS={main:{template:"systems/deedforged/templates/encounter-builder.hbs",scrollable:[".df-scroll"]}};
- constructor(options){super(options);this.rows=[];this.heroKeys=[];this.mode="actual";this.config={hero:"",enemy:"",enemyFilter:"",qty:1,tier:"Novice",size:4,full:false,boosts:true,healing:true,heroTax:0,enemyTax:0,baseCR:3,trials:1000,seed:71247};this.busy=false;this.result=null;this.created=false;this.initialized=false;}
+ constructor(options){super(options);this.rows=[];this.heroKeys=[];this.mode="actual";this.config={hero:"",enemy:"",enemyFilter:"",qty:1,tier:"Novice",size:4,full:false,boosts:true,healing:true,heroTax:0,enemyTax:0,areaTargets:2,baseCR:3,trials:1000,seed:71247};this.busy=false;this.result=null;this.created=false;this.initialized=false;}
  heroes(){
   const actors=worldActors().filter(a=>a.type==="character").map(a=>({key:"world:"+a.id,group:"World characters",name:a.name,raw:a}));
   // Include unlinked, placed character tokens as their own actual combatants.

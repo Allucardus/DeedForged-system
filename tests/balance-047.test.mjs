@@ -15,7 +15,7 @@ test("Unified RP faces in checks and defense; trained faces stay natural",()=>{
  assert.equal(R.evaluate([die(0,3)],3,1).successes,1);
  assert.equal(R.evaluate([die(0,4)],3,-1).minor,true);
  const crit=R.evaluate([die(0,3),die(1,2),die(1,2)],3);
- assert.equal(crit.criticalBoost,1);assert.equal(crit.faces[0].adjusted,3);
+ assert.equal(crit.criticalBoost,1);assert.equal(crit.faces[0].adjusted,2);
  assert.equal(R.evaluate([die(0,4),die(0,4)],10).critical,false);
 });
 test("Health starts at seven, advances independently; trained attribute chosen once",()=>{

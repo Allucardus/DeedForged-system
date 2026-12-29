@@ -52,7 +52,7 @@ test("packet H only once per attacker and target each round, armor floor and typ
  const weak=profile(rawTarget,{boosts:false});weak.defenses=[];weak.attacks=[];
  assert.equal(fight([attacker],[weak],{maxRounds:1},()=>.99).final[1].ph,7);
 });
-test("healing uses one successful slot or two failures per track",()=>{
+test("healing uses one successful slot, failed attempts remain available",()=>{
  const healer=tierHero("Novice","mental");healer.system.ph={max:10,value:1};healer.items=[{name:"Test Heal",type:"ability",system:{attributes:"PRE",kind:"heal-ph",self:true,cost:1,allowed:"PQ",props:{P:1}}}];
  let h=profile(healer,{boosts:false}),target=profile(raw("Giant Ape"));target.attacks=[];target.defenses=[];
  let r=fight([h],[target],{maxRounds:4,healing:true},()=>.99);
@@ -60,7 +60,7 @@ test("healing uses one successful slot or two failures per track",()=>{
  healer.system.stats.PRE.marks=0;healer.items[0].system.props.P=0;
  h=profile(healer,{boosts:false});r=fight([h],[target],{maxRounds:5,healing:true},()=>0);
  // At CR 3, RP is not guaranteed to fail, so the policy attempts the heal.
- assert.equal(r.healAttempts,2);assert.equal(r.healSuccesses,0);assert.equal(r.final[0].heals.ph.success,false);
+ assert.ok(r.healAttempts>2);assert.equal(r.healSuccesses,0);assert.equal(r.final[0].heals.ph.success,false);
 });
 test("GM risk categories include attrition and timeout, not victory alone",()=>{
  assert.equal(rate({loss:0,anyDown:0,meanDown:0,timeout:0}),"Low risk");

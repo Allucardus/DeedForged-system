@@ -8,7 +8,7 @@ export function referenceUpdates(){
 const itemList=a=>Array.from(a.items??[]);
 export function planCreatureReference(a,data){
  if(a.type!=="creature")return null;
- const candidates=data.profiles?.[a.name]??[],items=itemList(a);
+ const candidates=data.profiles?.[a.name]??(a.name==="Moundbound Shade"?data.profiles?.["Barrow Wight"]:null)??[],items=itemList(a);
  if(!candidates.length)return null;
  // Require matching stock attack or power; do not identify a creature by name alone.
  const score=p=>p.items.filter(u=>["weapon","ability"].includes(u.type)&&items.some(i=>i.type===u.type&&i.name===u.name&&(!u.fields?.description||[u.fields.description.old,u.fields.description.new].includes(i.system.description??"")))).length;

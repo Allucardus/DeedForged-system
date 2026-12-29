@@ -6,7 +6,7 @@ export const POINT_EFFECTS=Object.freeze({
  unbreakable:{side:"player",cost:2,name:"Unbreakable",text:"Reduce incoming Harm by 2 after reductions; a damaging hit still deals at least 1."},
  surge:{side:"player",cost:2,name:"Surge of Power",text:"One temporary eligible property or trained die rank step; obey all caps and costs."},
  defy:{side:"player",cost:2,name:"Defy Defeat",text:"Stay at 1 PH or MH instead of falling to zero; once per hero per encounter."},
- recovery:{side:"player",cost:2,name:"Dramatic Recovery",text:"Allow one extra healing attempt for one track after two failed attempts; no prior successful heal."},
+ recovery:{side:"player",cost:2,name:"Dramatic Recovery",text:"After at least one failed healing check, restore 1 point on that track immediately; uses the successful-heal slot. No extra action."},
  escalation:{side:"gm",cost:1,name:"Escalation",text:"Advance a declared clock one step."},
  complication:{side:"gm",cost:1,name:"Complication",text:"Introduce a fair story consequence; a meaningful complication accepted by the party may earn +1 player point."},
  desperate:{side:"gm",cost:1,name:"Desperate Foe",text:"Reroll one enemy die before the result is final; keep the new face. No repeat reroll."},
@@ -31,6 +31,6 @@ export function spendEffect(p,{id,effect,epoch,context="",defyKey="",reason=""},
  return {...p,[rule.side]:p[rule.side]-rule.cost,requests:[...(p.requests??[]),id],actionKeys:context?[...(p.actionKeys??[]),context]:[...(p.actionKeys??[])],defied:effect==="defy"?[...(p.defied??[]),defyKey]:[...(p.defied??[])],history:[...p.history,{side:rule.side,amount:-rule.cost,reason:rule.name+": "+String(reason).slice(0,120),time}].slice(-100)};
 }
 export function authorizeExtraHeal(state){
- if(state.success||state.attempts!==2||state.extra)throw Error("Dramatic Recovery requires exactly two failed attempts and no prior extra attempt.");
- return {...state,extra:true};
+ if(state.success||state.attempts<1)throw Error("Dramatic Recovery requires a failed healing attempt and an unused successful-heal slot.");
+ return {...state,success:true};
 }

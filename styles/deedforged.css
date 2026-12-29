@@ -512,3 +512,12 @@
 .df-encounter-builder .df-enc-progress{display:flex;align-items:center;justify-content:space-between;gap:4px}
 
 .df-defeat-notice{border:1px solid #ad594f;border-left:5px solid #ad594f;padding:9px;border-radius:5px;background:#ad594f22;display:grid;gap:3px}.df-defeat-notice small{display:block}.df-boss-builder textarea{width:100%;min-height:2.5rem;resize:vertical}.df-boss-builder .df-enc-panel label{min-width:0}.df-boss-builder select{max-width:100%;width:100%}
+
+/* Top-left scene condition reference; does not cover the left tool strip. */
+.df-condition-panel{position:fixed;top:100px;left:88px;width:min(310px,35vw);max-height:min(64vh,520px);overflow:auto;z-index:65;padding:9px;color:#eee9dd;background:rgba(25,35,40,.95);border:1px solid #b5a274;border-radius:6px;box-shadow:0 4px 18px #0007;font:13px/1.35 Arial,sans-serif;pointer-events:auto}
+.df-condition-panel h3{font:700 15px/1.2 Arial,sans-serif;color:#f0d7a0;margin:0 0 7px;border-bottom:1px solid #756b55;padding-bottom:5px}
+.df-condition-panel h4{font-size:13px;margin:7px 0 4px;color:#e2c88e}
+.df-condition-row{display:grid;grid-template-columns:26px 1fr;gap:7px;padding:6px 0;border-top:1px solid #ffffff21}
+.df-condition-row img{width:26px;height:26px;object-fit:contain;border:0}
+.df-condition-row p{margin:3px 0 0;font-size:12px;line-height:1.35;color:#e4e4df}
+.df-condition-duration{display:block;color:#a9dad2;font-size:11px;font-weight:700}

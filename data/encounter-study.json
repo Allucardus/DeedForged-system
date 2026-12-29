@@ -452,7 +452,7 @@
       "rating": "Moderate"
     },
     {
-      "scenario": "Reedwater Tamsin + first 3 vs 3 Goblins",
+      "scenario": "Siltmere Tamsin + first 3 vs 3 Goblins",
       "party": 4,
       "enemies": 3,
       "trials": 2000,
@@ -480,7 +480,7 @@
       "rating": "Challenging"
     },
     {
-      "scenario": "Reedwater full 6 vs 4 Roadside Bandits",
+      "scenario": "Siltmere full 6 vs 4 Roadside Bandits",
       "party": 6,
       "enemies": 4,
       "trials": 2000,
@@ -816,7 +816,7 @@
       "rating": "Moderate"
     },
     {
-      "scenario": "Reedwater 6 vs 4 Bandits, healing",
+      "scenario": "Siltmere 6 vs 4 Bandits, healing",
       "party": 6,
       "enemies": 4,
       "trials": 2000,

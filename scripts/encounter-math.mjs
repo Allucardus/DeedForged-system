@@ -49,7 +49,7 @@ export function profile(raw,{full=false,boosts=true}={}){
   const x=i.system;if(!["weapon","ability"].includes(i.type)||!G.formAvailable(a,i)||I.traitReason(a,i)||x.exceptional&&s.activeExceptional!==i.id||!x.equipped&&i.type==="weapon")continue;
   if(!["physical","mental","heal-ph","heal-mh"].includes(x.kind)){if(i.type==="ability"&&!["defense","utility"].includes(x.kind))notes.add("Control/support powers not modeled");continue;}
   if(x.reaction||x.self&&!R.healKind(x.kind)){notes.add("Reaction or self-only attack excluded");continue;}
-  if(x.area||x.props.A)notes.add("Area powers modeled against one target");
+  if(x.area||x.props.A)notes.add("Area powers use an assumed number of clustered targets (set in the builder); actual map placement is not modeled");
   if(G.tags(i).some(t=>["agile","reach","long-range","thrown","point-blank"].includes(t)))notes.add("Positioning, range and agile trait not modeled");
   if(G.tags(i).some(x=>["regeneration"].includes(x))){notes.add("Regeneration excluded");continue;}
   const skill=i.type==="weapon"?E.weaponSkill(a,i):null,eligible=a.items.filter(w=>w.type==="weapon"&&w.system.equipped&&(!w.system.exceptional||s.activeExceptional===w.id));
@@ -70,7 +70,7 @@ export function profile(raw,{full=false,boosts=true}={}){
   }
  }
  const unique=rows=>[...new Map(rows.map(x=>[[x.item.id,x.stat,x.cost,x.h,x.v,x.pool.map(d=>[d.rank,gearCrit(d)]).join(),x.track].join("|"),x])).values()];
- const defenses=E.defenseChoices(a,"physical").filter(d=>d.stat).map(d=>({name:d.label.split(" • ")[0],stat:d.stat,choice:[d.stat,d.name,d.item?.type==="ability"?d.item.id:""],pool:E.poolFor(a,d.stat,d.item,null,{bonus:d.key==="shield"?1:0})}));
+ const defenses=E.defenseChoices(a,"physical").filter(d=>d.stat).map(d=>({name:d.label.split(" • ")[0],stat:d.stat,choice:[d.stat,d.name,d.item?.type==="ability"?d.item.id:""],pool:E.defenseDicePool(a,d)}));
  if(!attacks.length)notes.add("No modeled damaging attack");
  if(Object.keys(s.conditions).length)notes.add("Existing conditions not projected (injury from PH/MH is included)");
  if(s.creatureRole==="Solo")notes.add("Solo phases, summons and lair effects must be evaluated separately");
@@ -118,17 +118,19 @@ function bestDefense(x,ctx){
  let best=null;for(const d of x.p.defenses){const pool=retained(x,d.pool,d.stat),v=meanScore(pool)+D.matchup(d.choice,ctx).mod;if(!best||v>best.v)best={...d,pool,v};}x.defOptions.set(key,best);return best;
 }
 function createState(p,side,id){return {p,side,id,ph:p.ph.value,mh:p.mh.value,def:null,defOptions:new Map(),used:new Set(),reaction:p.reaction,heals:{ph:{attempts:0,success:false},mh:{attempts:0,success:false}},loaded:new Set([...p.attacks,...p.heals].filter(a=>!a.reload||a.loaded).map(a=>a.ammo))};}
-function selectAttack(x,foes,actions,base){
+function selectAttack(x,foes,actions,base,areaTargets){
  let best=null;
  for(const a of x.p.attacks){const reload=a.reload&&!x.loaded.has(a.ammo)?1:0;if(a.cost+reload>actions)continue;
   const pool=retained(x,a.pool,a.stat);
-  for(const y of foes){if(!alive(y))continue;const d=y.def??bestDefense(y,a.ctx);const score=d?.score??(d?.pool?Math.round(meanScore(d.pool)):0),mod=d?-D.matchup(d.choice,a.ctx).mod:0;
+  const choices=[];for(const y of foes){if(!alive(y))continue;const d=y.def??bestDefense(y,a.ctx);const score=d?.score??(d?.pool?Math.round(meanScore(d.pool)):0),mod=d?-D.matchup(d.choice,a.ctx).mod:0;
    // Never look at future rolls. Once defense is public it may guide the next declaration.
    const cr=R.strikeCR(base,score),h=x.used.has(y.id)?0:a.h;
    const damage=packet(a,y.p,h,1).damage,rate=chance(pool,cr,mod);
    const utility=rate*(Math.min(damage,y[a.track])+Math.max(0,damage-y[a.track])*.10+(damage>=y[a.track]?1.1:0))/(a.cost+reload)*(1+0.35*(1-y[a.track]/y.p[a.track].max));
-   if(!best||utility>best.utility)best={a,y,pool,utility,h,reload};
+   choices.push({y,h,utility});
   }
+  const victims=choices.sort((l,r)=>r.utility-l.utility).slice(0,a.ctx.area?areaTargets:1),utility=victims.reduce((n,v)=>n+v.utility,0);
+  if(victims.length&&(!best||utility>best.utility))best={a,pool,reload,victims,utility};
  }
  return best;
 }
@@ -143,24 +145,27 @@ function healTurn(x,allies,actions,rng,base,stats){
   }
  }
  if(!best||best.value===0)return 0;
- const {a,pool,y,tr}=best,r=R.evaluate(roll(pool,rng),base),amount=Math.min(y.p[tr].max-y[tr],R.healingAmount(r.successes,a.v));
+ const {a,pool,y,tr}=best,r=R.evaluate(roll(pool,rng),base),amount=Math.min(y.p[tr].max-y[tr],R.healingAmount(r.successes,a.v,4));
  y[tr]+=amount;y.heals[tr]=R.nextHealing(y.heals[tr],amount>0);stats.healAttempts++;stats.healSuccesses+=Number(amount>0);return a.cost;
 }
 function strike(x,decision,rng,base,stats){
- const {a,y,pool,h}=decision;
+ const {a,pool,victims}=decision;
  if(a.reload)x.loaded.delete(a.ammo);
+ const raw=roll(pool,rng);stats.attacks++;stats.crits+=Number(R.defenseCritical(raw));
+ for(const {y,h} of victims){if(!alive(y))continue;
  if(!y.def){const d=bestDefense(y,a.ctx);
-  if(d){const score=R.defenseScore(roll(d.pool,rng));y.def={...d,score};}
+  if(d){const dice=roll(d.pool,rng),score=R.defenseScore(dice);y.def={...d,score,...R.perfectDefenseState(null,dice)};}
   else y.def={choice:null,score:null};
  }
  let score=y.def.score;
  // One reaction: reinforce this first incoming attack only. Round base stays intact.
- if(y.reaction&&y.def.pool){y.reaction=false;score=Math.max(score,R.defenseScore(roll(y.def.pool,rng)));}
+ if(y.reaction&&y.def.pool){y.reaction=false;const dice=roll(y.def.pool,rng);score=Math.max(score,R.defenseScore(dice));Object.assign(y.def,R.perfectDefenseState(y.def,dice));}
  const cr=R.strikeCR(base,score),mod=-D.matchup(y.def.choice,a.ctx).mod;
- const result=R.evaluate(roll(pool,rng),cr,mod);stats.attacks++;stats.crits+=Number(result.critical);
- if(!result.successes)return;
- const damage=packet(a,y.p,h,result.successes).damage;
+ const result=R.evaluate(raw,cr,mod);
+ if(!result.successes)continue;
+ let damage=packet(a,y.p,h,result.successes).damage;if(R.canPerfectDefense(y.def)){damage=0;y.def=R.spendPerfectDefense(y.def);}
  y[a.track]=Math.max(0,y[a.track]-damage);if(h)x.used.add(y.id);
+ }
 }
 export function fight(heroes,enemies,options,rng){
  const states=[...heroes.map((p,i)=>createState(p,"hero","h"+i)),...enemies.map((p,i)=>createState(p,"enemy","e"+i))];
@@ -174,7 +179,7 @@ export function fight(heroes,enemies,options,rng){
    let actions=Math.max(0,x.p.actions-(x.side==="hero"?(options.heroTax??0):(options.enemyTax??0)));
    if(options.healing)actions-=healTurn(x,sides[x.side],actions,rng,3,stats);
    while(actions>0&&alive(x)&&foes.some(alive)){
-    const d=selectAttack(x,foes,actions,base);if(!d)break;
+    const d=selectAttack(x,foes,actions,base,options.areaTargets??2);if(!d)break;
     if(d.reload)x.loaded.add(d.a.ammo);
     actions-=d.a.cost+d.reload;strike(x,d,rng,base,stats);
    }
@@ -195,12 +200,12 @@ export function interval(success,n){const p=success/n,z=1.96,den=1+z*z/n,mid=(p+
 export function makeSimulation(heroes,enemies,options={}){
  if(!heroes.length||!enemies.length||heroes.length>12||enemies.length>24)throw Error("Choose 1–12 heroes and 1–24 enemies.");
  if(!heroes.some(p=>p.attacks.length)||!enemies.some(p=>p.attacks.length))throw Error("Each side needs at least one modeled damaging attack.");
- const opts={...options,baseCR:R.clamp(options.baseCR??3,1,10),maxRounds:R.clamp(options.maxRounds??20,1,30),heroTax:R.clamp(options.heroTax??0,0,2),enemyTax:R.clamp(options.enemyTax??0,0,2)};
+ const opts={...options,baseCR:R.clamp(options.baseCR??3,1,10),maxRounds:R.clamp(options.maxRounds??20,1,30),heroTax:R.clamp(options.heroTax??0,0,2),enemyTax:R.clamp(options.enemyTax??0,0,2),areaTargets:R.clamp(options.areaTargets??2,1,24)};
  const n=R.clamp(options.trials??1000,1,10000),seed=Number(options.seed??42)>>>0,rng=seededRandom(seed),tot={n:0,hero:0,enemy:0,timeout:0,down:0,any:0,rounds:0,attacks:0,crits:0};
  return {n,step(count=50){for(let i=0;i<count&&tot.n<n;i++){
   const f=fight(heroes,enemies,opts,rng);tot.n++;tot[f.winner]++;tot.down+=f.heroDown;tot.any+=Number(f.heroDown>0);tot.rounds+=f.rounds;tot.attacks+=f.attacks;tot.crits+=f.crits;
  }return tot.n;},result(){const k=tot.n;if(!k)throw Error("No completed trials.");
-  const r={trials:k,seed,win:tot.hero/k,loss:tot.enemy/k,timeout:tot.timeout/k,anyDown:tot.any/k,meanDown:tot.down/(k*heroes.length),rounds:tot.rounds/k,critical:tot.attacks?tot.crits/tot.attacks:0,lossCI:interval(tot.enemy,k),downCI:interval(tot.any,k),actions:{heroes:heroes.reduce((n,p)=>n+Math.max(0,p.actions-opts.heroTax),0),enemies:enemies.reduce((n,p)=>n+Math.max(0,p.actions-opts.enemyTax),0)},threat:enemies.reduce((n,p)=>n+p.threat,0)};
+  const r={trials:k,seed,win:tot.hero/k,loss:tot.enemy/k,timeout:tot.timeout/k,anyDown:tot.any/k,meanDown:tot.down/(k*heroes.length),rounds:tot.rounds/k,critical:tot.attacks?tot.crits/tot.attacks:0,lossCI:interval(tot.enemy,k),downCI:interval(tot.any,k),actions:{heroes:heroes.reduce((n,p)=>n+Math.max(0,p.actions-opts.heroTax),0),enemies:enemies.reduce((n,p)=>n+Math.max(0,p.actions-opts.enemyTax),0)},threat:enemies.reduce((n,p)=>n+p.threat,0),areaTargets:opts.areaTargets};
   return {...r,rating:rate(r)};
  }};
 }

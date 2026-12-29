@@ -1,3 +1,5 @@
+import {refreshStockNames} from "./stock-name-migration.mjs";
+import {wireConditionPanel,renderConditionPanel} from "./condition-panel.mjs";
 import {previewBalance047} from "./balance-047.mjs";
 import {sidebarDiagnostics} from "./sidebar-navigation.mjs";
 import {registerSceneZoom,registerSceneZoomSettings} from "./scene-zoom.mjs";
@@ -41,14 +43,19 @@ class DeedCombat extends foundry.documents.Combat{
   const updates=[],current=this.combatant?.id;
   for(const id of (Array.isArray(ids)?ids:[ids])){
    const c=this.combatants.get(id),a=c?.actor;if(!a||!a.isOwner||E.incapacitated(a))continue;
-   const skill=E.skillItem(a,"Perception","skill")??(a.system.advance?await E.ensureSkill(a,"Perception"):null);
-   const pool=await E.pickDice(E.poolFor(a,"AWA",skill),E.penalty(a,"AWA","mh"),"Initiative • "+a.name);if(!pool)continue;
+   const options=[...SK.BASE_SKILLS,...a.items.filter(i=>i.type==="specialization").map(i=>i.name)];
+   const choice=await E.form("Initiative • "+a.name,"<p>Use Awareness + Perception unless another skill was genuinely active when combat began. GM confirms other approaches; do not choose merely to gain a bigger die.</p>"+E.field("Attribute",E.select("stat",Object.entries(R.STATS).map(([k,v])=>E.option(k,v,k==="AWA"))))+E.field("Skill",E.select("skill",[...new Set(options)].sort().map(n=>E.option(n,n,n==="Perception"))))+E.check("approved","Alternative matches the opening situation (GM agrees)",game.user.isGM),"Roll initiative");
+   if(!choice)continue;const {stat,skill:name}=choice;
+   if(!Object.hasOwn(R.STATS,stat)||!options.includes(name)||(stat!=="AWA"||name!=="Perception")&&!choice.approved)throw Error("Choose a valid initiative approach agreed with the GM.");
+   const skill=E.skillItem(a,name)??(a.system.advance&&SK.BASE_SKILLS.includes(name)?await E.ensureSkill(a,name):null);
+   const track=["MIG","AGI","END"].includes(stat)?"ph":"mh";
+   const pool=await E.pickDice(E.poolFor(a,stat,skill),E.penalty(a,stat,track),"Initiative • "+a.name);if(!pool)continue;
    const roll=await E.rollPool(pool),faces=roll.dice.map(R.dieFace).sort((x,y)=>y-x),best=faces[0],second=faces[1]??0;
    // Stable random lot on exact ties; never change the numeric score.
    const lot=new Uint32Array(1);globalThis.crypto.getRandomValues(lot);
    updates.push({_id:c.id,initiative:best,"flags.deedforged.initiativeTie":{second,lot:lot[0]}});
-   await E.award(a,"AWA",skill,1,{meaningful:true});
-   await E.chat(a,"Initiative",E.showDice(R.evaluate(roll.dice,3,0,{allowCritical:false}),{critical:false})+`<p>Initiative ${best}; tie die ${second||"none"}. Exact ties use a stable random draw.</p>`,{},roll.rolls,messageMode);
+   if(a.system.initiativePractice!==this.id){await E.award(a,stat,skill,1,{meaningful:true});await a.update({"system.initiativePractice":this.id});}
+   await E.chat(a,"Initiative",E.showDice(R.evaluate(roll.dice,3,0,{allowCritical:false}),{critical:false})+`<p>${E.esc(R.STATS[stat]+" + "+name)} • Initiative ${best}; tie die ${second||"none"}. Exact ties use a stable random draw.</p>`,{},roll.rolls,messageMode);
   }
   if(updates.length)await this.updateEmbeddedDocuments("Combatant",updates);
   if(updateTurn&&current&&this.turns.length){const next=this.turns.findIndex(x=>x.id===current);if(next>=0&&next!==this.turn)await this.update({turn:next});}
@@ -81,7 +88,7 @@ function changedCombat(c,change){
 }
 const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
 class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)){
- static DEFAULT_OPTIONS={classes:["deedforged","df-content-menu"],window:{title:"Deedforged Content"},position:{width:440,height:"auto"},actions:{previewBalance047:async function(){try{await previewBalance047()}catch(e){E.warn(e)}},refreshBookLinks:async function(){try{await refreshWorldBookLinks()}catch(e){E.warn(e)}},previewMigration:async function(){try{await previewMigration()}catch(e){E.warn(e)}},refreshCombat:async function(){try{await refreshCombatContent()}catch(e){E.warn(e)}},importHeroes:async function(){try{await E.importPregeneratedHeroes()}catch(e){E.warn(e)}},refreshArtwork:async function(){try{await refreshStockArtwork()}catch(e){E.warn(e)}},importContent:async function(){try{await E.importContent()}catch(e){E.warn(e)}},refreshReedwater:async function(){try{await refreshReedwaterJournals()}catch(e){E.warn(e)}},refreshReedwaterWalls:async function(){try{await refreshReedwaterSceneBoundaries()}catch(e){E.warn(e)}},refreshHealing:async function(){try{await E.refreshHealingContent()}catch(e){E.warn(e)}},openLanding:async function(){try{await createOrOpenLanding()}catch(e){E.warn(e)}}}};
+ static DEFAULT_OPTIONS={classes:["deedforged","df-content-menu"],window:{title:"Deedforged Content"},position:{width:440,height:"auto"},actions:{refreshStockNames:async function(){try{await refreshStockNames()}catch(e){E.warn(e)}},previewBalance047:async function(){try{await previewBalance047()}catch(e){E.warn(e)}},refreshBookLinks:async function(){try{await refreshWorldBookLinks()}catch(e){E.warn(e)}},previewMigration:async function(){try{await previewMigration()}catch(e){E.warn(e)}},refreshCombat:async function(){try{await refreshCombatContent()}catch(e){E.warn(e)}},importHeroes:async function(){try{await E.importPregeneratedHeroes()}catch(e){E.warn(e)}},refreshArtwork:async function(){try{await refreshStockArtwork()}catch(e){E.warn(e)}},importContent:async function(){try{await E.importContent()}catch(e){E.warn(e)}},refreshReedwater:async function(){try{await refreshReedwaterJournals()}catch(e){E.warn(e)}},refreshReedwaterWalls:async function(){try{await refreshReedwaterSceneBoundaries()}catch(e){E.warn(e)}},refreshHealing:async function(){try{await E.refreshHealingContent()}catch(e){E.warn(e)}},openLanding:async function(){try{await createOrOpenLanding()}catch(e){E.warn(e)}}}};
  static PARTS={main:{template:"systems/deedforged/templates/content.hbs",scrollable:[".df-scroll"]}};
 }
 Hooks.once("init",()=>{
@@ -91,6 +98,7 @@ Hooks.once("init",()=>{
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;
  CONFIG.Combat.documentClass=DeedCombat;
  CN.registerConditions(CONFIG);
+ game.settings.register(ID,"conditionPanel",{name:"Show condition descriptions",hint:"Active conditions and remaining turns near the top left when selecting an owned token.",scope:"client",config:true,type:Boolean,default:true,onChange:renderConditionPanel});
  const sheetConfig=foundry.applications.apps.DocumentSheetConfig;
  sheetConfig.registerSheet(foundry.documents.Actor,ID,DeedActorSheet,{types:["character","creature"],makeDefault:true,label:"Deedforged Character / Creature"});
  sheetConfig.registerSheet(foundry.documents.Item,ID,DeedItemSheet,{types:["skill","specialization","ability","weapon","armor","mode","gear","companion","project"],makeDefault:true,label:"Deedforged Item"});
@@ -102,15 +110,15 @@ Hooks.once("init",()=>{
  game.settings.register(ID,"challenge",{name:"Current challenge",scope:"world",config:false,type:String,default:"initial"});
  game.settings.register(ID,"trackMovement",{name:"Spend actions on token movement",hint:"Dragging or keyboard movement in combat spends Stride actions. A paid Stride on the sheet is credited toward the move. GMs may use the Free move button for forced movement.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.register(ID,"artisanDay",{name:"Downtime day",scope:"world",config:false,type:Number,default:1});
- game.settings.registerMenu(ID,"importContent",{name:"Deedforged playtest content",label:"Import content",hint:"Import playtest content or refresh stock artwork, Reedwater journals and interior walls. GM only.",icon:"fas fa-book",type:ContentMenu,restricted:true});
- game.deedforged={rules:R,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.chooseStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
+ game.settings.registerMenu(ID,"importContent",{name:"Deedforged playtest content",label:"Import content",hint:"Import playtest content or refresh stock artwork, Siltmere journals and interior walls. GM only.",icon:"fas fa-book",type:ContentMenu,restricted:true});
+ game.deedforged={rules:R,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.chooseStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
 });
 Hooks.once("ready",async()=>{
  try{await E.loadCatalog();}catch(e){E.warn(e)}
  if(primaryGM())for(const a of game.actors??[])try{await CN.syncConditions(a)}catch(e){E.warn(e)}
  // Existing-world catalog migrations require the GM preview and backup.
  for(const c of game.combats) snapshots.set(c.id,{round:c.round,turn:c.turn,id:c.combatant?.id,actor:c.combatant?.actor});
- if(game.user.isGM)ui.notifications.info("Deedforged "+game.system.version+" ready (playtest). Compendium Packs → Deedforged Starter Rules, Reedwater Pregenerated Heroes, Deedforged Expansion Library or Free Starter Adventures; Settings for bulk content.");
+ if(game.user.isGM)ui.notifications.info("Deedforged "+game.system.version+" ready (playtest). Compendium Packs → Deedforged Starter Rules, Siltmere Pregenerated Heroes, Deedforged Expansion Library or Free Starter Adventures; Settings for bulk content.");
 });
 Hooks.on("preCreateActor",(a,data)=>{
  if(!["character","creature"].includes(a.type))return;
@@ -129,6 +137,7 @@ Hooks.on("moveToken",CM.companionMoved);
 Hooks.on("preCreateCombatant",CM.rejectCompanionCombatant);
 Hooks.on("moveToken",(d,m,o,u)=>{M.movedToken(d,m,o,u);B.refreshAllDefenseBadges()});
 CN.wireConditionHooks(Hooks,E.warn);
+wireConditionPanel(Hooks);
 Hooks.on("drawToken",B.refreshDefenseBadge);
 Hooks.on("refreshToken",B.refreshDefenseBadge);
 Hooks.on("destroyToken",B.destroyDefenseBadge);
@@ -222,13 +231,13 @@ Hooks.on("preCreateItem",(i)=>{
  if(i.type!=="ability")return;
  const s=i.system;
  if(i.parent?.documentName==="Actor"){try{assertTraitAccess(i.parent,i);}catch(e){ui.notifications.warn(e.message);return false;}}
- if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind)})){ui.notifications.warn("Illegal ability property allocation.");return false;}
+ if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability property allocation.");return false;}
 });
 Hooks.on("preUpdateItem",(i,change)=>{
  if(i.type==="companion"){const m=foundry.utils.mergeObject(i.toObject(),foundry.utils.expandObject(change),{inplace:false}).system;if(m.vit>m.vitMax)foundry.utils.setProperty(change,"system.vit",m.vitMax);}
  if(i.type!=="ability")return;
  const proposed=foundry.utils.mergeObject(i.toObject(),foundry.utils.expandObject(change),{inplace:false});
- const s=proposed.system;if(i.parent?.documentName==="Actor"&&s.originTrait!==i.system.originTrait){try{assertTraitAccess(i.parent,{type:i.type,system:s});}catch(e){ui.notifications.warn(e.message);return false;}}if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind)})){ui.notifications.warn("Illegal ability allocation: Q ≤ P, property ≤ 4, total ≤ earned rank, only eligible properties.");return false;}
+ const s=proposed.system;if(i.parent?.documentName==="Actor"&&s.originTrait!==i.system.originTrait){try{assertTraitAccess(i.parent,{type:i.type,system:s});}catch(e){ui.notifications.warn(e.message);return false;}}if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability allocation: Q ≤ P, property ≤ 4, total ≤ earned rank, only eligible properties.");return false;}
 });
 Hooks.on("preUpdateActor",(a,change)=>{
  const d=foundry.utils.mergeObject(a.toObject(),foundry.utils.expandObject(change),{inplace:false});const oldErrors=validateOrigin(a.system),errors=validateOrigin(d.system);if(errors.length&&JSON.stringify(errors)!==JSON.stringify(oldErrors)){ui.notifications.warn(errors.join(" "));return false;}if(d.system.action.value>d.system.action.max)foundry.utils.setProperty(change,"system.action.value",d.system.action.max);for(const k of ["ph","mh","guard"]){const tr=d.system[k];if(tr.value>tr.max)foundry.utils.setProperty(change,"system."+k+".value",tr.max);}

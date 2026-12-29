@@ -14,8 +14,8 @@ const label=(text,html,extra="")=>`<label class="df-builder-field" ${extra}><spa
 const required=text=>`${esc(text)} <span class="df-required" aria-label="required">*</span>`;
 const check=(name,text,raw)=>`<label class="df-builder-check"><input type="checkbox" name="${name}"${boolAttr(raw[name])}><span>${esc(text)}</span></label>`;
 const panel=(title,body,cls="",extra="")=>`<section class="df-builder-panel ${cls}" ${extra}><h3>${esc(title)}</h3>${body}</section>`;
-const propsHint={P:"Die size (RP → d10)",Q:"Extra dice (≤ Power)",R:"+5 ft. per rank",A:"Extra target capacity",D:"Longer effect",H:"+1 Harm per rank",V:"+1 recovery (max 2)"};
-const kindsByGroup={Combat:["physical","mental","control","defense"],"Recovery and support":["heal-ph","heal-mh","stabilize","cleanse"],Other:["utility","bond"]};
+const propsHint={P:"Die size (RP → d10)",Q:"Extra dice (≤ Power)",R:"+5 ft. per rank",A:"+5 ft. area radius",D:"Longer effect",H:"+1 Harm per rank",V:"+1 Recovery (base 2; specialty 3; mastery 4)"};
+const kindsByGroup={Combat:["physical","mental","control","defense"],"Recovery and support":["heal-ph","heal-mh","cleanse"],Other:["utility","bond"]};
 export function powerContext(raw){
  const kind=String(raw.kind??""),damaging=["physical","mental"].includes(kind),support=R.supportKind(kind),defense=kind==="defense",bond=kind==="bond",control=kind==="control";
  const target=defense?"touch":raw.target??(truth(raw.self)?"self":truth(raw.ranged)?"ranged":"touch"),self=target==="self",ranged=target==="ranged";

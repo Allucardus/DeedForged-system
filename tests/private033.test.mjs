@@ -10,15 +10,15 @@ import {tokenArt} from "../scripts/image-hover.mjs";
 import {diceFormula} from "../scripts/chat-dice.mjs";
 import {duplicatePlan,alreadyImported} from "../scripts/catalog-migration.mjs";
 const actor={name:"Patient",system:{ph:{value:6,max:10},mh:{value:4,max:10},healingLog:{}}};
-test("Healing slots: failed PH attempt permits one retry; actual success closes PH only",()=>{
+test("Healing slots: failed PH attempt permits retries; actual success closes PH only",()=>{
  const a=structuredClone(actor),k="combat-1";let e=H.eligibility(a,"heal-ph",k);assert.ok(e.eligible);a.system.healingLog["heal-ph"]=R.nextHealing(e.state,false);
- assert.equal(H.slotText(H.eligibility(a,"heal-ph",k).state),"Retry available (1/2)");assert.ok(H.eligibility(a,"heal-ph",k).eligible);
+ assert.equal(H.slotText(H.eligibility(a,"heal-ph",k).state),"Available (1 failed attempt)");assert.ok(H.eligibility(a,"heal-ph",k).eligible);
  a.system.healingLog["heal-ph"]=R.nextHealing(H.eligibility(a,"heal-ph",k).state,true);
  assert.equal(H.eligibility(a,"heal-ph",k).eligible,false);assert.ok(H.eligibility(a,"heal-mh",k).eligible);assert.ok(H.eligibility(a,"heal-ph","combat-2").eligible);
  assert.match(H.badgeText(a.system.healingLog,k),/PH healed/);assert.throws(()=>H.assertEligible(a,"heal-ph",k),/Already healed/);
 });
-test("Two failures close only the matching track; full targets cannot consume a slot",()=>{
- const a=structuredClone(actor),k="combat-1";a.system.healingLog["heal-mh"]={key:k,attempts:2,success:false};assert.equal(H.eligibility(a,"heal-mh",k).eligible,false);
+test("Repeated failures leave the matching track available; full targets cannot consume a slot",()=>{
+ const a=structuredClone(actor),k="combat-1";a.system.healingLog["heal-mh"]={key:k,attempts:2,success:false};assert.equal(H.eligibility(a,"heal-mh",k).eligible,true);
  a.system.ph.value=10;assert.equal(H.eligibility(a,"heal-ph",k).eligible,false);assert.deepEqual(H.eligibility(a,"heal-ph",k).state,{key:k,attempts:0,success:false});
 });
 test("Language audience includes selected users and GMs; encrypted plaintext not exposed to unknown or nonrecipient",async()=>{

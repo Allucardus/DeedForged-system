@@ -7,6 +7,13 @@ export const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number.isFinite(Number
 export const rank=(marks,kind="skill")=>THRESHOLDS[kind].reduce((r,x,i)=>Number(marks)>=x?i:r,0);
 export const mark=(old,delta,kind="skill")=>clamp(Number(old)+Number(delta),0,THRESHOLDS[kind][4]);
 export const speed=r=>10+5*clamp(r,0,4);
+export const roundFeet=n=>Math.max(0,Math.round(Math.max(0,Number(n)||0)/5)*5);
+export const areaRadius=(innate=false,rank=0)=>5*((innate?1:0)+clamp(rank,0,4));
+export const recoveryCap=(specialtyRank=0)=>specialtyRank>=4?4:specialtyRank>=1?3:2;
+export const defenseCritical=dice=>criticalMatches(dice).length>0;
+export const perfectDefenseState=(prior,dice=[],second=[])=>({perfectReady:!prior?.perfectSpent&&(!!prior?.perfectReady||defenseCritical(dice)||defenseCritical(second)),perfectSpent:!!prior?.perfectSpent});
+export const canPerfectDefense=d=>!!d?.perfectReady&&!d?.perfectSpent;
+export const spendPerfectDefense=d=>({...d,perfectReady:false,perfectSpent:true});
 export const healthMaximum=(r,base=7)=>base+clamp(r,0,4);
 export function gainHealthMark(marks,track){
  const next=mark(marks,1,"health"),increase=rank(next,"health")-rank(marks,"health");
@@ -23,10 +30,14 @@ export function criticalMatches(dice){
  return [...groups].filter(([,n])=>n>=2).map(([face,count])=>({face,count,boost:count-1}));
 }
 export function evaluate(dice,cr,modifier=0,{allowCritical=true}={}){
- const matches=allowCritical?criticalMatches(dice):[],criticalBoost=matches.reduce((sum,m)=>sum+m.boost,0),critical=criticalBoost>0;
- const faces=dice.map(d=>{const rp=rpAdjustment(d),adjusted=dieFace(d)+modifier+criticalBoost,t=threshold(d,cr),success=adjusted>=t;return {...d,adjusted,rpAdjustment:rp,modifier,criticalBoost,threshold:t,success,forcedCritical:false,near:!success&&adjusted===t-1};});
- if(critical&&!faces.some(d=>d.success)){const first=faces.find(d=>d.rank>0&&d.label!=="Equipment d4"&&matches.some(m=>m.face===d.value));if(first){first.success=true;first.near=false;first.forcedCritical=true;}}
- const successes=faces.filter(d=>d.success).length;return {cr,faces,successes,critical,criticalBoost,matches,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
+ const matches=allowCritical?criticalMatches(dice):[],criticalBonus=matches.reduce((sum,m)=>sum+m.boost,0),critical=criticalBonus>0;
+ const faces=dice.map(d=>{const rp=rpAdjustment(d),adjusted=dieFace(d)+modifier,t=threshold(d,cr),success=adjusted>=t;return {...d,adjusted,rpAdjustment:rp,modifier,criticalBoost:0,threshold:t,success,forcedCritical:false,near:!success&&adjusted===t-1};});
+ const normalSuccesses=faces.filter(d=>d.success).length;
+ // Each natural trained match beyond the first grants one effect success. No face changes.
+ // Mark a failing matched die visually for each guaranteed group, without counting twice.
+ for(const m of matches){const group=faces.filter(d=>d.rank>0&&d.label!=="Equipment d4"&&d.value===m.face);if(group.length&&!group.some(x=>x.success))for(const d of group.slice(0,m.boost)){d.forcedCritical=true;d.near=false;}}
+ const successes=normalSuccesses+criticalBonus;
+ return {cr,faces,successes,normalSuccesses,critical,criticalBonus,criticalBoost:criticalBonus,matches,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
 }
 // Preserve RP rank for every roll; natural faces stay available for audit.
 export const defensePool=pool=>pool.map(d=>({...d}));
@@ -38,11 +49,11 @@ export function retainedCount(pool,penalty){return Math.max(1,pool.length-Math.m
 export function retain(pool,indices,penalty){const count=retainedCount(pool,penalty);if(!Array.isArray(indices)||indices.length<1||indices.length>count||new Set(indices).size!==indices.length||indices.some(i=>!Number.isInteger(i)||i<0||i>=pool.length))throw Error("Choose 1 to "+count+" different retained dice.");return indices.map(i=>pool[i])}
 export const defaultRetain=(pool,penalty)=>pool.map((d,i)=>({i,r:d.rank})).sort((a,b)=>b.r-a.r).slice(0,retainedCount(pool,penalty)).map(x=>x.i).sort((a,b)=>a-b);
 export const emptyProps=()=>Object.fromEntries(Object.keys(PROPS).map(k=>[k,0]));
-export function legalProps(p,{budget=4,allowed="PQRADH",damaging=true}={}){return Object.keys(PROPS).every(k=>Number.isInteger(p[k]??0)&&(p[k]??0)>=0&&(p[k]??0)<=(k==="V"?2:4)&&(!(p[k]??0)||allowed.includes(k))&& (k!=="H"||!p[k]||damaging))&&(p.Q??0)<=(p.P??0)&&Object.keys(PROPS).reduce((a,k)=>a+(p[k]??0),0)<=budget}
-export function amplify(p,boosts,allowed,spent,min,damaging){
- if(!legalProps(p,{allowed,damaging})||spent<min||spent>3||boosts.length!==spent-min)throw Error("Invalid ability or action amplification.");
- const x={...emptyProps(),...p};for(const k of boosts){if(!allowed.includes(k)||!Object.hasOwn(PROPS,k)||(k==="H"&&!damaging)||x[k]>=(k==="V"?2:4))throw Error("Invalid boost: "+k);x[k]++;}
- if(!legalProps(x,{budget:6,allowed,damaging}))throw Error("Quantity cannot exceed Power. Properties max at 4.");return x
+export function legalProps(p,{budget=4,allowed="PQRADH",damaging=true,vCap=2}={}){return Object.keys(PROPS).every(k=>Number.isInteger(p[k]??0)&&(p[k]??0)>=0&&(p[k]??0)<=(k==="V"?clamp(vCap,2,4):4)&&(!(p[k]??0)||allowed.includes(k))&& (k!=="H"||!p[k]||damaging))&&(p.Q??0)<=(p.P??0)&&Object.keys(PROPS).reduce((a,k)=>a+(p[k]??0),0)<=budget}
+export function amplify(p,boosts,allowed,spent,min,damaging,vCap=2){
+ if(!legalProps(p,{allowed,damaging,vCap})||spent<min||spent>3||boosts.length!==spent-min)throw Error("Invalid ability or action amplification.");
+ const x={...emptyProps(),...p};for(const k of boosts){if(!allowed.includes(k)||!Object.hasOwn(PROPS,k)||(k==="H"&&!damaging)||x[k]>=(k==="V"?clamp(vCap,2,4):4))throw Error("Invalid boost: "+k);x[k]++;}
+ if(!legalProps(x,{budget:6,allowed,damaging,vCap}))throw Error("Quantity cannot exceed Power. Properties max at 4.");return x
 }
 // One temporary step per extra action. Attribute/skill dice cap at d10,
 // weapon Harm remains a fixed +1 per step, and only ranged weapons get Range.
@@ -60,8 +71,8 @@ export function actionBoosts(boosts,{minimum=1,actions=minimum,reaction=false,al
  return steps;
 }
 export function boostedRank(rank,steps=0){return clamp(rank+steps,0,4);}
-export function applyPacket({harmBonus=0,guard=0,track="ph",bypass=0,resistance=0,weakness=0}){const raw=1+clamp(harmBonus,0,4),extra=clamp(weakness,0,3),armor=track==="mh"?0:Math.max(0,guard-clamp(bypass,0,3)),resist=clamp(resistance,0,3),absorbed=Math.min(raw+extra-1,armor+resist);return {raw,absorbed,damage:raw+extra-absorbed,guard,...(resist||extra?{resistance:resist,weakness:extra}:{})}}
-export function validateAllocations(allocations,h,used){let sum=0;const seen=new Set();for(const a of allocations){if(seen.has(a.id)||!Number.isInteger(a.bonus)||a.bonus<0||a.bonus>h||(!a.damage&&a.bonus)||(a.bonus&&used.includes(a.id)))throw Error("Illegal Harm allocation.");seen.add(a.id);sum+=a.bonus;}if(sum>h)throw Error("The single Harm bonus cannot be multiplied across targets.");return true}
+export function applyPacket({harmBonus=0,guard=0,mentalArmor=0,track="ph",bypass=0,resistance=0,weakness=0,perfect=false}){const raw=1+clamp(harmBonus,0,4),extra=clamp(weakness,0,3),armor=Math.max(0,clamp(track==="mh"?mentalArmor:guard,0,3)-clamp(bypass,0,3)),resist=clamp(resistance,0,3),absorbed=Math.min(raw+extra-1,armor+resist);return {raw,absorbed,damage:perfect?0:Math.max(1,raw+extra-absorbed),...(perfect?{perfect:true}:{}),guard:track==="mh"?clamp(mentalArmor,0,3):guard,...(resist||extra?{resistance:resist,weakness:extra}:{})}}
+export function validateAllocations(allocations,h,used,{area=false}={}){let sum=0;const seen=new Set();for(const a of allocations){if(seen.has(a.id)||!Number.isInteger(a.bonus)||a.bonus<0||a.bonus>h||(!a.damage&&a.bonus)||(a.bonus&&used.includes(a.id)))throw Error("Illegal Harm allocation.");seen.add(a.id);sum+=a.bonus;}if(!area&&sum>h)throw Error("A single-target Harm budget cannot be multiplied.");return true}
 export const slug=s=>String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"unnamed";
 
 // Range tax is not an amplification action. A normal range is a safe reach, not a hard cap for Ranged attacks.
@@ -79,17 +90,18 @@ export const healKind=k=>["heal-ph","heal-mh"].includes(k);
 export const supportKind=k=>healKind(k)||["stabilize","cleanse"].includes(k);
 export function healingState(log,key){
  if(log===key)return {key,attempts:1,success:true};
- if(log?.key===key)return {key,attempts:clamp(log.attempts,0,log.extra?3:2),success:!!log.success,...(log.extra?{extra:true}:{})};
+ if(log?.key===key)return {key,attempts:Math.max(0,Math.trunc(Number(log.attempts)||0)),success:!!log.success};
  return {key,attempts:0,success:false};
 }
-export const canHeal=state=>!state.success&&state.attempts<(state.extra?3:2);
+export const canHeal=state=>!state.success;
 // Critical bonuses modify rolls only. Keep legacy helper for consumers; no direct H/V bonus.
 export function criticalBudget(base,cap){return clamp(base,0,cap)}
 export function validateStarterBonus(items,stats){
  if([...items,...stats].some(n=>!Number.isInteger(n)||n<0)||items.some(n=>n>20)||stats.some(n=>n>25)||[...items,...stats].reduce((a,b)=>a+b,0)>40)throw Error("Allocate at most 40 bonus Marks; up to 20 per chosen skill/power and 25 per stat.");
  return true;
 }
-export function healingAmount(successes,recovery=0){return successes>0?successes+clamp(recovery,0,2):0}
-export function nextHealing(state,success){if(!canHeal(state))throw Error("Recipient already had a successful heal or all allowed healing attempts this challenge.");return {...state,attempts:state.attempts+1,success:!!success}}
+export function healingAmount(successes,recovery=0,vCap=2){return successes>0?successes+clamp(recovery,0,vCap):0}
+export const potionHealing=(successes,cap=4)=>Math.min(clamp(cap,1,4),1+Math.max(0,Math.trunc(Number(successes)||0)));
+export function nextHealing(state,success){if(!canHeal(state))throw Error("Recipient already had a successful heal on this track this challenge.");return {...state,attempts:state.attempts+1,success:!!success}}
 export function splitRecovery(n){const first=Math.ceil(n/3),second=Math.ceil((n-first)/2);return [first,second,n-first-second]}
 export const REST_AMOUNTS={short:1,night:3,day:6};

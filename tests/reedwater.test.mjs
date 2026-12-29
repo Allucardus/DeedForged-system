@@ -4,7 +4,7 @@ import {planReedwaterRefresh,normalizeJournalHTML,refreshReedwaterJournals} from
 const read=n=>fs.readFile(new URL("../data/"+n,import.meta.url),"utf8").then(JSON.parse);
 const layout=await read("reedwater-journal-layout.json");
 const adv=await read("reedwater-adventure.json");
-const ref=(await read("journals.json")).find(j=>j.name.includes("Reedwater"));
+const ref=(await read("journals.json")).find(j=>j.name.includes("Siltmere"));
 const gm=adv.journal[0],player=adv.journal[1];
 assert.equal(gm.pages.length,24);assert.equal(player.pages.length,6);
 assert.ok(gm.pages.some(p=>p.name.includes("Points and reward")));assert.ok(player.pages.some(p=>p.name.includes("personal goal")));

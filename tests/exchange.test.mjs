@@ -138,7 +138,7 @@ await E.waitForExchangeQueue();
 assert.equal(status(sixth),"resolved",warnings.join("; "));
 assert.equal(t.system.ph.value,7);assert.equal(evaluated,14);
 console.log("PASS actual player attack configuration -> native attack roll -> GM document hook -> NPC defense.");
-// Area activation allocates before rolling and uses one recorded pool across
+// Area activation uses one shared roll and uses one recorded pool across
 // two targets without requesting impossible exhausted reactions.
 const secondTarget=actor("OtherDefender");
 combat.combatants.push({actor:secondTarget});combat.round=7;
@@ -146,13 +146,13 @@ t.system.action.reaction=0;secondTarget.system.action.reaction=0;a.system.action
 for(const x of [t,secondTarget])x.system.roundDefense={key:"combat:7",choice:null,score:null,domain:"ph",marked:false};
 gm.targets=new Set([{actor:t,document:{uuid:t.uuid}},{actor:secondTarget,document:{uuid:secondTarget.uuid}}]);
 const area=item("burst","ability","Burst",{area:true,attributes:"MIG",kind:"physical",baseRange:5,allowed:"PQH"});a.items.push(area);
-rolls.push(4,4);replies.push({die0:"0",die1:"1"},spend,spend);
+rolls.push(4,4);replies.push(spend,spend);
 const seventh=await E.declareAttack(a,area,{...config(),skillId:"",skillName:"Untrained",distances:[5,5],p:R.emptyProps()});
 await E.waitForExchangeQueue();
 assert.equal(status(seventh),"resolved",warnings.join("; "));
 assert.equal(evaluated,16);assert.equal(t.system.ph.value,6);assert.equal(secondTarget.system.ph.value,9);
 assert.equal(a.system.action.value,2);assert.equal(seventh.getFlag(E.ID,"comparison").length,2);
-console.log("PASS area attack partitions the actual rolled pool and resolves two independent targets.");
+console.log("PASS area attack shares the actual rolled pool and resolves two independent targets.");
 // Support attacks roll immediately but do not prompt a recipient to defend.
 combat.round=8;a.system.action.value=3;gm.targets=new Set([{actor:t,document:{uuid:t.uuid}}]);
 t.system.action.reaction=1;
@@ -271,6 +271,6 @@ const potion=item("potion","gear","Healing Potion",{tags:"potion-ph-2",quantity:
 game.user=player;await P.declareConsumable(a,potion);
 const drink=messages.findLast(m=>m.getFlag(E.ID,"request")?.itemId==="potion");assert.ok(drink);
 assert.equal(a.system.action.value,2);assert.equal(potion.system.quantity,1);assert.equal(status(drink),"pending");
-game.user=gm;await E.resolveRequest(drink);
+a.items.push(item("care-medicine","skill","Medicine",{marks:10}));game.user=gm;rolls.push(4,4);await E.resolveRequest(drink);
 assert.equal(status(drink),"resolved",warnings.join("; "));assert.equal(a.system.action.value,2);assert.equal(potion.system.quantity,0);assert.equal(a.system.ph.value,9);
 console.log("PASS player consumable payment reduces Actions immediately, GM consumes receipt without double charging.");

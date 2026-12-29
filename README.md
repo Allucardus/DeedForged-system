@@ -1,3 +1,5 @@
+> **Current playtest 0.4.12:** see [rules and review notes](RELEASE_0.4.12.md). Older release notes below are historical.
+
 # Deedforged 0.4.10 — playtest
 
 **Boss creator and defeat:** GM Desk → Boss creator. At 0 PH or MH, heroes are incapacitated; no automatic death. Permanent PC death requires GM/player agreement. See [release notes](RELEASE_0.4.10.md). The [separate PDF library](https://github.com/Allucardus/Deedforge-PDF-s) contains the new handbooks and the consolidated defeat and recovery chapter.
@@ -118,7 +120,7 @@ The eight bundled PDF books now match Core v0.9 and the 14 revised standalone PD
 
 # DEEDFORGED — Universal RPG
 ### Foundry VTT v14 | System 0.1.15 | Fantasy Playtest rules v0.8
-Game design: Kurt Palmer. Standalone game system; no Pathfinder, D&D, Simple Worldbuilding, or module dependencies.
+Game design: Kurt Palmer. Standalone game system; no Trailfinder, D&D, Simple Worldbuilding, or module dependencies.
 
 ## New in 0.1.15 — Easier selection menus
 - **Learn / Equip:** choose a color-coded category, optionally search by name/effect/trait/source, review alphabetized entries (14 per page), then confirm. Change search, page forward/back, or return from the preview without changing the actor. Section Browse buttons start with just that section’s content; single-type libraries offer specific subcategories.
@@ -140,15 +142,15 @@ Game design: Kurt Palmer. Standalone game system; no Pathfinder, D&D, Simple Wor
 - If a dialog was closed or a player is absent, use the original card's **Roll defense** button as an owner or **GM resolve / choose missing defenses** as GM. The GM may cancel a pending attack. One pending attack per actor/turn is allowed. After a target responds, its recorded eligible defense is reused; attacks never reroll because the dialog was reopened. Explicit permitted Opening/Assist rerolls remain separate. Old Declared cards can still be resolved by the GM, but cancel/redeclare old pending attacks before testing for the new workflow.
 - The native v14 ChatMessage user field is now used to identify the real message author. No socket registration, dependencies, or new player permissions are needed. Shared combat uses an online primary GM to commit the exchange. Script and contract tests cover the new workflow; a licensed live Foundry instance was unavailable.
 
-## New in 0.1.12 — Reedwater pregenerated heroes
-- **Compendium Packs → Reedwater Pregenerated Heroes** is a dedicated Actor pack. Import a single hero or all six. Each has a complete starting sheet, five broad skills, three named abilities, starting equipment, one trained attribute and 7 PH/MH and 10 ft. MOV. Assign player ownership to the imported Actor using Foundry's Configure Ownership; then drag the linked token onto a scene.
-- Alternatively, in Game Settings → Deedforged playtest content → Import content, click **Import all six Reedwater heroes** to create only missing heroes in a Reedwater Pregenerated Heroes actor folder. It recognizes existing heroes by name or stock artwork marker, including earlier adventure imports.
+## New in 0.1.12 — Siltmere pregenerated heroes
+- **Compendium Packs → Siltmere Pregenerated Heroes** is a dedicated Actor pack. Import a single hero or all six. Each has a complete starting sheet, five broad skills, three named abilities, starting equipment, one trained attribute and 7 PH/MH and 10 ft. MOV. Assign player ownership to the imported Actor using Foundry's Configure Ownership; then drag the linked token onto a scene.
+- Alternatively, in Game Settings → Deedforged playtest content → Import content, click **Import all six Siltmere heroes** to create only missing heroes in a Siltmere Pregenerated Heroes actor folder. It recognizes existing heroes by name or stock artwork marker, including earlier adventure imports.
 - The original free adventure already contains these same six characters. Use the standalone pack/import shortcut if you only need characters. Do not import duplicate heroes into a world that already has them.
 - All six have newly illustrated portraits and matching round transparent-corner tokens. Stock asset paths are unchanged, so existing imported heroes using those paths receive the new art when Foundry restarts/reloads. Custom images and existing character progress are not overwritten. Use Refresh creature & hero artwork only for older stock placeholders.
 - No rule or PDF changes. Version 14.371 remains the compatibility target. The native pack was compiled to LevelDB and read back, with automated rules and import tests; it was not launched in a live Foundry server.
 
-## New in 0.1.10 — illustrated bestiary and Reedwater heroes
-- 49 original creature portraits and matching circular map tokens (48 bestiary entries plus Tutorial Guardian). Six Reedwater pregenerated heroes also have matching portraits and tokens.
+## New in 0.1.10 — illustrated bestiary and Siltmere heroes
+- 49 original creature portraits and matching circular map tokens (48 bestiary entries plus Tutorial Guardian). Six Siltmere pregenerated heroes also have matching portraits and tokens.
 - New imports through the content menu use portraits on actor sheets and round WebP tokens with transparent corners on the map. The included native starter adventure includes art for all eight actors and both placed enemy tokens.
 - For existing worlds: back up the world and system, replace the deedforged folder, restart, and go to Game Settings → Deedforged playtest content → **Refresh creature & hero artwork**. This opt-in action changes only default artwork on matching stock actors and their placed tokens; custom images, token coordinates/sizes, health, Marks, permissions, walls, and journals remain unchanged. Matching stock names in the original importer folders are recognized; renamed or moved actors without a provenance marker are left for manual assignment.
 - All art is in `assets/creatures/portraits`, `assets/creatures/tokens`, `assets/heroes/portraits`, and `assets/heroes/tokens`. Individual WebP files can be chosen using Foundry's normal image picker (under systems/deedforged).
@@ -158,7 +160,7 @@ Game design: Kurt Palmer. Standalone game system; no Pathfinder, D&D, Simple Wor
 - Healing uses one health per full success plus Recovery (V), capped at +2, using the same permanent property and action boost budget. V applies once per activation and is shared across all successful recipients.
 - Each recipient gets two attempts per health track in a meaningful encounter or a real recovery scene. Stop after the first successful heal. Potions use one action, one dose, and the same shared attempt limit; no Marks. Stabilization and condition-only treatment do not use this limit.
 - The character sheet displays recovery status, supply counts, a consumable-use button and Character ideas. GM can record downtime care after a normal skill check. Kits, herbal supplies and antidotes must be possessed; eligible condition removal requires GM confirmation. Long rests are GM controlled.
-- New healing support powers, specializations and supplies, 18 starter themes and updated rule journals. Keep existing skills, powers and Marks. After backing up and replacing the system folder, open Import game content and use **Refresh healing templates** to update matching stock healing entries, plus **Refresh Reedwater journals** for previously imported adventure journals. Custom edits are preserved. Re-import the native adventure only for a new world; existing maps and encounters remain unchanged.
+- New healing support powers, specializations and supplies, 18 starter themes and updated rule journals. Keep existing skills, powers and Marks. After backing up and replacing the system folder, open Import game content and use **Refresh healing templates** to update matching stock healing entries, plus **Refresh Siltmere journals** for previously imported adventure journals. Custom edits are preserved. Re-import the native adventure only for a new world; existing maps and encounters remain unchanged.
 - Regeneration divides a fixed recovery pool over three installments; no extra healing per round. Existing stock injuries and advancement are preserved. No live Foundry installation was available for testing.
 
 ## Installation (manual ZIP)
@@ -185,7 +187,7 @@ If registration still fails, check the server startup log in the User Data direc
 1. Close the Foundry server or return to Setup and stop the world.
 2. Locate the Foundry **User Data** directory shown in the Setup configuration, not the Foundry program installation. Open its `Data/systems/` folder.
 3. Extract the ZIP into that folder. The final structure must be exactly `Data/systems/deedforged/system.json` with `scripts/`, `data/`, `templates/`, and `styles/` beside it. Avoid an extra nested folder.
-4. Restart Foundry. In Setup → Game Systems, verify **Deedforged** is listed. Create a new world and select Deedforged from the filterable system list on the right (Foundry V14). Never change your existing Pathfinder world to an unrelated system.
+4. Restart Foundry. In Setup → Game Systems, verify **Deedforged** is listed. Create a new world and select Deedforged from the filterable system list on the right (Foundry V14). Never change your existing Trailfinder world to an unrelated system.
 5. Launch the new world as GM. From Game Settings → Configure Settings → **Deedforged playtest content**, click Import content. Alternatively, create a character or creature actor, open its sheet and click **Import game content** near the bottom. Select the desired libraries and confirm the import.
 6. The importer creates ordinary Foundry world Actor, Item and Journal folders. Repeat imports skip existing same-name documents in the relevant folders, and do not overwrite edited documents. The source catalog is always available through Learn / Equip.
 
@@ -195,7 +197,7 @@ This is a local ZIP distribution, not a package published in Foundry's directory
 - Character and creature sheets with PH/MH, injuries, Guard, action/reaction pools, six dice attributes, MOV, modes, skill/specialization and ability entries, weapons, armor, conditions and editable notes.
 - Central v0.8 rules engine: RP plus normal dice, separate success dice, minor successes, defender score + 1, injury dice removal, action-based experience, 1+H fixed packets, per-attacker/per-target/per-round bonus, shared area bonus, temporary property amplification, movement challenge limits, healing attempt limits.
 - 28 broad skills, 96 specialization templates, 95 powers and techniques (including universal archetypes), 11 weapon types, 5 armor/shield options, 7 gear and 7 movement modes.
-- All 48 bestiary creatures, plus the tutorial Guardian and six Reedwater characters. Creature stats, attacks and power builds are based on the revised books. Reference journals include core rules and GM walkthrough text. The original illustrated PDFs remain separate. The optional Free Starter Adventures compendium provides the illustrated Reedwater maps, journal links, scene walls and placed creatures.
+- All 48 bestiary creatures, plus the tutorial Guardian and six Siltmere characters. Creature stats, attacks and power builds are based on the revised books. Reference journals include core rules and GM walkthrough text. The original illustrated PDFs remain separate. The optional Free Starter Adventures compendium provides the illustrated Siltmere maps, journal links, scene walls and placed creatures.
 - World items can also be dragged onto sheets using the native Foundry sheet workflow. Each new embedded ability has its own marks and properties.
 
 ## Your first character
@@ -260,40 +262,40 @@ The first suite exhaustively enumerates two-RP probabilities and validates dice 
 
 ## Version 0.1.5 — Range and free starter adventure
 
-- Open **Compendium Packs → Free Starter Adventures → The Lantern at Reedwater → Import All** as GM. This adds five scenes, six hero actors, the Forest Prowler and Tutorial Guardian, and a GM walkthrough and player guide. Open the first scene and assign actor ownership. Use the keyed GM journal maps to find S (start) squares; creatures are preplaced in their encounters. Tactical maps use 160-pixel squares (5 ft.); the travel map has no grid. The adventure is optional. You do not need to import the separate catalog to use it.
+- Open **Compendium Packs → Free Starter Adventures → The Beacon at Siltmere → Import All** as GM. This adds five scenes, six hero actors, the Forest Prowler and Tutorial Guardian, and a GM walkthrough and player guide. Open the first scene and assign actor ownership. Use the keyed GM journal maps to find S (start) squares; creatures are preplaced in their encounters. Tactical maps use 160-pixel squares (5 ft.); the travel map has no grid. The adventure is optional. You do not need to import the separate catalog to use it.
 - Ranged attacks beyond normal range add +1 to base CR per 5 ft. or part thereof. Beyond 20 ft. costs at least two actions; only actions above the required minimum can boost a power. Bows and crossbows are Long Range and require no hostile creature within 5 ft. unless a technique allows it. Choose Point-Blank Shot to use an equipped bow at close quarters.
 - Attack dialogs estimate distance when token positions are available. Confirm actual distances, adjacent hostiles and legal movement with the GM. Enter actual distances when the estimate is not right (especially multi-square tokens and orthogonal movement). The GM confirmation lists each declared distance and range CR.
 - Foundry v14.371 remains the target. Native Adventure pack was compiled and extracted with the official Foundry CLI. Automated engine tests use mocks; a real Foundry import and live player session remain to be tested.
 
 
-## Version 0.1.6 — Reedwater journal layout
+## Version 0.1.6 — Siltmere journal layout
 
 The native starter adventure now includes 26 redesigned GM and player journal pages. Read-aloud narration, rules, GM coaching, hazards, worked examples and advancement/transition cues have distinct colors and labels. Tables are real HTML tables; map key pages embed the existing scene art. Foundry document links connect related lessons, map scenes and references. The five scenes open their matching lesson journals.
 
 **New world:** Import the optional Adventure from Free Starter Adventures as before.
 
-**Already imported Reedwater:** Game Settings → Configure Settings → Deedforged → Deedforged playtest content → Import content (open the menu) → Refresh Reedwater journals. Confirm the page count. Only unmodified stock page text and layout markers are updated, retaining existing journal/page IDs, permissions, folders and other world documents. Edited, renamed, or unmatched pages are left untouched; use the updated compendium as a reference or copy the redesigned text into those pages manually. The two journal layouts are available in the Adventure; the separate reference content importer also includes the redesigned GM reference without unresolved world-document links.
+**Already imported Siltmere:** Game Settings → Configure Settings → Deedforged → Deedforged playtest content → Import content (open the menu) → Refresh Siltmere journals. Confirm the page count. Only unmodified stock page text and layout markers are updated, retaining existing journal/page IDs, permissions, folders and other world documents. Edited, renamed, or unmatched pages are left untouched; use the updated compendium as a reference or copy the redesigned text into those pages manually. The two journal layouts are available in the Adventure; the separate reference content importer also includes the redesigned GM reference without unresolved world-document links.
 
-Color styling is scoped to Reedwater content. Core rules v0.7, actors, mechanics and progression were unchanged in 0.1.6. Foundry v14.371 remains the target; no live licensed Foundry installation was used during testing.
+Color styling is scoped to Siltmere content. Core rules v0.7, actors, mechanics and progression were unchanged in 0.1.6. Foundry v14.371 remains the target; no live licensed Foundry installation was used during testing.
 
 
-## Version 0.1.7 — Illustrated Reedwater maps (Adventure v0.6)
+## Version 0.1.7 — Illustrated Siltmere maps (Adventure v0.6)
 
 - Replaces all five stock scene backgrounds with original realistic top-down art. Scene IDs, dimensions, 160 px / 5 ft grid, token placements, journal/page IDs, existing blocked tree and bench squares, and actor data stay the same.
 - Four encounter backgrounds are gridless. The separate GM journal keys have the coordinates, starting squares, objective marks and rules; the travel map includes the six destination labels. The PDF uses the same artwork and visible keys, including the worked examples.
 - New perimeter walls on the two interior scenes leave the gatehouse D1/D6 thresholds and lantern chamber D5 threshold open. Existing difficult terrain remains a GM-guided rule. Ambient lighting is part of the art; no new dynamic lighting configuration is required.
-- New world: import **The Lantern at Reedwater** from **Free Starter Adventures**. Use the GM keys for token placement.
+- New world: import **The Beacon at Siltmere** from **Free Starter Adventures**. Use the GM keys for token placement.
 - Existing world: back up your world, close Foundry, extract the update over the deedforged system folder (not your world folder), and restart. The five stock background paths are unchanged, so existing scenes use the new art. Reload the browser or clear its asset cache if it still shows the old graphics.
-- Go to Game Settings → Configure Settings → Deedforged → Deedforged playtest content → Import content (open menu) → **Refresh Reedwater journals**. This handles original flat pages and unmodified 0.1.6 color pages. Customized or renamed pages are not overwritten.
-- Optional: choose **Refresh Reedwater interior walls** in the same menu to add new perimeter walls to unchanged gatehouse and chamber scenes. It never deletes existing walls, changes tokens, or replaces scenes; scenes with changed geometry, backdrop settings, or walls are skipped. If customized, add walls manually if desired.
+- Go to Game Settings → Configure Settings → Deedforged → Deedforged playtest content → Import content (open menu) → **Refresh Siltmere journals**. This handles original flat pages and unmodified 0.1.6 color pages. Customized or renamed pages are not overwritten.
+- Optional: choose **Refresh Siltmere interior walls** in the same menu to add new perimeter walls to unchanged gatehouse and chamber scenes. It never deletes existing walls, changes tokens, or replaces scenes; scenes with changed geometry, backdrop settings, or walls are skipped. If customized, add walls manually if desired.
 - Foundry v14.371 remains the compatibility target. Automated tests and native Adventure pack compilation/extraction were performed; a live licensed Foundry server was not available.
 
-## Version 0.1.8 — Campaign home and Reedwater map corrections (Adventure v0.7)
-- Optional new **Deedforged • Landing Page** scene: a grid-free illustrated table, campaign board and shortcuts to player-owned character sheets, quick rules, shared campaign notes, and the Reedwater player guide if imported. No adventure scene is replaced. A native map note also opens the campaign journal.
+## Version 0.1.8 — Campaign home and Siltmere map corrections (Adventure v0.7)
+- Optional new **Deedforged • Landing Page** scene: a grid-free illustrated table, campaign board and shortcuts to player-owned character sheets, quick rules, shared campaign notes, and the Siltmere player guide if imported. No adventure scene is replaced. A native map note also opens the campaign journal.
 - To install the home scene, launch the Deedforged world as GM. Open Game Settings → Configure Settings → Deedforged → Deedforged playtest content → Import content. In the menu, click **Create / open landing scene**. It opens for the GM without moving players. Click **Edit campaign board** to set the campaign name, goal, next session and notice. Click **Set as active scene** to show it to the table; confirm when prompted. The Home scene remains in the scene navigation bar. Use the panel's return button or standard scene navigation during play.
 - The campaign board and campaign journal are public to the table; do not put secret GM notes there. The journal is accessible to players but editable by the GM. Character and journal shortcuts check actual ownership.
 - The Washed road map now has two surviving bridge ends with the center missing. C2 is still difficult plank terrain, D2 open shallow water and E2 dry; the 5-foot grid and worked three-action route are unchanged. The overview shows a near ferry landing next to Lantern Square, the far landing opposite, and the gatehouse and signal tower just uphill of the far dock.
-- Existing imported scenes using the bundled background paths receive new art on restart/reload. In the content menu, run **Refresh Reedwater journals** to update stock text and preserve edited pages. No scene geometry, actors, tokens, grid dimensions, or playtest mechanics change. New imports contain the revised maps and text. If a browser caches an older image, reload it after the server restarts.
+- Existing imported scenes using the bundled background paths receive new art on restart/reload. In the content menu, run **Refresh Siltmere journals** to update stock text and preserve edited pages. No scene geometry, actors, tokens, grid dimensions, or playtest mechanics change. New imports contain the revised maps and text. If a browser caches an older image, reload it after the server restarts.
 - Optional landing scene tests verify duplicate prevention, activation safeguards, escaped board text and owner-only character access. Live Foundry testing remains a recommended install check; no licensed server was available.
 
 ## New in 0.1.11 — Seven expansion books, one rules engine
@@ -308,8 +310,8 @@ in fantasy, science fiction and horror. Expansion mechanics and genre content ar
   Import this way **or** use Settings → Deedforged playtest content → Import content,
   not both for the same entries. Bulk import skips existing same-name entries in its own folders.
 - **Seven books:** Companions and Familiars; The Artisan's Handbook; Beyond the Ordinary;
-  Ancestries & Origins; Game Master's Guide; Starbound Horizons; Shadows in the Dark.
-  The original Lantern at Reedwater pack, maps, home scene, heroes, and bestiary remain included.
+  Ancestries & Origins; Game Master's Guide; Beyond the Last Starway; Threshold of Dread.
+  The original Lantern at Siltmere pack, maps, home scene, heroes, and bestiary remain included.
 - **Catalog:** 526 total entries (277 additional), 69 craft project recipes, 12 companion
   profiles, 12 illustrated genre creatures. Use Learn / Equip on a hero sheet, regardless
   of whether you imported world items. Item source and optional listed coin price are shown.

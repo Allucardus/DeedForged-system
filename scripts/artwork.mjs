@@ -10,7 +10,7 @@ function stockSource(a,catalog){
  const f=a.folder, parent=f?.folder;
  return catalog.find(x=>x.type===a.type&&x.name===a.name&&(
    (f?.name===x.folderName&&parent?.name==="Deedforged Creatures & Heroes")||
-   (f?.name==="Reedwater • heroes and creatures"&&["Forest Prowler","Tutorial Guardian","Tamsin Reed","Bram Fen","Elin Moss","Sella Vale","Orrin Pike","Neri Wren"].includes(x.name))
+   (["Siltmere • heroes and creatures","Reedwater • heroes and creatures"].includes(f?.name)&&["Forest Prowler","Tutorial Guardian","Tamsin Reed","Bram Fen","Elin Moss","Sella Vale","Orrin Pike","Neri Wren"].includes(x.name))
  ))??null;
 }
 export function planStockArtwork(catalog,actors,scenes){

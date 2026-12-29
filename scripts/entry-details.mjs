@@ -7,7 +7,7 @@ import * as T from "./targeting.mjs";
 import * as U from "./ux-policy.mjs";
 const esc=E.esc, names=Object.keys(R.STATS);
 const labelType={skill:"Skill",specialization:"Specialization",ability:"Power / ability",weapon:"Weapon",armor:"Armor",gear:"Gear",mode:"Movement mode",companion:"Companion",project:"Crafting project"};
-const kinds={physical:"Physical attack",mental:"Mental attack",control:"Control attack",defense:"Defense",utility:"Utility / task", "heal-ph":"Physical healing","heal-mh":"Mental healing",stabilize:"Stabilize",cleanse:"Cleanse"};
+const kinds={physical:"Physical attack",mental:"Mental attack",control:"Control attack",defense:"Defense",utility:"Utility / task", "heal-ph":"Physical healing","heal-mh":"Mental healing",stabilize:"Legacy care (retired)",cleanse:"Cleanse"};
 const stats=s=>String(s.attributes??"").split(/[^A-Z]+/).filter(k=>names.includes(k));
 const rows=(values)=>values.filter(([k,v])=>v!==undefined&&v!==null&&v!=="");
 const plain=s=>esc(s).replace(/\n/g,"<br>");
@@ -53,7 +53,7 @@ export function entryDetails(a,i){
    basics.push(["Attack die",R.DICE[E.checkSkillRank(i,skill,a)]],["Skill / mastery",s.creatureBasic?"Fixed natural attack":(skill?.name??s.skill??"Untrained")+" / "+(G.specializationName(i)||"No matching specialty")]);
   }
   if(damage)basics.push(["Harm",1+E.savedH(a,i)+" "+(G.DAMAGE_TYPES[G.damageType(i)]??G.damageType(i))+" ("+(s.kind==="mental"?"MH":"PH")+") before reduction"]);
-  basics.push(["Range",s.self?"Self":modes.length?modes.map(x=>x.name+" "+(x.range==null?"(equip weapon)":x.range+" ft.")).join(" / "):((s.baseRange??5)+5*(p.R??0))+" ft."],["Targets / area",s.area||p.A?"Area; split dice (at least 1 per target)":"One target"],["Form",s.formOnly]);
+  basics.push(["Range",s.self?"Self":modes.length?modes.map(x=>x.name+" "+(x.range==null?"(equip weapon)":x.range+" ft.")).join(" / "):((s.baseRange??5)+5*(p.R??0))+" ft."],["Targets / area",s.area||p.A?"Area: attacks share one roll, evaluated against each target; support divides dice.":"One target"],["Form",s.formOnly]);
   if(attack){
    if(type==="weapon")basics.push(["Quantity",s.quantity??1],["Equipped",s.equipped?"Yes":"No"],["Price",(s.price??0)+" coins"],["Loaded",T.hasTag(i,"reload")?(s.loaded?"Yes":"No"):null]);
    add("How to resolve","Choose a target, then roll the listed attribute plus the "+(type==="weapon"?"weapon skill or fixed creature attack die":"power dice")+". The round defense sets the CR floor (highest rolled face + 1 (defender wins ties); matchup adjusts attack faces only). Meet or beat the final CR with each die. "+(damage?"Spend 1 success to buy one Harm packet; unused successes can buy legal effects. No extra Harm on a Minor Success. ":"Spend successes on a legal control effect; this power does not buy a Harm packet. ")+(s.area||p.A?"Split the dice among the targets before defense. Share the Harm bonus when spending successes. ":"")+"The range and action cost are checked automatically; extra actions can boost eligible properties.","attack");
@@ -61,7 +61,7 @@ export function entryDetails(a,i){
    return {basics:rows(basics),blocks,description,traits:tagList,modes,defense:null};
   }
   if(s.kind==="defense")add("How to defend","Choose this power in the defense window. Roll the listed attribute plus the listed power dice. Highest rolled face is the base score for this round. It has no basic-defense matchup unless the GM grants a specific rule. On later incoming attacks, keep the base for free or spend one reaction to reinforce or switch.","defense");
-  else if(R.healKind(s.kind))add("How to heal","Roll against the task CR. On at least one success, restore successes + Recovery (V), limited by missing health. Share the V bonus across recipients. One successful heal per recipient per challenge; at most two attempts. Healing costs at least 2 actions.","skill");
+  else if(R.healKind(s.kind))add("How to heal","Roll against the task CR. On at least one success, restore successes + Recovery (V), limited by missing health. Share the V bonus across recipients (cap 2 base, 3 linked specialty, 4 mastery). One successful heal per recipient per track per challenge; retry failed checks while actions and supplies allow. Healing costs at least 2 actions.","skill");
   else if(R.supportKind(s.kind))add("How to use","Roll against the task CR. On a success, apply the listed recovery or condition effect. No opposed defense or Harm packet.","skill");
   else if(s.kind==="utility")add("How to use","Describe the action and choose the task CR. Roll the attribute and power dice. A success allows the stated effect; a Minor Success never grants damaging Harm. Apply narrative effects with the GM.","skill");
  }

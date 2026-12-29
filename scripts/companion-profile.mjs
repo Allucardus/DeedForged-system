@@ -15,6 +15,7 @@ const esc=E.esc,field=E.field,num=E.number;
 const input=(name,value,placeholder="")=>'<input name="'+name+'" value="'+esc(value??"")+'" placeholder="'+esc(placeholder)+'" required maxlength="100">';
 const dice=(m,kind="skill")=>R.DICE[R.rank(m,kind)];
 const text=(s)=>'<p>'+esc(s)+'</p>';
+const careCap=(p,b)=>R.recoveryCap(p.skills.some(s=>s.name===b?.system?.parent&&!SK.BASE_SKILLS.includes(s.name))?R.rank(p.skills.find(s=>s.name===b.system.parent)?.marks??0):0);
 const save=async(i,p)=>i.update({"system.companionProfile":p});
 const whole=(v,min,max)=>{const n=Number(v);if(String(v??"").trim()===""||!Number.isInteger(n)||n<min||n>max)throw Error("Enter a whole number between "+min+" and "+max+".");return n;};
 const ensure=(a,i)=>{E.owned(a);if(!isBond(i))throw Error("Select a Companion Bond ability first.");};
@@ -68,7 +69,7 @@ export async function learn(a,i){
 }
 export async function upgrade(a,i){
  ensure(a,i);const p=profile(i);if(!p)return configure(a,i);
- const choices=p.abilities.flatMap((b,j)=>Object.keys(R.PROPS).filter(k=>R.legalProps({...b.system.props,[k]:b.system.props[k]+1},{budget:R.rank(b.system.marks),allowed:b.system.allowed,damaging:["physical","mental"].includes(b.system.kind)})).map(k=>E.option(j+":"+k,b.name+" · "+R.PROPS[k]+" "+b.system.props[k]+" → "+(b.system.props[k]+1))));
+ const choices=p.abilities.flatMap((b,j)=>Object.keys(R.PROPS).filter(k=>R.legalProps({...b.system.props,[k]:b.system.props[k]+1},{budget:R.rank(b.system.marks),allowed:b.system.allowed,damaging:["physical","mental"].includes(b.system.kind),vCap:careCap(p,b)})).map(k=>E.option(j+":"+k,b.name+" · "+R.PROPS[k]+" "+b.system.props[k]+" → "+(b.system.props[k]+1))));
  if(!choices.length)throw Error("No earned ability upgrades.");
  const f=await E.form("Growth • "+p.name,field("Permanent property",E.select("choice",choices)),"Upgrade");if(!f)return;if(!choices.some(x=>x.value===f.choice))throw Error("Invalid upgrade.");const [j,k]=f.choice.split(":");const q=clone(p);q.abilities[j].system.props[k]++;await save(i,q);
 }
@@ -95,7 +96,7 @@ export async function command(a,i){
  if(p.ph.value<=0||p.mh.value<=0||E.incapacitated(a))throw Error("The owner or companion is incapacitated.");
  const marker=findMarker(a,i),link=marker?E.measureDistance(a,{token:marker}):null;
  const opts=[E.option("move","Stride"),E.option("interact","Interact / routine Assist"),E.option("defend","Basic defense (first free, reaction to change)"),...p.skills.map((s,j)=>E.option("s"+j,"Check · "+s.name+" ("+dice(s.marks)+")")),...p.abilities.map((b,j)=>E.option("a"+j,"Ability · "+b.name+" ("+b.system.cost+" act)"))];
- const f=await E.form("Command • "+p.name,field("Action",E.select("entry",opts))+field("Attribute for skill check",E.select("stat",Object.keys(R.STATS).map(k=>E.option(k,R.STATS[k]))))+field("CR (task or opposed)",num("cr",3,1,20))+field("Owner to companion (ft.)",num("link",link??5,0,999))+field("Companion to target (ft.)",num("reach",5,0,999))+[1,2].map(n=>field("Extra action boost "+n,E.select("boost"+n,[E.option("","None"),...Object.entries(R.BOOST_NAMES).filter(([k])=>k!=="C").map(([k,v])=>E.option(k,v))]))).join("")+E.check("engaged","Hostile within 5 ft. of companion",false)+E.check("adjustDice","Remove additional dice")+E.check("meaningful","Genuine challenge (earn Marks)",true)+text("Commands share the owner's action and reaction. A GM resolves target positioning and custom effects. For player attacks, use the defender's current effective CR or ask the GM to set it; the roll reports Harm for the GM to apply."),"Roll / command");
+ const f=await E.form("Command • "+p.name,field("Action",E.select("entry",opts))+field("Owner command attribute",E.select("commandStat",Object.entries(R.STATS).map(([k,v])=>E.option(k,v,k==="PRE"))))+field("Owner command skill",E.select("commandSkill",[...new Set([...SK.BASE_SKILLS,...a.items.filter(i=>i.type==="specialization").map(i=>i.name)])].sort().map(n=>E.option(n,n,n===p.commandSkill))))+field("Command CR",num("commandCR",3,1,20))+field("Companion task attribute",E.select("stat",Object.keys(R.STATS).map(k=>E.option(k,R.STATS[k]))))+field("CR (task or opposed)",num("cr",3,1,20))+field("Owner to companion (ft.)",num("link",link??5,0,999))+field("Companion to target (ft.)",num("reach",5,0,999))+[1,2].map(n=>field("Extra action boost "+n,E.select("boost"+n,[E.option("","None"),...Object.entries(R.BOOST_NAMES).filter(([k])=>k!=="C").map(([k,v])=>E.option(k,v))]))).join("")+E.check("engaged","Hostile within 5 ft. of companion",false)+E.check("adjustDice","Remove additional dice")+E.check("meaningful","Genuine challenge (earn Marks)",true)+text("Command first: roll the owner attribute and skill. One paid action covers both the command and the companion task (plus task costs/boosts). A failed command spends the declared actions and earns owner practice, but the companion does not act. A GM resolves target positioning and custom effects. For player attacks, use the defender's current effective CR or ask the GM to set it; the roll reports Harm for the GM to apply."),"Roll / command");
  if(!f)return;if(Number(f.link)>30||Number(f.link)<0)throw Error("Command must start within the 30-ft. link.");
  const mode=String(f.entry),skill=mode.startsWith("s")?Number(mode.slice(1)):null,ability=mode.startsWith("a")?Number(mode.slice(1)):null;
  const b=ability!==null?p.abilities[ability]:null,sk=skill!==null?p.skills[skill]:null;
@@ -105,31 +106,42 @@ export async function command(a,i){
  const stat=b?.system.attributes??f.stat,boost=[f.boost1,f.boost2].filter(Boolean),normal=b?b.system.baseRange+5*b.system.props.R:5,distance=whole(f.reach,0,999);
  const ranged=!!b&&G.tags(b).includes("ranged"),minimum=b&&!b.system.self&&b.system.kind!=="defense"?Math.max(b.system.cost,distance>G.rangeThreshold(b.system.props.P)?2:1):b?.system.cost??1,cost=minimum+boost.length,reaction=!!b?.system.reaction;
  if((mode==="move"||mode==="interact")&&boost.length)throw Error("Routine actions do not use boosts.");
- E.requireAction(a,cost,reaction);
+ if(reaction)throw Error("Companion reaction powers require GM adjudication; normal commands spend actions. The basic defense option uses the shared reaction.");
+ E.requireAction(a,cost,false);
+ const ownerStat=f.commandStat,ownerName=f.commandSkill,commandCR=whole(f.commandCR,1,20);
+ if(!Object.hasOwn(R.STATS,ownerStat)||!SK.BASE_SKILLS.includes(ownerName)&&!E.skillItem(a,ownerName,"specialization"))throw Error("Choose a valid owner command skill.");
+ const ownerSkill=E.skillItem(a,ownerName)??(a.system.advance?await E.ensureSkill(a,ownerName):null);
+ const commandDice=await E.pickDice(E.poolFor(a,ownerStat,ownerSkill),E.penalty(a,ownerStat,["MIG","AGI","END"].includes(ownerStat)?"ph":"mh"),"Owner • command dice");
+ if(!commandDice)return;
+ const commandTurn=E.currentTurnKey(a),commandRoll=await E.rollPool(commandDice),commandResult=R.evaluate(commandRoll.dice,commandCR);
+ await E.spend(a,cost,false,{expectedTurn:commandTurn});
+ await E.award(a,ownerStat,i,cost,{meaningful:!!f.meaningful,parents:[ownerName]});
+ await E.chat(a,p.name+" • Owner command",E.showDice(commandResult)+text(commandResult.successes?"Command understood. Resolve companion task.":"Command failed; paid actions spent. No companion task or companion Marks."),{},commandRoll.rolls);
+ if(!commandResult.successes)return;
  if(mode==="move"||mode==="interact"){
-  await E.spend(a,cost);let q=advanceProfile(p,{meaningful:!!f.meaningful&&a.system.advance,didMove:mode==="move",challenge:E.encounter(a)});
+  let q=advanceProfile(p,{meaningful:!!f.meaningful&&a.system.advance,didMove:mode==="move",challenge:E.encounter(a)});
   if(mode==="move"&&marker&&E.combatFor(a))await i.update({"system.companionMove":{key:E.currentTurnKey(a),remaining:R.speed(R.rank(p.movement,"movement"))+(i.system.companionMove?.key===E.currentTurnKey(a)?i.system.companionMove.remaining??0:0)}});
-  await save(i,q);if(q.movementLog.length!==p.movementLog.length)await awardBond(a,i,1);
+  await save(i,q);
   return E.chat(a,p.name+" • "+mode,text(mode==="move"?"Move "+R.speed(R.rank(p.movement,"movement"))+" ft.":"Routine action; no Marks.")+text(E.actionSummary(a,cost)));
  }
  if(!Object.hasOwn(R.STATS,stat))throw Error("Choose an attribute.");
  const rk=R.rank(p.stats[stat],"stat"),sr=Math.max(R.rank(sk?.marks??0),R.rank(p.skills.find(s=>s.name===sk?.parent)?.marks??0)),props=b?.system.props??R.emptyProps(),steps=R.actionBoosts(boost,{minimum,actions:cost,reaction,allowed:b?["T",...b.system.allowed.split("")]:["T","S"],ranks:{T:rk,S:sr}});
- const bp=b?R.amplify(props,boost.filter(k=>k!=="T"),b.system.allowed,minimum+boost.filter(k=>k!=="T").length,minimum,["physical","mental"].includes(b.system.kind)):null;
+ const bp=b?R.amplify(props,boost.filter(k=>k!=="T"),b.system.allowed,minimum+boost.filter(k=>k!=="T").length,minimum,["physical","mental"].includes(b.system.kind),careCap(p,b)):null;
  const pool=[R.die(R.boostedRank(rk,steps.T??0),stat),...(b?Array.from({length:bp.Q+1},(_,j)=>R.die(bp.P,b.name+" "+(j+1))):[R.die(R.boostedRank(sr,steps.S??0),sk.name)])];
  const mental=["REA","AWA","PRE"].includes(stat),injury=R.injury(p[mental?"mh":"ph"].value,p[mental?"mh":"ph"].max);
  const dice=await E.pickDice(pool,injury,"Companion injury",{optional:!!f.adjustDice});if(!dice)return;
  let cr=whole(f.cr,1,20),target=null,defense=null,ctx=null,attackModifier=0;const attacking=b&&["physical","mental","control"].includes(b.system.kind),item=b?{...b,type:"ability"}:null;
  if(b&&!b.system.self&&b.system.kind!=="defense"){const plan=R.rangePlan({base:b.system.cost,distances:[distance],normal:normal+(bp.R-props.R)*5,ranged,actions:cost,reaction,longRange:G.tags(b).includes("long-range"),quickRange:G.rangeThreshold(bp.P),engaged:!!f.engaged,pointBlank:G.tags(b).includes("point-blank")});cr+=plan.penalties[0];}
  if(attacking&&game.user.isGM){const ts=E.targetDocs();if(ts.length===1){target=ts[0].actor;ctx=D.attackContext(item,{attackType:distance>5?"Ranged":"Melee"},bp);defense=await E.prepareDefense(target,b.system.kind,ctx);if(!defense)return;const match=D.effectiveDefense(defense.score,defense.state?.choice??(defense.stat?[defense.stat,defense.skillName,defense.item?.type==="ability"?defense.item.id:""]:null),ctx);cr=R.strikeCR(cr,match.score);attackModifier=match.attackModifier-(defense.bonus??0);}}
- const turn=E.currentTurnKey(a),roll=await E.rollPool(dice);await E.spend(a,cost,reaction,{expectedTurn:turn});const res=R.evaluate(roll.dice,cr,attackModifier,{allowCritical:b?.system.kind!=="defense"});const critical=res.critical;
+ const roll=await E.rollPool(dice);const res=R.evaluate(roll.dice,cr,attackModifier,{allowCritical:b?.system.kind!=="defense"});const critical=res.critical;
  let detail=b?.system.kind==="defense"?"Defense roll: "+(R.defenseScore(roll.dice)==null?"no eligible score":"CR "+(R.defenseScore(roll.dice)+1))+". GM records this defense against the companion; one shared reaction spent.":res.successes?"Resolve the agreed effect.":res.minor?"Minor success: story help only.":"No full success.";
  if(attacking&&res.successes&&b.system.kind!=="control"){
   const track=b.system.kind==="mental"?"mh":"ph",harm=1+R.criticalBudget(bp.H,4);
-  if(target){const tk=R.slug(target.uuid),bonus=a.system.harmUsed?.[tk]===E.roundKey(a)?0:R.criticalBudget(bp.H,4);const packet=R.applyPacket({harmBonus:bonus,guard:target.system.guard.max,track,...G.typedDefense(target,item)});const ok=await E.confirmation("Companion hit",text("Apply "+packet.damage+" "+G.damageType(item)+" Harm to "+target.name+"?"));if(ok){await target.update({["system."+track+".value"]:Math.max(0,target.system[track].value-packet.damage)});if(bonus)await a.update({"system.harmUsed":{...a.system.harmUsed,[tk]:E.roundKey(a)}});}detail=G.harmBreakdown(packet,{type:G.damageType(item),track}).replace(/<[^>]+>/g,"");}
+  if(target){const tk=R.slug(target.uuid),bonus=a.system.harmUsed?.[tk]===E.roundKey(a)?0:R.criticalBudget(bp.H,4);const perfect=await E.choosePerfectDefense(target,defense);const packet=R.applyPacket({harmBonus:bonus,guard:target.system.guard.max,track,perfect,...G.typedDefense(target,item)});const ok=await E.confirmation("Companion hit",text("Apply "+packet.damage+" "+G.damageType(item)+" Harm to "+target.name+"?"));if(ok){if(perfect)defense.state=R.spendPerfectDefense(defense.state);await target.update({["system."+track+".value"]:Math.max(0,target.system[track].value-packet.damage)});if(bonus)await a.update({"system.harmUsed":{...a.system.harmUsed,[tk]:E.roundKey(a)}});}detail=G.harmBreakdown(packet,{type:G.damageType(item),track}).replace(/<[^>]+>/g,"");}
   else detail=harm+" "+G.damageType(item)+" "+track.toUpperCase()+" Harm before armor/resistance/weakness. GM resolves the target; only one packet, not per success.";
- }else if(b&&R.healKind(b.system.kind)&&res.successes)detail="Restore "+R.healingAmount(res.successes,R.criticalBudget(bp.V,2))+" health, subject to the normal care limits. GM applies.";
+ }else if(b&&R.healKind(b.system.kind)&&res.successes)detail="Restore "+R.healingAmount(res.successes,R.criticalBudget(bp.V,careCap(p,b)),careCap(p,b))+" health, subject to the normal care limits. GM applies.";
  if(target&&defense)await E.commitDefense(target,defense,!!f.meaningful);
- const q=advanceProfile(p,{stat,skill,ability,cost,meaningful:!!f.meaningful&&a.system.advance});await save(i,q);if(f.meaningful)await awardBond(a,i,cost);
+ const q=advanceProfile(p,{stat,skill,ability,cost,meaningful:!!f.meaningful&&a.system.advance});await save(i,q);
  await E.chat(a,p.name+" • "+(b?.name??sk.name),E.showDice(res,{critical:b?.system.kind!=="defense"})+text(detail)+text(E.actionSummary(a,cost,reaction)),{},[...(defense?.rolls??[]),...roll.rolls]);
 }
 export async function defend(a,i,p,meaningful){

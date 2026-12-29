@@ -28,7 +28,7 @@ async function lock(fn){if(busy)throw Error("Finish the open point dialog first.
 export async function editPointPools(){
  E.requireGM();return lock(async()=>{
  const old=current(),catalog=await adventureEvents();
- const f=await E.form("Shared points • campaign ledger",'<p>Both pools start with one point per player. Maximum: twice the party size. All totals and reasons are public. Carry totals across sessions within the same adventure. Reset at a new adventure or a distinct GM-declared downtime event, not an ordinary rest. Claimed rewards stay claimed during downtime.</p>'+E.field("Operation",E.select("operation",[E.option("adjust","Award / spend points"),E.option("setup","Start new adventure / reset"),E.option("downtime","Begin downtime event / reset"),E.option("names","Save names only")]))+E.field("Adventure",E.select("adventure",[E.option("","Custom / no adventure",!old.adventure),...catalog.map(a=>E.option(a.id,a.title,a.id===old.adventure))]))+E.field("Party size",E.number("size",old.size,1,50))+E.field("Player pool name",'<input name="playerName" maxlength="80" value="'+E.esc(old.playerName)+'">')+E.field("GM pool name",'<input name="gmName" maxlength="80" value="'+E.esc(old.gmName)+'">')+E.field("Pool",E.select("side",[E.option("player",old.playerName),E.option("gm",old.gmName)]))+E.field("Points to add / spend",E.number("delta",1,-100,100))+E.field("Reason (public)",'<input name="reason" maxlength="80">')+old.history.slice(-8).reverse().map(h=>'<p><small>'+E.esc(h.side)+' '+(h.amount>0?"+":"")+Number(h.amount)+' · '+E.esc(h.reason)+'</small></p>').join(""),"Apply selected operation",[{key:"event",label:"Award event"}]);
+ const f=await E.form("Fortune & GM points • campaign ledger",'<p>Both pools start with one point per player. Maximum: twice the party size. All totals and reasons are public. Carry totals across sessions within the same adventure. Reset at a new adventure or a distinct GM-declared downtime event, not an ordinary rest. Claimed rewards stay claimed during downtime.</p>'+E.field("Operation",E.select("operation",[E.option("adjust","Award / spend points"),E.option("setup","Start new adventure / reset"),E.option("downtime","Begin downtime event / reset"),E.option("names","Save names only")]))+E.field("Adventure",E.select("adventure",[E.option("","Custom / no adventure",!old.adventure),...catalog.map(a=>E.option(a.id,a.title,a.id===old.adventure))]))+E.field("Party size",E.number("size",old.size,1,50))+E.field("Player pool name",'<input name="playerName" maxlength="80" value="'+E.esc(old.playerName)+'">')+E.field("GM pool name",'<input name="gmName" maxlength="80" value="'+E.esc(old.gmName)+'">')+E.field("Pool",E.select("side",[E.option("player",old.playerName),E.option("gm",old.gmName)]))+E.field("Points to add / spend",E.number("delta",1,-100,100))+E.field("Reason (public)",'<input name="reason" maxlength="80">')+old.history.slice(-8).reverse().map(h=>'<p><small>'+E.esc(h.side)+' '+(h.amount>0?"+":"")+Number(h.amount)+' · '+E.esc(h.reason)+'</small></p>').join(""),"Apply selected operation",[{key:"event",label:"Award event"}]);
  if(!f)return;
  if(f.nav==="event"){return awardAdventureEvent(old,catalog);}
  if(f.operation==="downtime"){
@@ -129,6 +129,7 @@ async function approvePoint(q,id,user,message=null){
  }
  if(q.effect==="recovery"){
   if(!actor||!["heal-ph","heal-mh"].includes(q.track))throw Error("Choose the healing recipient and track.");
+  if(actor.system[q.track.slice(-2)].value>=actor.system[q.track.slice(-2)].max)throw Error("Recipient is at full health.");
   nextState=authorizeExtraHeal(E.healingState(actor,q.track));
  }
  const exchange=game.messages.get(context),attack=exchange?.getFlag(E.ID,"request");
@@ -141,21 +142,21 @@ async function approvePoint(q,id,user,message=null){
   if(exchange.getFlag(E.ID,"pointReroll")||exchange.getFlag(E.ID,"rerollRecords")?.some(r=>r.source))throw Error("This exchange already has a reroll.");
  }
  const next=spendEffect(current(),{id,effect:q.effect,epoch:q.epoch,context,defyKey,reason});
- if(!await E.confirmation("Spend "+rule.cost+" "+(rule.side==="gm"?next.gmName:next.playerName)+"?",'<p>'+E.esc(rule.name+" — "+rule.text)+'</p><p>'+E.esc(reason)+'</p><p>'+(autoReroll?"GM selects the replacement die during exchange resolution.":nextState?"Unlocks one extra attempt for the chosen recipient and track.":"GM applies the stated effect at the correct moment. Do not change a completed outcome without table agreement.")+'</p>'))return;
+ if(!await E.confirmation("Spend "+rule.cost+" "+(rule.side==="gm"?next.gmName:next.playerName)+"?",'<p>'+E.esc(rule.name+" — "+rule.text)+'</p><p>'+E.esc(reason)+'</p><p>'+(autoReroll?"GM selects the replacement die during exchange resolution.":nextState?"Restores 1 health on the chosen track now and spends its successful-heal slot.":"GM applies the stated effect at the correct moment. Do not change a completed outcome without table agreement.")+'</p>'))return;
  // Revalidate after the confirmation dialog before touching either document.
  const committed=spendEffect(current(),{id,effect:q.effect,epoch:q.epoch,context,defyKey,reason});
- if(nextState)nextState=authorizeExtraHeal(E.healingState(actor,q.track));
+ if(nextState){if(actor.system[q.track.slice(-2)].value>=actor.system[q.track.slice(-2)].max)throw Error("Recipient is at full health."); nextState=authorizeExtraHeal(E.healingState(actor,q.track));}
  if(autoReroll&&(exchange.getFlag(E.ID,"status")!=="pending"||E.exchangeResolving(exchange.id)))throw Error("The exchange is no longer pending.");
  await save(committed);
  try{
-  if(nextState)await actor.update({"system.healingLog":{...actor.system.healingLog,[q.track]:nextState}});
+  if(nextState){const tr=q.track.slice(-2);await actor.update({"system.healingLog":{...actor.system.healingLog,[q.track]:nextState},["system."+tr+".value"]:Math.min(actor.system[tr].max,actor.system[tr].value+1)});}
   if(autoReroll)await exchange.setFlag(E.ID,"pointReroll",{requestId:id,epoch:q.epoch,effect:q.effect});
   if(message)await message.setFlag(E.ID,"pointDecision",{status:"approved",by:game.user.id});
  }catch(err){
   // Do not silently double-spend on retry; the ledger contains the request ID.
   throw Error("Points were spent, but applying the effect failed. GM reconcile the ledger: "+err.message);
  }
- await E.chat(actor,"Points spent • "+rule.name,"<p>"+E.esc(reason)+" · "+rule.cost+" point(s). "+E.esc(autoReroll?"Reroll reserved on pending exchange.":nextState?"One extra healing attempt authorized.":"GM applies the effect as described.")+"</p>");
+ await E.chat(actor,"Points spent • "+rule.name,"<p>"+E.esc(reason)+" · "+rule.cost+" point(s). "+E.esc(autoReroll?"Reroll reserved on pending exchange.":nextState?"Restored 1 health; successful healing slot spent.":"GM applies the effect as described.")+"</p>");
 }
 function attachPointRequest(message,html){
  const q=message.getFlag(E.ID,"pointRequest");

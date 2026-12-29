@@ -1,6 +1,6 @@
 {
   "_id": "61a541cdb2ba334a",
-  "name": "The Silent Signal",
+  "name": "Vesper's Last Signal",
   "img": "systems/deedforged/assets/starter-adventures/silent/cover.webp",
   "description": "<p>A silent relay. A damaged signal. Six lives waiting for help. A 39-page starter adventure with 4 tactical maps and 6 Novice heroes.</p>",
   "actors": [
@@ -770,7 +770,7 @@
             "key": "stamina",
             "catalog": "Stamina",
             "attributes": "END",
-            "description": "Resist fatigue, poison and hardship; Second Wind.",
+            "description": "Resist fatigue, poison and hardship; Rally Breath.",
             "tags": "",
             "marks": 10
           },
@@ -844,7 +844,7 @@
           "_id": "b066367200dc3b70"
         },
         {
-          "name": "Stabilize",
+          "name": "Rescue Ally",
           "type": "ability",
           "img": "systems/deedforged/assets/icons/ability/stabilize.webp",
           "system": {
@@ -853,12 +853,12 @@
             "cost": 1,
             "reaction": false,
             "attributes": "REA/AWA",
-            "description": "One full success protects an incapacitated ally from worsening due to the existing injury. No health restored; fresh harm ends protection.",
+            "description": "Rescue or protect an incapacitated ally using the normal movement and help rules. This does not restore health, grant extra actions, or require a stabilization roll.",
             "allowed": "PR",
             "prerequisite": "Medicine",
             "prereqRank": 0,
             "parent": "Medicine",
-            "kind": "stabilize",
+            "kind": "utility",
             "area": false,
             "baseRange": 5,
             "self": false,
@@ -2180,7 +2180,7 @@
             "key": "stamina",
             "catalog": "Stamina",
             "attributes": "END",
-            "description": "Resist fatigue, poison and hardship; Second Wind.",
+            "description": "Resist fatigue, poison and hardship; Rally Breath.",
             "tags": "",
             "marks": 10
           },
@@ -2442,7 +2442,7 @@
   "journal": [
     {
       "_id": "6b2303a76e242dd6",
-      "name": "The Silent Signal • GM walkthrough",
+      "name": "Vesper's Last Signal • GM walkthrough",
       "folder": "90924b5922ac0d84",
       "ownership": {
         "default": 0
@@ -2454,7 +2454,7 @@
           "type": "text",
           "text": {
             "format": 1,
-            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Overview</h3><p>A silent relay. A damaged signal. Six lives waiting for help.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">How to teach</h3><p>3–6 players. Pick one of six Novice heroes. Read What really happened and Secrets and clues in private. Then read the opening scene aloud. Run four encounters. Start pressure at 0; increase it only after significant setbacks. At 3, allow a costly way forward.</p></section><p><a href=\"https://github.com/Allucardus/Deedforge-PDF-s/blob/main/Deedforged_The_Silent_Signal.pdf\">Open the complete 39-page PDF</a></p>"
+            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Overview</h3><p>A silent relay. A damaged signal. Six lives waiting for help.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">How to teach</h3><p>3–6 players. Pick one of six Novice heroes. Read What really happened and Secrets and clues in private. Then read the opening scene aloud. Run four encounters. Start pressure at 0; increase it only after significant setbacks. At 3, allow a costly way forward.</p></section><p><a href=\"https://github.com/Allucardus/Deedforge-PDF-s/blob/main/Deedforged_Vespers_Last_Signal.pdf\">Open the complete 39-page PDF</a></p>"
           },
           "title": {
             "show": true,
@@ -2607,7 +2607,7 @@
           "type": "text",
           "text": {
             "format": 1,
-            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><aside style=\"background:#f2e8dc;border-left:5px solid #9d6b32;padding:8px;color:#38291c\"><b>Updated stock stats (v0.4.7):</b><ul><li>Faulty Loader: 4 PH / 4 MH (Encounter)</li><li>Patrol Drone: 4 PH / 5 MH (Encounter)</li></ul>Use these values instead of older examples or stat lines below.</aside><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Patrol Drone</h3><p>A small utility guard with a cracked badge reader. It only wants valid access. PH 4, MH 5, armor 1. Impact Arm: 1 action, 5 ft., bludgeoning PH, H0. Pulse: 1 action, 20 ft., energy PH, H0. Armor 1; weakness lightning 1. No other resistance. Warn once. Choose Dodge by default; change to Brace if the players use area powers. Accept the code or two useful successes; shuts down at 0 PH.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Faulty Loader</h3><p>Optional extra hazard for 5–6 players, only if they want another clash. PH 4, MH 4, armor 1. Loader arm: 1 action, 5 ft., bludgeoning PH, H0. Armor 1; no resistance or weakness. Moves cargo to a bad place. It stops if a hero restores its control with a full Technology check at CR 3.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Healing</h3><p>One actual PH and one actual MH heal per target per encounter; max two attempts per track, failure only spends an attempt.</p></section>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><aside style=\"background:#f2e8dc;border-left:5px solid #9d6b32;padding:8px;color:#38291c\"><b>Updated stock stats (v0.4.7):</b><ul><li>Faulty Loader: 4 PH / 4 MH (Encounter)</li><li>Patrol Drone: 4 PH / 5 MH (Encounter)</li></ul>Use these values instead of older examples or stat lines below.</aside><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Patrol Drone</h3><p>A small utility guard with a cracked badge reader. It only wants valid access. PH 4, MH 5, armor 1. Impact Arm: 1 action, 5 ft., bludgeoning PH, H0. Pulse: 1 action, 20 ft., energy PH, H0. Armor 1; weakness lightning 1. No other resistance. Warn once. Choose Dodge by default; change to Brace if the players use area powers. Accept the code or two useful successes; shuts down at 0 PH.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Faulty Loader</h3><p>Optional extra hazard for 5–6 players, only if they want another clash. PH 4, MH 4, armor 1. Loader arm: 1 action, 5 ft., bludgeoning PH, H0. Armor 1; no resistance or weakness. Moves cargo to a bad place. It stops if a hero restores its control with a full Technology check at CR 3.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Healing</h3><p>One actual PH and one actual MH heal per target per encounter; failed checks do not close the successful slot.</p></section>"
           },
           "title": {
             "show": true,
@@ -2625,7 +2625,7 @@
           "sort": 99999900,
           "text": {
             "format": 1,
-            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><section class=\"df-reedwater-journal\"><h2>Adventure point rewards</h2><p>One point per player to start each pool. Cap twice the party. Carry between sessions. Reset at a new adventure, volume or distinct downtime event; keep claimed rewards during downtime. Claim each event once. No double rewards.</p><ul><li><b>Party +1</b> — Restore a safe signal</li><li><b>Party +1</b> — Evacuate a trapped survivor</li><li><b>Party +2</b> — Disable the source without losing the rescue team</li><li><b>GM +1</b> — The signal infects another system</li><li><b>GM +1</b> — A rescue route loses power</li></ul><p>GM Desk → Manage points / rewards. Choose Start new adventure / reset; select this adventure. Use Award event when a milestone occurs.</p><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Make contact</b> — Establish reliable communication with a survivor.</li><li><b>Engineer of hope</b> — Repair a vital system.</li><li><b>First responder</b> — Bring a survivor to safety.</li><li><b>Truth seeker</b> — Recover proof of the signal's origin.</li></ul><div style=\"background:#e4f0e8;color:#233b3a;padding:12px\"><h2>0.4.1: Criticals, points and boss roles</h2><p>Matching natural retained trained dice trigger criticals. Each group of n matching adds n−1 to every retained die in that target pool. If no die succeeds, one matching trained die succeeds. RP and Equipment d4 cannot trigger. No critical for initiative or defense; no extra Harm, healing, actions or Marks. Defense remains raw; matchups modify attack dice by +1 or −1.</p><p>Both shared pools start at 1 per player and cap at twice party size. Carry across sessions. Reset to the starting amount at a new adventure, volume or distinct GM-declared downtime event, not at a normal rest or combat. Downtime keeps all claimed rewards and personal goals. One named event per adventure, one personal goal reward per hero; no double awards. Award 1 for a meaningful sacrifice, accepted complication, teamwork or a distinct goal; major milestones may award 2. The group agrees and the GM approves each player spend. One point effect per check or action, no repeat rerolls, extra actions or Marks.</p><h3>Shared player points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Second Chance</td><td>Reroll one eligible die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Flash of Insight</td><td>Ask the GM for a useful clue.</td></tr><tr><td>1</td><td>Stroke of Luck</td><td>Add a small, believable story advantage with GM agreement.</td></tr><tr><td>2</td><td>Unbreakable</td><td>Reduce incoming Harm by 2 after reductions; a damaging hit still deals at least 1.</td></tr><tr><td>2</td><td>Surge of Power</td><td>One temporary eligible property or trained die rank step; obey all caps and costs.</td></tr><tr><td>2</td><td>Defy Defeat</td><td>Stay at 1 PH or MH instead of falling to zero; once per hero per encounter.</td></tr><tr><td>2</td><td>Dramatic Recovery</td><td>Allow one extra healing attempt for one track after two failed attempts; no prior successful heal.</td></tr></tbody></table><h3>GM points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Escalation</td><td>Advance a declared clock one step.</td></tr><tr><td>1</td><td>Complication</td><td>Introduce a fair story consequence; a meaningful complication accepted by the party may earn +1 player point.</td></tr><tr><td>1</td><td>Desperate Foe</td><td>Reroll one enemy die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Environmental Hazard</td><td>Introduce a minor, warned hazard with counterplay.</td></tr><tr><td>2</td><td>Reinforcements</td><td>Introduce a small group of Mobs; no surprise extra actions.</td></tr><tr><td>2</td><td>Lair Activation</td><td>Trigger a declared lair mechanic, with its full warning and counterplay.</td></tr><tr><td>2</td><td>Villain’s Contingency</td><td>Use a previously established backup plan; never undo a victory arbitrarily.</td></tr></tbody></table><p>Click the bolt to request a spend; the GM approves or declines in chat. The ledger deducts the approved cost. Dramatic Recovery allows one additional attempt after two failures, no prior success. Pending exchanges can reserve a reroll; the GM applies other effects. GM Desk: Begin downtime event / reset, give the event a distinct name. Library exceptions require GM approval in chat; normal training requests are checked by the primary GM.</p><p>Mob: fragile foe, PH1–3, H0, no reaction; optional groups share three actions. Encounter: normal rules. Solo: explicit objective, phase or telegraphed hazard, never automatic extra turns. Use Boss Battles. New maps use 100 px per 5 ft and exact diagonals.</p></div></section>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><section class=\"df-reedwater-journal\"><h2>Adventure point rewards</h2><p>One point per player to start each pool. Cap twice the party. Carry between sessions. Reset at a new adventure, volume or distinct downtime event; keep claimed rewards during downtime. Claim each event once. No double rewards.</p><ul><li><b>Party +1</b> — Restore a safe signal</li><li><b>Party +1</b> — Evacuate a trapped survivor</li><li><b>Party +2</b> — Disable the source without losing the rescue team</li><li><b>GM +1</b> — The signal infects another system</li><li><b>GM +1</b> — A rescue route loses power</li></ul><p>GM Desk → Manage points / rewards. Choose Start new adventure / reset; select this adventure. Use Award event when a milestone occurs.</p><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Make contact</b> — Establish reliable communication with a survivor.</li><li><b>Engineer of hope</b> — Repair a vital system.</li><li><b>First responder</b> — Bring a survivor to safety.</li><li><b>Truth seeker</b> — Recover proof of the signal's origin.</li></ul><div style=\"background:#e4f0e8;color:#233b3a;padding:12px\"><h2>0.4.1: Criticals, points and boss roles</h2><p>Matching natural retained trained dice trigger criticals. Each group of n matching adds n−1 to every retained die in that target pool. If no die succeeds, one matching trained die succeeds. RP and Equipment d4 cannot trigger. No critical for initiative; defense matches earn Perfect Defense; no extra Harm, healing, actions or Marks. Defense remains raw; matchups modify attack dice by +1 or −1.</p><p>Both shared pools start at 1 per player and cap at twice party size. Carry across sessions. Reset to the starting amount at a new adventure, volume or distinct GM-declared downtime event, not at a normal rest or combat. Downtime keeps all claimed rewards and personal goals. One named event per adventure, one personal goal reward per hero; no double awards. Award 1 for a meaningful sacrifice, accepted complication, teamwork or a distinct goal; major milestones may award 2. The group agrees and the GM approves each player spend. One point effect per check or action, no repeat rerolls, extra actions or Marks.</p><h3>Shared player points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Second Chance</td><td>Reroll one eligible die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Flash of Insight</td><td>Ask the GM for a useful clue.</td></tr><tr><td>1</td><td>Stroke of Luck</td><td>Add a small, believable story advantage with GM agreement.</td></tr><tr><td>2</td><td>Unbreakable</td><td>Reduce incoming Harm by 2 after reductions; a damaging hit still deals at least 1.</td></tr><tr><td>2</td><td>Surge of Power</td><td>One temporary eligible property or trained die rank step; obey all caps and costs.</td></tr><tr><td>2</td><td>Defy Defeat</td><td>Stay at 1 PH or MH instead of falling to zero; once per hero per encounter.</td></tr><tr><td>2</td><td>Dramatic Recovery</td><td>After a failed healing check, restore 1 on that track if its successful slot is available. This spends the slot.</td></tr></tbody></table><h3>GM points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Escalation</td><td>Advance a declared clock one step.</td></tr><tr><td>1</td><td>Complication</td><td>Introduce a fair story consequence; a meaningful complication accepted by the party may earn +1 player point.</td></tr><tr><td>1</td><td>Desperate Foe</td><td>Reroll one enemy die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Environmental Hazard</td><td>Introduce a minor, warned hazard with counterplay.</td></tr><tr><td>2</td><td>Reinforcements</td><td>Introduce a small group of Mobs; no surprise extra actions.</td></tr><tr><td>2</td><td>Lair Activation</td><td>Trigger a declared lair mechanic, with its full warning and counterplay.</td></tr><tr><td>2</td><td>Villain’s Contingency</td><td>Use a previously established backup plan; never undo a victory arbitrarily.</td></tr></tbody></table><p>Click the bolt to request a spend; the GM approves or declines in chat. The ledger deducts the approved cost. Dramatic Recovery allows one additional attempt after two failures, no prior success. Pending exchanges can reserve a reroll; the GM applies other effects. GM Desk: Begin downtime event / reset, give the event a distinct name. Library exceptions require GM approval in chat; normal training requests are checked by the primary GM.</p><p>Mob: fragile foe, PH1–3, H0, no reaction; optional groups share three actions. Encounter: normal rules. Solo: explicit objective, phase or telegraphed hazard, never automatic extra turns. Use Boss Battles. New maps use 100 px per 5 ft and true distance rounded to nearest 5 ft..</p></div></section>"
           },
           "ownership": {
             "default": -1
@@ -2636,7 +2636,7 @@
     },
     {
       "_id": "12c51715f08b31ed",
-      "name": "The Silent Signal • Player guide",
+      "name": "Vesper's Last Signal • Player guide",
       "folder": "90924b5922ac0d84",
       "ownership": {
         "default": 2
@@ -2696,7 +2696,7 @@
   "folders": [
     {
       "_id": "7d2bdf7e24684063",
-      "name": "The Silent Signal • heroes & threats",
+      "name": "Vesper's Last Signal • heroes & threats",
       "type": "Actor",
       "folder": null,
       "sorting": "a",
@@ -2705,7 +2705,7 @@
     },
     {
       "_id": "e8bb6a908265b867",
-      "name": "The Silent Signal • maps",
+      "name": "Vesper's Last Signal • maps",
       "type": "Scene",
       "folder": null,
       "sorting": "a",
@@ -2714,7 +2714,7 @@
     },
     {
       "_id": "90924b5922ac0d84",
-      "name": "The Silent Signal • journals",
+      "name": "Vesper's Last Signal • journals",
       "type": "JournalEntry",
       "folder": null,
       "sorting": "a",

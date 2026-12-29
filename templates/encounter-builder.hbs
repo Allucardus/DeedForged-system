@@ -36,11 +36,12 @@
     <div class="df-enc-config-grid">
       <label>Hero actions reserved / turn<input name="heroTax" type="number" min="0" max="2" data-enc-config value="{{config.heroTax}}"></label>
       <label>Enemy actions reserved / turn<input name="enemyTax" type="number" min="0" max="2" data-enc-config value="{{config.enemyTax}}"></label>
+      <label>Targets clustered in an area attack<input name="areaTargets" type="number" min="1" max="24" data-enc-config value="{{config.areaTargets}}"></label>
       <label>Base attack CR<input name="baseCR" type="number" min="1" max="10" data-enc-config value="{{config.baseCR}}"></label>
       <label>Trials (100–3,000)<input name="trials" type="number" min="100" max="3000" step="100" data-enc-config value="{{config.trials}}"></label>
       <label>Random seed<input name="seed" type="number" min="0" max="4294967295" data-enc-config value="{{config.seed}}"></label>
     </div>
-    <small>Reserve actions for moving, interacting with objectives, or commanding companions. The model assumes every selected attack can reach its target; it does not simulate a map.</small>
+    <small>Reserve actions for moving, interacting with objectives, or commanding companions. The model assumes every selected attack can reach its target; it does not simulate a map. Area attacks use one shared roll against up to the selected number of clustered foes. Set 1 for dispersed foes, or run both 1 and 3 for a range of results.</small>
     <button class="df-enc-run" type="button" data-action="run"><i class="fa-solid fa-calculator"></i> Simulate encounter</button>
   </section>
   </fieldset>
@@ -56,8 +57,8 @@
   </section>{{/if}}
   <details class="df-enc-panel"><summary>How to read this estimate</summary>
     <p><b>Low risk:</b> defeat &lt;1%, any hero down &lt;10%. <b>Moderate:</b> defeat &lt;3%, any hero down &lt;35%. <b>Challenging:</b> defeat &lt;10%, any hero down &lt;70%. <b>Dangerous:</b> defeat &lt;30% and average fraction down &lt;50%, after lower ratings. <b>Extreme:</b> defeat ≥30% or average fraction down ≥50%. <b>Unresolved:</b> at least 10% of trials still fighting after round 20. Apply highest qualifying category.</p>
-    <p>Models actual pools, RP d4−1, doubles criticals, per-round defense and reaction, +1/−1 matchups, PH/MH injury, one H bonus per attacker/target/round, armor, resistance, weakness, ordinary action boosts and limited direct healing (CR 3). Focused damage, simple reaction policy; no free Marks or leveling during the simulations.</p>
-    <p>Not a tactical prediction. No distance or line of sight, area splitting, special boss phases, points, conditions, narrative openings, regeneration, summons or mounted movement. Check boss objectives and creature traits manually. Avoid using a single number to decide whether a solo is fair.</p>
+    <p>Models actual pools, RP d4−1, doubles criticals, per-round defense, Perfect Defense (spend on first damaging hit), reaction, +1/−1 matchups, PH/MH injury, one H bonus per attacker/target/round, armor, resistance, weakness, ordinary action boosts and limited direct healing (CR 3). Focused damage, simple reaction policy; no free Marks or leveling during the simulations.</p>
+    <p>Not a tactical prediction. No distance or line of sight, actual area placement, special boss phases, points, conditions, narrative openings, regeneration, summons or mounted movement. Check boss objectives and creature traits manually. Avoid using a single number to decide whether a solo is fair.</p>
     {{#if notes.length}}<h4>Profile-specific notes</h4><ul>{{#each notes}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
   </details>
 </div>

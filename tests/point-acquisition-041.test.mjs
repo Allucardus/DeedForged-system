@@ -17,10 +17,10 @@ test("fixed costs, one effect per action, no Helping Hand, no duplicate spending
  assert.throws(()=>spendEffect(q,{id:"b",effect:"surge",epoch:0,context:"strike1",reason:"boost"}),/already/);
  assert.equal(spendEffect(q,{id:"b",effect:"lair",epoch:0,reason:"lair"}).gm,2);
 });
-test("Dramatic Recovery is one extra attempt after two failures; success still closes slot",()=>{
- let s=healingState(null,"abc");assert.throws(()=>authorizeExtraHeal(s));s=nextHealing(nextHealing(s,false),false);assert.ok(!canHeal(s));
- s=authorizeExtraHeal(s);assert.ok(canHeal(s));assert.throws(()=>authorizeExtraHeal(s));assert.equal(healingState(s,"abc").extra,true);
- s=nextHealing(s,false);assert.equal(s.attempts,3);assert.ok(!canHeal(s));assert.equal(healingState(s,"next").attempts,0);
+test("Dramatic Recovery after failure uses the successful healing slot",()=>{
+ let s=healingState(null,"abc");assert.throws(()=>authorizeExtraHeal(s));s=nextHealing(nextHealing(s,false),false);assert.ok(canHeal(s));
+ s=authorizeExtraHeal(s);assert.ok(!canHeal(s));assert.throws(()=>authorizeExtraHeal(s));assert.equal(s.attempts,2);
+ assert.equal(healingState(s,"next").attempts,0);
  assert.throws(()=>authorizeExtraHeal({key:"abc",attempts:2,success:true}));
 });
 test("actor-specific acquisition queue rechecks duplicates and survives a rejection",async()=>{

@@ -1,0 +1,74 @@
+[
+  {
+    "tier": "Novice",
+    "areaTargets": 1,
+    "win": 1,
+    "loss": 0,
+    "anyDown": 0.32,
+    "rounds": 2.81,
+    "rating": "Moderate"
+  },
+  {
+    "tier": "Novice",
+    "areaTargets": 3,
+    "win": 1,
+    "loss": 0,
+    "anyDown": 0.32,
+    "rounds": 2.81,
+    "rating": "Moderate"
+  },
+  {
+    "tier": "Beginner",
+    "areaTargets": 1,
+    "win": 1,
+    "loss": 0,
+    "anyDown": 0,
+    "rounds": 1.438,
+    "rating": "Low risk"
+  },
+  {
+    "tier": "Beginner",
+    "areaTargets": 3,
+    "win": 1,
+    "loss": 0,
+    "anyDown": 0,
+    "rounds": 1.438,
+    "rating": "Low risk"
+  },
+  {
+    "tier": "Seasoned",
+    "areaTargets": 1,
+    "win": 1,
+    "loss": 0,
+    "anyDown": 0,
+    "rounds": 1.052,
+    "rating": "Low risk"
+  },
+  {
+    "tier": "Seasoned",
+    "areaTargets": 3,
+    "win": 1,
+    "loss": 0,
+    "anyDown": 0,
+    "rounds": 1.052,
+    "rating": "Low risk"
+  },
+  {
+    "tier": "Veteran",
+    "areaTargets": 1,
+    "win": 0.766,
+    "loss": 0.234,
+    "anyDown": 0.932,
+    "rounds": 9.208,
+    "rating": "Extreme"
+  },
+  {
+    "tier": "Veteran",
+    "areaTargets": 3,
+    "win": 0.766,
+    "loss": 0.234,
+    "anyDown": 0.932,
+    "rounds": 9.208,
+    "rating": "Extreme"
+  }
+]
