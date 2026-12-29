@@ -1,3 +1,4 @@
+import {registerSidebarNavigation,registerSidebarSettings,sidebarDiagnostics,openSidebarNavigator} from "./sidebar-navigation.mjs";
 import {registerSceneZoom,registerSceneZoomSettings} from "./scene-zoom.mjs";
 import {refreshWorldBookLinks} from "./book-links.mjs";
 import {registerMapCounters,openMapCounters} from "./map-counters.mjs";
@@ -5,7 +6,7 @@ import {registerChatSpeaker} from "./chat-speaker.mjs";
 import {assertTraitAccess,validateOrigin} from "./identity.mjs";
 import {previewMigration} from "./catalog-migration.mjs";
 import {registerChatTools} from "./chat-tools.mjs";
-import {registerChatDice,registerChatDiceSettings} from "./chat-dice.mjs";
+import {registerChatDice,registerChatDiceSettings,openCalculator,refreshChatDice} from "./chat-dice.mjs";
 import {registerImageHover} from "./image-hover.mjs";
 import {PreserveView} from "./view-state.mjs";
 import * as G from "./equipment.mjs";
@@ -32,7 +33,7 @@ import {refreshReedwaterJournals,refreshReedwaterSceneBoundaries} from "./reedwa
 import {refreshStockArtwork} from "./artwork.mjs";
 import {registerLanding,createOrOpenLanding,editCampaignBoard,renderLandingHub,onLandingCanvasReady,removeLandingHub} from "./landing.mjs";
 const ID=E.ID;
-registerSceneZoom();registerChatTools();registerChatSpeaker();registerMapCounters();registerChatDice();registerImageHover();
+registerSceneZoom();registerChatTools();registerChatSpeaker();registerMapCounters();registerChatDice();registerSidebarNavigation();registerImageHover();
 class DeedCombat extends foundry.documents.Combat{
  _sortCombatants(a,b){return SK.initiativeOrder(a,b)}
  async rollInitiative(ids,{updateTurn=true,messageMode="default"}={}){
@@ -84,7 +85,7 @@ class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)
 }
 Hooks.once("init",()=>{
  registerSceneZoomSettings();
- registerChatDiceSettings();
+ registerChatDiceSettings();registerSidebarSettings();
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;
@@ -102,7 +103,7 @@ Hooks.once("init",()=>{
  game.settings.register(ID,"trackMovement",{name:"Spend actions on token movement",hint:"Dragging or keyboard movement in combat spends Stride actions. A paid Stride on the sheet is credited toward the move. GMs may use the Free move button for forced movement.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.register(ID,"artisanDay",{name:"Downtime day",scope:"world",config:false,type:Number,default:1});
  game.settings.registerMenu(ID,"importContent",{name:"Deedforged playtest content",label:"Import content",hint:"Import playtest content or refresh stock artwork, Reedwater journals and interior walls. GM only.",icon:"fas fa-book",type:ContentMenu,restricted:true});
- game.deedforged={rules:R,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.chooseStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
+ game.deedforged={rules:R,openCalculator,refreshChatDice,sidebarDiagnostics,openSidebarNavigator,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.chooseStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
 });
 Hooks.once("ready",async()=>{
  try{await E.loadCatalog();}catch(e){E.warn(e)}

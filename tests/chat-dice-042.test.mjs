@@ -13,8 +13,10 @@ test("compact tray increments, decrements and caps the retained pool",()=>{
 test("calculator allows only simple bounded dice and arithmetic",()=>{
  assert.equal(validateFormula("2d6+(d4 - 2)*3"),"2d6 + ( 1d4 - 2 ) * 3");
  assert.equal(validateFormula("10 / (2+3)"),"10 / ( 2 + 3 )");
- for(const f of ["","0d6","31d4","30d4+30d6+30d8+11d10","1d3","1d40","1d20kh1","1d6!", "@actor","Math.random()", "2d6;alert(1)", "(2d6", "2 3","1+","1d4d8","10001","(((((((((1)))))))))"])assert.throws(()=>validateFormula(f),undefined,f);
+ for(const f of ["","0d6","31d4","30d4+30d6+30d8+11d10","1d3","1d40","1d20kh2","1d6!", "@actor","Math.random()", "2d6;alert(1)", "(2d6", "2 3","1+","1d4d8","10001","(((((((((1)))))))))"])assert.throws(()=>validateFormula(f),undefined,f);
  assert.equal(validateFormula("D20"),"1d20");
+ assert.equal(validateFormula("2d20kh1 + 3d6kl2"),"2d20kh1 + 3d6kl2");
+ assert.equal(diceFormula({4:1,20:2},3,"high"),"1d4 + 2d20kh1 + 3");
 });
 test("keypad builds valid sums and replaces the selected text",()=>{
  let r=keypadEdit("",0,0,"2");r=keypadEdit(r.value,r.cursor,r.cursor,"d6");assert.equal(r.value,"2d6");
@@ -58,7 +60,7 @@ test("composer-only panel is idempotent, scoped, submits and removes cleanly",as
   closest(q){return q==="button"&&this.button?this:q==="[data-face]"&&this.dataset.face?this:null;},
   querySelector(q){return q==="output"?this.children[0]:null;}});
  let panel=null,navMutations=0,insertions=0,legacyRemoved=0;
- const controls={};for(const key of ["remove","calculator","formula","mod","mode","clear","roll"]){const b=make(key,{["data-"+key]:""});b.button=["remove","calculator","clear","roll"].includes(key);controls["[data-"+key+"]"]=b;}
+ const controls={};for(const key of ["remove","calculator","formula","mod","mode","keep","clear","roll"]){const b=make(key,{["data-"+key]:""});b.button=["remove","calculator","clear","roll"].includes(key);controls["[data-"+key+"]"]=b;}
  const err=make("error");controls[".df-chat-dice-error"]=err;
  const faces=[4,6,8,10,12,20,100].map(n=>{const b=make("d"+n,{"data-face":String(n)});b.button=true;b.dataset.face=String(n);b.children=[make("qty")];return b;});
  const mods=[-1,1].map(n=>{const b=make("mod"+n,{"data-mod-step":String(n)});b.dataset.modStep=String(n);b.button=true;return b;});
@@ -66,11 +68,12 @@ test("composer-only panel is idempotent, scoped, submits and removes cleanly",as
   p.querySelector=q=>controls[q]??null;p.querySelectorAll=q=>q==="[data-face]"?faces:[];
   p.contains=b=>Object.values(controls).includes(b)||faces.includes(b)||mods.includes(b);
   p.remove=()=>{panel=null};return p;
- }},querySelector(q){if(q===".df-chat-dice")return panel;return q.includes("textarea#chat-message")?editor:null},
+ }},querySelector(q){if(q===".df-chat-dice")return panel;return q==="#chat-message"?editor:null},
  querySelectorAll(q){return q===".df-native-tray"&&!legacyRemoved?[{remove(){legacyRemoved++}}]:[]},
  contains:n=>n===form,append(){navMutations++;throw Error("Must not append to sidebar root");}};
- const form={parentElement:root,insertAdjacentElement(where,p){assert.equal(where,"afterend");panel=p;insertions++;}};
- const editor={closest:q=>q==="form"?form:null};
+ const form={parentElement:root};
+ // v14 ProseMirror wrapper is an ordinary div, not contenteditable itself.
+ const editor={parentElement:form,insertAdjacentElement(where,p){assert.equal(where,"afterend");panel=p;p.parentElement=form;insertions++;}};
  const options={state,enabled:true,external:false,submit:async(f,m)=>sent.push([f,m]),calculator:async()=>sent.push("calc")};
  const p=mountChatDice(root,options);assert.ok(p);assert.equal(mountChatDice(root,options),p);assert.equal(insertions,1);assert.equal(legacyRemoved,1);
  const click=async(target,shiftKey=false)=>p.listeners.click({target,shiftKey});
@@ -86,6 +89,6 @@ test("composer-only panel is idempotent, scoped, submits and removes cleanly",as
  // when its root is intentionally instrumented to throw on a query.
  globalThis.Hooks={on:(n,f)=>hooks.set(n,f),once:(n,f)=>hooks.set(n,f)};
  registerChatDice();const unrelated={querySelector(){throw Error("Non-chat root was touched")}};
- for(const id of ["combat","actors","items","journal","packs","settings","sidebar"]){hooks.get("renderApplicationV2")({id},unrelated);hooks.get("renderChatLog")({id},unrelated);}
+ for(const id of ["combat","actors","items","journal","packs","settings","sidebar"]){assert.equal(hooks.has("renderApplicationV2"),false);hooks.get("renderChatLog")({id},unrelated);}
  assert.equal(navMutations,0);
 });

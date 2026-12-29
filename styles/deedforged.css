@@ -417,3 +417,20 @@
 .df-chat-dice-error{font-size:11px;color:#ffd0ad;overflow-wrap:anywhere}.df-chat-dice-error[hidden]{display:none}
 .df-dice-calc{display:grid;gap:8px;min-width:0}.df-dice-calc label{display:grid;gap:3px}.df-dice-calc input[name=formula]{font-family:ui-monospace,monospace;font-size:15px}.df-dice-calc .df-calc-dice{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.df-dice-calc .df-calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.df-dice-calc button{height:30px;font-size:13px}.df-dice-calc [data-key="clear"]{grid-column:span 3}
 #df-point-bars{pointer-events:none;max-width:min(62vw,calc(100vw - 165px));flex-wrap:wrap;justify-content:center}#df-point-bars button{pointer-events:auto}
+
+/* Original v14 chat tray: compact geometric dice, count badges and a keypad.
+   No styles target Foundry's navigation, rich text editor, or sidebar root. */
+.df-chat-dice{margin:3px 0;padding:5px;gap:4px;overflow:visible}
+.df-chat-dice-faces{gap:2px}
+.df-chat-dice-faces button{height:39px;min-height:39px;padding:2px 0;position:relative;overflow:hidden;background:#253338;border-color:#65736d}
+.df-chat-dice-faces button .df-die-shape{display:grid;place-items:center;width:28px;height:27px;background:#b6c3bf;color:#182522;font-size:10px;line-height:1;font-weight:800;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:0}
+.df-chat-dice-faces .df-shape-4{clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:7px}
+.df-chat-dice-faces .df-shape-6{clip-path:polygon(12% 12%,88% 12%,88% 88%,12% 88%)}
+.df-chat-dice-faces .df-shape-10,.df-chat-dice-faces .df-shape-100{clip-path:polygon(50% 0,96% 36%,80% 82%,50% 100%,20% 82%,4% 36%)}
+.df-chat-dice-faces .df-shape-12{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.df-chat-dice-faces .df-shape-20{clip-path:polygon(50% 0,93% 24%,93% 76%,50% 100%,7% 76%,7% 24%)}
+.df-chat-dice-faces button[data-selected=true] .df-die-shape{background:#edc77e}
+.df-chat-dice-faces output{position:absolute;right:1px;top:0;border-radius:7px;padding:0 3px;min-width:11px;background:#1a2526;color:#e9e0cf;font-size:9px;line-height:12px}
+.df-chat-dice-faces button[data-selected=false] output{visibility:hidden}
+.df-chat-dice-options{display:flex;gap:3px;align-items:center}
+.df-chat-dice-options select{flex:1 1 0;min-width:0;width:0;margin:0}

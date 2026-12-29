@@ -35,11 +35,11 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.4.2");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.4.3");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,2);assert.equal(settings.length,14);assert.equal(menus.length,2);assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
+assert.equal(register.length,2);assert.equal(settings.length,15);assert.equal(menus.length,2);assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
 for(const type of Object.values(CONFIG.Item.dataModels))assert.ok(type.defineSchema().props);

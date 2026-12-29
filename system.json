@@ -2,7 +2,7 @@
   "id": "deedforged",
   "title": "Deedforged",
   "description": "Deedforged universal classless RPG. Native item compendiums and browser, map watches, token art and seven genre playtests; Foundry v14.",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",

@@ -1,10 +1,10 @@
-# Deedforged 0.4.2 playtest
+# Deedforged 0.4.3 playtest
 
-**Free dice:** The compact chat-composer panel replaces the old dice tray. Click dice to add them, right-click/Shift-click or toggle Remove dice to subtract, set a modifier, and send a native roll using the chosen visibility. Calc opens a formula keypad. The panel yields to an active Dice Tray module. Disable it in system settings if troubleshooting the sidebar.
+**Chat dice:** An original compact native v14 rich-text composer tray provides dice, modifiers, keep-high/low, visibility and a calculator. The token controls include a standalone calculator and sidebar navigator. The native sidebar recovery retries a failed visible tab click once, without replacing Foundry handlers. See [release notes](RELEASE_0.4.3.md) and [complete install package](releases/v0.4.3/README.md).
 
 **Shared points:** Start each pool at one per player, cap twice party size, carry between sessions. Reset at new adventure/volume or a distinct GM-declared downtime event; downtime preserves claimed rewards. Player requests require GM approval. See the release notes for costs, GM spending and manual/automated effects. The two normal healing attempts have one paid Dramatic Recovery exception. Library exceptions now require an actual GM request; duplicate training requests are serialized by the primary GM.
 
-See [release notes](RELEASE_0.4.2.md) and [complete install package](releases/v0.4.2/README.md). [PDF library](https://github.com/Allucardus/Deedforge-PDF-s).
+Previous [0.4.2 release notes](RELEASE_0.4.2.md). [PDF library](https://github.com/Allucardus/Deedforge-PDF-s).
 
 # Current release: 0.3.7
 
