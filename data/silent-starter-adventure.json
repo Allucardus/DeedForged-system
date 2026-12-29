@@ -24,19 +24,19 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
             "marks": 0
           },
           "AGI": {
-            "marks": 0
+            "marks": 25
           },
           "END": {
             "marks": 0
@@ -65,7 +65,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "AGI"
       },
       "items": [
         {
@@ -341,16 +342,16 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
-            "marks": 0
+            "marks": 25
           },
           "AGI": {
             "marks": 0
@@ -382,7 +383,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "MIG"
       },
       "items": [
         {
@@ -659,12 +661,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
@@ -677,7 +679,7 @@
             "marks": 0
           },
           "REA": {
-            "marks": 0
+            "marks": 25
           },
           "AWA": {
             "marks": 0
@@ -700,7 +702,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "REA"
       },
       "items": [
         {
@@ -997,12 +1000,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
@@ -1018,7 +1021,7 @@
             "marks": 0
           },
           "AWA": {
-            "marks": 0
+            "marks": 25
           },
           "PRE": {
             "marks": 0
@@ -1038,7 +1041,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "AWA"
       },
       "items": [
         {
@@ -1314,12 +1318,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
@@ -1332,7 +1336,7 @@
             "marks": 0
           },
           "REA": {
-            "marks": 0
+            "marks": 25
           },
           "AWA": {
             "marks": 0
@@ -1355,7 +1359,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "REA"
       },
       "items": [
         {
@@ -1632,19 +1637,19 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
             "marks": 0
           },
           "AGI": {
-            "marks": 0
+            "marks": 25
           },
           "END": {
             "marks": 0
@@ -1673,7 +1678,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "AGI"
       },
       "items": [
         {
@@ -1949,12 +1955,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 5,
-          "max": 5
+          "value": 4,
+          "max": 4
         },
         "mh": {
-          "value": 6,
-          "max": 6
+          "value": 5,
+          "max": 5
         },
         "stats": {
           "MIG": {
@@ -1998,7 +2004,8 @@
         },
         "habitat": "Vesper Relay",
         "behavior": "Warn once. Choose Dodge by default; change to Brace if the players use area powers. Accept the code or two useful successes; shuts down at 0 PH.",
-        "hook": "A small utility guard with a cracked badge reader. It only wants valid access."
+        "hook": "A small utility guard with a cracked badge reader. It only wants valid access.",
+        "creatureRole": "Encounter"
       },
       "items": [
         {
@@ -2114,12 +2121,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 5,
-          "max": 5
+          "value": 4,
+          "max": 4
         },
         "mh": {
-          "value": 5,
-          "max": 5
+          "value": 4,
+          "max": 4
         },
         "stats": {
           "MIG": {
@@ -2161,7 +2168,8 @@
         "weaknesses": {},
         "habitat": "Vesper Relay",
         "behavior": "Moves cargo to a bad place. It stops if a hero restores its control with a full Technology check at CR 3.",
-        "hook": "Optional extra hazard for 5–6 players, only if they want another clash."
+        "hook": "Optional extra hazard for 5–6 players, only if they want another clash.",
+        "creatureRole": "Encounter"
       },
       "items": [
         {
@@ -2548,7 +2556,7 @@
           "type": "text",
           "text": {
             "format": 1,
-            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The passage is hotter than the docking bay. Bright white sparks leap from a torn wire high on the wall, then die with a sharp crack. A freight trolley has tipped near the middle of the lane. A yellow line runs beneath it. Beside the lower wall, a small control panel still has one green light. You can see the next doorway, but the floor near the cable is not safe.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Room layout and entrances</h3><p>Enter from the west. The broken cable is along the north wall, the trolley sits near the marked lane, and the power panel sits in the south alcove. The east hatch leads to the control room.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Cable lane</h3><p>Point out the sparks before anyone enters. Cutting power at the south panel is a safe choice. A real failed attempt near live wires may deal 1 lightning PH Harm or cost time.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Fallen trolley</h3><p>The trolley can be moved to clear a path. Heroes may go around it where there is space, after the cable is safe. Do not charge a roll for walking on clear, safe floor.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">South power panel</h3><p>It has a simple emergency shutoff. A Technology check or a useful power can cut the damaged line. Miri may later explain that the panel uses backup power.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What is happening</h3><p>Place the group by the left doorway. The trolley and red cable split the corridor. Each movement action moves up to 10 feet at Novice. The group can move together or act in turns.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Teach this rule</h3><p>Introduce movement, turns and boosts</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Checks and choices</h3><p>Athletics + MIG, CR 3, shifts the trolley; Technology + REA, CR 3, shuts off the current. Either success creates a safe path.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Results</h3><p>Full: safe path. Minor: opening for an ally or move 5 feet if legal. Fail: on a real exposure, suffer 1 lightning PH Harm or lose time instead; never both by default.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">GM tip</h3><p>A hero spending a second action on a 1-action check may buy one legal temporary boost; mark both actions if meaningful.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Leaving the room</h3><p>When the cable is safe or the trolley route is clear, continue east. Mark the route as safe for the return trip; do not make the same hazard repeat without cause.</p></section>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#e6e8e0;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The passage is hotter than the docking bay. Bright white sparks leap from a torn wire high on the wall, then die with a sharp crack. A freight trolley has tipped near the middle of the lane. A yellow line runs beneath it. Beside the lower wall, a small control panel still has one green light. You can see the next doorway, but the floor near the cable is not safe.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Room layout and entrances</h3><p>Enter from the west. The broken cable is along the north wall, the trolley sits near the marked lane, and the power panel sits in the south alcove. The east hatch leads to the control room.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Cable lane</h3><p>Point out the sparks before anyone enters. Cutting power at the south panel is a safe choice. A real failed attempt near live wires may deal 1 lightning PH Harm or cost time.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Fallen trolley</h3><p>The trolley can be moved to clear a path. Heroes may go around it where there is space, after the cable is safe. Do not charge a roll for walking on clear, safe floor.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">South power panel</h3><p>It has a simple emergency shutoff. A Technology check or a useful power can cut the damaged line. Miri may later explain that the panel uses backup power.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">What is happening</h3><p>Place the group by the left doorway. The trolley and red cable split the corridor. Each movement action moves up to 10 feet at Novice. The group can move together or act in turns.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Teach this rule</h3><p>Introduce movement, turns and boosts</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Checks and choices</h3><p>Athletics + MIG, CR 3, shifts the trolley; Technology + REA, CR 3, shuts off the current. Either success creates a safe path.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Results</h3><p>Full: safe path. Minor: opening for an ally or move 5 feet if legal. Fail: on a real exposure, suffer 1 lightning PH Harm or lose time instead; never both by default.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">GM tip</h3><p>A hero spending a second action on a 1-action check may buy one legal temporary boost; mark both actions if meaningful.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#e6e8e0;color:#252421\"><h3 style=\"color:#183f48\">Leaving the room</h3><p>When the cable is safe or the trolley route is clear, continue east. Mark the route as safe for the return trip; do not make the same hazard repeat without cause.</p></section>"
           },
           "title": {
             "show": true,
@@ -2599,7 +2607,7 @@
           "type": "text",
           "text": {
             "format": 1,
-            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Patrol Drone</h3><p>A small utility guard with a cracked badge reader. It only wants valid access. PH 5, MH 6, armor 1. Impact Arm: 1 action, 5 ft., bludgeoning PH, H0. Pulse: 1 action, 20 ft., energy PH, H0. Armor 1; weakness lightning 1. No other resistance. Warn once. Choose Dodge by default; change to Brace if the players use area powers. Accept the code or two useful successes; shuts down at 0 PH.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Faulty Loader</h3><p>Optional extra hazard for 5–6 players, only if they want another clash. PH 5, MH 5, armor 1. Loader arm: 1 action, 5 ft., bludgeoning PH, H0. Armor 1; no resistance or weakness. Moves cargo to a bad place. It stops if a hero restores its control with a full Technology check at CR 3.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Healing</h3><p>One actual PH and one actual MH heal per target per encounter; max two attempts per track, failure only spends an attempt.</p></section>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><aside style=\"background:#f2e8dc;border-left:5px solid #9d6b32;padding:8px;color:#38291c\"><b>Updated stock stats (v0.4.7):</b><ul><li>Faulty Loader: 4 PH / 4 MH (Encounter)</li><li>Patrol Drone: 4 PH / 5 MH (Encounter)</li></ul>Use these values instead of older examples or stat lines below.</aside><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Patrol Drone</h3><p>A small utility guard with a cracked badge reader. It only wants valid access. PH 4, MH 5, armor 1. Impact Arm: 1 action, 5 ft., bludgeoning PH, H0. Pulse: 1 action, 20 ft., energy PH, H0. Armor 1; weakness lightning 1. No other resistance. Warn once. Choose Dodge by default; change to Brace if the players use area powers. Accept the code or two useful successes; shuts down at 0 PH.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Faulty Loader</h3><p>Optional extra hazard for 5–6 players, only if they want another clash. PH 4, MH 4, armor 1. Loader arm: 1 action, 5 ft., bludgeoning PH, H0. Armor 1; no resistance or weakness. Moves cargo to a bad place. It stops if a hero restores its control with a full Technology check at CR 3.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #183f48;background:#eee8dc;color:#252421\"><h3 style=\"color:#183f48\">Healing</h3><p>One actual PH and one actual MH heal per target per encounter; max two attempts per track, failure only spends an attempt.</p></section>"
           },
           "title": {
             "show": true,
@@ -2617,7 +2625,7 @@
           "sort": 99999900,
           "text": {
             "format": 1,
-            "content": "<section class=\"df-reedwater-journal\"><h2>Adventure point rewards</h2><p>One point per player to start each pool. Cap twice the party. Carry between sessions. Reset at a new adventure, volume or distinct downtime event; keep claimed rewards during downtime. Claim each event once. No double rewards.</p><ul><li><b>Party +1</b> — Restore a safe signal</li><li><b>Party +1</b> — Evacuate a trapped survivor</li><li><b>Party +2</b> — Disable the source without losing the rescue team</li><li><b>GM +1</b> — The signal infects another system</li><li><b>GM +1</b> — A rescue route loses power</li></ul><p>GM Desk → Manage points / rewards. Choose Start new adventure / reset; select this adventure. Use Award event when a milestone occurs.</p><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Make contact</b> — Establish reliable communication with a survivor.</li><li><b>Engineer of hope</b> — Repair a vital system.</li><li><b>First responder</b> — Bring a survivor to safety.</li><li><b>Truth seeker</b> — Recover proof of the signal's origin.</li></ul><div style=\"background:#e4f0e8;color:#233b3a;padding:12px\"><h2>0.4.1: Criticals, points and boss roles</h2><p>Matching natural retained trained dice trigger criticals. Each group of n matching adds n−1 to every retained die in that target pool. If no die succeeds, one matching trained die succeeds. RP and Equipment d4 cannot trigger. No critical for initiative or defense; no extra Harm, healing, actions or Marks. Defense remains raw; matchups modify attack dice by +1 or −1.</p><p>Both shared pools start at 1 per player and cap at twice party size. Carry across sessions. Reset to the starting amount at a new adventure, volume or distinct GM-declared downtime event, not at a normal rest or combat. Downtime keeps all claimed rewards and personal goals. One named event per adventure, one personal goal reward per hero; no double awards. Award 1 for a meaningful sacrifice, accepted complication, teamwork or a distinct goal; major milestones may award 2. The group agrees and the GM approves each player spend. One point effect per check or action, no repeat rerolls, extra actions or Marks.</p><h3>Shared player points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Second Chance</td><td>Reroll one eligible die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Flash of Insight</td><td>Ask the GM for a useful clue.</td></tr><tr><td>1</td><td>Stroke of Luck</td><td>Add a small, believable story advantage with GM agreement.</td></tr><tr><td>2</td><td>Unbreakable</td><td>Reduce incoming Harm by 2 after reductions; a damaging hit still deals at least 1.</td></tr><tr><td>2</td><td>Surge of Power</td><td>One temporary eligible property or trained die rank step; obey all caps and costs.</td></tr><tr><td>2</td><td>Defy Defeat</td><td>Stay at 1 PH or MH instead of falling to zero; once per hero per encounter.</td></tr><tr><td>2</td><td>Dramatic Recovery</td><td>Allow one extra healing attempt for one track after two failed attempts; no prior successful heal.</td></tr></tbody></table><h3>GM points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Escalation</td><td>Advance a declared clock one step.</td></tr><tr><td>1</td><td>Complication</td><td>Introduce a fair story consequence; a meaningful complication accepted by the party may earn +1 player point.</td></tr><tr><td>1</td><td>Desperate Foe</td><td>Reroll one enemy die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Environmental Hazard</td><td>Introduce a minor, warned hazard with counterplay.</td></tr><tr><td>2</td><td>Reinforcements</td><td>Introduce a small group of Mobs; no surprise extra actions.</td></tr><tr><td>2</td><td>Lair Activation</td><td>Trigger a declared lair mechanic, with its full warning and counterplay.</td></tr><tr><td>2</td><td>Villain’s Contingency</td><td>Use a previously established backup plan; never undo a victory arbitrarily.</td></tr></tbody></table><p>Click the bolt to request a spend; the GM approves or declines in chat. The ledger deducts the approved cost. Dramatic Recovery allows one additional attempt after two failures, no prior success. Pending exchanges can reserve a reroll; the GM applies other effects. GM Desk: Begin downtime event / reset, give the event a distinct name. Library exceptions require GM approval in chat; normal training requests are checked by the primary GM.</p><p>Mob: fragile foe, PH1–3, H0, no reaction; optional groups share three actions. Encounter: normal rules. Solo: explicit objective, phase or telegraphed hazard, never automatic extra turns. Use Boss Battles. New maps use 100 px per 5 ft and exact diagonals.</p></div></section>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><section class=\"df-reedwater-journal\"><h2>Adventure point rewards</h2><p>One point per player to start each pool. Cap twice the party. Carry between sessions. Reset at a new adventure, volume or distinct downtime event; keep claimed rewards during downtime. Claim each event once. No double rewards.</p><ul><li><b>Party +1</b> — Restore a safe signal</li><li><b>Party +1</b> — Evacuate a trapped survivor</li><li><b>Party +2</b> — Disable the source without losing the rescue team</li><li><b>GM +1</b> — The signal infects another system</li><li><b>GM +1</b> — A rescue route loses power</li></ul><p>GM Desk → Manage points / rewards. Choose Start new adventure / reset; select this adventure. Use Award event when a milestone occurs.</p><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Make contact</b> — Establish reliable communication with a survivor.</li><li><b>Engineer of hope</b> — Repair a vital system.</li><li><b>First responder</b> — Bring a survivor to safety.</li><li><b>Truth seeker</b> — Recover proof of the signal's origin.</li></ul><div style=\"background:#e4f0e8;color:#233b3a;padding:12px\"><h2>0.4.1: Criticals, points and boss roles</h2><p>Matching natural retained trained dice trigger criticals. Each group of n matching adds n−1 to every retained die in that target pool. If no die succeeds, one matching trained die succeeds. RP and Equipment d4 cannot trigger. No critical for initiative or defense; no extra Harm, healing, actions or Marks. Defense remains raw; matchups modify attack dice by +1 or −1.</p><p>Both shared pools start at 1 per player and cap at twice party size. Carry across sessions. Reset to the starting amount at a new adventure, volume or distinct GM-declared downtime event, not at a normal rest or combat. Downtime keeps all claimed rewards and personal goals. One named event per adventure, one personal goal reward per hero; no double awards. Award 1 for a meaningful sacrifice, accepted complication, teamwork or a distinct goal; major milestones may award 2. The group agrees and the GM approves each player spend. One point effect per check or action, no repeat rerolls, extra actions or Marks.</p><h3>Shared player points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Second Chance</td><td>Reroll one eligible die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Flash of Insight</td><td>Ask the GM for a useful clue.</td></tr><tr><td>1</td><td>Stroke of Luck</td><td>Add a small, believable story advantage with GM agreement.</td></tr><tr><td>2</td><td>Unbreakable</td><td>Reduce incoming Harm by 2 after reductions; a damaging hit still deals at least 1.</td></tr><tr><td>2</td><td>Surge of Power</td><td>One temporary eligible property or trained die rank step; obey all caps and costs.</td></tr><tr><td>2</td><td>Defy Defeat</td><td>Stay at 1 PH or MH instead of falling to zero; once per hero per encounter.</td></tr><tr><td>2</td><td>Dramatic Recovery</td><td>Allow one extra healing attempt for one track after two failed attempts; no prior successful heal.</td></tr></tbody></table><h3>GM points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Escalation</td><td>Advance a declared clock one step.</td></tr><tr><td>1</td><td>Complication</td><td>Introduce a fair story consequence; a meaningful complication accepted by the party may earn +1 player point.</td></tr><tr><td>1</td><td>Desperate Foe</td><td>Reroll one enemy die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Environmental Hazard</td><td>Introduce a minor, warned hazard with counterplay.</td></tr><tr><td>2</td><td>Reinforcements</td><td>Introduce a small group of Mobs; no surprise extra actions.</td></tr><tr><td>2</td><td>Lair Activation</td><td>Trigger a declared lair mechanic, with its full warning and counterplay.</td></tr><tr><td>2</td><td>Villain’s Contingency</td><td>Use a previously established backup plan; never undo a victory arbitrarily.</td></tr></tbody></table><p>Click the bolt to request a spend; the GM approves or declines in chat. The ledger deducts the approved cost. Dramatic Recovery allows one additional attempt after two failures, no prior success. Pending exchanges can reserve a reroll; the GM applies other effects. GM Desk: Begin downtime event / reset, give the event a distinct name. Library exceptions require GM approval in chat; normal training requests are checked by the primary GM.</p><p>Mob: fragile foe, PH1–3, H0, no reaction; optional groups share three actions. Encounter: normal rules. Solo: explicit objective, phase or telegraphed hazard, never automatic extra turns. Use Boss Battles. New maps use 100 px per 5 ft and exact diagonals.</p></div></section>"
           },
           "ownership": {
             "default": -1

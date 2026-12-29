@@ -19,10 +19,10 @@ for(const hero of source){
  assert.equal(hero.folder,null);
  assert.equal(hero.ownership.default,0);
  assert.equal(hero.system.starterChosen,true);
- assert.equal(hero.system.ph.value,10);assert.equal(hero.system.ph.max,10);
- assert.equal(hero.system.mh.value,10);assert.equal(hero.system.mh.max,10);
+ assert.equal(hero.system.ph.value,7);assert.equal(hero.system.ph.max,7);
+ assert.equal(hero.system.mh.value,7);assert.equal(hero.system.mh.max,7);
  assert.deepEqual(hero.system.guard,original.system.guard);
- assert.ok(Object.values(hero.system.stats).every(s=>s.marks===0));
+ assert.ok(Object.entries(hero.system.stats).every(([k,s])=>s.marks===(k===hero.system.startingAttribute?25:0)));
  assert.deepEqual(hero.system.healthMarks,{ph:0,mh:0});
  assert.equal(hero.system.movement.marks,0);assert.equal(R.speed(R.rank(0)),10);
  assert.equal(hero.system.action.value,3);assert.equal(hero.system.action.reaction,1);

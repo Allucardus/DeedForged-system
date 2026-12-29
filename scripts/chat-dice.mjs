@@ -1,5 +1,5 @@
-// Original compact chat-composer dice controls. No dependency on a module,
-// sidebar override, global click handler, character check or advancement.
+// Independent free-dice window. No chat DOM, sidebar hooks, document listeners,
+// module dependency, character check or advancement.
 import * as E from "./engine.mjs";
 import {validatedDialog,issue,validation} from "./validated-dialog.mjs";
 
@@ -105,40 +105,12 @@ export async function openCalculator(state=clientState,{openDialog=validatedDial
   if(result){await submit(result.formula,result.mode);state.mode=result.mode;}
  }finally{calculatorBusy=false;}
 }
-export function externalTrayActive(modules=globalThis.game?.modules){return modules?.get?.("dice-calculator")?.active===true;}
-export function chatDiceEnabled(){
- try{return game.settings.get(E.ID,"chatDiceEnabled")!==false;}catch{return true;}
-}
-export function isChatApplication(app){
- const name=app?.constructor?.name??"",id=String(app?.id??"");
- return app?.constructor?.tabName==="chat"||app?.tabName==="chat"||app?.options?.tabName==="chat"||name==="ChatLog"||/^(?:chat|chat-log)(?:-popout)?$/.test(id);
-}
-function unwrap(html){return html?.querySelector?html:html?.[0]?.querySelector?html[0]:null;}
-// Only a confirmed chat composer, never a generic form or entire sidebar.
-// No native nav buttons, core tab state, popout state or permissions changed.
-export function chatComposer(root){
- if(!root?.querySelector)return null;
- // Foundry v14 mounts ProseMirror inside #chat-message. The outer wrapper
- // is NOT itself contenteditable. Attach outside it, not inside its editor.
- const editor=root.querySelector("#chat-message")??root.querySelector("#chat-form textarea, textarea[name='message'], textarea[name='chatMessage'], [data-application-part='input'] textarea, #chat-form [contenteditable='true']");
- if(!editor||!editor.parentElement)return null;
- return {editor,host:editor,parent:editor.parentElement};
-}
-const mountedAt=new WeakMap();
-export function mountChatDice(root,{state=clientState,submit=rollGeneric,calculator=openCalculator,enabled=chatDiceEnabled(),external=externalTrayActive()}={}){
- if(!root?.querySelector)return null;
- // Clean up the old system panel (including during partial renders).
- for(const old of root.querySelectorAll(".df-native-tray"))old.remove();
- let existing=root.querySelector(".df-chat-dice");
- if(!enabled||external){existing?.remove();return null;}
- const composer=chatComposer(root);if(!composer){existing?.remove();return null;}
- if(existing&&mountedAt.get(existing)===composer.host&&existing.parentElement===composer.parent)return existing;
- if(existing)existing.remove();
- const {host,parent}=composer;if(!parent)return null;
- const panel=root.ownerDocument.createElement("section");panel.className="df-chat-dice";
- panel.setAttribute("aria-label","Free dice controls");
- panel.innerHTML='<div class="df-chat-dice-faces">'+FACES.map(f=>'<button type="button" data-face="'+f+'" aria-label="Add d'+f+'" title="Add d'+f+'; right-click or Shift-click to remove"><span class="df-die-shape df-shape-'+f+'">d'+f+'</span><output data-count="'+f+'">0</output></button>').join("")+'</div><div class="df-chat-dice-formula"><output data-formula aria-live="polite">Choose dice</output><div class="df-chat-dice-mod"><button type="button" data-mod-step="-1" title="Subtract 1 from modifier" aria-label="Subtract 1 from modifier">−</button><input type="number" inputmode="numeric" min="-100" max="100" step="1" data-mod aria-label="Roll modifier"><button type="button" data-mod-step="1" title="Add 1 to modifier" aria-label="Add 1 to modifier">+</button></div></div><div class="df-chat-dice-options"><button type="button" data-remove aria-pressed="false" title="Toggle subtract dice">− die</button><select data-keep aria-label="Keep dice" title="Keep highest or lowest die of each size"><option value="all">Keep all</option><option value="high">Keep high</option><option value="low">Keep low</option></select><button type="button" data-calculator title="Open dice calculator"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Calc</button></div><div class="df-chat-dice-bottom"><select data-mode aria-label="Free dice visibility" title="Default follows Foundry chat mode">'+modeOptions(state.mode)+'</select><button type="button" data-clear>Clear</button><button type="button" data-roll>Roll</button></div><div class="df-chat-dice-error" role="status" aria-live="polite" hidden></div>';
-
+// Wire only the tray's own rendered template. This function accepts a panel,
+ // not a chat root or composer. Nothing is inserted into Foundry's sidebar.
+const wiredPanels=new WeakSet();
+export function wireDicePanel(panel,{state=clientState,submit=rollGeneric,calculator=openCalculator}={}){
+ if(!panel?.matches?.(".df-detached-dice-panel")||wiredPanels.has(panel))return;
+ wiredPanels.add(panel);
  let busy=false;
  const error=panel.querySelector(".df-chat-dice-error"),rollButton=panel.querySelector("[data-roll]"),mod=panel.querySelector("[data-mod]"),mode=panel.querySelector("[data-mode]"),keep=panel.querySelector("[data-keep]");
  const showError=e=>{error.textContent=e?.message??String(e);error.hidden=false;};
@@ -157,13 +129,12 @@ export function mountChatDice(root,{state=clientState,submit=rollGeneric,calcula
  mod.addEventListener("change",()=>{state.modifier=clampInt(mod.value,-100,100);refresh();});
  mode.addEventListener("change",()=>{state.mode=normalizeMode(mode.value);clearError();refresh();});
  keep?.addEventListener("change",()=>{state.keep=["high","low"].includes(keep.value)?keep.value:"all";clearError();refresh();});
- // Stop Enter only inside this panel's modifier input; never consume chat or
- // sidebar key events. All buttons explicitly have type="button".
+ // Enter in this window only commits the modifier.
+ // All buttons explicitly have type="button".
  mod.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();mod.blur();}});
  panel.addEventListener("contextmenu",e=>{const b=e.target.closest("[data-face]");if(b&&panel.contains(b)){e.preventDefault();alter(Number(b.dataset.face),-1);}});
  panel.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b||!panel.contains(b))return;
-  e.stopPropagation?.();
   if(b.hasAttribute("data-face"))return alter(Number(b.dataset.face),state.remove||e.shiftKey?-1:1);
   if(b.hasAttribute("data-remove")){state.remove=!state.remove;return refresh();}
   if(b.hasAttribute("data-mod-step")){state.modifier=clampInt(state.modifier+Number(b.dataset.modStep),-100,100);clearError();return refresh();}
@@ -176,48 +147,40 @@ export function mountChatDice(root,{state=clientState,submit=rollGeneric,calcula
   finally{busy=false;refresh();}
  });
  refresh();
- mountedAt.set(panel,host);
- host.insertAdjacentElement("afterend",panel);
- // In the rare case a renderer replaces the composer, a later hook mounts
- // the panel once in the newly rendered subtree.
  return panel;
 }
-export function registerChatDiceSettings(){
- game.settings.register(E.ID,"chatDiceEnabled",{name:"Chat dice controls",hint:"Show Deedforged's compact free-dice panel below chat. Turn off to use a different dice module or troubleshoot sidebar navigation.",scope:"client",config:true,type:Boolean,default:true,onChange:()=>refreshChatDice()});
+
+// The instance uses Foundry's normal ApplicationV2 window lifecycle. It is
+// created only when requested, is draggable by its native header, and can
+// stay open across sidebar changes. It does not activate or render chat.
+let windowInstance;
+export function createDiceTrayClass(api=foundry.applications.api){
+ const {ApplicationV2,HandlebarsApplicationMixin}=api;
+ return class DeedforgedDiceTray extends HandlebarsApplicationMixin(ApplicationV2){
+  static DEFAULT_OPTIONS={id:"deedforged-free-dice",classes:["deedforged","df-free-dice-window"],window:{title:"Deedforged • Dice tray",icon:"fa-solid fa-dice",resizable:true},position:{width:330,height:"auto"}};
+  static PARTS={tray:{template:"systems/deedforged/templates/free-dice.hbs"}};
+  async _prepareContext(options){
+   return {...(await super._prepareContext?.(options)??{}),faces:FACES,modes:Object.entries(MODES).map(([id,label])=>({id,label}))};
+  }
+  async _onRender(context,options){
+   await super._onRender?.(context,options);
+   const root=this.element;
+   const panel=root?.querySelector?.(".df-detached-dice-panel");
+   if(panel)wireDicePanel(panel);
+  }
+ };
 }
-// Watch only the specific chat application, not the sidebar or entire page.
-// Some v14 renders create the input after renderChatLog. A later insertion
-// or replacement of the wrapper gets one idempotent mount.
-const watched=new Map();
-function watchChat(root){
- if(!root?.querySelector)return;
- mountChatDice(root);
- if(watched.has(root)||!globalThis.MutationObserver)return;
- const observer=new MutationObserver(records=>{
-  // Ignore mutations within the tray (including formula and quantity updates).
-  if(records.every(r=>r.target?.closest?.(".df-chat-dice")))return;
-  if(!root.isConnected){observer.disconnect();watched.delete(root);return;}
-  mountChatDice(root);
- });
- observer.observe(root,{childList:true,subtree:true});watched.set(root,observer);
-}
-export function refreshChatDice(app,html){
- for(const [root,observer] of watched)if(root.isConnected===false){observer.disconnect();watched.delete(root);}
- const chat=globalThis.ui?.chat, popout=globalThis.ui?.sidebar?.popouts?.chat??chat?.popout;
- // Prefer connected application elements. Hook fragments may not be attached
- // until after render; still handle them without querying unrelated windows.
- const candidates=[unwrap(app?.element),unwrap(html),unwrap(chat?.element),unwrap(popout?.element)].filter(Boolean);
- const roots=[...new Set(candidates)].filter(r=>!candidates.some(other=>other!==r&&other.contains?.(r)&&chatComposer(other)));
- for(const root of roots)watchChat(root);
+export async function openDiceTray(){
+ if(!windowInstance){const Tray=createDiceTrayClass();windowInstance=new Tray();}
+ await windowInstance.render({force:true});
+ windowInstance.bringToFront?.();
+ return windowInstance;
 }
 export function registerChatDice(){
- Hooks.on("renderChatLog",(app,html)=>{if(isChatApplication(app))refreshChatDice(app,html);});
- Hooks.on("activateChatLog",()=>refreshChatDice());
- Hooks.on("deactivateChatLog",()=>refreshChatDice());
- Hooks.on("renderSidebar",()=>refreshChatDice());
- Hooks.on("ready",()=>refreshChatDice());
+ // The only automatic registration is a button in the existing left token
+ // controls. No render/activate/deactivate hooks on any native application.
  Hooks.on("getSceneControlButtons",controls=>{
   const t=controls.tokens?.tools;if(!t)return;
-  t.deedFreeDice={name:"deedFreeDice",title:"Free dice calculator",icon:"fa-solid fa-dice",order:Object.keys(t).length,visible:true,button:true,onChange:()=>openCalculator().catch(E.warn)};
+  t.deedFreeDice={name:"deedFreeDice",title:"Free dice tray",icon:"fa-solid fa-dice",order:Object.keys(t).length,visible:true,button:true,onChange:()=>openDiceTray().catch(E.warn)};
  });
 }

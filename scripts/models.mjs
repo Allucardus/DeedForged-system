@@ -4,12 +4,12 @@ const str=(initial="")=>new StringField({required:true,nullable:false,initial});
 const num=(initial=0,max=999999,min=0)=>new NumberField({required:true,nullable:false,integer:true,initial,min,max});
 const bool=(initial=false)=>new BooleanField({required:true,nullable:false,initial});
 const obj=(initial={})=>new ObjectField({required:true,nullable:false,initial:()=>foundry.utils.deepClone(initial)});
-const track=()=>new SchemaField({value:num(10),max:num(10,9999,1)});
+const track=()=>new SchemaField({value:num(7),max:num(7,9999,1)});
 const tally=()=>new SchemaField({marks:num(0,250)});
 export class DeedActorData extends foundry.abstract.TypeDataModel{
  static defineSchema(){return {
   knownLanguages:str(),sourceBook:str(),coins:num(0),activeCompanion:str(),companionScene:str(),craftLog:obj(),ancestry:str(),background:str(),originTrait1:str(),originSource1:str("ancestry"),originTrait2:str(),originSource2:str("background"),biography:str(),tier:str(),threat:num(),creatureRole:str("Encounter"),bossMechanics:str(),traits:str(),habitat:str(),behavior:str(),hook:str(),
-  ph:track(),mh:track(),healthMarks:new SchemaField({ph:num(0,55),mh:num(0,55)}),healthLog:obj(),starterChosen:bool(false),startingTier:str(),starterDraft:obj(),guard:new SchemaField({value:num(0,3),max:num(0,3),armor:str("clothing")}),
+  ph:track(),mh:track(),healthMarks:new SchemaField({ph:num(0,55),mh:num(0,55)}),healthLog:obj(),starterChosen:bool(false),startingTier:str(),startingAttribute:str(),starterDraft:obj(),guard:new SchemaField({value:num(0,3),max:num(0,3),armor:str("clothing")}),
   stats:new SchemaField(Object.fromEntries(Object.keys(STATS).map(k=>[k,tally()]))),
   movement:tally(),stride:obj(),actionPayment:obj(),weaponMarks:obj(),masteryMigrated:bool(false),resistances:obj(),weaknesses:obj(),forms:obj(),namedNotes:obj(),activeForm:str(),originalTokenImage:str(),activeExceptional:str(),exceptionalScene:str(),action:new SchemaField({value:num(3,3),max:num(3,3),reaction:num(1,9),reserve:num(0,8),attacks:num(0,99),agileUsed:bool()}),
   advance:bool(true),defense:str("Dodge · AGI + d4 Acrobatics"),roundDefense:obj(),conditions:obj(),roundKey:str(),turnKey:str(),harmUsed:obj(),opening:obj(),assist:obj(),movementLog:obj(),healingLog:obj(),restKey:str(),restLog:obj(),recoveryPending:obj(),stabilized:bool(),defenseBonus:num(0,9),swordUses:obj()

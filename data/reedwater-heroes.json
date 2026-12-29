@@ -19,16 +19,16 @@
       "healthLog": {},
       "starterChosen": true,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "stats": {
         "MIG": {
-          "marks": 0
+          "marks": 25
         },
         "AGI": {
           "marks": 0
@@ -59,7 +59,8 @@
         "agileUsed": false
       },
       "advance": true,
-      "startingTier": "Novice"
+      "startingTier": "Novice",
+      "startingAttribute": "MIG"
     },
     "items": [
       {
@@ -463,16 +464,16 @@
       "healthLog": {},
       "starterChosen": true,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "stats": {
         "MIG": {
-          "marks": 0
+          "marks": 25
         },
         "AGI": {
           "marks": 0
@@ -503,7 +504,8 @@
         "agileUsed": false
       },
       "advance": true,
-      "startingTier": "Novice"
+      "startingTier": "Novice",
+      "startingAttribute": "MIG"
     },
     "items": [
       {
@@ -912,12 +914,12 @@
       "healthLog": {},
       "starterChosen": true,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "stats": {
         "MIG": {
@@ -930,7 +932,7 @@
           "marks": 0
         },
         "REA": {
-          "marks": 0
+          "marks": 25
         },
         "AWA": {
           "marks": 0
@@ -952,7 +954,8 @@
         "agileUsed": false
       },
       "advance": true,
-      "startingTier": "Novice"
+      "startingTier": "Novice",
+      "startingAttribute": "REA"
     },
     "items": [
       {
@@ -1363,12 +1366,12 @@
       "healthLog": {},
       "starterChosen": true,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "stats": {
         "MIG": {
@@ -1384,7 +1387,7 @@
           "marks": 0
         },
         "AWA": {
-          "marks": 0
+          "marks": 25
         },
         "PRE": {
           "marks": 0
@@ -1403,7 +1406,8 @@
         "agileUsed": false
       },
       "advance": true,
-      "startingTier": "Novice"
+      "startingTier": "Novice",
+      "startingAttribute": "AWA"
     },
     "items": [
       {
@@ -1866,19 +1870,19 @@
       "healthLog": {},
       "starterChosen": true,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "stats": {
         "MIG": {
           "marks": 0
         },
         "AGI": {
-          "marks": 0
+          "marks": 25
         },
         "END": {
           "marks": 0
@@ -1906,7 +1910,8 @@
         "agileUsed": false
       },
       "advance": true,
-      "startingTier": "Novice"
+      "startingTier": "Novice",
+      "startingAttribute": "AGI"
     },
     "items": [
       {
@@ -2342,12 +2347,12 @@
       "healthLog": {},
       "starterChosen": true,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "stats": {
         "MIG": {
@@ -2366,7 +2371,7 @@
           "marks": 0
         },
         "PRE": {
-          "marks": 0
+          "marks": 25
         }
       },
       "movement": {
@@ -2382,7 +2387,8 @@
         "agileUsed": false
       },
       "advance": true,
-      "startingTier": "Novice"
+      "startingTier": "Novice",
+      "startingAttribute": "PRE"
     },
     "items": [
       {

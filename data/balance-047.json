@@ -1,0 +1,2860 @@
+{
+  "profiles": [
+    {
+      "name": "Ada Venn",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Amara Bell",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "REA",
+      "role": "",
+      "sources": [
+        "The Museum After Midnight",
+        "museum-starter-adventure"
+      ]
+    },
+    {
+      "name": "Ancient Dragon",
+      "old": [
+        55,
+        36
+      ],
+      "new": [
+        48,
+        30
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Ancient Stone Guardian",
+      "old": [
+        18,
+        12
+      ],
+      "new": [
+        14,
+        9
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Angry Rail Guard",
+      "old": [
+        8,
+        8
+      ],
+      "new": [
+        6,
+        6
+      ],
+      "type": "creature",
+      "tier": "Beginner",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Animated Armor",
+      "old": [
+        10,
+        8
+      ],
+      "new": [
+        7,
+        6
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Aster Shield",
+      "old": [
+        12,
+        12
+      ],
+      "new": [
+        11,
+        11
+      ],
+      "type": "character",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Barrow Wight",
+      "old": [
+        15,
+        14
+      ],
+      "new": [
+        12,
+        11
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Bell Crow",
+      "old": [
+        5,
+        5
+      ],
+      "new": [
+        3,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Mob",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Blue Arc",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Blue Arc Echo",
+      "old": [
+        16,
+        15
+      ],
+      "new": [
+        12,
+        12
+      ],
+      "type": "creature",
+      "tier": "Earned Veteran",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Bram Fen",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "MIG",
+      "role": "",
+      "sources": [
+        "Bram Fen",
+        "reedwater-heroes"
+      ]
+    },
+    {
+      "name": "Brass Mill Helper",
+      "old": [
+        7,
+        6
+      ],
+      "new": [
+        5,
+        5
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Brin Coal",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "REA",
+      "role": "",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Brown Bear",
+      "old": [
+        10,
+        8
+      ],
+      "new": [
+        8,
+        6
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Canal Lizard",
+      "old": [
+        9,
+        6
+      ],
+      "new": [
+        7,
+        5
+      ],
+      "type": "creature",
+      "tier": "Seasoned",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Cave Ogre",
+      "old": [
+        20,
+        12
+      ],
+      "new": [
+        16,
+        10
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Cave Rat",
+      "old": [
+        2,
+        2
+      ],
+      "new": [
+        2,
+        2
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Mob",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Chief Rowan",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Chimera",
+      "old": [
+        34,
+        22
+      ],
+      "new": [
+        30,
+        18
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Clay Guardian",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        8,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Clockwork Beetle",
+      "old": [
+        3,
+        2
+      ],
+      "new": [
+        3,
+        2
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Mob",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Conductor Eli Hart",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Containment Mech",
+      "old": [
+        20,
+        14
+      ],
+      "new": [
+        24,
+        17
+      ],
+      "type": "creature",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Crystal Grazier",
+      "old": [
+        6,
+        5
+      ],
+      "new": [
+        5,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Starbound Horizons",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Dax Ren",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "MIG",
+      "role": "",
+      "sources": [
+        "The Silent Signal",
+        "silent-starter-adventure"
+      ]
+    },
+    {
+      "name": "Deep Leviathan",
+      "old": [
+        60,
+        36
+      ],
+      "new": [
+        50,
+        30
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Della Brooks",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Dire Wolf",
+      "old": [
+        14,
+        12
+      ],
+      "new": [
+        11,
+        9
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Director Hana Sato",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Doc Luis Calder",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        8,
+        8
+      ],
+      "type": "character",
+      "tier": "Beginner",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Dr. Imani Vale",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "REA",
+      "role": "",
+      "sources": [
+        "The Silent Signal",
+        "silent-starter-adventure"
+      ]
+    },
+    {
+      "name": "Dr. Mateo Serrin",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "AWA",
+      "role": "",
+      "sources": [
+        "The Museum After Midnight",
+        "museum-starter-adventure"
+      ]
+    },
+    {
+      "name": "Elias Rook",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "MIG",
+      "role": "",
+      "sources": [
+        "The Museum After Midnight",
+        "museum-starter-adventure"
+      ]
+    },
+    {
+      "name": "Elin Moss",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "REA",
+      "role": "",
+      "sources": [
+        "Elin Moss",
+        "reedwater-heroes"
+      ]
+    },
+    {
+      "name": "Ely-4",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        10,
+        10
+      ],
+      "type": "character",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Etta Flint",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        9,
+        9
+      ],
+      "type": "character",
+      "tier": "Seasoned",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Faulty Loader",
+      "old": [
+        5,
+        5
+      ],
+      "new": [
+        4,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Silent Signal",
+        "silent-starter-adventure"
+      ]
+    },
+    {
+      "name": "Field Parasite",
+      "old": [
+        13,
+        14
+      ],
+      "new": [
+        10,
+        11
+      ],
+      "type": "creature",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Filter Drone",
+      "old": [
+        11,
+        9
+      ],
+      "new": [
+        8,
+        7
+      ],
+      "type": "creature",
+      "tier": "Seasoned",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Fire Elemental",
+      "old": [
+        14,
+        14
+      ],
+      "new": [
+        11,
+        11
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Forest Prowler",
+      "old": [
+        5,
+        4
+      ],
+      "new": [
+        4,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Lantern at Reedwater",
+        "actors",
+        "reedwater-adventure"
+      ]
+    },
+    {
+      "name": "Giant Ape",
+      "old": [
+        22,
+        16
+      ],
+      "new": [
+        18,
+        12
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Giant Eagle",
+      "old": [
+        10,
+        8
+      ],
+      "new": [
+        7,
+        6
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Giant Octopus",
+      "old": [
+        16,
+        12
+      ],
+      "new": [
+        12,
+        9
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Giant Scorpion",
+      "old": [
+        16,
+        10
+      ],
+      "new": [
+        12,
+        8
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Giant Spider",
+      "old": [
+        10,
+        6
+      ],
+      "new": [
+        7,
+        5
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Giant Toad",
+      "old": [
+        6,
+        4
+      ],
+      "new": [
+        4,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Glass Array Construct",
+      "old": [
+        24,
+        18
+      ],
+      "new": [
+        27,
+        20
+      ],
+      "type": "creature",
+      "tier": "Earned Veteran",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Goblin Scout",
+      "old": [
+        5,
+        5
+      ],
+      "new": [
+        4,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Grave Ghoul",
+      "old": [
+        10,
+        8
+      ],
+      "new": [
+        7,
+        6
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Gray Ooze",
+      "old": [
+        6,
+        4
+      ],
+      "new": [
+        4,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Griffin",
+      "old": [
+        16,
+        12
+      ],
+      "new": [
+        12,
+        9
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Harpy",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Hill Giant",
+      "old": [
+        34,
+        20
+      ],
+      "new": [
+        30,
+        16
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Hollow Coat",
+      "old": [
+        3,
+        3
+      ],
+      "new": [
+        3,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Mob",
+      "sources": [
+        "Shadows in the Dark",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Iona Trace",
+      "old": [
+        12,
+        12
+      ],
+      "new": [
+        11,
+        11
+      ],
+      "type": "character",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Iron Golem",
+      "old": [
+        36,
+        24
+      ],
+      "new": [
+        32,
+        20
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Ivo Leaf",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "REA",
+      "role": "",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Jace Bolt",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        9,
+        9
+      ],
+      "type": "character",
+      "tier": "Seasoned",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "June Mesa",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        8,
+        8
+      ],
+      "type": "character",
+      "tier": "Beginner",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Kez Varo",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "AGI",
+      "role": "",
+      "sources": [
+        "The Silent Signal",
+        "silent-starter-adventure"
+      ]
+    },
+    {
+      "name": "Kobold Trapper",
+      "old": [
+        4,
+        5
+      ],
+      "new": [
+        3,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Korr Venn",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        10,
+        10
+      ],
+      "type": "character",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Lantern Echo",
+      "old": [
+        2,
+        3
+      ],
+      "new": [
+        2,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Mob",
+      "sources": [
+        "Shadows in the Dark",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Leena Dutt",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "REA",
+      "role": "",
+      "sources": [
+        "The Museum After Midnight",
+        "museum-starter-adventure"
+      ]
+    },
+    {
+      "name": "Leena Kells",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Lich",
+      "old": [
+        50,
+        32
+      ],
+      "new": [
+        44,
+        28
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Lio Fern",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Living Vine",
+      "old": [
+        6,
+        4
+      ],
+      "new": [
+        4,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Lonely Ghost",
+      "old": [
+        8,
+        10
+      ],
+      "new": [
+        6,
+        8
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Lost Echo of Iona",
+      "old": [
+        5,
+        7
+      ],
+      "new": [
+        4,
+        6
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Museum After Midnight",
+        "museum-starter-adventure"
+      ]
+    },
+    {
+      "name": "Lumen Rose",
+      "old": [
+        12,
+        12
+      ],
+      "new": [
+        11,
+        11
+      ],
+      "type": "character",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Mae Wynn",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        8,
+        8
+      ],
+      "type": "character",
+      "tier": "Beginner",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Maintenance Walker",
+      "old": [
+        16,
+        12
+      ],
+      "new": [
+        12,
+        9
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Starbound Horizons",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Manticore",
+      "old": [
+        22,
+        16
+      ],
+      "new": [
+        18,
+        12
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Mara Coil",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Mara Soto",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "AGI",
+      "role": "",
+      "sources": [
+        "The Silent Signal",
+        "silent-starter-adventure"
+      ]
+    },
+    {
+      "name": "Marsh Hound",
+      "old": [
+        6,
+        5
+      ],
+      "new": [
+        5,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Shadows in the Dark",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Marsh Serpent",
+      "old": [
+        10,
+        8
+      ],
+      "new": [
+        7,
+        6
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Mei Hart",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "PRE",
+      "role": "",
+      "sources": [
+        "The Museum After Midnight",
+        "museum-starter-adventure"
+      ]
+    },
+    {
+      "name": "Mira Vale",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Moss Troll",
+      "old": [
+        24,
+        14
+      ],
+      "new": [
+        18,
+        11
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Mothbound Guardian",
+      "old": [
+        14,
+        16
+      ],
+      "new": [
+        11,
+        12
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Shadows in the Dark",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Mud Hound",
+      "old": [
+        6,
+        5
+      ],
+      "new": [
+        4,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Nami Still",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        10,
+        10
+      ],
+      "type": "character",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Nera Ash",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "MIG",
+      "role": "",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Neri Wren",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "PRE",
+      "role": "",
+      "sources": [
+        "Neri Wren",
+        "reedwater-heroes"
+      ]
+    },
+    {
+      "name": "Nia Quill",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "AWA",
+      "role": "",
+      "sources": [
+        "The Silent Signal",
+        "silent-starter-adventure"
+      ]
+    },
+    {
+      "name": "Nox Reed",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        9,
+        9
+      ],
+      "type": "character",
+      "tier": "Seasoned",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Nyx Vector",
+      "old": [
+        12,
+        12
+      ],
+      "new": [
+        11,
+        11
+      ],
+      "type": "character",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Orc Warrior",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        8,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Orin Pike",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Orrin Pike",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "AGI",
+      "role": "",
+      "sources": [
+        "Orrin Pike",
+        "reedwater-heroes"
+      ]
+    },
+    {
+      "name": "Otis Reed",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        8,
+        8
+      ],
+      "type": "character",
+      "tier": "Beginner",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Panicked Horse",
+      "old": [
+        8,
+        6
+      ],
+      "new": [
+        6,
+        5
+      ],
+      "type": "creature",
+      "tier": "Beginner",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Patrol Drone",
+      "old": [
+        5,
+        6
+      ],
+      "new": [
+        4,
+        5
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Silent Signal",
+        "silent-starter-adventure"
+      ]
+    },
+    {
+      "name": "Pegasus",
+      "old": [
+        14,
+        16
+      ],
+      "new": [
+        11,
+        12
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Porcelain Watcher",
+      "old": [
+        5,
+        5
+      ],
+      "new": [
+        4,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Museum After Midnight",
+        "museum-starter-adventure"
+      ]
+    },
+    {
+      "name": "Porcelain Watcher",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        8,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Shadows in the Dark",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Rail Yard Deputy",
+      "old": [
+        9,
+        8
+      ],
+      "new": [
+        7,
+        6
+      ],
+      "type": "creature",
+      "tier": "Beginner",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Reservoir Crab",
+      "old": [
+        16,
+        10
+      ],
+      "new": [
+        21,
+        14
+      ],
+      "type": "creature",
+      "tier": "Seasoned",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Resonance Shade",
+      "old": [
+        16,
+        18
+      ],
+      "new": [
+        12,
+        14
+      ],
+      "type": "creature",
+      "tier": "Earned Veteran",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Restless Skeleton",
+      "old": [
+        3,
+        3
+      ],
+      "new": [
+        3,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Mob",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Rift Stalker",
+      "old": [
+        10,
+        8
+      ],
+      "new": [
+        8,
+        6
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Starbound Horizons",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "River Kelpie",
+      "old": [
+        14,
+        14
+      ],
+      "new": [
+        11,
+        11
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Roadside Bandit",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Robin Cross",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "AGI",
+      "role": "",
+      "sources": [
+        "The Museum After Midnight",
+        "museum-starter-adventure"
+      ]
+    },
+    {
+      "name": "Runaway Service Machine",
+      "old": [
+        12,
+        8
+      ],
+      "new": [
+        18,
+        12
+      ],
+      "type": "creature",
+      "tier": "Beginner",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Sable-7",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "REA",
+      "role": "",
+      "sources": [
+        "The Silent Signal",
+        "silent-starter-adventure"
+      ]
+    },
+    {
+      "name": "Salvage Beetle",
+      "old": [
+        3,
+        2
+      ],
+      "new": [
+        3,
+        2
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Mob",
+      "sources": [
+        "Starbound Horizons",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Salvage Captain Guard",
+      "old": [
+        14,
+        12
+      ],
+      "new": [
+        11,
+        9
+      ],
+      "type": "creature",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Scrap Guard",
+      "old": [
+        12,
+        10
+      ],
+      "new": [
+        9,
+        8
+      ],
+      "type": "creature",
+      "tier": "Seasoned",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Sea Serpent",
+      "old": [
+        36,
+        22
+      ],
+      "new": [
+        32,
+        18
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Security Automaton",
+      "old": [
+        6,
+        5
+      ],
+      "new": [
+        5,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Starbound Horizons",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Security Drone",
+      "old": [
+        14,
+        10
+      ],
+      "new": [
+        10,
+        8
+      ],
+      "type": "creature",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Sella Vale",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "AWA",
+      "role": "",
+      "sources": [
+        "Sella Vale",
+        "reedwater-heroes"
+      ]
+    },
+    {
+      "name": "Sera Lantern",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "AWA",
+      "role": "",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Shadow Archivist",
+      "old": [
+        5,
+        6
+      ],
+      "new": [
+        4,
+        5
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Shadows in the Dark",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Shambling Corpse",
+      "old": [
+        6,
+        4
+      ],
+      "new": [
+        4,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Sheriff Ruth Mesa",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "Last Train to Sundown"
+      ]
+    },
+    {
+      "name": "Sila Ren",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        10,
+        10
+      ],
+      "type": "character",
+      "tier": "Veteran",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Stone Bell Guardian",
+      "old": [
+        10,
+        8
+      ],
+      "new": [
+        16,
+        10
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Survey Probe",
+      "old": [
+        3,
+        3
+      ],
+      "new": [
+        3,
+        3
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Mob",
+      "sources": [
+        "Starbound Horizons",
+        "actors",
+        "expansion-adventures"
+      ]
+    },
+    {
+      "name": "Swamp Hag",
+      "old": [
+        14,
+        18
+      ],
+      "new": [
+        11,
+        14
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Sweeping Sensor Drone",
+      "old": [
+        14,
+        12
+      ],
+      "new": [
+        11,
+        9
+      ],
+      "type": "creature",
+      "tier": "Earned Veteran",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The City of Glass"
+      ]
+    },
+    {
+      "name": "Tali Moss",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        9,
+        9
+      ],
+      "type": "character",
+      "tier": "Seasoned",
+      "attribute": "",
+      "role": "",
+      "sources": [
+        "Water Beneath the Ashes"
+      ]
+    },
+    {
+      "name": "Tamsin Reed",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "character",
+      "tier": "Novice",
+      "attribute": "MIG",
+      "role": "",
+      "sources": [
+        "Tamsin Reed",
+        "reedwater-heroes"
+      ]
+    },
+    {
+      "name": "Tenn-9",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Tomb Mummy",
+      "old": [
+        18,
+        16
+      ],
+      "new": [
+        13,
+        12
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Tutorial Guardian",
+      "old": [
+        8,
+        6
+      ],
+      "new": [
+        12,
+        8
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "The Lantern at Reedwater",
+        "actors",
+        "reedwater-adventure"
+      ]
+    },
+    {
+      "name": "Vampire",
+      "old": [
+        30,
+        28
+      ],
+      "new": [
+        28,
+        24
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Solo",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Varek Crow",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Quiet Orbit"
+      ]
+    },
+    {
+      "name": "Veteran Guard",
+      "old": [
+        14,
+        14
+      ],
+      "new": [
+        11,
+        11
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Warden Tessa Vale",
+      "old": [
+        10,
+        10
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "The Bell of the Broken Pass"
+      ]
+    },
+    {
+      "name": "Water Elemental",
+      "old": [
+        16,
+        14
+      ],
+      "new": [
+        12,
+        11
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Werewolf",
+      "old": [
+        14,
+        12
+      ],
+      "new": [
+        11,
+        9
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Wild Boar",
+      "old": [
+        6,
+        4
+      ],
+      "new": [
+        5,
+        4
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    },
+    {
+      "name": "Wyvern",
+      "old": [
+        24,
+        14
+      ],
+      "new": [
+        19,
+        11
+      ],
+      "type": "creature",
+      "tier": "Novice",
+      "attribute": "",
+      "role": "Encounter",
+      "sources": [
+        "actors"
+      ]
+    }
+  ],
+  "bosses": {
+    "Gate Ram": [
+      12,
+      8,
+      20,
+      10
+    ],
+    "Rail Horror": [
+      14,
+      10,
+      20,
+      12
+    ],
+    "The Unwritten": [
+      14,
+      15,
+      28,
+      16
+    ],
+    "Reactor Avatar": [
+      16,
+      14,
+      32,
+      17
+    ],
+    "Observatory Sentinel": [
+      18,
+      15,
+      34,
+      18
+    ],
+    "Thorn Matron": [
+      10,
+      8,
+      18,
+      10
+    ],
+    "Clockwork Duelist": [
+      12,
+      9,
+      20,
+      11
+    ],
+    "Mirror Queen": [
+      13,
+      14,
+      26,
+      18
+    ],
+    "Iron Leviathan": [
+      16,
+      12,
+      30,
+      15
+    ],
+    "The Star Eater": [
+      18,
+      16,
+      34,
+      20
+    ]
+  },
+  "pathCreatures": [
+    {
+      "name": "Siltling",
+      "old": [
+        6,
+        5
+      ],
+      "new": [
+        5,
+        4
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 1,
+      "attribute": ""
+    },
+    {
+      "name": "Echo Moth",
+      "old": [
+        4,
+        6
+      ],
+      "new": [
+        3,
+        5
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 1,
+      "attribute": ""
+    },
+    {
+      "name": "Root Sentinel",
+      "old": [
+        9,
+        7
+      ],
+      "new": [
+        7,
+        6
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 1,
+      "attribute": ""
+    },
+    {
+      "name": "Living Silhouette",
+      "old": [
+        8,
+        11
+      ],
+      "new": [
+        6,
+        9
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 3,
+      "attribute": ""
+    },
+    {
+      "name": "Memory Echo",
+      "old": [
+        6,
+        12
+      ],
+      "new": [
+        5,
+        10
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 3,
+      "attribute": ""
+    },
+    {
+      "name": "Archive Bailiff",
+      "old": [
+        12,
+        10
+      ],
+      "new": [
+        10,
+        8
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 3,
+      "attribute": ""
+    },
+    {
+      "name": "Gate Shard",
+      "old": [
+        10,
+        9
+      ],
+      "new": [
+        8,
+        7
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 5,
+      "attribute": ""
+    },
+    {
+      "name": "Cosmic Echo",
+      "old": [
+        12,
+        14
+      ],
+      "new": [
+        10,
+        12
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 5,
+      "attribute": ""
+    },
+    {
+      "name": "Fractured Guardian",
+      "old": [
+        14,
+        12
+      ],
+      "new": [
+        11,
+        10
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 5,
+      "attribute": ""
+    },
+    {
+      "name": "Ilyra Venn",
+      "old": [
+        14,
+        14
+      ],
+      "new": [
+        11,
+        12
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 5,
+      "attribute": ""
+    },
+    {
+      "name": "Survey Drone",
+      "old": [
+        9,
+        8
+      ],
+      "new": [
+        7,
+        7
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 4,
+      "attribute": ""
+    },
+    {
+      "name": "Shield Warden",
+      "old": [
+        13,
+        10
+      ],
+      "new": [
+        10,
+        8
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 4,
+      "attribute": ""
+    },
+    {
+      "name": "Vacuum Scavenger",
+      "old": [
+        11,
+        9
+      ],
+      "new": [
+        9,
+        7
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 4,
+      "attribute": ""
+    },
+    {
+      "name": "Cinder Rider",
+      "old": [
+        8,
+        7
+      ],
+      "new": [
+        6,
+        6
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 2,
+      "attribute": ""
+    },
+    {
+      "name": "Salvage Scarab",
+      "old": [
+        7,
+        5
+      ],
+      "new": [
+        6,
+        4
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 2,
+      "attribute": ""
+    },
+    {
+      "name": "Brass Marshal",
+      "old": [
+        11,
+        10
+      ],
+      "new": [
+        9,
+        8
+      ],
+      "type": "creature",
+      "role": "Encounter",
+      "book": 2,
+      "attribute": ""
+    }
+  ]
+}

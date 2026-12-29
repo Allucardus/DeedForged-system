@@ -40,7 +40,7 @@ export function entryDetails(a,i){
  if(["skill","specialization","ability","weapon"].includes(type))basics.push(["Attributes",statDice(a,s)]);
  if(type==="skill"||type==="specialization"){
   basics.push(["Skill die",R.DICE[E.checkSkillRank(i,null,a)]],["Parent skill",typeof s.parent==="string"&&!s.parent.includes("[object Object]")?s.parent:""],["Cost","Usually 1 action"]);
-  add("How to roll","Choose a fitting attribute and roll its die plus the skill die. A specialization uses the higher of its own die and its parent skill die. Each die that meets the CR counts as one success. Raw Potential needs a natural 4 (and CR 4 or less). Spend an extra action for an eligible temporary boost; meaningful uses earn Marks.","skill");
+  add("How to roll","Choose a fitting attribute and roll its die plus the skill die. A specialization uses the higher of its own die and its parent skill die. Each die that meets the CR counts as one success. Raw Potential rolls d4−1 for every check; natural faces are not trained critical dice. Spend an extra action for an eligible temporary boost; meaningful uses earn Marks.","skill");
   if(type==="specialization")add("Mastery","When this is the matching weapon specialization, its rank adds that much to the weapon's fixed Harm bonus. It does not level the item itself.","attack");
  }
  if(type==="ability"||type==="weapon"){

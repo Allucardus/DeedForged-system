@@ -1,3 +1,5 @@
+import {defeatState} from "./defeat-rules.mjs";
+import * as RT from "./resource-trackers.mjs";
 import * as I from "./identity.mjs";
 import {withAcquisitionLock} from "./acquisition-lock.mjs";
 import * as HT from "./healing-tracker.mjs";
@@ -114,7 +116,7 @@ export const statsFor=s=>String(s??"").match(/MIG|AGI|END|REA|AWA|PRE/g)??["MIG"
 export const skillItem=(a,n,type)=>a.items.find(i=>!SK.isGeneralCheck(i.name)&&String(i.name).toLowerCase()===String(n).toLowerCase()&&(!type?["skill","specialization"].includes(i.type):i.type===type));
 export const broadSkills=()=>catalog.filter(i=>i.type==="skill"&&SK.BASE_SKILLS.includes(i.name)).sort((x,y)=>x.name.localeCompare(y.name));
 export const owned=a=>{if(!a?.isOwner&&!game.user.isGM)throw Error("You do not own that actor.")};
-export const incapacitated=a=>a.system.ph.value<=0||a.system.mh.value<=0;
+export const incapacitated=a=>defeatState(a.system).down;
 export const combatFor=a=>game.combat?.started&&game.combat.combatants.some(c=>c.actor?.uuid===a.uuid)?game.combat:null;
 export const encounter=a=>combatFor(a)?.id??("scene:"+game.settings.get(ID,"challenge"));
 export const roundKey=a=>combatFor(a)?combatFor(a).id+":"+combatFor(a).round:"scene:"+game.settings.get(ID,"challenge");
@@ -152,6 +154,7 @@ export async function spend(a,n,reaction=false,{movement=false,patch={},expected
  });
 }
 export const actionSummary=(a,n,reaction=false)=>combatFor(a)?(reaction?"1 reaction spent • "+a.system.action.reaction+" reaction remaining":n+" action(s) spent • "+a.system.action.value+"/"+a.system.action.max+" actions remaining"):"Outside combat • no action points spent";
+export const actionSummaryHtml=(a,n,reaction=false)=>`<span class="df-resource-mention df-rule-${reaction?"reaction":"actions"}">${esc(actionSummary(a,n,reaction))}</span>`;
 // A paid declaration carries an actor-side receipt. The GM verifies it and
 // consumes the receipt, not the same actions, when the defender finishes.
 function declarePayment(a,i,f){
@@ -279,7 +282,18 @@ export async function rollPool(pool){const rolls=[],dice=[];for(const d of pool)
  if(!Number.isInteger(r.total)||r.total<1||r.total>d.sides)throw Error("Foundry returned an invalid die result.");
  rolls.push(r);dice.push({...d,value:r.total});
  }return {rolls,dice}}
-export const showDice=(res,{critical=true}={})=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}" class="df-die ${d.success?"yes":d.near?"near":""}">${R.DICE[d.rank]}<b>${d.value}${d.modifier||d.criticalBoost?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>${critical&&res.critical?`<p><b>Critical success!</b> +${res.criticalBoost} to each retained face in this target pool; one automatic full success if none pass. Natural matches: ${res.matches.map(m=>m.count+" × "+m.face).join(", ")}. No direct Harm/Recovery bonus.</p>`:""}`;
+export function criticalMessage(res){
+ if(res.critical)return "Critical success! +"+res.criticalBoost+" to every retained die; at least one full success. Natural matches: "+res.matches.map(m=>m.count+" × "+m.face).join(", ")+".";
+ const faces=res.faces??[],counts=new Map();
+ for(const d of faces)counts.set(d.value,(counts.get(d.value)??0)+1);
+ if([...counts.values()].some(n=>n>=2))return "Matching faces did not qualify. A critical needs two retained trained dice; Raw Potential and Equipment d4 cannot trigger it.";
+ return "";
+}
+export const showDice=(res,{critical=true}={})=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}" class="df-die ${d.success?"yes":d.near?"near":""}">${R.DICE[d.rank]}<b>${d.value}${d.rpAdjustment||d.modifier||d.criticalBoost?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>${critical&&criticalMessage(res)?`<p class="${res.critical?"df-critical-result":"df-critical-note"}">${esc(criticalMessage(res))}${res.critical?" No direct Harm or Recovery bonus.":""}</p>`:""}`;
+export function announceCritical(res,name="Check"){
+ if(res.critical)globalThis.ui?.notifications?.info?.(name+" — "+criticalMessage(res));
+}
+
 export async function getSkill(a,name){return skillItem(a,name,"skill")??skillItem(a,name,"specialization")??null}
 export async function ensureSkill(a,name){if(SK.isGeneralCheck(name)||!String(name??"").trim())return null;return withAcquisitionLock(a,"skill",name,async()=>{let i=skillItem(a,name,"skill");if(i)return i;await loadCatalog();i=skillItem(a,name,"skill");if(i)return i;const data=catalog.find(c=>c.type==="skill"&&c.name===name)??{name,type:"skill",system:{attributes:"MIG"}};[i]=await a.createEmbeddedDocuments("Item",[foundry.utils.deepClone(data)]);return i})}
 const statOptions=(defaultStat,attrs=Object.keys(R.STATS))=>attrs.map(k=>option(k,R.STATS[k]+" ("+k+")",k===defaultStat,{group:["MIG","AGI","END"].includes(k)?"Physical attributes":"Mental attributes"}));
@@ -477,7 +491,8 @@ export async function ordinary(a,i=null,{stat=null,cr=3,skill:preferredSkill=""}
  }
  await award(a,f.stat,i??skill,f.actions,{meaningful:f.meaningful});
  if(f.healthMark&&!(i?.type==="ability"&&["heal-ph","heal-mh"].includes(i.system.kind)))await awardHealth(a,f.healthMark,{meaningful:f.meaningful});
- await chat(a,i?.name??skill?.name??R.STATS[f.stat]+" check",showDice(res)+describeBoosts(f.boosts)+`<p>${actionSummary(a,f.actions,f.reaction)}</p>`+(i?.type==="ability"?`<p>${esc(i.system.description)}</p>`:"")+(res.minor?"<p>Limited narrative benefit only; no full effects or progress.</p>":""),{},roll.rolls,"default");
+ await chat(a,i?.name??skill?.name??R.STATS[f.stat]+" check",showDice(res)+describeBoosts(f.boosts)+`<p>${actionSummaryHtml(a,f.actions,f.reaction)}</p>`+(i?.type==="ability"?`<p>${esc(i.system.description)}</p>`:"")+(res.minor?"<p>Limited narrative benefit only; no full effects or progress.</p>":""),{},roll.rolls,"default");
+ announceCritical(res,i?.name??skill?.name??R.STATS[f.stat]+" check");
  if(i?.type==="ability"&&res.successes>0&&i.system.transformForm)await (await import("./gear-actions.mjs")).changeForm(a,i.system.transformForm,{paid:true});
  if(i?.type==="ability"&&itemRank(i)>propertyCount(i.system.props))await upgrade(i);
 }
@@ -567,7 +582,7 @@ export async function declareAttack(a,i=null,existing=null){
  const description=R.supportKind(i.system.kind)?"Recovery/effect roll; no opposed defense.":"Attack dice are locked. The defender establishes or uses their round defense; they may spend a reaction to reinforce or switch.";
  const message=await chat(a,"Rolled • "+i.name,
   `<p>${esc(a.name)} → ${data.targetNames.map(esc).join(", ")} • ${f.reaction?"Reaction":f.actions+" actions"}.</p>`+
-  showRawDice(rolled.dice)+describeBoosts(f.boosts)+`<p><b>${esc(describeTargeting(data,data.targetNames))}</b>${data.targeting?.mode&&data.targeting.mode!=="automatic"?" • GM-reviewed distance":""}</p><p>${description} Range, cover and special effects remain subject to GM review.</p><p>${actionSummary(a,f.actions,f.reaction)}. Actions charged now; Marks and effects resolve after defense.</p>`,
+  showRawDice(rolled.dice)+describeBoosts(f.boosts)+`<p><b>${esc(describeTargeting(data,data.targetNames))}</b>${data.targeting?.mode&&data.targeting.mode!=="automatic"?" • GM-reviewed distance":""}</p><p>${description} Range, cover and special effects remain subject to GM review.</p><p>${actionSummaryHtml(a,f.actions,f.reaction)}. Actions charged now; Marks and effects resolve after defense.</p>`,
   {request:data,status:"pending"},rolled.rolls);
  // The global document hook also runs on the local client; the dispatcher
  // deduplicates by message ID. The explicit call covers local GM creation.
@@ -583,11 +598,11 @@ export function defenseChoices(a,kind){
  const basic=[...D.BASIC_DEFENSES,...(hasShield?[D.SHIELD_DEFENSE]:[])],preferred=a.type==="creature"?D.preferredBasicDefense(a.system.defense):null;
  const ordered=preferred&&basic.includes(preferred)?[preferred,...basic.filter(d=>d.key!==preferred.key)]:basic;
  const match=String(a.system.defense??"").match(/(MIG|AGI|END|REA|AWA|PRE) \+ (RP|d4|d6|d8|d10) (.+)/);
- if(match&&a.type==="creature"&&!preferred&&!D.basicDefense([match[1],match[3],""]))out.push({label:a.system.defense.replace(/\bRP\b/g,"d4"),stat:match[1],name:match[3],item:skillItem(a,match[3])});
+ if(match&&a.type==="creature"&&!preferred&&!D.basicDefense([match[1],match[3],""]))out.push({label:a.system.defense,stat:match[1],name:match[3],item:skillItem(a,match[3])});
  for(const d of ordered){
   const specialty=skillItem(a,d.specialization,"specialization")??(d.key==="shield"?skillItem(a,"Shield Combat","specialization"):null);
   const parent=skillItem(a,d.skill,"skill");
-  out.push({label:d.label+" • "+d.stat+" + "+d.skill+(specialty?" / "+specialty.name:"")+" | attacker −1 "+d.advantage+" / +2 "+d.disadvantage,stat:d.stat,name:d.specialization,baseSkill:d.skill,item:specialty??parent,key:d.key});
+  out.push({label:d.label+" • "+d.stat+" + "+d.skill+(specialty?" / "+specialty.name:"")+" | attacker −1 "+d.advantage+" / +1 "+d.disadvantage,stat:d.stat,name:d.specialization,baseSkill:d.skill,item:specialty??parent,key:d.key});
  }
  for(const i of a.items.filter(i=>i.type==="ability"&&i.system.kind==="defense"&&!SK.isBasicDefenseName(i.name)&&G.formAvailable(a,i)&&!I.traitReason(a,i)))for(const stat of statsFor(i.system.attributes))out.push({label:i.name+" • "+stat+" + "+R.DICE[Math.max(1,i.system.props.P)]+" ×"+(i.system.props.Q+1),stat,name:i.name,item:i});
  return out;
@@ -619,7 +634,7 @@ function rolledDefense(a,kind,d,scores,dice,bonus,healthMark,reinforceFirst=fals
 function defenseForm(a,kind,heading="",ctx=null){
  const prior=currentDefense(a),defs=defenseChoices(a,kind);
  const label=prior?prior.label+" • "+(prior.score==null?"no active score":"Defense "+prior.score+" (CR "+(prior.score+1)+")"):"Not set yet";
- const intro=prior?`<p>Current round defense: <b>${esc(label)}</b>. Keep it without rolling, or spend your one reaction to reinforce (same choice) or switch (different choice).</p>`:"<p>First attack this round: set a free defense. Its base score stays until the next round; attacker faces get the matching −1 or +1 per attack. Every basic defense can oppose every attack. Defense dice are at least d4, even at Raw Potential. Ties favor the defender.</p>";
+ const intro=prior?`<p>Current round defense: <b>${esc(label)}</b>. Keep it without rolling, or spend your one reaction to reinforce (same choice) or switch (different choice).</p>`:"<p>First attack this round: set a free defense. Its base score stays until the next round; attacker faces get the matching −1 or +1 per attack. Every basic defense can oppose every attack. Raw Potential rolls d4−1, including defense (a natural 1 gives 0). Ties favor the defender.</p>";
  const remembered=a.getFlag?.(ID,"preferredDefense")?.[defenseDomain(kind)];
  const rememberedIndex=remembered?defs.findIndex(d=>d.stat&&sameChoice(d,remembered)):-1;
  const choices=defs.map((d,k)=>option(k,k===0?(prior?"Keep current defense • free"+(ctx&&prior.choice?" • "+D.matchup(prior.choice,ctx).label:""):"No active defense"):d.label+(ctx&&d.stat?(" • "+(D.matchup(defenseChoiceKey(d),ctx).mod>0?"attacker −1":D.matchup(defenseChoiceKey(d),ctx).mod<0?"attacker +1":"normal")):"")+(prior?(sameChoice(d,prior.choice)?" • Reinforce (1 reaction)":" • Switch (1 reaction)"):" • free first roll"),prior?k===0:k===(rememberedIndex>0?rememberedIndex:1),{group:k===0?"No new roll":d.item?.type==="ability"?"Learned defense powers":"Basic defenses",tone:k===0?"neutral":"defense"}));
@@ -665,7 +680,7 @@ const lookupMessage=id=>game.messages?.get?.(id)??messagesList().find(m=>m.id===
 const usersList=()=>game.users?.contents??(typeof game.users?.[Symbol.iterator]==="function"?Array.from(game.users):[]);
 const playerController=a=>usersList().filter(u=>u.active&&!u.isGM&&a.testUserPermission(u,"OWNER")).sort((x,y)=>String(x.id).localeCompare(String(y.id)))[0]??null;
 const canDefend=a=>!incapacitated(a)&&(!currentDefense(a)||reactionAvailable(a));
-const showRawDice=dice=>`<div class="df-dice">${dice.map(d=>`<span class="df-die" title="${esc(d.label)}">${R.DICE[d.rank]}<b>${d.value}</b></span>`).join("")}</div>`;
+const showRawDice=dice=>`<div class="df-dice">${dice.map(d=>`<span class="df-die" title="${esc(d.label)}">${R.DICE[d.rank]}<b>${d.value}${R.rpAdjustment(d)?" → "+R.dieFace(d):""}</b></span>`).join("")}</div>`;
 function retainedPool(expected,pool,n){
  if(!Array.isArray(pool)||pool.length<1||pool.length>R.retainedCount(expected,n))throw Error("Defense dice changed.");
  const remaining=expected.slice();
@@ -1053,11 +1068,35 @@ async function resolveRequest(message,{auto=false}={}){
  
  Undo.finish(undo);
  await message.setFlag(ID,"finalSummary",lines.map(x=>x.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()));
- await message.setFlag(ID,"status","resolved");if(globalThis.Hooks?.callAll)Hooks.callAll("deedforgedAttackResolved",{message,actor:a,item:i,rows,request:f});await chat(a,"Resolved • "+i.name,lines.join("")+(minor==="reposition"?"<p>Minor Success: reposition 5 ft. manually.</p>":"")+`<p>${f.meaningful?"Meaningful Marks recorded after the exchange.":"Practice: no Marks."} • ${actionSummary(a,f.actions,f.reaction)}</p>`,{},allRolls);
+ await message.setFlag(ID,"status","resolved");if(globalThis.Hooks?.callAll)Hooks.callAll("deedforgedAttackResolved",{message,actor:a,item:i,rows,request:f});await chat(a,"Resolved • "+i.name,lines.join("")+(minor==="reposition"?"<p>Minor Success: reposition 5 ft. manually.</p>":"")+`<p>${f.meaningful?"Meaningful Marks recorded after the exchange.":"Practice: no Marks."} • ${actionSummaryHtml(a,f.actions,f.reaction)}</p>`,{},allRolls);
  }catch(e){if(committed){try{await message.setFlag(ID,"status","error")}catch{};warn(Error("Exchange partially committed; GM reconcile manually. "+e.message))}else warn(e);}
  finally{resolving.delete(message.id)}
 }
 export {resolveRequest};
+// Owner-initiated correction: not a fresh heal, not a free action or Mark.
+// The same healingLog remains authoritative for automated attacks and consumables.
+export async function resetHealingSlot(t,kind){
+ owned(t);if(!HT.HEAL_TRACKS.includes(kind))throw Error("Unknown healing track.");
+ const key=healingEncounter(t),before=healingState(t,kind);
+ if(!RT.healPip(before,kind).resettable)return;
+ const f=await form("Reset "+kind.slice(-2).toUpperCase()+" healing • "+t.name,field("Situational reason",'<input name="reason" maxlength="200" placeholder="New scene, GM-approved exception, correction…">')+"<p>Restores one healing slot and clears attempts for this track only. No health is restored. Confirm the GM agrees.</p>"+check("agree","GM agreed to this correction"),"Reset healing");
+ if(!f)return;
+ if(!f.reason?.trim()||!f.agree)throw Error("Enter a reason and confirm the GM agreed.");
+ await actionMutation(t,async()=>{
+  owned(t);
+  if(healingEncounter(t)!==key||JSON.stringify(healingState(t,kind))!==JSON.stringify(before))throw Error("Healing state changed. Reopen the tracker.");
+  await t.update(RT.healResetPatch(kind,key));
+ });
+ globalThis.Hooks?.callAll?.("deedforgedActionsChanged",t);
+ await chat(t,"Healing slot reset",'<p class="df-rule-'+kind.slice(-2)+'">'+esc(kind.slice(-2).toUpperCase()+" heal • "+f.reason.trim().slice(0,200))+'</p><p>1 slot restored; no health, action, reaction or Mark gained.</p>');
+}
+export async function adjustActionTracker(t,kind,delta){
+ owned(t);
+ return actionMutation(t,async()=>{
+  owned(t);const p=RT.actionAdjustment(t.system.action,kind,delta);if(!p.changed)return;
+  await t.update({[p.key]:p.value});globalThis.Hooks?.callAll?.("deedforgedActionsChanged",t);
+ });
+}
 export async function correctHealing(t){
  requireGM();owned(t);const key=healingEncounter(t);
  const f=await form("Correct encounter healing • "+t.name,field("Track",select("kind",[option("heal-ph","Physical"),option("heal-mh","Mental")]))+field("Eligibility",select("state",[option("available","Available (0 attempts)"),option("retry","One failed attempt"),option("exhausted","Two failed attempts"),option("healed","Successful heal used")]))+field("Reason",'<input name="reason" placeholder="Required: explain correction">')+"<p>Correct only eligibility, not health. Applies to the current encounter or challenge.</p>","Correct");if(!f)return;
@@ -1144,7 +1183,7 @@ export async function spendMapMovement(a,distance,turn){
   const plan=movementPlan(a,distance);requireAction(a,plan.n,false,{movement:true});
   await a.update({...actionPatch(a,plan.n,false,{movement:true}),"system.stride":plan.state});
   const info=await markMovement(a,plan.mode,plan.state.meaningful!==false);
-  if(plan.n>0||info.length)await chat(a,"Movement",`<p>${distance.toFixed(1).replace(/\.0$/,"")} ft. of movement allowance used • ${actionSummary(a,plan.n)} • ${Number(plan.state.remaining.toFixed(2))} ft. left in paid Stride.</p>`+info.map(x=>"<p>"+esc(x)+"</p>").join(""));
+  if(plan.n>0||info.length)await chat(a,"Movement",`<p>${distance.toFixed(1).replace(/\.0$/,"")} ft. of movement allowance used • ${actionSummaryHtml(a,plan.n)} • ${Number(plan.state.remaining.toFixed(2))} ft. left in paid Stride.</p>`+info.map(x=>"<p>"+esc(x)+"</p>").join(""));
   return plan;
  });
 }
@@ -1160,7 +1199,7 @@ export async function move(a){
  // At the table, the declaration itself is a meaningful attempt. The token
  // movement path shares the encounter cap and never grants another Mark.
  const info=await markMovement(a,i,!!f.meaningful);
- await chat(a,"Stride",`<p>${actionSummary(a,n)} • up to <b>${dist} ft.</b> using ${esc(i?.name??"ground")}.${combatFor(a)?" Move token now; "+Number(state.remaining.toFixed(2))+" ft. prepaid. Unused distance expires on your next non-movement action or turn end.":" Move token manually."}</p>${info.map(x=>"<p>"+esc(x)+"</p>").join("")}`)
+ await chat(a,"Stride",`<p>${actionSummaryHtml(a,n)} • up to <b>${dist} ft.</b> using ${esc(i?.name??"ground")}.${combatFor(a)?" Move token now; "+Number(state.remaining.toFixed(2))+" ft. prepaid. Unused distance expires on your next non-movement action or turn end.":" Move token manually."}</p>${info.map(x=>"<p>"+esc(x)+"</p>").join("")}`)
 }
 export async function simpleAction(a,kind){
  if(kind==="reserve")throw Error("Reserve Defense was removed. You receive one reaction per round.");
@@ -1182,7 +1221,7 @@ export async function rest(a){
  const ph=Math.min(a.system.ph.max,a.system.ph.value+n),mh=Math.min(a.system.mh.max,a.system.mh.value+n);
  await a.update({"system.ph.value":ph,"system.mh.value":mh,"system.restKey":key,"system.restLog":{...log,[bucket]:key},...(ph>0&&mh>0?{"system.stabilized":false}:{})});await chat(a,"Rest",`<p>Restored up to ${n} PH and MH. No Marks.</p>`);
 }
-export async function resetRound(a,key){if(a.system.roundKey===key)return;await a.update({"system.roundKey":key,"system.roundDefense.key":"","system.roundDefense.score":null,"system.roundDefense.choice":null,"system.guard.value":a.system.guard.max,"system.action.reaction":1,"system.action.reserve":0,"system.harmUsed":{},"system.opening":{},"system.assist":{},"system.defenseBonus":0});}
+export async function resetRound(a,key){if(a.system.roundKey===key)return;await a.update({"system.roundKey":key,"system.roundDefense.key":"","system.roundDefense.score":null,"system.roundDefense.choice":null,"system.guard.value":a.system.guard.max,"system.action.reaction":a.type==="creature"&&a.system.creatureRole==="Mob"?0:1,"system.action.reserve":0,"system.harmUsed":{},"system.opening":{},"system.assist":{},"system.defenseBonus":0});}
 export async function startTurn(a,key){if(a.system.turnKey===key)return;const stagger=!!a.system.conditions.staggered;await a.update({"system.turnKey":key,"system.stride.key":"","system.stride.remaining":0,"system.stride.modeId":"","system.action.value":Math.max(0,a.system.action.max-(stagger?1:0)),"system.action.reserve":0,"system.action.attacks":0,"system.action.agileUsed":false});}
 export async function settleRecovery(a){
  const pending=a.system.recoveryPending??{};if(!Object.keys(pending).length)return;
@@ -1190,7 +1229,7 @@ export async function settleRecovery(a){
  await a.update(patch);
 }
 export async function endTurn(a){const patch={};const pending=a.system.recoveryPending??{};for(const [tr,entry] of Object.entries(pending)){if(!["ph","mh"].includes(tr))continue;if(entry.skipTurn&&entry.skipTurn===a.system.turnKey){patch["system.recoveryPending."+tr+".skipTurn"]="";continue;}const [n,...left]=entry.amounts??[];patch["system."+tr+".value"]=Math.min(a.system[tr].max,a.system[tr].value+(n??0));if(left.length)patch["system.recoveryPending."+tr+".amounts"]=left;else patch["system.recoveryPending.-="+tr]=null;}for(const [k,v] of Object.entries(a.system.conditions)){if(v.skipTurn===a.system.turnKey){patch["system.conditions."+k+".skipTurn"]="";continue;}if(v.turns>1)patch["system.conditions."+k+".turns"]=v.turns-1;else patch["system.conditions.-="+k]=null;}if(Object.keys(patch).length)await a.update(patch);}
-export async function resetEncounter(a){requireGM();owned(a);await a.update({"system.roundDefense.key":"","system.roundDefense.score":null,"system.roundDefense.choice":null,"system.guard.value":a.system.guard.max,"system.action.value":a.system.action.max,"system.action.reaction":1,"system.action.reserve":0,"system.action.attacks":0,"system.action.agileUsed":false,"system.harmUsed":{},"system.opening":{},"system.assist":{},"system.defenseBonus":0,"system.roundKey":"","system.turnKey":"","system.stride.key":"","system.stride.remaining":0,"system.stride.modeId":"","system.actionPayment.used":true});}
+export async function resetEncounter(a){requireGM();owned(a);await a.update({"system.roundDefense.key":"","system.roundDefense.score":null,"system.roundDefense.choice":null,"system.guard.value":a.system.guard.max,"system.action.value":a.system.action.max,"system.action.reaction":a.type==="creature"&&a.system.creatureRole==="Mob"?0:1,"system.action.reserve":0,"system.action.attacks":0,"system.action.agileUsed":false,"system.harmUsed":{},"system.opening":{},"system.assist":{},"system.defenseBonus":0,"system.roundKey":"","system.turnKey":"","system.stride.key":"","system.stride.remaining":0,"system.stride.modeId":"","system.actionPayment.used":true});}
 // End of an encounter: refresh every PC sheet (and unlinked PC tokens in
 // that encounter), but do not disturb characters fighting in another combat.
 export async function finishCombat(combatId,participants=[]){
@@ -1402,15 +1441,16 @@ export async function chooseStarter(a){
    draft={...draft,originSaved:true};
    await a.update({...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),"system.starterDraft":draft});
   }
-  if(!draft.tier||!draft.skillsSaved||existing.length!==5){
-   const ctx={existing,available:broadSkills().filter(x=>!existing.some(y=>y.name.toLowerCase()===x.name.toLowerCase())),lockedTier:draft.tier??"",oneShot:!!draft.oneShot,bond:SB.legacyBond(a)};
+  if(!draft.tier||!draft.skillsSaved||existing.length!==5||SK.startTier(draft.tier).rank===1&&!Object.hasOwn(R.STATS,draft.startingStat??"")){
+   const ctx={existing,available:broadSkills().filter(x=>!existing.some(y=>y.name.toLowerCase()===x.name.toLowerCase())),lockedTier:draft.tier??"",lockedStat:draft.startingStat??"",oneShot:!!draft.oneShot,bond:SB.legacyBond(a)};
    const selection=await validatedDialog({title:"Choose starting skills • "+a.name,label:"Save skills & design powers",width:720,content:raw=>SB.skillsHTML(raw,ctx),validate:raw=>SB.validateSkills(raw,ctx),wire:(root,form)=>SB.wireSkills(root,form,ctx)});
    if(!selection)return;
-   const {tier,oneShot,picked}=selection;
+   const {tier,oneShot,picked,startingStat}=selection;
    if(SB.starterSkills(a).map(x=>x.id).join()!==existing.map(x=>x.id).join())throw Error("Skills changed while the wizard was open. Reopen it to continue.");
-   draft={...draft,tier:tier.name,oneShot,skillsSaved:false};
-   const statPatch=Object.fromEntries(Object.keys(R.STATS).map(k=>["system.stats."+k+".marks",Math.max(tier.statMarks,a.system.stats?.[k]?.marks??0)]));
-   await a.update({...statPatch,"system.startingTier":tier.name,"system.starterDraft":draft});
+   draft={...draft,tier:tier.name,oneShot,startingStat,skillsSaved:false};
+   const statPatch=Object.fromEntries(Object.keys(R.STATS).map(k=>["system.stats."+k+".marks",SK.startingStatMarks(tier,startingStat,k,a.system.stats?.[k]?.marks??0)]));
+   const hp={};for(const key of ["ph","mh"]){const t=SK.startingHealth(tier,a.system[key],a.system.healthMarks?.[key]??0);hp["system.healthMarks."+key]=t.marks;hp["system."+key+".max"]=t.max;hp["system."+key+".value"]=t.value;}
+   await a.update({...statPatch,...hp,"system.startingTier":tier.name,"system.startingAttribute":startingStat,"system.starterDraft":draft});
    if(picked.length)await a.createEmbeddedDocuments("Item",picked.map(x=>{const d=foundry.utils.deepClone(x);delete d._id;d.system={...d.system,marks:tier.marks};return d;}));
    const upgrades=existing.filter(x=>x.system.marks<tier.marks).map(x=>({_id:x.id,"system.marks":tier.marks}));
    if(upgrades.length)await a.updateEmbeddedDocuments("Item",upgrades);

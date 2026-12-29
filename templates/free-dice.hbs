@@ -1,0 +1,29 @@
+<section class="df-detached-dice-panel df-chat-dice" aria-label="Free dice controls">
+  <div class="df-chat-dice-faces">
+    {{#each faces}}
+    <button type="button" data-face="{{this}}" aria-label="Add d{{this}}" title="Add d{{this}}; right-click or Shift-click to remove">
+      <span class="df-die-shape df-shape-{{this}}">d{{this}}</span><output data-count="{{this}}">0</output>
+    </button>
+    {{/each}}
+  </div>
+  <div class="df-chat-dice-formula">
+    <output data-formula aria-live="polite">Choose dice</output>
+    <div class="df-chat-dice-mod">
+      <button type="button" data-mod-step="-1" aria-label="Subtract 1 from modifier">−</button>
+      <input type="number" inputmode="numeric" min="-100" max="100" step="1" data-mod aria-label="Roll modifier">
+      <button type="button" data-mod-step="1" aria-label="Add 1 to modifier">+</button>
+    </div>
+  </div>
+  <div class="df-chat-dice-options">
+    <button type="button" data-remove aria-pressed="false" title="Toggle subtract dice">− die</button>
+    <select data-keep aria-label="Keep dice" title="Keep highest or lowest die of each size"><option value="all">Keep all</option><option value="high">Keep high</option><option value="low">Keep low</option></select>
+    <button type="button" data-calculator title="Open dice calculator"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Calc</button>
+  </div>
+  <div class="df-chat-dice-bottom">
+    <select data-mode aria-label="Free dice visibility" title="Default follows Foundry chat mode">{{#each modes}}<option value="{{id}}">{{label}}</option>{{/each}}</select>
+    <button type="button" data-clear>Clear</button>
+    <button type="button" data-roll>Roll</button>
+  </div>
+  <div class="df-chat-dice-error" role="status" aria-live="polite" hidden></div>
+  <small>Free dice. Use character sheets for actions and Marks.</small>
+</section>

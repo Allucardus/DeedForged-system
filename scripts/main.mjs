@@ -1,4 +1,5 @@
-import {registerSidebarNavigation,registerSidebarSettings,sidebarDiagnostics,openSidebarNavigator} from "./sidebar-navigation.mjs";
+import {previewBalance047} from "./balance-047.mjs";
+import {sidebarDiagnostics} from "./sidebar-navigation.mjs";
 import {registerSceneZoom,registerSceneZoomSettings} from "./scene-zoom.mjs";
 import {refreshWorldBookLinks} from "./book-links.mjs";
 import {registerMapCounters,openMapCounters} from "./map-counters.mjs";
@@ -6,7 +7,7 @@ import {registerChatSpeaker} from "./chat-speaker.mjs";
 import {assertTraitAccess,validateOrigin} from "./identity.mjs";
 import {previewMigration} from "./catalog-migration.mjs";
 import {registerChatTools} from "./chat-tools.mjs";
-import {registerChatDice,registerChatDiceSettings,openCalculator,refreshChatDice} from "./chat-dice.mjs";
+import {registerChatDice,openCalculator,openDiceTray} from "./chat-dice.mjs";
 import {registerImageHover} from "./image-hover.mjs";
 import {PreserveView} from "./view-state.mjs";
 import * as G from "./equipment.mjs";
@@ -33,7 +34,7 @@ import {refreshReedwaterJournals,refreshReedwaterSceneBoundaries} from "./reedwa
 import {refreshStockArtwork} from "./artwork.mjs";
 import {registerLanding,createOrOpenLanding,editCampaignBoard,renderLandingHub,onLandingCanvasReady,removeLandingHub} from "./landing.mjs";
 const ID=E.ID;
-registerSceneZoom();registerChatTools();registerChatSpeaker();registerMapCounters();registerChatDice();registerSidebarNavigation();registerImageHover();
+registerSceneZoom();registerChatTools();registerChatSpeaker();registerMapCounters();registerChatDice();registerImageHover();
 class DeedCombat extends foundry.documents.Combat{
  _sortCombatants(a,b){return SK.initiativeOrder(a,b)}
  async rollInitiative(ids,{updateTurn=true,messageMode="default"}={}){
@@ -42,7 +43,7 @@ class DeedCombat extends foundry.documents.Combat{
    const c=this.combatants.get(id),a=c?.actor;if(!a||!a.isOwner||E.incapacitated(a))continue;
    const skill=E.skillItem(a,"Perception","skill")??(a.system.advance?await E.ensureSkill(a,"Perception"):null);
    const pool=await E.pickDice(E.poolFor(a,"AWA",skill),E.penalty(a,"AWA","mh"),"Initiative • "+a.name);if(!pool)continue;
-   const roll=await E.rollPool(pool),faces=roll.dice.map(d=>d.value).sort((x,y)=>y-x),best=faces[0],second=faces[1]??0;
+   const roll=await E.rollPool(pool),faces=roll.dice.map(R.dieFace).sort((x,y)=>y-x),best=faces[0],second=faces[1]??0;
    // Stable random lot on exact ties; never change the numeric score.
    const lot=new Uint32Array(1);globalThis.crypto.getRandomValues(lot);
    updates.push({_id:c.id,initiative:best,"flags.deedforged.initiativeTie":{second,lot:lot[0]}});
@@ -80,12 +81,11 @@ function changedCombat(c,change){
 }
 const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
 class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)){
- static DEFAULT_OPTIONS={classes:["deedforged","df-content-menu"],window:{title:"Deedforged Content"},position:{width:440,height:"auto"},actions:{refreshBookLinks:async function(){try{await refreshWorldBookLinks()}catch(e){E.warn(e)}},previewMigration:async function(){try{await previewMigration()}catch(e){E.warn(e)}},refreshCombat:async function(){try{await refreshCombatContent()}catch(e){E.warn(e)}},importHeroes:async function(){try{await E.importPregeneratedHeroes()}catch(e){E.warn(e)}},refreshArtwork:async function(){try{await refreshStockArtwork()}catch(e){E.warn(e)}},importContent:async function(){try{await E.importContent()}catch(e){E.warn(e)}},refreshReedwater:async function(){try{await refreshReedwaterJournals()}catch(e){E.warn(e)}},refreshReedwaterWalls:async function(){try{await refreshReedwaterSceneBoundaries()}catch(e){E.warn(e)}},refreshHealing:async function(){try{await E.refreshHealingContent()}catch(e){E.warn(e)}},openLanding:async function(){try{await createOrOpenLanding()}catch(e){E.warn(e)}}}};
+ static DEFAULT_OPTIONS={classes:["deedforged","df-content-menu"],window:{title:"Deedforged Content"},position:{width:440,height:"auto"},actions:{previewBalance047:async function(){try{await previewBalance047()}catch(e){E.warn(e)}},refreshBookLinks:async function(){try{await refreshWorldBookLinks()}catch(e){E.warn(e)}},previewMigration:async function(){try{await previewMigration()}catch(e){E.warn(e)}},refreshCombat:async function(){try{await refreshCombatContent()}catch(e){E.warn(e)}},importHeroes:async function(){try{await E.importPregeneratedHeroes()}catch(e){E.warn(e)}},refreshArtwork:async function(){try{await refreshStockArtwork()}catch(e){E.warn(e)}},importContent:async function(){try{await E.importContent()}catch(e){E.warn(e)}},refreshReedwater:async function(){try{await refreshReedwaterJournals()}catch(e){E.warn(e)}},refreshReedwaterWalls:async function(){try{await refreshReedwaterSceneBoundaries()}catch(e){E.warn(e)}},refreshHealing:async function(){try{await E.refreshHealingContent()}catch(e){E.warn(e)}},openLanding:async function(){try{await createOrOpenLanding()}catch(e){E.warn(e)}}}};
  static PARTS={main:{template:"systems/deedforged/templates/content.hbs",scrollable:[".df-scroll"]}};
 }
 Hooks.once("init",()=>{
  registerSceneZoomSettings();
- registerChatDiceSettings();registerSidebarSettings();
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;
@@ -103,7 +103,7 @@ Hooks.once("init",()=>{
  game.settings.register(ID,"trackMovement",{name:"Spend actions on token movement",hint:"Dragging or keyboard movement in combat spends Stride actions. A paid Stride on the sheet is credited toward the move. GMs may use the Free move button for forced movement.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.register(ID,"artisanDay",{name:"Downtime day",scope:"world",config:false,type:Number,default:1});
  game.settings.registerMenu(ID,"importContent",{name:"Deedforged playtest content",label:"Import content",hint:"Import playtest content or refresh stock artwork, Reedwater journals and interior walls. GM only.",icon:"fas fa-book",type:ContentMenu,restricted:true});
- game.deedforged={rules:R,openCalculator,refreshChatDice,sidebarDiagnostics,openSidebarNavigator,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.chooseStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
+ game.deedforged={rules:R,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.chooseStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
 });
 Hooks.once("ready",async()=>{
  try{await E.loadCatalog();}catch(e){E.warn(e)}

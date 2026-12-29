@@ -1,6 +1,12 @@
+## Current defeat rules (0.4.9)
+
+At 0 PH a hero is Downed; at 0 MH they are Overwhelmed. Either prevents normal actions, reactions or active defense. Stabilization does not restore health. Both tracks must rise above 0 to act. No automatic death, death saves or death clock. Permanent player-character death requires GM and player agreement.
+
+**v0.4.7:** RP is d4−1 for all checks, attack, defense and initiative. Choose one trained d4 attribute; 7 PH and 7 MH at Novice. See README for legacy world conversion.
+
 ## Current system 0.2.8 — Companion Bond
 
-Choose **Companion Bond** in a starting ability slot (or learn it later with GM approval). Open **Companions → Create companion sheet**, choose two skills and one ability, and begin each track at Raw Potential, PH/MH 10, speed 10 ft. One active companion shares the owner’s actions and reaction. Command its own checks and powers; its Marks grow with use, along with its owner’s Bond and command skill. Legacy profiles require conversion. Use **Adjust trackers** to correct actions, PH, MH and reaction for controlled actors; on the companion use Open companion sheet. The GM adjudicates incoming companion effects and marker positioning. This update supersedes old Vitality, trick and free-companion instructions.
+Choose **Companion Bond** in a starting ability slot (or learn it later with GM approval). Open **Companions → Create companion sheet**, choose two skills and one ability, and begin each track at Raw Potential, PH/MH 7, speed 10 ft. One active companion shares the owner’s actions and reaction. Command its own checks and powers; its Marks grow with use, along with its owner’s Bond and command skill. Legacy profiles require conversion. Use **Adjust trackers** to correct actions, PH, MH and reaction for controlled actors; on the companion use Open companion sheet. The GM adjudicates incoming companion effects and marker positioning. This update supersedes old Vitality, trick and free-companion instructions.
 
 # Current release: v0.2.7
 

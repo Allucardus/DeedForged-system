@@ -1,0 +1,63 @@
+<div class="df-scroll df-enc-scroll">
+  <header class="df-hero"><div><div class="df-kicker">GM ONLY · COMBAT PRESSURE</div><h2>Encounter builder</h2><small>Plan against your actual party, not just a Threat total.</small></div></header>
+  <fieldset {{#if busy}}disabled{{/if}}>
+  <section class="df-enc-panel df-enc-party">
+    <h3><i class="fa-solid fa-users"></i> Party <span>{{heroCount}} heroes</span></h3>
+    <div class="df-enc-controls">
+      <button type="button" data-action="actual" {{#if actual}}disabled{{/if}}>Actual sheets</button>
+      <button type="button" data-action="sample" {{#if sample}}disabled{{/if}}>Sample tier</button>
+      <label><input name="full" type="checkbox" data-enc-config {{#if config.full}}checked{{/if}}> Assume full PH/MH</label>
+    </div>
+    {{#if sample}}
+    <div class="df-enc-controls"><label>Tier <select name="tier" data-enc-config>{{#each tiers}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label><label>Heroes <input type="number" name="size" data-enc-config value="{{config.size}}" min="1" max="12"></label></div>
+    <small>Sample profiles are illustrative builds, not every possible hero at that tier.</small>
+    {{else}}
+    <div class="df-enc-controls"><select name="hero" aria-label="Available character" data-enc-config>{{#each heroChoices}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{else}}<option value="">No more characters</option>{{/each}}</select><button type="button" data-action="party">Add hero</button></div>
+    {{/if}}
+    <div class="df-enc-list">
+      {{#each heroRows}}<div class="df-enc-row"><div><b>{{name}}</b><small>{{tier}} · PH {{ph}} · MH {{mh}} · Armor {{armor}} · {{actions}} actions</small><small>{{attacks}}</small></div>{{#if ../actual}}<button type="button" data-action="removeHero" data-key="{{key}}" aria-label="Remove {{name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</div>{{else}}<p>No heroes selected. Add character sheets or use a sample tier.</p>{{/each}}
+    </div>
+  </section>
+  <section class="df-enc-panel df-enc-enemy">
+    <h3><i class="fa-solid fa-dragon"></i> Opposition <span>{{enemyCount}} foes · Threat {{threat}}</span></h3>
+    <div class="df-enc-controls"><label>Filter creatures <input data-enc-config name="enemyFilter" type="text" placeholder="Name or role" value="{{config.enemyFilter}}"></label></div>
+    <div class="df-enc-controls"><select data-enc-config name="enemy" aria-label="Creature">{{#each enemyGroups}}<optgroup label="{{label}}">{{#each entries}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{else}}<option value="">No matches</option>{{/each}}</select><label>Qty <input name="qty" type="number" min="1" max="12" value="{{config.qty}}" data-enc-config></label><button type="button" data-action="add"><i class="fa-solid fa-plus"></i> Add</button></div>
+    {{#each enemyRows}}
+      <div class="df-enc-row"><div><b>{{qty}} × {{name}}</b><small>{{role}} · {{tier}} · PH {{ph}} · MH {{mh}} · Armor {{armor}} · {{actions}} actions</small><small>{{attacks}}</small></div><button type="button" data-action="minus" data-key="{{key}}" aria-label="Decrease {{name}}">−</button><button type="button" data-action="plus" data-key="{{key}}" aria-label="Increase {{name}}">+</button><button type="button" data-action="remove" data-key="{{key}}" aria-label="Remove {{name}}"><i class="fa-solid fa-xmark"></i></button></div>
+    {{else}}<p>Add a bestiary creature or a creature from your world.</p>{{/each}}
+    <div class="df-enc-controls"><button type="button" data-action="clear">Clear foes</button><button type="button" data-action="create" {{#if created}}disabled{{/if}}><i class="fa-solid fa-folder-plus"></i> {{#if created}}Actors created{{else}}Create actor copies{{/if}}</button></div>
+  </section>
+  <section class="df-enc-panel">
+    <h3><i class="fa-solid fa-sliders"></i> Fight assumptions</h3>
+    <div class="df-enc-controls">
+      <label><input type="checkbox" name="boosts" data-enc-config {{#if config.boosts}}checked{{/if}}> Allow action boosts</label>
+      <label><input type="checkbox" name="healing" data-enc-config {{#if config.healing}}checked{{/if}}> Use modeled healing powers</label>
+    </div>
+    <div class="df-enc-config-grid">
+      <label>Hero actions reserved / turn<input name="heroTax" type="number" min="0" max="2" data-enc-config value="{{config.heroTax}}"></label>
+      <label>Enemy actions reserved / turn<input name="enemyTax" type="number" min="0" max="2" data-enc-config value="{{config.enemyTax}}"></label>
+      <label>Base attack CR<input name="baseCR" type="number" min="1" max="10" data-enc-config value="{{config.baseCR}}"></label>
+      <label>Trials (100–3,000)<input name="trials" type="number" min="100" max="3000" step="100" data-enc-config value="{{config.trials}}"></label>
+      <label>Random seed<input name="seed" type="number" min="0" max="4294967295" data-enc-config value="{{config.seed}}"></label>
+    </div>
+    <small>Reserve actions for moving, interacting with objectives, or commanding companions. The model assumes every selected attack can reach its target; it does not simulate a map.</small>
+    <button class="df-enc-run" type="button" data-action="run"><i class="fa-solid fa-calculator"></i> Simulate encounter</button>
+  </section>
+  </fieldset>
+  {{#if busy}}<div class="df-enc-progress"><b data-enc-progress>Preparing simulation…</b><button type="button" data-action="cancel">Cancel</button></div>{{/if}}
+  {{#if result}}
+  <section class="df-enc-panel df-enc-result">
+    <h3>Estimated difficulty <span data-rating="{{result.rating}}">{{result.rating}}</span></h3>
+    <div class="df-enc-metrics"><div><small>Party wins</small><strong>{{result.winText}}</strong></div><div><small>Party defeated</small><strong>{{result.lossText}}</strong></div><div><small>Any hero falls</small><strong>{{result.downText}}</strong></div><div><small>Average rounds</small><strong>{{result.roundText}}</strong></div><div><small>Avg. heroes down</small><strong>{{result.meanText}}</strong></div><div><small>Unresolved</small><strong>{{result.timeoutText}}</strong></div></div>
+    <div class="df-enc-meter" aria-label="Party win, defeat and unresolved percentages"><span style="width:{{result.winText}}"></span><span style="width:{{result.lossText}}"></span><span style="width:{{result.timeoutText}}"></span></div>
+    <p><b>{{result.advice}}</b></p>{{#if result.borderline}}<small>Near a rating boundary. Try more trials or a different seed; tactics may matter more than this label.</small>{{/if}}
+    <small>{{result.trials}} trials · seed {{result.seed}} · Starting usable actions: heroes {{result.actions.heroes}}, foes {{result.actions.enemies}} · Critical attacks {{result.criticalText}}. 95% simulation intervals: party defeated {{result.lossRange}}; any hero falls {{result.downRange}}.</small>
+    <p><button type="button" data-action="report"><i class="fa-solid fa-file-export"></i> Export estimate</button></p>
+  </section>{{/if}}
+  <details class="df-enc-panel"><summary>How to read this estimate</summary>
+    <p><b>Low risk:</b> defeat &lt;1%, any hero down &lt;10%. <b>Moderate:</b> defeat &lt;3%, any hero down &lt;35%. <b>Challenging:</b> defeat &lt;10%, any hero down &lt;70%. <b>Dangerous:</b> defeat &lt;30% and average fraction down &lt;50%, after lower ratings. <b>Extreme:</b> defeat ≥30% or average fraction down ≥50%. <b>Unresolved:</b> at least 10% of trials still fighting after round 20. Apply highest qualifying category.</p>
+    <p>Models actual pools, RP d4−1, doubles criticals, per-round defense and reaction, +1/−1 matchups, PH/MH injury, one H bonus per attacker/target/round, armor, resistance, weakness, ordinary action boosts and limited direct healing (CR 3). Focused damage, simple reaction policy; no free Marks or leveling during the simulations.</p>
+    <p>Not a tactical prediction. No distance or line of sight, area splitting, special boss phases, points, conditions, narrative openings, regeneration, summons or mounted movement. Check boss objectives and creature traits manually. Avoid using a single number to decide whether a solo is fair.</p>
+    {{#if notes.length}}<h4>Profile-specific notes</h4><ul>{{#each notes}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  </details>
+</div>

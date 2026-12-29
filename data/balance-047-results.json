@@ -1,0 +1,454 @@
+{
+  "seed": 4712026,
+  "n": 2500,
+  "limitations": "Physical stand-and-fight only. First incoming attack may reinforce once; no healing, movement, point spending or actual lair objective resolution. Boss rank/defense/armor represent printed profiles approximately. One scripted pressure flag uses a small abstract hazard and two reserved party actions; outcomes not live Foundry tests. Group focuses weakest opponent.",
+  "bossResults": [
+    {
+      "name": "Gate Ram",
+      "tier": "Novice",
+      "oldHP": 12,
+      "newHP": 20,
+      "old": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.5372,
+        "median": 2,
+        "p90": 4,
+        "meanDown": 0.1512,
+        "anyDownPct": 14.72,
+        "timeouts": 0
+      },
+      "new": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.764,
+        "median": 4,
+        "p90": 5,
+        "meanDown": 0.3492,
+        "anyDownPct": 32.72,
+        "timeouts": 0
+      },
+      "objectivePressure": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 4.2832,
+        "median": 4,
+        "p90": 6,
+        "meanDown": 0.2192,
+        "anyDownPct": 21,
+        "timeouts": 0
+      }
+    },
+    {
+      "name": "Rail Horror",
+      "tier": "Beginner",
+      "oldHP": 14,
+      "newHP": 20,
+      "old": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.178,
+        "median": 3,
+        "p90": 5,
+        "meanDown": 0.23,
+        "anyDownPct": 22.08,
+        "timeouts": 0
+      },
+      "new": {
+        "trials": 2500,
+        "winPct": 99.92,
+        "meanRounds": 4.2464,
+        "median": 4,
+        "p90": 6,
+        "meanDown": 0.436,
+        "anyDownPct": 40.8,
+        "timeouts": 0
+      },
+      "objectivePressure": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 4.8468,
+        "median": 5,
+        "p90": 7,
+        "meanDown": 0.2948,
+        "anyDownPct": 27.84,
+        "timeouts": 0
+      }
+    },
+    {
+      "name": "The Unwritten",
+      "tier": "Seasoned",
+      "oldHP": 14,
+      "newHP": 28,
+      "old": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.0628,
+        "median": 2,
+        "p90": 3,
+        "meanDown": 0.0356,
+        "anyDownPct": 3.56,
+        "timeouts": 0
+      },
+      "new": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.5528,
+        "median": 3,
+        "p90": 5,
+        "meanDown": 0.2104,
+        "anyDownPct": 20.76,
+        "timeouts": 0
+      },
+      "objectivePressure": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 4.0224,
+        "median": 4,
+        "p90": 5,
+        "meanDown": 0.0992,
+        "anyDownPct": 9.92,
+        "timeouts": 0
+      }
+    },
+    {
+      "name": "Reactor Avatar",
+      "tier": "Veteran",
+      "oldHP": 16,
+      "newHP": 32,
+      "old": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.07,
+        "median": 2,
+        "p90": 3,
+        "meanDown": 0.0076,
+        "anyDownPct": 0.76,
+        "timeouts": 0
+      },
+      "new": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.4112,
+        "median": 3,
+        "p90": 4,
+        "meanDown": 0.0952,
+        "anyDownPct": 9.52,
+        "timeouts": 0
+      },
+      "objectivePressure": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.7828,
+        "median": 4,
+        "p90": 5,
+        "meanDown": 0.0364,
+        "anyDownPct": 3.64,
+        "timeouts": 0
+      }
+    },
+    {
+      "name": "Observatory Sentinel",
+      "tier": "Earned Veteran",
+      "oldHP": 18,
+      "newHP": 34,
+      "old": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.5048,
+        "median": 2,
+        "p90": 4,
+        "meanDown": 0.022,
+        "anyDownPct": 2.2,
+        "timeouts": 0
+      },
+      "new": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 4.088,
+        "median": 4,
+        "p90": 6,
+        "meanDown": 0.158,
+        "anyDownPct": 15.6,
+        "timeouts": 0
+      },
+      "objectivePressure": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 4.5172,
+        "median": 4,
+        "p90": 6,
+        "meanDown": 0.0668,
+        "anyDownPct": 6.68,
+        "timeouts": 0
+      }
+    }
+  ],
+  "roleResults": [
+    {
+      "tier": "Novice",
+      "twoStandardOld": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.4896,
+        "median": 3,
+        "p90": 5,
+        "meanDown": 0.3992,
+        "anyDownPct": 35.6,
+        "timeouts": 0
+      },
+      "twoStandardNew": {
+        "trials": 2500,
+        "winPct": 99.96,
+        "meanRounds": 2.476,
+        "median": 2,
+        "p90": 4,
+        "meanDown": 0.2104,
+        "anyDownPct": 20,
+        "timeouts": 0
+      },
+      "threeStandardNew": {
+        "trials": 2500,
+        "winPct": 97.44,
+        "meanRounds": 3.8972,
+        "median": 4,
+        "p90": 6,
+        "meanDown": 0.8568,
+        "anyDownPct": 57.96,
+        "timeouts": 0
+      },
+      "fourStandardNew": {
+        "trials": 2500,
+        "winPct": 76.28,
+        "meanRounds": 5.4992,
+        "median": 5,
+        "p90": 8,
+        "meanDown": 1.9276,
+        "anyDownPct": 84.12,
+        "timeouts": 0
+      },
+      "fourMobs": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 1.2672,
+        "median": 1,
+        "p90": 2,
+        "meanDown": 0,
+        "anyDownPct": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "tier": "Beginner",
+      "twoStandardOld": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.218,
+        "median": 2,
+        "p90": 3,
+        "meanDown": 0.0332,
+        "anyDownPct": 3.32,
+        "timeouts": 0
+      },
+      "twoStandardNew": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 1.826,
+        "median": 2,
+        "p90": 2,
+        "meanDown": 0.0096,
+        "anyDownPct": 0.96,
+        "timeouts": 0
+      },
+      "threeStandardNew": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.3888,
+        "median": 2,
+        "p90": 3,
+        "meanDown": 0.1644,
+        "anyDownPct": 16.2,
+        "timeouts": 0
+      },
+      "fourStandardNew": {
+        "trials": 2500,
+        "winPct": 99.8,
+        "meanRounds": 3.3936,
+        "median": 3,
+        "p90": 4,
+        "meanDown": 0.5412,
+        "anyDownPct": 44.4,
+        "timeouts": 0
+      },
+      "fourMobs": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 1.0064,
+        "median": 1,
+        "p90": 1,
+        "meanDown": 0,
+        "anyDownPct": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "tier": "Seasoned",
+      "twoStandardOld": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.7308,
+        "median": 3,
+        "p90": 3,
+        "meanDown": 0.0584,
+        "anyDownPct": 5.84,
+        "timeouts": 0
+      },
+      "twoStandardNew": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.2256,
+        "median": 2,
+        "p90": 3,
+        "meanDown": 0.0248,
+        "anyDownPct": 2.48,
+        "timeouts": 0
+      },
+      "threeStandardNew": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.2424,
+        "median": 3,
+        "p90": 4,
+        "meanDown": 0.252,
+        "anyDownPct": 24.68,
+        "timeouts": 0
+      },
+      "fourStandardNew": {
+        "trials": 2500,
+        "winPct": 99.28,
+        "meanRounds": 4.594,
+        "median": 4,
+        "p90": 6,
+        "meanDown": 0.7568,
+        "anyDownPct": 57.92,
+        "timeouts": 0
+      },
+      "fourMobs": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 1,
+        "median": 1,
+        "p90": 1,
+        "meanDown": 0,
+        "anyDownPct": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "tier": "Veteran",
+      "twoStandardOld": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.5532,
+        "median": 3,
+        "p90": 3,
+        "meanDown": 0.0308,
+        "anyDownPct": 3.08,
+        "timeouts": 0
+      },
+      "twoStandardNew": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.2136,
+        "median": 2,
+        "p90": 3,
+        "meanDown": 0.0176,
+        "anyDownPct": 1.76,
+        "timeouts": 0
+      },
+      "threeStandardNew": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.1976,
+        "median": 3,
+        "p90": 4,
+        "meanDown": 0.2204,
+        "anyDownPct": 21.44,
+        "timeouts": 0
+      },
+      "fourStandardNew": {
+        "trials": 2500,
+        "winPct": 99.76,
+        "meanRounds": 4.3536,
+        "median": 4,
+        "p90": 6,
+        "meanDown": 0.6228,
+        "anyDownPct": 51.08,
+        "timeouts": 0
+      },
+      "fourMobs": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 1,
+        "median": 1,
+        "p90": 1,
+        "meanDown": 0,
+        "anyDownPct": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "tier": "Earned Veteran",
+      "twoStandardOld": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 3.0416,
+        "median": 3,
+        "p90": 4,
+        "meanDown": 0.0592,
+        "anyDownPct": 5.88,
+        "timeouts": 0
+      },
+      "twoStandardNew": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 2.4496,
+        "median": 2,
+        "p90": 3,
+        "meanDown": 0.0308,
+        "anyDownPct": 3.08,
+        "timeouts": 0
+      },
+      "threeStandardNew": {
+        "trials": 2500,
+        "winPct": 99.96,
+        "meanRounds": 3.6776,
+        "median": 3,
+        "p90": 5,
+        "meanDown": 0.2856,
+        "anyDownPct": 27.08,
+        "timeouts": 0
+      },
+      "fourStandardNew": {
+        "trials": 2500,
+        "winPct": 98.56,
+        "meanRounds": 5.28,
+        "median": 5,
+        "p90": 7,
+        "meanDown": 0.8588,
+        "anyDownPct": 63.48,
+        "timeouts": 0
+      },
+      "fourMobs": {
+        "trials": 2500,
+        "winPct": 100,
+        "meanRounds": 1,
+        "median": 1,
+        "p90": 1,
+        "meanDown": 0,
+        "anyDownPct": 0,
+        "timeouts": 0
+      }
+    }
+  ]
+}

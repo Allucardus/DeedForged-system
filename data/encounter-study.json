@@ -1,0 +1,1285 @@
+{
+  "trials": 2000,
+  "baseCR": 3,
+  "seed": 71247,
+  "rows": [
+    {
+      "scenario": "Novice 4 vs 1 Goblin Scouts",
+      "party": 4,
+      "enemies": 1,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0,
+      "meanDown": 0,
+      "rounds": 1.1335,
+      "critical": 0.23332862390505793,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 3
+      },
+      "threat": 2,
+      "rating": "Low risk"
+    },
+    {
+      "scenario": "Novice 4 vs 2 Goblin Scouts",
+      "party": 4,
+      "enemies": 2,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.041,
+      "meanDown": 0.01025,
+      "rounds": 1.9545,
+      "critical": 0.23570806029891217,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.033153361352687295,
+        0.050606552604583584
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 6
+      },
+      "threat": 4,
+      "rating": "Low risk"
+    },
+    {
+      "scenario": "Novice 4 vs 3 Goblin Scouts",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.999,
+      "loss": 0.001,
+      "timeout": 0,
+      "anyDown": 0.3335,
+      "meanDown": 0.0885,
+      "rounds": 2.808,
+      "critical": 0.2329767958384476,
+      "lossCI": [
+        0.0002742731760833792,
+        0.0036390101892285302
+      ],
+      "downCI": [
+        0.31317375323575003,
+        0.35446464692522084
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Novice 4 vs 4 Goblin Scouts",
+      "party": 4,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.9805,
+      "loss": 0.0195,
+      "timeout": 0,
+      "anyDown": 0.7035,
+      "meanDown": 0.2375,
+      "rounds": 4.0765,
+      "critical": 0.236544755571718,
+      "lossCI": [
+        0.014297175281702396,
+        0.02654517473239054
+      ],
+      "downCI": [
+        0.6831088803208396,
+        0.7231108528157517
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 12
+      },
+      "threat": 8,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Novice 4 vs 5 Goblin Scouts",
+      "party": 4,
+      "enemies": 5,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.7995,
+      "loss": 0.2005,
+      "timeout": 0,
+      "anyDown": 0.913,
+      "meanDown": 0.493875,
+      "rounds": 5.9135,
+      "critical": 0.23209883160038589,
+      "lossCI": [
+        0.18353441757277444,
+        0.21861393586993283
+      ],
+      "downCI": [
+        0.8998427354074658,
+        0.9245737254545106
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 15
+      },
+      "threat": 10,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Novice 4 vs 6 Goblin Scouts",
+      "party": 4,
+      "enemies": 6,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.449,
+      "loss": 0.551,
+      "timeout": 0,
+      "anyDown": 0.981,
+      "meanDown": 0.758875,
+      "rounds": 6.7025,
+      "critical": 0.23173497316318914,
+      "lossCI": [
+        0.5291237390656882,
+        0.5726807149390596
+      ],
+      "downCI": [
+        0.9740294381036511,
+        0.9861262947646555
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 18
+      },
+      "threat": 12,
+      "rating": "Extreme"
+    },
+    {
+      "scenario": "Novice 2 vs 3 Goblin Scouts",
+      "party": 2,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.5955,
+      "loss": 0.4045,
+      "timeout": 0,
+      "anyDown": 0.6565,
+      "meanDown": 0.5305,
+      "rounds": 5.235,
+      "critical": 0.20918434145064152,
+      "lossCI": [
+        0.38319289328566114,
+        0.4261732761760369
+      ],
+      "downCI": [
+        0.635405383003408,
+        0.6769945591876315
+      ],
+      "actions": {
+        "heroes": 6,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Extreme"
+    },
+    {
+      "scenario": "Novice 3 vs 3 Goblin Scouts",
+      "party": 3,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.963,
+      "loss": 0.037,
+      "timeout": 0,
+      "anyDown": 0.5435,
+      "meanDown": 0.22533333333333333,
+      "rounds": 4.165,
+      "critical": 0.23730305132935064,
+      "lossCI": [
+        0.029575183198912957,
+        0.04620006769916202
+      ],
+      "downCI": [
+        0.521607004539553,
+        0.5652262062292023
+      ],
+      "actions": {
+        "heroes": 9,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Challenging"
+    },
+    {
+      "scenario": "Novice 5 vs 3 Goblin Scouts",
+      "party": 5,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.213,
+      "meanDown": 0.043,
+      "rounds": 2.2845,
+      "critical": 0.23467239346471283,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.19561502179715526,
+        0.2314854037055392
+      ],
+      "actions": {
+        "heroes": 15,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Novice 6 vs 3 Goblin Scouts",
+      "party": 6,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.115,
+      "meanDown": 0.01925,
+      "rounds": 1.9375,
+      "critical": 0.23686101773501797,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.10175025909877684,
+        0.12972592145361814
+      ],
+      "actions": {
+        "heroes": 18,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Beginner 4 vs 4 Goblin Scouts",
+      "party": 4,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.01,
+      "meanDown": 0.0025,
+      "rounds": 2.004,
+      "critical": 0.25579410132741476,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.006482716966274171,
+        0.015396058282228505
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 12
+      },
+      "threat": 8,
+      "rating": "Low risk"
+    },
+    {
+      "scenario": "Beginner 4 vs 4 Dire Wolves",
+      "party": 4,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.0065,
+      "loss": 0.9935,
+      "timeout": 0,
+      "anyDown": 1,
+      "meanDown": 0.997625,
+      "rounds": 3.728,
+      "critical": 0.18646506106516972,
+      "lossCI": [
+        0.9889103647969807,
+        0.9961974401313133
+      ],
+      "downCI": [
+        0.9980828823994873,
+        1
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 12
+      },
+      "threat": 28,
+      "rating": "Extreme"
+    },
+    {
+      "scenario": "Seasoned 4 vs 4 Goblin Scouts",
+      "party": 4,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0,
+      "meanDown": 0,
+      "rounds": 1.418,
+      "critical": 0.18950447233275516,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 12
+      },
+      "threat": 8,
+      "rating": "Low risk"
+    },
+    {
+      "scenario": "Seasoned 4 vs 4 Dire Wolves",
+      "party": 4,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.832,
+      "loss": 0.168,
+      "timeout": 0,
+      "anyDown": 0.958,
+      "meanDown": 0.534625,
+      "rounds": 4.7325,
+      "critical": 0.16949988581868006,
+      "lossCI": [
+        0.1522544153962815,
+        0.1850185506904591
+      ],
+      "downCI": [
+        0.9482954037452289,
+        0.9659485165327013
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 12
+      },
+      "threat": 28,
+      "rating": "Extreme"
+    },
+    {
+      "scenario": "Veteran 4 vs 4 Goblin Scouts",
+      "party": 4,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0,
+      "meanDown": 0,
+      "rounds": 1,
+      "critical": 0.17382225192114936,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 12
+      },
+      "threat": 8,
+      "rating": "Low risk"
+    },
+    {
+      "scenario": "Veteran 4 vs 4 Dire Wolves",
+      "party": 4,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.18,
+      "meanDown": 0.048375,
+      "rounds": 2.4115,
+      "critical": 0.15229613413602666,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.16378068485613095,
+        0.19744627040819734
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 12
+      },
+      "threat": 28,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Reedwater Tamsin + first 3 vs 3 Goblins",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.9985,
+      "loss": 0.0015,
+      "timeout": 0,
+      "anyDown": 0.431,
+      "meanDown": 0.118,
+      "rounds": 2.6135,
+      "critical": 0.2456830295650091,
+      "lossCI": [
+        0.0005102543486519297,
+        0.004401111899059467
+      ],
+      "downCI": [
+        0.4094488888169781,
+        0.4528156734118926
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Challenging"
+    },
+    {
+      "scenario": "Reedwater full 6 vs 4 Roadside Bandits",
+      "party": 6,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.9995,
+      "loss": 0.0005,
+      "timeout": 0,
+      "anyDown": 0.948,
+      "meanDown": 0.33866666666666667,
+      "rounds": 3.9845,
+      "critical": 0.21206050625604808,
+      "lossCI": [
+        0.00008826546015058292,
+        0.0028269350227618393
+      ],
+      "downCI": [
+        0.9373818339707445,
+        0.9569004286591958
+      ],
+      "actions": {
+        "heroes": 18,
+        "enemies": 12
+      },
+      "threat": 16,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Novice 4 vs 8 Cave Rats",
+      "party": 4,
+      "enemies": 8,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.2115,
+      "meanDown": 0.0545,
+      "rounds": 3.31,
+      "critical": 0.1804724950423934,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.19416400528936859,
+        0.22994217156612737
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 16
+      },
+      "threat": 8,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Novice 4 vs Hill Giant",
+      "party": 4,
+      "enemies": 1,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0,
+      "loss": 1,
+      "timeout": 0,
+      "anyDown": 1,
+      "meanDown": 1,
+      "rounds": 4.493,
+      "critical": 0.14696239745109205,
+      "lossCI": [
+        0.9980828823994873,
+        1
+      ],
+      "downCI": [
+        0.9980828823994873,
+        1
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 3
+      },
+      "threat": 12,
+      "rating": "Extreme"
+    },
+    {
+      "scenario": "Veteran 4 vs Ancient Dragon",
+      "party": 4,
+      "enemies": 1,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.631,
+      "loss": 0.3685,
+      "timeout": 0.0005,
+      "anyDown": 0.9665,
+      "meanDown": 0.6605,
+      "rounds": 9.2525,
+      "critical": 0.09965060416363372,
+      "lossCI": [
+        0.3476288512571651,
+        0.38987535067176976
+      ],
+      "downCI": [
+        0.9576764912822385,
+        0.9735348379964831
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 3
+      },
+      "threat": 18,
+      "rating": "Extreme"
+    },
+    {
+      "scenario": "Veteran 4 vs Ancient Dragon + 4 Dire Wolves",
+      "party": 4,
+      "enemies": 5,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.129,
+      "loss": 0.87,
+      "timeout": 0.001,
+      "anyDown": 1,
+      "meanDown": 0.943625,
+      "rounds": 9.336,
+      "critical": 0.09671906683111399,
+      "lossCI": [
+        0.8545485786217878,
+        0.8840327543538328
+      ],
+      "downCI": [
+        0.9980828823994873,
+        1
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 15
+      },
+      "threat": 46,
+      "rating": "Extreme"
+    },
+    {
+      "scenario": "Novice 4 vs 3 Goblins, 1 hero action tax",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.996,
+      "loss": 0.0035,
+      "timeout": 0.0005,
+      "anyDown": 0.546,
+      "meanDown": 0.160375,
+      "rounds": 4.117,
+      "critical": 0.22922976894654212,
+      "lossCI": [
+        0.0016964100455623189,
+        0.0072072877317470255
+      ],
+      "downCI": [
+        0.5241120291899671,
+        0.5677115959907858
+      ],
+      "actions": {
+        "heroes": 8,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Challenging"
+    },
+    {
+      "scenario": "Novice 4 vs 3 Goblins, no action boosts",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.331,
+      "meanDown": 0.087875,
+      "rounds": 2.89,
+      "critical": 0.21897187477405827,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.3107174508132213,
+        0.35193053493575216
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Novice 4 at 5 PH/MH vs 3 Goblins",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.98,
+      "loss": 0.02,
+      "timeout": 0,
+      "anyDown": 0.601,
+      "meanDown": 0.20325,
+      "rounds": 3.194,
+      "critical": 0.23114318268135206,
+      "lossCI": [
+        0.014721643767243237,
+        0.02711878912924918
+      ],
+      "downCI": [
+        0.5793643475324987,
+        0.6222483947121976
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Challenging"
+    },
+    {
+      "scenario": "Novice 4 at 10 PH/MH vs 3 Goblins",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.0785,
+      "meanDown": 0.019625,
+      "rounds": 2.6875,
+      "critical": 0.22668590818674675,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.06750412746874632,
+        0.0911120026684861
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Low risk"
+    },
+    {
+      "scenario": "Novice 4 with armor 3 vs 3 Goblins",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.2385,
+      "meanDown": 0.062125,
+      "rounds": 2.782,
+      "critical": 0.246876065858423,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.2203349416775277,
+        0.2576677108275406
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Novice 4 vs 3 Goblins, CR 1",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.9985,
+      "loss": 0.0015,
+      "timeout": 0,
+      "anyDown": 0.329,
+      "meanDown": 0.088125,
+      "rounds": 2.708,
+      "critical": 0.2325876662636034,
+      "lossCI": [
+        0.0005102543486519297,
+        0.004401111899059467
+      ],
+      "downCI": [
+        0.30875288033003645,
+        0.349902773889339
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Novice 4 vs 3 Goblins, independent seed",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 91837,
+      "win": 0.9995,
+      "loss": 0.0005,
+      "timeout": 0,
+      "anyDown": 0.325,
+      "meanDown": 0.08475,
+      "rounds": 2.7865,
+      "critical": 0.23394287738913055,
+      "lossCI": [
+        0.00008826546015058292,
+        0.0028269350227618393
+      ],
+      "downCI": [
+        0.30482500482787267,
+        0.3458459863323069
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 6,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Reedwater 6 vs 4 Bandits, healing",
+      "party": 6,
+      "enemies": 4,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.9155,
+      "meanDown": 0.3055833333333333,
+      "rounds": 4.0485,
+      "critical": 0.2155223326527513,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.9024992477870031,
+        0.9269076274869708
+      ],
+      "actions": {
+        "heroes": 18,
+        "enemies": 12
+      },
+      "threat": 16,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Novice 4 vs 1 Roadside Bandit",
+      "party": 4,
+      "enemies": 1,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.0115,
+      "meanDown": 0.002875,
+      "rounds": 1.721,
+      "critical": 0.22931720985105442,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.007675170935940397,
+        0.017197852959760743
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 3
+      },
+      "threat": 4,
+      "rating": "Low risk"
+    },
+    {
+      "scenario": "Novice 4 vs 2 Roadside Bandits",
+      "party": 4,
+      "enemies": 2,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.998,
+      "loss": 0.0015,
+      "timeout": 0.0005,
+      "anyDown": 0.3535,
+      "meanDown": 0.10625,
+      "rounds": 3.4945,
+      "critical": 0.2244126247857215,
+      "lossCI": [
+        0.0005102543486519297,
+        0.004401111899059467
+      ],
+      "downCI": [
+        0.3328473290252137,
+        0.37471438643173655
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 6
+      },
+      "threat": 8,
+      "rating": "Challenging"
+    },
+    {
+      "scenario": "Novice 4 vs 3 Roadside Bandits",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.8715,
+      "loss": 0.1245,
+      "timeout": 0.004,
+      "anyDown": 0.8475,
+      "meanDown": 0.43,
+      "rounds": 6.8995,
+      "critical": 0.21215179801522105,
+      "lossCI": [
+        0.11074633065003775,
+        0.13969342466794749
+      ],
+      "downCI": [
+        0.8310788250186569,
+        0.8625887782489867
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 12,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Beginner 4 vs 2 Roadside Bandits",
+      "party": 4,
+      "enemies": 2,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.0235,
+      "meanDown": 0.005875,
+      "rounds": 2.592,
+      "critical": 0.2661986661986662,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.01771813278982021,
+        0.03110888028346862
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 6
+      },
+      "threat": 8,
+      "rating": "Low risk"
+    },
+    {
+      "scenario": "Beginner 4 vs 2 Dire Wolves",
+      "party": 4,
+      "enemies": 2,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.9435,
+      "loss": 0.0565,
+      "timeout": 0,
+      "anyDown": 0.811,
+      "meanDown": 0.358625,
+      "rounds": 4.509,
+      "critical": 0.2006975269499049,
+      "lossCI": [
+        0.04720528543896546,
+        0.06749519787268952
+      ],
+      "downCI": [
+        0.7932512445070476,
+        0.8275563083454334
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 6
+      },
+      "threat": 14,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Seasoned 4 vs 3 Dire Wolves",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.994,
+      "loss": 0.006,
+      "timeout": 0,
+      "anyDown": 0.6905,
+      "meanDown": 0.239375,
+      "rounds": 3.238,
+      "critical": 0.17818466433997127,
+      "lossCI": [
+        0.0034355600294584893,
+        0.01045855215984829
+      ],
+      "downCI": [
+        0.669890281147295,
+        0.7103792970469097
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 21,
+      "rating": "Challenging"
+    },
+    {
+      "scenario": "Veteran 4 vs 6 Dire Wolves",
+      "party": 4,
+      "enemies": 6,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.965,
+      "loss": 0.035,
+      "timeout": 0,
+      "anyDown": 0.81,
+      "meanDown": 0.343375,
+      "rounds": 4.0015,
+      "critical": 0.15768484378032213,
+      "lossCI": [
+        0.027795451573697436,
+        0.043987467794779606
+      ],
+      "downCI": [
+        0.7922185588529517,
+        0.8265928282347305
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 18
+      },
+      "threat": 42,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Seasoned 4 vs Hill Giant",
+      "party": 4,
+      "enemies": 1,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.7575,
+      "loss": 0.2425,
+      "timeout": 0,
+      "anyDown": 0.775,
+      "meanDown": 0.4655,
+      "rounds": 6.6675,
+      "critical": 0.11524805751376464,
+      "lossCI": [
+        0.22422117208537146,
+        0.2617661434788927
+      ],
+      "downCI": [
+        0.7561813922441188,
+        0.7927641930755992
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 3
+      },
+      "threat": 12,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Veteran 4 vs Ancient Dragon, 1 hero action tax",
+      "party": 4,
+      "enemies": 1,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.272,
+      "loss": 0.724,
+      "timeout": 0.004,
+      "anyDown": 0.9925,
+      "meanDown": 0.867375,
+      "rounds": 11.349,
+      "critical": 0.0836963811856647,
+      "lossCI": [
+        0.703993269591393,
+        0.7431478617235773
+      ],
+      "downCI": [
+        0.9876619756196671,
+        0.9954496635438278
+      ],
+      "actions": {
+        "heroes": 8,
+        "enemies": 3
+      },
+      "threat": 18,
+      "rating": "Extreme"
+    },
+    {
+      "scenario": "Veteran 4 vs Ancient Dragon, 1 boss action tax",
+      "party": 4,
+      "enemies": 1,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.9355,
+      "loss": 0.062,
+      "timeout": 0.0025,
+      "anyDown": 0.835,
+      "meanDown": 0.38825,
+      "rounds": 8.8105,
+      "critical": 0.12674450029728124,
+      "lossCI": [
+        0.052247389777369,
+        0.07343200524068033
+      ],
+      "downCI": [
+        0.8180929771812787,
+        0.8506225540263775
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 2
+      },
+      "threat": 18,
+      "rating": "Dangerous"
+    },
+    {
+      "scenario": "Beginner 4 mental builds vs 3 Bandits",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.1635,
+      "meanDown": 0.043375,
+      "rounds": 2.5535,
+      "critical": 0.2761867598656306,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.14793967802917163,
+        0.18035054211597362
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 12,
+      "rating": "Moderate"
+    },
+    {
+      "scenario": "Beginner 4 mental builds vs psychic resistance 3",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 0.995,
+      "loss": 0.005,
+      "timeout": 0,
+      "anyDown": 0.551,
+      "meanDown": 0.171875,
+      "rounds": 4.1245,
+      "critical": 0.27084859216955154,
+      "lossCI": [
+        0.0027181513013266943,
+        0.009179795123181112
+      ],
+      "downCI": [
+        0.5291237390656882,
+        0.5726807149390596
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 12,
+      "rating": "Challenging"
+    },
+    {
+      "scenario": "Beginner 4 mental builds vs psychic weakness 2",
+      "party": 4,
+      "enemies": 3,
+      "trials": 2000,
+      "seed": 71247,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.0065,
+      "meanDown": 0.001625,
+      "rounds": 1.6305,
+      "critical": 0.2990614052481988,
+      "lossCI": [
+        0,
+        0.0019171176005129348
+      ],
+      "downCI": [
+        0.0038025598686868152,
+        0.01108963520301945
+      ],
+      "actions": {
+        "heroes": 12,
+        "enemies": 9
+      },
+      "threat": 12,
+      "rating": "Low risk"
+    }
+  ],
+  "exact": [
+    {
+      "name": "RP + d4, CR 3",
+      "cr": 3,
+      "modifier": 0,
+      "exact": {
+        "hit": 0.625,
+        "critical": 0,
+        "total": 16
+      },
+      "mcHit": 0.62372,
+      "mcCrit": 0
+    },
+    {
+      "name": "d4 + d4, CR 5",
+      "cr": 5,
+      "modifier": 0,
+      "exact": {
+        "hit": 0.25,
+        "critical": 0.25,
+        "total": 16
+      },
+      "mcHit": 0.25438,
+      "mcCrit": 0.25438
+    },
+    {
+      "name": "d6 + d6, CR 7",
+      "cr": 7,
+      "modifier": 0,
+      "exact": {
+        "hit": 0.16666666666666666,
+        "critical": 0.16666666666666666,
+        "total": 36
+      },
+      "mcHit": 0.17078,
+      "mcCrit": 0.17078
+    },
+    {
+      "name": "d10 triple, CR 11",
+      "cr": 11,
+      "modifier": 0,
+      "exact": {
+        "hit": 0.28,
+        "critical": 0.28,
+        "total": 1000
+      },
+      "mcHit": 0.28122,
+      "mcCrit": 0.28122
+    },
+    {
+      "name": "d4 + d4 vs defense advantage",
+      "cr": 4,
+      "modifier": -1,
+      "exact": {
+        "hit": 0.25,
+        "critical": 0.25,
+        "total": 16
+      },
+      "mcHit": 0.25438,
+      "mcCrit": 0.25438
+    },
+    {
+      "name": "d4 + d4 vs defense weakness",
+      "cr": 4,
+      "modifier": 1,
+      "exact": {
+        "hit": 0.875,
+        "critical": 0.25,
+        "total": 16
+      },
+      "mcHit": 0.8754,
+      "mcCrit": 0.25438
+    }
+  ]
+}

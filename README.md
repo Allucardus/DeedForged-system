@@ -1,6 +1,20 @@
-# Deedforged 0.4.3 playtest
+# Deedforged 0.4.9 — playtest
 
-**Chat dice:** An original compact native v14 rich-text composer tray provides dice, modifiers, keep-high/low, visibility and a calculator. The token controls include a standalone calculator and sidebar navigator. The native sidebar recovery retries a failed visible tab click once, without replacing Foundry handlers. See [release notes](RELEASE_0.4.3.md) and [complete install package](releases/v0.4.3/README.md).
+**Boss creator and defeat:** GM Desk → Boss creator. At 0 PH or MH, heroes are incapacitated; no automatic death. Permanent PC death requires GM/player agreement. See [release notes](RELEASE_0.4.9.md). The [separate PDF library](https://github.com/Allucardus/Deedforge-PDF-s) contains the new handbooks and defeat reference.
+
+## v0.4.7 balance rules
+
+Raw Potential is d4−1 on every roll; natural dice are preserved for critical matching, RP cannot create a critical. Novice: choose one d4 attribute in the starter wizard, five trained skills and three trained powers; PH/MH 7 each. New higher-tier characters start at 8/9/10 health and 8/20/35 respective health Marks. Existing world: Settings → Deedforged playtest content → Preview actor balance conversion. Select only matching actors; backup before applying. No automatic conversion, no scene token overrides. Native compendiums are updated in place. Reimport stock encounters as new copies if needed. See RELEASE_0.4.7.md.
+
+# Deedforged 0.4.5 — messenger and chat identities
+
+The private messenger now has a prominent **GM only** recipient shortcut, separate GM and player sections, key-readiness indicators, and a clear empty state. The sender is not a selectable recipient; everyone still retains their own message in history. Secure language filtering and GM oversight are unchanged.
+
+Native chat portraits now use an original per-message rendering implementation, with token/actor/player image preference, size, optional player-colored outline and player name. Hidden tokens and unauthorized messages are not decorated. The standalone dice window from 0.4.4 remains unchanged. See [release notes](RELEASE_0.4.5.md).
+
+# Deedforged 0.4.4 — sidebar isolation test build
+
+**Free dice:** The tray is now an independent, movable Foundry window (left token toolbar → Free dice tray). Its roll, modifier, keep-high/low, visibility and calculator controls are retained. All native chat mounting, render/activation hooks, DOM observers and automatic sidebar recovery have been removed. This is an isolation candidate for live 14.371 testing, not a confirmed live sidebar fix. See [release notes](RELEASE_0.4.4.md).
 
 **Shared points:** Start each pool at one per player, cap twice party size, carry between sessions. Reset at new adventure/volume or a distinct GM-declared downtime event; downtime preserves claimed rewards. Player requests require GM approval. See the release notes for costs, GM spending and manual/automated effects. The two normal healing attempts have one paid Dramatic Recovery exception. Library exceptions now require an actual GM request; duplicate training requests are serialized by the primary GM.
 
@@ -60,7 +74,7 @@ Ignore non-text skill parent values in passive equipment matching.
 
 ## Current system 0.2.8 — Companion Bond
 
-Choose **Companion Bond** in a starting ability slot (or learn it later with GM approval). Open **Companions → Create companion sheet**, choose two skills and one ability, and begin each track at Raw Potential, PH/MH 10, speed 10 ft. One active companion shares the owner’s actions and reaction. Command its own checks and powers; its Marks grow with use, along with its owner’s Bond and command skill. Legacy profiles require conversion. Use **Adjust trackers** to correct actions, PH, MH and reaction for controlled actors; on the companion use Open companion sheet. The GM adjudicates incoming companion effects and marker positioning. This update supersedes old Vitality, trick and free-companion instructions.
+Choose **Companion Bond** in a starting ability slot (or learn it later with GM approval). Open **Companions → Create companion sheet**, choose two skills and one ability, and begin each track at Raw Potential, PH/MH 7, speed 10 ft. One active companion shares the owner’s actions and reaction. Command its own checks and powers; its Marks grow with use, along with its owner’s Bond and command skill. Legacy profiles require conversion. Use **Adjust trackers** to correct actions, PH, MH and reaction for controlled actors; on the companion use Open companion sheet. The GM adjudicates incoming companion effects and marker positioning. This update supersedes old Vitality, trick and free-companion instructions.
 
 # DEEDFORGED — v0.2.7 • Mastery, Equipment, Forms, Notes & Six Defenses
 
@@ -127,7 +141,7 @@ Game design: Kurt Palmer. Standalone game system; no Pathfinder, D&D, Simple Wor
 - The native v14 ChatMessage user field is now used to identify the real message author. No socket registration, dependencies, or new player permissions are needed. Shared combat uses an online primary GM to commit the exchange. Script and contract tests cover the new workflow; a licensed live Foundry instance was unavailable.
 
 ## New in 0.1.12 — Reedwater pregenerated heroes
-- **Compendium Packs → Reedwater Pregenerated Heroes** is a dedicated Actor pack. Import a single hero or all six. Each has a complete starting sheet, five broad skills, three named abilities, starting equipment, zero Marks, Raw Potential, 10 PH/MH and 10 ft. MOV. Assign player ownership to the imported Actor using Foundry's Configure Ownership; then drag the linked token onto a scene.
+- **Compendium Packs → Reedwater Pregenerated Heroes** is a dedicated Actor pack. Import a single hero or all six. Each has a complete starting sheet, five broad skills, three named abilities, starting equipment, one trained attribute and 7 PH/MH and 10 ft. MOV. Assign player ownership to the imported Actor using Foundry's Configure Ownership; then drag the linked token onto a scene.
 - Alternatively, in Game Settings → Deedforged playtest content → Import content, click **Import all six Reedwater heroes** to create only missing heroes in a Reedwater Pregenerated Heroes actor folder. It recognizes existing heroes by name or stock artwork marker, including earlier adventure imports.
 - The original free adventure already contains these same six characters. Use the standalone pack/import shortcut if you only need characters. Do not import duplicate heroes into a world that already has them.
 - All six have newly illustrated portraits and matching round transparent-corner tokens. Stock asset paths are unchanged, so existing imported heroes using those paths receive the new art when Foundry restarts/reloads. Custom images and existing character progress are not overwritten. Use Refresh creature & hero artwork only for older stock placeholders.
@@ -153,7 +167,7 @@ Game design: Kurt Palmer. Standalone game system; no Pathfinder, D&D, Simple Wor
 
 ### What's changed
 - New characters choose five broad skills and three eligible powers at Raw Potential with zero Marks. Unlisted broad skills are still available for checks and can be learned through play. Existing characters keep their items.
-- PH and MH grow independently at 8/20/35/55 hardship Marks. Each rank adds 1 maximum health (and 1 remaining health unless already at zero); the cap for a starting pool of 10 is 14. Each track earns at most one Mark per meaningful encounter/challenge. The GM must approve qualifying hardship, not simply damage or healing.
+- PH and MH grow independently at 8/20/35/55 hardship Marks. Each rank adds 1 maximum health (and 1 remaining health unless already at zero); the cap for a starting pool of 7 is 11. Each track earns at most one Mark per meaningful encounter/challenge. The GM must approve qualifying hardship, not simply damage or healing.
 - Health progress and GM award controls appear on the actor sheet. Check dialogs have a qualifying hardship choice; award Marks only after resolution. The next encounter/challenge renews eligibility. New versioned reference journals can be imported without overwriting prior journals.
 - Sheet portrait editing uses the inherited DocumentSheetV2 editImage action. Character/item sheets and import menu use ApplicationV2/HandlebarsApplicationMixin. Item rows honor native item sort order.
 - Both health pools are explicitly registered for token bars. Newly created character tokens link to their actor; creature tokens are unlinked by default. Existing explicit prototype settings are preserved.
@@ -186,7 +200,7 @@ This is a local ZIP distribution, not a package published in Foundry's directory
 
 ## Your first character
 1. In Actors, create a **Character**. Unarmed is automatically seeded at 0 Marks. Click **Choose starting skills & powers** to select five distinct broad skills and three eligible named powers, each at zero Marks and Raw Potential.
-2. Fill the character's name, ancestry, background, and identity. PH/MH start at 10/10, Guard 0, stats start RP, MOV starts 10 ft.
+2. Fill the character's name, ancestry, background, and identity. PH/MH start at 7/7, Guard 0, one chosen attribute starts at d4 (25 Marks), others RP, MOV starts 10 ft.
 3. Use each section’s Add or Browse library buttons to create gear or learn additional entries during play. Choose a movement mode only after GM approval. The catalog checks prerequisite ranks; check the GM-approved exception only with permission. The game has no character classes or overall character level.
 4. Create a custom entry when an ability, skill, weapon or mode is not listed. Edit its data and fiction. For a second fire spell, use the Copy button on an existing power, provide a new name, and the new ability starts with 0 Marks / RP / P0 Q0 R0 A0 D0 H0 V0.
 5. Click the dice button beside a skill or General check. Choose attribute, CR, actions and whether use is meaningful. If injured, select the exact dice to keep. Face results and outcomes appear in chat.

@@ -26,10 +26,10 @@ test("Optional dice removal and compulsory minimum",()=>{
  assert.throws(()=>R.retain(pool,[1,1],0));assert.throws(()=>R.retain(pool,[],0));assert.throws(()=>R.retain(pool,[0,1,2],1));
 });
 test("Defense raw face, separate attack modifiers and shield availability",()=>{
- assert.equal(R.defenseScore([{rank:0,value:1},{rank:0,value:3}]),3);
+ assert.equal(R.defenseScore([{rank:0,value:1},{rank:0,value:3}]),2);
  const d=D.effectiveDefense(3,["AGI","Dodge",""],{area:true});assert.equal(d.score,3);assert.equal(d.attackModifier,1);
  assert.equal(R.evaluate([{rank:1,value:2}],4,2).successes,1);
- assert.equal(R.evaluate([{rank:0,value:3}],4,2).successes,0);
+ assert.equal(R.evaluate([{rank:0,value:3}],4,2).successes,1);
  assert.equal(R.evaluate([{rank:0,value:4}],5,2).successes,1);
  const a={type:"character",system:{},items:[]};assert.ok(!E.defenseChoices(a,"physical").some(x=>x.key==="shield"));
  a.items.push({name:"Shield",type:"armor",system:{tags:"shield",equipped:true}});assert.ok(E.defenseChoices(a,"physical").some(x=>x.key==="shield"));

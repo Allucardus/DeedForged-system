@@ -1,3 +1,5 @@
+import {BossBuilder,openBossBuilder} from "./boss-builder.mjs";
+import {EncounterBuilder,openEncounterBuilder} from "./encounter-builder.mjs";
 import {openBossArena} from "./boss-arenas.mjs";
 import {pointPools,editPointPools,renderPointBars,registerPointHooks} from "./point-pools.mjs";
 import {portalCredit} from "./campaign-memory.mjs";
@@ -48,12 +50,12 @@ async function createHero(){
 }
 async function createCreature(){
  E.requireGM();
- const f=await E.form("Creature builder • basic profile",E.field("Name",'<input name="name" required>')+E.field("Creature role",E.select("role",["Mob","Encounter","Solo"].map(x=>E.option(x,x,x==="Encounter"))))+E.field("Tier / description",'<input name="tier" placeholder="e.g. Lesser creature">')+E.field("Physical Health",E.number("ph",10,1,99))+E.field("Mental Health",E.number("mh",10,1,99))+E.field("Armor reduction",E.select("armor",[0,1,2,3].map(n=>E.option(n,n+" reduction"))))+E.field("Default defense",'<input name="defense" value="Dodge · AGI + d4 Acrobatics">')+E.field("Threat (from bestiary; GM sets)",E.number("threat",1,0,99)),"Next: attack");
+ const f=await E.form("Creature builder • basic profile","<p>Mob: 1–3 PH/MH, H0, no reaction. Encounter: 5–8 for Novice-party foes; increase for stronger parties. Solo: start around 16–20 for Novices and add a warned objective or hazard. These are estimates, not mandatory maxima.</p>"+E.field("Name",'<input name="name" required>')+E.field("Creature role",E.select("role",["Mob","Encounter","Solo"].map(x=>E.option(x,x,x==="Encounter"))))+E.field("Tier / description",'<input name="tier" placeholder="e.g. Lesser creature">')+E.field("Physical Health",E.number("ph",7,1,99))+E.field("Mental Health",E.number("mh",7,1,99))+E.field("Armor reduction",E.select("armor",[0,1,2,3].map(n=>E.option(n,n+" reduction"))))+E.field("Default defense",'<input name="defense" value="Dodge · AGI + d4 Acrobatics">')+E.field("Threat (from bestiary; GM sets)",E.number("threat",1,0,99)),"Next: attack");
  if(!f?.name?.trim())return;
  const atk=await E.form("Creature builder • basic attack",E.field("Attack name",'<input name="name" value="Strike">')+E.field("Damage track",E.select("kind",[E.option("physical","Physical"),E.option("mental","Mental")]))+E.field("Attribute",E.select("stat",Object.entries(R.STATS).map(([k,v])=>E.option(k,v))))+E.field("Training",E.select("rank",R.RANKS.map((n,j)=>E.option(j,n+" • "+R.DICE[j]))))+E.field("Harm bonus",E.number("harm",0,0,4))+E.field("Normal range (ft.)",E.number("range",5,0,500))+E.check("ranged","Has ranged trait")+E.field("Actions",E.number("cost",1,1,3)),"Create creature");
  if(!atk?.name?.trim())return;
  const ph=R.clamp(f.ph,1,99),mh=R.clamp(f.mh,1,99),armor=R.clamp(f.armor,0,3);
- const a=await foundry.documents.Actor.create({name:f.name.trim(),type:"creature",system:{tier:f.tier,creatureRole:["Mob","Encounter","Solo"].includes(f.role)?f.role:"Encounter",threat:R.clamp(f.threat,0,99),ph:{value:ph,max:ph},mh:{value:mh,max:mh},guard:{value:armor,max:armor,armor:["clothing","light","medium","heavy"][armor]},defense:f.defense,advance:false},items:[{name:atk.name.trim(),type:"weapon",system:{creatureBasic:true,kind:atk.kind,attributes:atk.stat,marks:R.THRESHOLDS.skill[R.clamp(atk.rank,0,4)],fixedH:R.clamp(atk.harm,0,4),baseRange:R.clamp(atk.range,0,500),cost:R.clamp(atk.cost,1,3),tags:atk.ranged?"ranged":"",weaponType:atk.name.trim()}}]});
+ const a=await foundry.documents.Actor.create({name:f.name.trim(),type:"creature",system:{tier:f.tier,creatureRole:["Mob","Encounter","Solo"].includes(f.role)?f.role:"Encounter",threat:R.clamp(f.threat,0,99),ph:{value:ph,max:ph},mh:{value:mh,max:mh},action:{value:f.role==="Mob"?2:3,max:f.role==="Mob"?2:3,reaction:f.role==="Mob"?0:1},guard:{value:armor,max:armor,armor:["clothing","light","medium","heavy"][armor]},defense:f.defense,advance:false},items:[{name:atk.name.trim(),type:"weapon",system:{creatureBasic:true,kind:atk.kind,attributes:atk.stat,marks:R.THRESHOLDS.skill[R.clamp(atk.rank,0,4)],fixedH:R.clamp(atk.harm,0,4),baseRange:R.clamp(atk.range,0,500),cost:R.clamp(atk.cost,1,3),tags:atk.ranged?"ranged":"",weaponType:atk.name.trim()}}]});
  a.sheet.render({force:true});ui.notifications.info("Creature created. Review attributes, powers, traits and threat on its sheet.");
 }
 async function requestCheck(){
@@ -85,25 +87,11 @@ async function loot(){
  if(coins)await a.update({"system.coins":a.system.coins+coins});
  await E.chat(a,"Loot received","<p>"+E.esc(name||"Coins")+" · "+coins+" coins. Review equipment details on the sheet.</p>");
 }
-async function encounterPlanner(){
- E.requireGM();await E.loadCatalog();const creatures=E.actorCatalog.filter(a=>a.type==="creature").sort((a,b)=>a.name.localeCompare(b.name));let plan=[];
- for(;;){
-  const total=plan.reduce((n,x)=>n+x.qty*(Number(x.creature.system.threat)||0),0);
-  const f=await E.form("Encounter planner",'<p>Threat total: <b>'+total+'</b>. Compare with the Bestiary and GM guide; placement and encounter difficulty remain GM decisions.</p>'+plan.map(x=>'<p>'+x.qty+' × '+E.esc(x.creature.name)+' • Threat '+(Number(x.creature.system.threat)||0)+'</p>').join("")+E.field("Add creature",E.select("creature",creatures.map((c,j)=>E.option(j,c.name+" • Threat "+(c.system.threat??0),false,{group:c.system.tier??"Creatures"}))))+E.field("Quantity",E.number("qty",1,1,12)),"Add",[{key:"clear",label:"Clear"},{key:"create",label:"Create actors"}]);
-  if(!f)return;if(f.nav==="clear"){plan=[];continue;}if(f.nav==="create"){
-   if(!plan.length)throw Error("Add creatures first.");
-   for(const row of plan){const data=foundry.utils.deepClone(row.creature);delete data._id;data.name=row.creature.name+" (Encounter)";const actor=await foundry.documents.Actor.create(data);if(row.qty>1)ui.notifications.info(actor.name+": place "+row.qty+" unlinked tokens.");}
-   ui.notifications.info("Encounter actor profiles created. Drag unlinked tokens onto the scene and add them to combat.");return;
-  }
-  const c=creatures[Number(f.creature)];if(!c)throw Error("Choose a creature.");const qty=R.clamp(f.qty,1,12);
-  const prior=plan.find(x=>x.creature.name===c.name);if(prior)prior.qty=Math.min(12,prior.qty+qty);else plan.push({creature:c,qty});
- }
-}
 class GMDesk extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)){
  static DEFAULT_OPTIONS={id:"deedforged-gm-desk",classes:["deedforged","df-gm-desk"],window:{title:"Deedforged • GM desk"},position:{width:620,height:650},actions:{
   open:safe(async(_e,t)=>{E.requireGM();(await actorById(t.dataset.uuid))?.sheet.render({force:true})}),
   tutorial:safe(async()=>E.form("First session • Reedwater walkthrough","<ol><li>Open the Compendium sidebar → Free Starter Adventures → import The Lantern at Reedwater.</li><li>Import Reedwater heroes from this desk and assign each player OWNER access. Or create a new hero.</li><li>Open the Lantern Square scene and let players try a general check. Use Request check from this desk when ready.</li><li>At the washed road, show the Move budget and a meaningful movement challenge. Confirm terrain with the GM.</li><li>When combat begins, select a token, target an opponent, and use its Play tab or the token toolbar die. Review actions, range, and first defense.</li><li>Let players pick standard damage or ask for special effects. Show the automatic health and Marks updates.</li><li>At the end, use rest and advancement snapshot. Follow the adventure journals for actual encounter details.</li></ol>","Close")),
-  points:safe(async()=>{await editPointPools();refreshGMDesk()}),challenge:safe(async()=>E.newChallenge()),group:safe(groupChallenge),loot:safe(loot),craft:safe(async()=>X.nextDay()),request:safe(requestCheck),hero:safe(createHero),creature:safe(createCreature),encounter:safe(encounterPlanner),
+  points:safe(async()=>{await editPointPools();refreshGMDesk()}),challenge:safe(async()=>E.newChallenge()),group:safe(groupChallenge),loot:safe(loot),craft:safe(async()=>X.nextDay()),request:safe(requestCheck),hero:safe(createHero),creature:safe(createCreature),encounter:safe(openEncounterBuilder),boss:safe(openBossBuilder),
   importHeroes:safe(async()=>E.importPregeneratedHeroes()),importContent:safe(async()=>E.importContent()),landing:safe(async()=>createOrOpenLanding()),bossArena:safe(openBossArena),
   recovery:safe(async()=>{const a=await pickActor();if(a)await E.manualRecovery(a)}),rest:safe(async()=>{const a=await pickActor();if(a)await E.rest(a)}),
   hardship:safe(async()=>{const a=await pickActor();if(a)await E.manualHealthMark(a)}),summary:safe(sessionSummary),portal:safe(async()=>{const a=await pickActor({characters:true});if(a)await portalCredit(a)}),
@@ -131,9 +119,13 @@ export function registerPlayTools(){
  game.settings.register(ID,"reduceEffects",{name:"Reduce optional animation broadcasts",scope:"world",config:true,type:Boolean,default:false});
  game.settings.register(ID,"animations",{name:"Sequencer attack animations",hint:"Automatically choose JB2A effects for public resolved attacks; item settings override. Disable for reduced effects or missing modules.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.registerMenu(ID,"gmDesk",{name:"Deedforged GM desk",label:"Open GM desk",hint:"Party, checks, content, recovery, creation and pending combat.",icon:"fa-solid fa-clipboard-list",type:GMDesk,restricted:true});
+ game.settings.registerMenu(ID,"encounterBuilder",{name:"Deedforged Encounter builder",label:"Open encounter builder",hint:"Compare party and opposition with repeatable combat estimates.",icon:"fa-solid fa-scale-balanced",type:EncounterBuilder,restricted:true});
+ game.settings.registerMenu(ID,"bossBuilder",{name:"Deedforged Boss creator",label:"Open boss creator",hint:"Create Solo creatures with phase notes and compare encounter estimates.",icon:"fa-solid fa-dragon",type:BossBuilder,restricted:true});
  Hooks.on("getSceneControlButtons",controls=>{
   if(!controls.tokens?.tools)return;const tools=controls.tokens.tools;
   tools.deedPlay={name:"deedPlay",title:"Deedforged quick play (selected token)",icon:"fa-solid fa-dice-d20",order:Object.keys(tools).length,button:true,onChange:()=>quickAction().catch(E.warn)};
+  if(game.user.isGM)tools.deedEncounter={name:"deedEncounter",title:"Deedforged encounter builder",icon:"fa-solid fa-scale-balanced",order:Object.keys(tools).length,button:true,visible:true,onChange:openEncounterBuilder};
+  if(game.user.isGM)tools.deedBoss={name:"deedBoss",title:"Deedforged boss creator",icon:"fa-solid fa-dragon",order:Object.keys(tools).length,button:true,visible:true,onChange:openBossBuilder};
   if(game.user.isGM)tools.deedDesk={name:"deedDesk",title:"Deedforged GM desk",icon:"fa-solid fa-clipboard-list",order:Object.keys(tools).length,button:true,visible:true,onChange:openGMDesk};
  });
 }

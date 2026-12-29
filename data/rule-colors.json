@@ -1,0 +1,9 @@
+{
+  "actions": {"hex":"#E3BD75","label":"Actions"},
+  "reaction": {"hex":"#B49AE8","label":"Reaction"},
+  "ph": {"hex":"#CA7568","label":"Physical health and PH healing"},
+  "mh": {"hex":"#7EBBB8","label":"Mental health and MH healing"},
+  "movement": {"hex":"#79A7E2","label":"Movement and Stride"},
+  "critical": {"hex":"#F09C59","label":"Critical success"},
+  "marks": {"hex":"#87BD81","label":"Marks and advancement"}
+}

@@ -2,7 +2,12 @@ import * as R from "./rules.mjs";
 export const BASE_SKILLS=["Acrobatics","Animal Handling","Arcana","Athletics","Crafting","Deception","Insight","Intimidation","Investigation","Leadership","Lore","Medicine","Melee Combat","Perception","Performance","Persuasion","Piloting","Ranged Combat","Religion","Resolve","Stamina","Stealth","Survival","Technology","Thievery"];
 export const LEGACY_PARENT={"Unarmed Combat":"Melee Combat",Engineering:"Technology",Computing:"Technology",Navigation:"Survival",Etiquette:"Persuasion",Commerce:"Persuasion",Xenology:"Lore"};
 export const DEFENSE_SPECIALIZATIONS={Dodge:"Acrobatics",Parry:"Melee Combat",Brace:"Stamina",Counter:"Investigation","Read Intent":"Insight",Defy:"Resolve","Shield Block":"Melee Combat"};
-export const START_TIERS=[{name:"Novice",rank:1},{name:"Beginner",rank:2},{name:"Seasoned",rank:3},{name:"Veteran",rank:4}].map(x=>({...x,marks:R.THRESHOLDS.skill[x.rank],statMarks:R.THRESHOLDS.stat[x.rank-1]}));
+export const START_TIERS=[{name:"Novice",rank:1},{name:"Beginner",rank:2},{name:"Seasoned",rank:3},{name:"Veteran",rank:4}].map(x=>({...x,marks:R.THRESHOLDS.skill[x.rank],statMarks:R.THRESHOLDS.stat[x.rank-1],healthMarks:R.THRESHOLDS.health[x.rank-1],health:R.healthMaximum(x.rank-1)}));
+export function startingStatMarks(tier,choice,key,old=0){return Math.max(old,tier.statMarks,tier.rank===1&&choice===key?R.THRESHOLDS.stat[1]:0);}
+export function startingHealth(tier,track,oldMarks=0){
+ const marks=Math.max(oldMarks,tier.healthMarks),increase=R.rank(marks,"health")-R.rank(oldMarks,"health");
+ return {marks,max:track.max+increase,value:track.value>0?Math.min(track.max+increase,track.value+increase):0};
+}
 export const cleanText=v=>typeof v==="string"&&!/\[object Object\]|^object\/object$/i.test(v.trim())?v:"";
 export const isGeneralCheck=v=>String(v??"").trim().toLowerCase()==="general check";
 export const isBasicDefenseName=v=>Object.keys(DEFENSE_SPECIALIZATIONS).some(n=>n.toLowerCase()===String(v??"").trim().toLowerCase());

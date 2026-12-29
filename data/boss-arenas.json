@@ -13,7 +13,15 @@
     "gmArt": "systems/deedforged/assets/fractured-horizon/drowned-stair-gm.webp",
     "layout": "24 \u00d7 18 squares. Enter west (2\u20135, 8\u201311); workers north (11\u201314, 3\u20134); sluice wheel east (20, 9); seal sockets (20, 5) and (20, 14); Ram starts (13, 9).",
     "goals": "Two full successes to rescue the workers; two to close the wheel. Each task may use Athletics, Crafting, or a fitting power at CR3. A helper can carry a rescued worker to the west exit. The Ram becomes peaceful once both tasks are complete; reducing it to 0 PH also stops it, but water must still be diverted.",
-    "lair": "Round 1 start: mark a straight 5-ft-wide channel through the center. Round 2 start: the surge floods it. Anyone still in that strip chooses a free CR3 Athletics/Acrobatics check or is pushed 5 ft and takes 1 PH bludgeoning. Success avoids both. Show the marked channel one whole round first; no additional damage or Mark for free avoidance. The valve cancels later surges."
+    "lair": "Round 1 start: mark a straight 5-ft-wide channel through the center. Round 2 start: the surge floods it. Anyone still in that strip chooses a free CR3 Athletics/Acrobatics check or is pushed 5 ft and takes 1 PH bludgeoning. Success avoids both. Show the marked channel one whole round first; no additional damage or Mark for free avoidance. The valve cancels later surges.",
+    "balance047": {
+      "name": "Gate Ram",
+      "ph": 20,
+      "mh": 10,
+      "role": "Solo",
+      "note": "Use the printed attacks, objective and warned lair event. Do not reset health. Aim for 4\u20137 rounds; objective success may end sooner.",
+      "phase": "At PH 10 or after the first rescue, use the horn-flash phase."
+    }
   },
   {
     "id": "runaway-engine",
@@ -29,7 +37,15 @@
     "gmArt": "systems/deedforged/assets/fractured-horizon/runaway-engine-gm.webp",
     "layout": "24 \u00d7 18 squares. Engine cab (19\u201323, 7\u201311); passenger car (2\u20137, 7\u201311); tracks run east-west; switch deck (18\u201321, 2\u20135); service catwalk (7\u201317, 12\u201314); Horror (13, 9).",
     "goals": "Two progress at each of brake, passenger evacuation and route switch. Pilot/Technology or Crafting at CR4 for brake; Athletics/Leadership CR3 for evacuation; Piloting/Survival CR4 for switch. A qualified Josie can do brake work while heroes defend her. Resolve the moving vehicle using existing crew actions.",
-    "lair": "At the start of odd rounds mark three adjacent squares on the tracks, then on the next round start a burst of steam. Anyone there chooses a free CR4 Acrobatics/Stamina check. Failure deals 1 PH fire and pushes 5 ft; success avoids it. A player can use 1 action to vent a marked pipe before the burst. Announce the effect even if the GM changes the chosen strip."
+    "lair": "At the start of odd rounds mark three adjacent squares on the tracks, then on the next round start a burst of steam. Anyone there chooses a free CR4 Acrobatics/Stamina check. Failure deals 1 PH fire and pushes 5 ft; success avoids it. A player can use 1 action to vent a marked pipe before the burst. Announce the effect even if the GM changes the chosen strip.",
+    "balance047": {
+      "name": "Rail Horror",
+      "ph": 20,
+      "mh": 12,
+      "role": "Solo",
+      "note": "Use the printed attacks, objective and warned lair event. Do not reset health. Aim for 4\u20137 rounds; objective success may end sooner.",
+      "phase": "At PH 10 or two brake progress, detach from the engine."
+    }
   },
   {
     "id": "last-memory",
@@ -45,7 +61,15 @@
     "gmArt": "systems/deedforged/assets/fractured-horizon/last-memory-gm.webp",
     "layout": "24 \u00d7 18 squares. Refuge entry west (2\u20135, 8\u201311); first name anchor (6, 4), second (12, 3), third (19, 5); clock dais (12\u201315, 8\u201311); street exits west and south (12, 17).",
     "goals": "Restore a name at each anchor (1 full success each, Lore/Investigation/Persuasion CR4, or a consenting story). Secure evacuation exits: 2 progress total. Unwritten disperses when the names and exits are safe. Never require an actual PC memory or trauma sacrifice.",
-    "lair": "Round 1 end: mark two 10-ft-square blank zones. Round 2 end: creatures remaining in a zone take 1 MH psychic unless a free CR4 Resolve check succeeds; a successful check avoids Harm. In the next round these zones lift. Each restored name removes one marked zone; never more than two, one event each round."
+    "lair": "Round 1 end: mark two 10-ft-square blank zones. Round 2 end: creatures remaining in a zone take 1 MH psychic unless a free CR4 Resolve check succeeds; a successful check avoids Harm. In the next round these zones lift. Each restored name removes one marked zone; never more than two, one event each round.",
+    "balance047": {
+      "name": "The Unwritten",
+      "ph": 28,
+      "mh": 16,
+      "role": "Solo",
+      "note": "Use the printed attacks, objective and warned lair event. Do not reset health. Aim for 4\u20137 rounds; objective success may end sooner.",
+      "phase": "At MH 8 or two restored names, offer the printed bargain."
+    }
   },
   {
     "id": "reactor-edge",
@@ -61,7 +85,15 @@
     "gmArt": "systems/deedforged/assets/fractured-horizon/reactor-edge-gm.webp",
     "layout": "24 \u00d7 18 squares. Crew hatch (1\u20134, 8\u201311), relay A (6, 3), relay B (18, 3), relay C (18, 15), avatar (12, 9); beam conduits across rows 6 and 12; cover on gantries.",
     "goals": "Two full successes at each relay using Technology/Crafting or a suitable power at CR5 (CR4 for a qualified helper). A free essential clue: relay panels show sequence A, B, C. Heroes can do them in any order; Oriel can handle one independent small task with proof, not a free PC action.",
-    "lair": "Round 1 or after first relay: red warning lights mark a 10-ft-wide beam lane. One full round later it fires, 2 PH energy for those still inside unless a free CR5 Stamina/Acrobatics check succeeds. Apply matching armor/resistance/minimum 1 as a hazard packet; success avoids all. May shield behind solid cover or spend 2 success progress on emergency shutter to cancel. Never fire without a full round warning."
+    "lair": "Round 1 or after first relay: red warning lights mark a 10-ft-wide beam lane. One full round later it fires, 2 PH energy for those still inside unless a free CR5 Stamina/Acrobatics check succeeds. Apply matching armor/resistance/minimum 1 as a hazard packet; success avoids all. May shield behind solid cover or spend 2 success progress on emergency shutter to cancel. Never fire without a full round warning.",
+    "balance047": {
+      "name": "Reactor Avatar",
+      "ph": 32,
+      "mh": 17,
+      "role": "Solo",
+      "note": "Use the printed attacks, objective and warned lair event. Do not reset health. Aim for 4\u20137 rounds; objective success may end sooner.",
+      "phase": "At PH 16 or the second relay, lose 1 armor and channel the reactor."
+    }
   },
   {
     "id": "last-dawn",
@@ -77,6 +109,14 @@
     "gmArt": "systems/deedforged/assets/fractured-horizon/last-dawn-gm.webp",
     "layout": "24 \u00d7 18 squares. Venn/refuge west (2\u20135, 8\u201311); anchor stations at (5, 3), (12, 2), (19, 4), (19, 14), (5, 15); central engine (12, 9); two safe alcoves.",
     "goals": "Six total progress distributed among at least three anchors (2 each). Use evidence from other worlds plus a fitting skill at CR5\u20136. Walk to a station, make a check, or use a ranged legal power. Essential proof is always available if the group has recovered an ally or made a costly substitute route. Stop the merger by disabling anchors or by beating Sentinel and shutting off the engine.",
-    "lair": "End of each odd round announce a 10-ft-wide merging lane between two active doors. One full round later it pulses, 2 MH psychic or 2 PH energy as announced. A free CR5 appropriate check avoids all; armor/resistance apply normally on physical hazard. Leave the lane, close an anchor, or shelter behind an intact cover zone. No surprise second lane."
+    "lair": "End of each odd round announce a 10-ft-wide merging lane between two active doors. One full round later it pulses, 2 MH psychic or 2 PH energy as announced. A free CR5 appropriate check avoids all; armor/resistance apply normally on physical hazard. Leave the lane, close an anchor, or shelter behind an intact cover zone. No surprise second lane.",
+    "balance047": {
+      "name": "Observatory Sentinel",
+      "ph": 34,
+      "mh": 18,
+      "role": "Solo",
+      "note": "Use the printed attacks, objective and warned lair event. Do not reset health. Aim for 4\u20137 rounds; objective success may end sooner.",
+      "phase": "At PH 17 or three progress, pause Meridian Sweep for one round."
+    }
   }
 ]

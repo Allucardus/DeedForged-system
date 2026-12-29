@@ -44,8 +44,8 @@ test("Map counters are native movable Drawings with independent persistent label
  assert.equal(a.text,"Air supply\n3");assert.equal(a.locked,false);assert.equal(a.shape.type,"e");assert.equal(a.shape.width,a.shape.height);assert.equal(a.x,10);assert.equal(a.author,"gm");
  const s=a.flags.deedforged.mapCounter;assert.equal(C.counterChange(s,"minus").value,2);assert.equal(C.counterChange({...s,value:0},"minus").value,0);assert.equal(C.counterChange({...s,value:9},"reset").value,3);assert.equal(b.flags.deedforged.mapCounter.value,8);
 });
-test("Defense floors RP dice to d4 for both sides of workflow but never advances rank",()=>{
- const pool=[R.die(0,"stat"),R.die(2,"skill")];const d=R.defensePool(pool);assert.deepEqual(d.map(x=>x.rank),[1,2]);assert.equal(d[0].sides,4);assert.equal(pool[0].rank,0);assert.equal(R.defenseScore(d.map((x,i)=>({...x,value:i+2}))),3);assert.equal(R.evaluate([{...pool[0],value:3}],3).successes,0);
+test("Defense preserves RP rank and applies the same d4−1 rule",()=>{
+ const pool=[R.die(0,"stat"),R.die(2,"skill")];const d=R.defensePool(pool);assert.deepEqual(d.map(x=>x.rank),[0,2]);assert.equal(d[0].sides,4);assert.equal(pool[0].rank,0);assert.equal(R.defenseScore(d.map((x,i)=>({...x,value:i+2}))),3);assert.equal(R.evaluate([{...pool[0],value:3}],3).successes,0);
 });
 test("External book references migrate only old local PDF links and preserve page ownership",()=>{
  const p={_id:"page",type:"pdf",src:"systems/deedforged/assets/rules/Deedforged_Starter_Rules.pdf",ownership:{default:2}};

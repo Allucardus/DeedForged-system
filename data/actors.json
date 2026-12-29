@@ -47,7 +47,7 @@
       "action": {
         "value": 2,
         "max": 2,
-        "reaction": 1
+        "reaction": 0
       },
       "defense": "Dodge · AGI + RP Acrobatics",
       "traits": "",
@@ -60,7 +60,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Mob"
     },
     "items": [
       {
@@ -172,8 +173,8 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 5,
-        "max": 5
+        "value": 4,
+        "max": 4
       },
       "mh": {
         "value": 4,
@@ -223,7 +224,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -324,8 +326,8 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 6,
-        "max": 6
+        "value": 5,
+        "max": 5
       },
       "mh": {
         "value": 4,
@@ -375,7 +377,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -476,12 +479,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 6,
-        "max": 6
+        "value": 5,
+        "max": 5
       },
       "movement": {
         "marks": 8
@@ -529,7 +532,8 @@
       "resistances": {
         "poison": 1
       },
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -641,12 +645,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
-      },
-      "mh": {
         "value": 8,
         "max": 8
+      },
+      "mh": {
+        "value": 6,
+        "max": 6
       },
       "movement": {
         "marks": 20
@@ -692,7 +696,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -817,12 +822,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "mh": {
-        "value": 12,
-        "max": 12
+        "value": 9,
+        "max": 9
       },
       "movement": {
         "marks": 35
@@ -868,7 +873,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -969,12 +975,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 16,
-        "max": 16
+        "value": 12,
+        "max": 12
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 8,
+        "max": 8
       },
       "movement": {
         "marks": 8
@@ -1022,7 +1028,8 @@
       "resistances": {
         "poison": 1
       },
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -1123,12 +1130,12 @@
       "threat": 9,
       "advance": false,
       "ph": {
-        "value": 22,
-        "max": 22
+        "value": 18,
+        "max": 18
       },
       "mh": {
-        "value": 16,
-        "max": 16
+        "value": 12,
+        "max": 12
       },
       "movement": {
         "marks": 20
@@ -1174,7 +1181,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -1287,12 +1295,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 5,
-        "max": 5
+        "value": 4,
+        "max": 4
       },
       "mh": {
-        "value": 5,
-        "max": 5
+        "value": 4,
+        "max": 4
       },
       "movement": {
         "marks": 8
@@ -1338,7 +1346,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -1439,12 +1448,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 4,
-        "max": 4
+        "value": 3,
+        "max": 3
       },
       "mh": {
-        "value": 5,
-        "max": 5
+        "value": 4,
+        "max": 4
       },
       "movement": {
         "marks": 8
@@ -1490,7 +1499,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -1590,12 +1600,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "movement": {
         "marks": 8
@@ -1641,7 +1651,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -1736,12 +1747,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 8,
+        "max": 8
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "movement": {
         "marks": 8
@@ -1787,7 +1798,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -1888,12 +1900,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "mh": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "movement": {
         "marks": 8
@@ -1939,7 +1951,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -2054,12 +2067,12 @@
       "threat": 9,
       "advance": false,
       "ph": {
-        "value": 20,
-        "max": 20
+        "value": 16,
+        "max": 16
       },
       "mh": {
-        "value": 12,
-        "max": 12
+        "value": 10,
+        "max": 10
       },
       "movement": {
         "marks": 8
@@ -2105,7 +2118,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -2206,12 +2220,12 @@
       "threat": 9,
       "advance": false,
       "ph": {
-        "value": 24,
-        "max": 24
+        "value": 18,
+        "max": 18
       },
       "mh": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "movement": {
         "marks": 20
@@ -2259,7 +2273,8 @@
       "resistances": {},
       "weaknesses": {
         "fire": 2
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -2361,12 +2376,12 @@
       "threat": 12,
       "advance": false,
       "ph": {
-        "value": 34,
-        "max": 34
+        "value": 30,
+        "max": 30
       },
       "mh": {
-        "value": 20,
-        "max": 20
+        "value": 16,
+        "max": 16
       },
       "movement": {
         "marks": 20
@@ -2412,7 +2427,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Solo"
     },
     "items": [
       {
@@ -2551,7 +2567,7 @@
       "action": {
         "value": 2,
         "max": 2,
-        "reaction": 1
+        "reaction": 0
       },
       "defense": "Parry · MIG + RP Melee Combat",
       "traits": "Does not breathe; fear is inapplicable, but disruption can deal Ment damage.",
@@ -2568,7 +2584,8 @@
       },
       "weaknesses": {
         "bludgeoning": 1
-      }
+      },
+      "creatureRole": "Mob"
     },
     "items": [
       {
@@ -2669,12 +2686,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 6,
-        "max": 6
-      },
-      "mh": {
         "value": 4,
         "max": 4
+      },
+      "mh": {
+        "value": 3,
+        "max": 3
       },
       "movement": {
         "marks": 0
@@ -2724,7 +2741,8 @@
       },
       "weaknesses": {
         "radiant": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -2825,12 +2843,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 8,
-        "max": 8
+        "value": 6,
+        "max": 6
       },
       "movement": {
         "marks": 8
@@ -2880,7 +2898,8 @@
       },
       "weaknesses": {
         "radiant": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -2981,12 +3000,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 8,
-        "max": 8
+        "value": 6,
+        "max": 6
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 8,
+        "max": 8
       },
       "movement": {
         "marks": 0
@@ -3038,7 +3057,8 @@
       },
       "weaknesses": {
         "radiant": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -3171,12 +3191,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 15,
-        "max": 15
+        "value": 12,
+        "max": 12
       },
       "mh": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "movement": {
         "marks": 8
@@ -3226,7 +3246,8 @@
       },
       "weaknesses": {
         "radiant": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -3327,12 +3348,12 @@
       "threat": 12,
       "advance": false,
       "ph": {
-        "value": 30,
-        "max": 30
-      },
-      "mh": {
         "value": 28,
         "max": 28
+      },
+      "mh": {
+        "value": 24,
+        "max": 24
       },
       "movement": {
         "marks": 35
@@ -3383,7 +3404,8 @@
       "weaknesses": {
         "radiant": 2,
         "silver": 1
-      }
+      },
+      "creatureRole": "Solo"
     },
     "items": [
       {
@@ -3513,12 +3535,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 18,
-        "max": 18
+        "value": 13,
+        "max": 13
       },
       "mh": {
-        "value": 16,
-        "max": 16
+        "value": 12,
+        "max": 12
       },
       "movement": {
         "marks": 0
@@ -3568,7 +3590,8 @@
       },
       "weaknesses": {
         "fire": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -3669,12 +3692,12 @@
       "threat": 18,
       "advance": false,
       "ph": {
-        "value": 50,
-        "max": 50
+        "value": 44,
+        "max": 44
       },
       "mh": {
-        "value": 32,
-        "max": 32
+        "value": 28,
+        "max": 28
       },
       "movement": {
         "marks": 8
@@ -3724,7 +3747,8 @@
       },
       "weaknesses": {
         "radiant": 2
-      }
+      },
+      "creatureRole": "Solo"
     },
     "items": [
       {
@@ -3912,7 +3936,7 @@
       "action": {
         "value": 2,
         "max": 2,
-        "reaction": 1
+        "reaction": 0
       },
       "defense": "Dodge · AGI + RP Acrobatics",
       "traits": "Natural armor; no breathing; mental disruption via mechanisms or magic.",
@@ -3929,7 +3953,8 @@
       },
       "weaknesses": {
         "lightning": 1
-      }
+      },
+      "creatureRole": "Mob"
     },
     "items": [
       {
@@ -4029,12 +4054,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 8,
-        "max": 8
+        "value": 6,
+        "max": 6
       },
       "movement": {
         "marks": 0
@@ -4084,7 +4109,8 @@
       },
       "weaknesses": {
         "lightning": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -4185,12 +4211,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 6,
-        "max": 6
-      },
-      "mh": {
         "value": 4,
         "max": 4
+      },
+      "mh": {
+        "value": 3,
+        "max": 3
       },
       "movement": {
         "marks": 0
@@ -4240,7 +4266,8 @@
       },
       "weaknesses": {
         "fire": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -4353,12 +4380,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 8,
+        "max": 8
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "movement": {
         "marks": 0
@@ -4408,7 +4435,8 @@
       },
       "weaknesses": {
         "cold": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -4509,12 +4537,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 18,
-        "max": 18
+        "value": 14,
+        "max": 14
       },
       "mh": {
-        "value": 12,
-        "max": 12
+        "value": 9,
+        "max": 9
       },
       "movement": {
         "marks": 0
@@ -4564,7 +4592,8 @@
       },
       "weaknesses": {
         "sonic": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -4665,12 +4694,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "mh": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "movement": {
         "marks": 20
@@ -4720,7 +4749,8 @@
       },
       "weaknesses": {
         "cold": 2
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -4827,12 +4857,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 16,
-        "max": 16
+        "value": 12,
+        "max": 12
       },
       "mh": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "movement": {
         "marks": 8
@@ -4883,7 +4913,8 @@
       },
       "weaknesses": {
         "lightning": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -5010,12 +5041,12 @@
       "threat": 12,
       "advance": false,
       "ph": {
-        "value": 36,
-        "max": 36
+        "value": 32,
+        "max": 32
       },
       "mh": {
-        "value": 24,
-        "max": 24
+        "value": 20,
+        "max": 20
       },
       "movement": {
         "marks": 0
@@ -5067,7 +5098,8 @@
       },
       "weaknesses": {
         "lightning": 1
-      }
+      },
+      "creatureRole": "Solo"
     },
     "items": [
       {
@@ -5168,12 +5200,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "movement": {
         "marks": 8
@@ -5219,7 +5251,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -5332,12 +5365,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 8,
-        "max": 8
+        "value": 6,
+        "max": 6
       },
       "movement": {
         "marks": 8
@@ -5383,7 +5416,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -5496,12 +5530,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 16,
-        "max": 16
-      },
-      "mh": {
         "value": 12,
         "max": 12
+      },
+      "mh": {
+        "value": 9,
+        "max": 9
       },
       "movement": {
         "marks": 20
@@ -5547,7 +5581,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -5660,12 +5695,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "mh": {
-        "value": 16,
-        "max": 16
+        "value": 12,
+        "max": 12
       },
       "movement": {
         "marks": 35
@@ -5711,7 +5746,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -5823,12 +5859,12 @@
       "threat": 9,
       "advance": false,
       "ph": {
-        "value": 22,
-        "max": 22
+        "value": 18,
+        "max": 18
       },
       "mh": {
-        "value": 16,
-        "max": 16
+        "value": 12,
+        "max": 12
       },
       "movement": {
         "marks": 20
@@ -5874,7 +5910,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -6009,12 +6046,12 @@
       "threat": 9,
       "advance": false,
       "ph": {
-        "value": 24,
-        "max": 24
+        "value": 19,
+        "max": 19
       },
       "mh": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "movement": {
         "marks": 20
@@ -6062,7 +6099,8 @@
       "resistances": {
         "poison": 1
       },
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -6175,12 +6213,12 @@
       "threat": 12,
       "advance": false,
       "ph": {
-        "value": 34,
-        "max": 34
+        "value": 30,
+        "max": 30
       },
       "mh": {
-        "value": 22,
-        "max": 22
+        "value": 18,
+        "max": 18
       },
       "movement": {
         "marks": 20
@@ -6228,7 +6266,8 @@
       "resistances": {
         "fire": 1
       },
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Solo"
     },
     "items": [
       {
@@ -6357,12 +6396,12 @@
       "threat": 18,
       "advance": false,
       "ph": {
-        "value": 55,
-        "max": 55
+        "value": 48,
+        "max": 48
       },
       "mh": {
-        "value": 36,
-        "max": 36
+        "value": 30,
+        "max": 30
       },
       "movement": {
         "marks": 20
@@ -6412,7 +6451,8 @@
       },
       "weaknesses": {
         "cold": 1
-      }
+      },
+      "creatureRole": "Solo"
     },
     "items": [
       {
@@ -6553,12 +6593,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 6,
-        "max": 6
-      },
-      "mh": {
         "value": 4,
         "max": 4
+      },
+      "mh": {
+        "value": 3,
+        "max": 3
       },
       "movement": {
         "marks": 8
@@ -6604,7 +6644,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -6717,12 +6758,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 6,
-        "max": 6
-      },
-      "mh": {
         "value": 4,
         "max": 4
+      },
+      "mh": {
+        "value": 3,
+        "max": 3
       },
       "movement": {
         "marks": 0
@@ -6772,7 +6813,8 @@
       },
       "weaknesses": {
         "cold": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -6873,12 +6915,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "mh": {
-        "value": 8,
-        "max": 8
+        "value": 6,
+        "max": 6
       },
       "movement": {
         "marks": 8
@@ -6924,7 +6966,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -7037,12 +7080,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 16,
-        "max": 16
-      },
-      "mh": {
         "value": 12,
         "max": 12
+      },
+      "mh": {
+        "value": 9,
+        "max": 9
       },
       "movement": {
         "marks": 0
@@ -7088,7 +7131,8 @@
       },
       "healthLog": {},
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -7228,12 +7272,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "mh": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "movement": {
         "marks": 20
@@ -7281,7 +7325,8 @@
       "resistances": {},
       "weaknesses": {
         "coldiron": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -7422,12 +7467,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "mh": {
-        "value": 18,
-        "max": 18
+        "value": 14,
+        "max": 14
       },
       "movement": {
         "marks": 8
@@ -7477,7 +7522,8 @@
       },
       "weaknesses": {
         "coldiron": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -7631,12 +7677,12 @@
       "threat": 12,
       "advance": false,
       "ph": {
-        "value": 36,
-        "max": 36
+        "value": 32,
+        "max": 32
       },
       "mh": {
-        "value": 22,
-        "max": 22
+        "value": 18,
+        "max": 18
       },
       "movement": {
         "marks": 0
@@ -7684,7 +7730,8 @@
       "resistances": {
         "cold": 1
       },
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Solo"
     },
     "items": [
       {
@@ -7797,12 +7844,12 @@
       "threat": 18,
       "advance": false,
       "ph": {
-        "value": 60,
-        "max": 60
+        "value": 50,
+        "max": 50
       },
       "mh": {
-        "value": 36,
-        "max": 36
+        "value": 30,
+        "max": 30
       },
       "movement": {
         "marks": 0
@@ -7850,7 +7897,8 @@
       "resistances": {
         "cold": 1
       },
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Solo"
     },
     "items": [
       {
@@ -7991,12 +8039,12 @@
       "tier": "Standard",
       "threat": 4,
       "ph": {
-        "value": 8,
-        "max": 8
+        "value": 12,
+        "max": 12
       },
       "mh": {
-        "value": 6,
-        "max": 6
+        "value": 8,
+        "max": 8
       },
       "guard": {
         "value": 1,
@@ -8022,7 +8070,9 @@
       "resistances": {
         "poison": 1
       },
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Solo",
+      "bossMechanics": "Solo: use the encounter objective and its printed warnings. One high-Harm attack at most per turn; remaining actions move, guard routes or advance the announced hazard. Do not add a second unannounced hazard. Rules: 4–7 rounds is a target, not a fixed timer."
     },
     "items": [
       {
@@ -9684,7 +9734,7 @@
       "action": {
         "value": 2,
         "max": 2,
-        "reaction": 1
+        "reaction": 0
       },
       "defense": "Dodge · AGI + d4 Acrobatics",
       "traits": "Small maintenance bug.",
@@ -9697,7 +9747,8 @@
       },
       "weaknesses": {
         "lightning": 1
-      }
+      },
+      "creatureRole": "Mob"
     },
     "items": [
       {
@@ -9808,7 +9859,7 @@
       "action": {
         "value": 2,
         "max": 2,
-        "reaction": 1
+        "reaction": 0
       },
       "defense": "Dodge · AGI + d4 Acrobatics",
       "traits": "Hovering monitor; only fiction permits flight.",
@@ -9821,7 +9872,8 @@
       },
       "weaknesses": {
         "lightning": 1
-      }
+      },
+      "creatureRole": "Mob"
     },
     "items": [
       {
@@ -9894,12 +9946,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 6,
-        "max": 6
-      },
-      "mh": {
         "value": 5,
         "max": 5
+      },
+      "mh": {
+        "value": 4,
+        "max": 4
       },
       "guard": {
         "value": 1,
@@ -9945,7 +9997,8 @@
       },
       "weaknesses": {
         "lightning": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -10018,12 +10071,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 6,
-        "max": 6
-      },
-      "mh": {
         "value": 5,
         "max": 5
+      },
+      "mh": {
+        "value": 4,
+        "max": 4
       },
       "guard": {
         "value": 1,
@@ -10069,7 +10122,8 @@
       },
       "weaknesses": {
         "sonic": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -10142,12 +10196,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
-      },
-      "mh": {
         "value": 8,
         "max": 8
+      },
+      "mh": {
+        "value": 6,
+        "max": 6
       },
       "guard": {
         "value": 1,
@@ -10193,7 +10247,8 @@
       },
       "weaknesses": {
         "radiant": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -10266,12 +10321,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 16,
-        "max": 16
-      },
-      "mh": {
         "value": 12,
         "max": 12
+      },
+      "mh": {
+        "value": 9,
+        "max": 9
       },
       "guard": {
         "value": 2,
@@ -10317,7 +10372,8 @@
       },
       "weaknesses": {
         "lightning": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -10428,7 +10484,7 @@
       "action": {
         "value": 2,
         "max": 2,
-        "reaction": 1
+        "reaction": 0
       },
       "defense": "Read Intent · AWA + RP Insight",
       "traits": "A faint memory in light.",
@@ -10441,7 +10497,8 @@
       },
       "weaknesses": {
         "radiant": 1
-      }
+      },
+      "creatureRole": "Mob"
     },
     "items": [
       {
@@ -10566,7 +10623,7 @@
       "action": {
         "value": 2,
         "max": 2,
-        "reaction": 1
+        "reaction": 0
       },
       "defense": "Dodge · AGI + d4 Acrobatics",
       "traits": "An empty coat moves as if worn.",
@@ -10579,7 +10636,8 @@
       },
       "weaknesses": {
         "fire": 1
-      }
+      },
+      "creatureRole": "Mob"
     },
     "items": [
       {
@@ -10652,12 +10710,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 6,
-        "max": 6
-      },
-      "mh": {
         "value": 5,
         "max": 5
+      },
+      "mh": {
+        "value": 4,
+        "max": 4
       },
       "guard": {
         "value": 0,
@@ -10699,7 +10757,8 @@
       "hook": "A useful clue or alternative goal exists.",
       "sourceBook": "horror",
       "resistances": {},
-      "weaknesses": {}
+      "weaknesses": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -10772,12 +10831,12 @@
       "threat": 2,
       "advance": false,
       "ph": {
-        "value": 5,
-        "max": 5
+        "value": 4,
+        "max": 4
       },
       "mh": {
-        "value": 6,
-        "max": 6
+        "value": 5,
+        "max": 5
       },
       "guard": {
         "value": 0,
@@ -10823,7 +10882,8 @@
       },
       "weaknesses": {
         "radiant": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -10910,12 +10970,12 @@
       "threat": 4,
       "advance": false,
       "ph": {
-        "value": 10,
-        "max": 10
+        "value": 8,
+        "max": 8
       },
       "mh": {
-        "value": 10,
-        "max": 10
+        "value": 7,
+        "max": 7
       },
       "guard": {
         "value": 1,
@@ -10961,7 +11021,8 @@
       },
       "weaknesses": {
         "bludgeoning": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -11034,12 +11095,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "mh": {
-        "value": 16,
-        "max": 16
+        "value": 12,
+        "max": 12
       },
       "guard": {
         "value": 1,
@@ -11085,7 +11146,8 @@
       },
       "weaknesses": {
         "radiant": 1
-      }
+      },
+      "creatureRole": "Encounter"
     },
     "items": [
       {
@@ -11172,12 +11234,12 @@
       "threat": 7,
       "advance": false,
       "ph": {
-        "value": 14,
-        "max": 14
+        "value": 11,
+        "max": 11
       },
       "mh": {
-        "value": 12,
-        "max": 12
+        "value": 9,
+        "max": 9
       },
       "movement": {
         "marks": 35
@@ -11225,7 +11287,8 @@
       "weaknesses": {
         "silver": 2
       },
-      "resistances": {}
+      "resistances": {},
+      "creatureRole": "Encounter"
     },
     "items": [
       {

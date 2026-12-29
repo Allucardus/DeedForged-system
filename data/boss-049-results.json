@@ -1,0 +1,164 @@
+{
+  "trialsPerCase": 500,
+  "seed": 71247,
+  "advancedParty": "Veteran proxy",
+  "result": [
+    {
+      "tier": "Novice",
+      "tax": 0,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.056,
+      "rounds": 2.734,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Novice",
+      "tax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.004,
+      "rounds": 2.678,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Beginner",
+      "tax": 0,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.054,
+      "rounds": 3.594,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Beginner",
+      "tax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.02,
+      "rounds": 3.556,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Seasoned",
+      "tax": 0,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.124,
+      "rounds": 3.458,
+      "rating": "Moderate"
+    },
+    {
+      "tier": "Seasoned",
+      "tax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.056,
+      "rounds": 3.39,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Veteran",
+      "tax": 0,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.062,
+      "rounds": 3.834,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Veteran",
+      "tax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0,
+      "rounds": 3.768,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Advanced Veteran",
+      "tax": 0,
+      "win": 0.982,
+      "loss": 0.018,
+      "timeout": 0,
+      "anyDown": 0.436,
+      "rounds": 5.45,
+      "rating": "Challenging"
+    },
+    {
+      "tier": "Advanced Veteran",
+      "tax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.28,
+      "rounds": 4.99,
+      "rating": "Moderate"
+    }
+  ],
+  "objectiveCases": [
+    {
+      "tier": "Novice",
+      "heroTax": 1,
+      "bossTax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.05,
+      "rounds": 3.852,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Beginner",
+      "heroTax": 1,
+      "bossTax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.068,
+      "rounds": 5.21,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Seasoned",
+      "heroTax": 1,
+      "bossTax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.182,
+      "rounds": 4.614,
+      "rating": "Moderate"
+    },
+    {
+      "tier": "Veteran",
+      "heroTax": 1,
+      "bossTax": 1,
+      "win": 1,
+      "loss": 0,
+      "timeout": 0,
+      "anyDown": 0.012,
+      "rounds": 4.918,
+      "rating": "Low risk"
+    },
+    {
+      "tier": "Advanced Veteran",
+      "heroTax": 1,
+      "bossTax": 1,
+      "win": 0.996,
+      "loss": 0.002,
+      "timeout": 0.002,
+      "anyDown": 0.506,
+      "rounds": 7.158,
+      "rating": "Challenging"
+    }
+  ]
+}

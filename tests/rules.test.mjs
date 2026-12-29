@@ -3,14 +3,14 @@ import {readFileSync} from "node:fs";
 import * as R from "../scripts/rules.mjs";
 let tests=0;
 function test(name,fn){fn();tests++;console.log("PASS",name)}
-test("Raw Potential natural four; CR5 natural four is minor only",()=>{
- for(let cr=1;cr<=4;cr++){assert.equal(R.evaluate([{...R.die(0),value:4}],cr).successes,1);assert.equal(R.evaluate([{...R.die(0),value:3}],cr).minor,true)}
- assert.equal(R.evaluate([{...R.die(0),value:4}],5).minor,true);
- assert.equal(R.evaluate([{...R.die(0),value:4}],6).outcome,"Failure");
+test("Raw Potential natural face minus one; same CR for all checks",()=>{
+ for(let cr=1;cr<=3;cr++){assert.equal(R.evaluate([{...R.die(0),value:4}],cr).successes,1);assert.equal(R.evaluate([{...R.die(0),value:cr}],cr).minor,true)}
+ assert.equal(R.evaluate([{...R.die(0),value:4}],4).minor,true);
+ assert.equal(R.evaluate([{...R.die(0),value:4}],5).outcome,"Failure");
  assert.equal(R.evaluate([{...R.die(1),value:3}],3).successes,1);
 });
 test("2 RP at CR3: 7 full, 5 minor, 4 fail out of 16",()=>{const n=[0,0,0];for(let x=1;x<=4;x++)for(let y=1;y<=4;y++){const r=R.evaluate([{rank:0,value:x},{rank:0,value:y}],3);n[r.successes?0:r.minor?1:2]++}assert.deepEqual(n,[7,5,4])});
-test("defender wins ties; all raw defense faces set CR; modifiers are attack-only",()=>{assert.equal(R.defenseScore([{rank:0,value:3}],1),3);assert.equal(R.defenseScore([{rank:0,value:4},{rank:1,value:3}],1),4);assert.equal(R.strikeCR(3,4),5);assert.equal(R.strikeCR(7,4),7);assert.equal(R.strikeCR(3,null),3)});
+test("defender wins ties; adjusted defense faces set CR; modifiers are attack-only",()=>{assert.equal(R.defenseScore([{rank:0,value:3}],1),2);assert.equal(R.defenseScore([{rank:0,value:1}]),0);assert.equal(R.defenseScore([{rank:0,value:4},{rank:1,value:3}],1),3);assert.equal(R.strikeCR(3,4),5);assert.equal(R.strikeCR(7,4),7);assert.equal(R.strikeCR(3,null),3)});
 test("each die independent; minor never accompanies full",()=>{const r=R.evaluate([{rank:2,value:5},{rank:1,value:3},{rank:0,value:3}],3);assert.equal(r.successes,2);assert.equal(r.minor,false)});
 test("injuries by exact fractions, floor one die, incapacity",()=>{assert.equal(R.injury(8,10),0);assert.equal(R.injury(7,10),1);assert.equal(R.injury(4,5),0);assert.equal(R.injury(3,5),1);assert.equal(R.injury(3,10),2);assert.equal(R.injury(0,10),Infinity);assert.equal(R.retainedCount([R.die(0),R.die(4)],2),1);assert.deepEqual(R.defaultRetain([R.die(0),R.die(4)],2),[1]);assert.throws(()=>R.retain([R.die(0),R.die(4)],[0,1],1))});
 test("advancement thresholds and movement",()=>{assert.equal(R.rank(9),0);assert.equal(R.rank(10),1);assert.equal(R.rank(30),2);assert.equal(R.rank(60),3);assert.equal(R.rank(100),4);assert.equal(R.rank(24,"stat"),0);assert.equal(R.rank(75,"stat"),2);assert.equal(R.rank(250,"stat"),4);assert.equal(R.rank(55,"movement"),4);assert.equal(R.speed(4),30);assert.equal(R.mark(99,3),100)});

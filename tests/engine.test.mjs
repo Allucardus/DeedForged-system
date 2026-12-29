@@ -34,15 +34,15 @@ assert.equal(a.system.harmUsed[R.slug(t.uuid)],undefined);
 const spell=mkItem("spell","ability","Flame",{marks:8,parent:"Melee Combat"}),variant=mkItem("variant","ability","Flame variant",{marks:0});a.items.push(spell,variant);
 await E.award(a,"REA",spell,3);assert.equal(spell.system.marks,11);assert.equal(variant.system.marks,0);assert.equal(skill.system.marks,12);assert.equal(a.system.stats.REA.marks,1);
 a.system.conditions={staggered:{turns:1}};await E.startTurn(a,"combat:2:two");assert.equal(a.system.action.value,2);await E.endTurn(a);assert.equal(a.system.conditions.staggered,undefined);
-// Actual opposed roll: Dodge natural 4 raises CR to 5, preventing both RP/d4 attack dice from full success.
+// Actual opposed roll: RP Dodge natural 4 raises CR to 4, preventing both RP/d4 attack dice from full success.
 combat.round=3;await E.resetRound(a,"combat:3");await E.resetRound(t,"combat:3");await E.startTurn(a,"combat:3:one");
 t.system.ph.value=10;t.items.push(mkItem("dodge","skill","Acrobatics",{attributes:"AGI"}));
-replies.push({def:"1",bonus:"0",agiFree:"on"},{minor:""});rollValues.push(4,3,4,4);
+replies.push({def:"1",bonus:"0",agiFree:"on"},{minor:""});rollValues.push(4,3,4,3);
 const dodged=message(declaration());await E.resolveRequest(dodged);
 assert.equal(dodged.getFlag(E.ID,"status"),"resolved",warns.join("; "));
 assert.equal(t.system.ph.value,10);assert.equal(t.system.action.reaction,1);assert.equal(t.items.get("dodge").system.marks,1);
 assert.equal(a.system.action.value,2);
-assert.match(messages.at(-1).content,/CR 5/);
+assert.match(messages.at(-1).content,/CR 4/);
 assert.equal(warns.length,0);
 // Reject malformed or stale requests before any document mutation.
 const initialActions=a.system.action.value,initialHealth=t.system.ph.value,oldError=console.error;console.error=()=>{};

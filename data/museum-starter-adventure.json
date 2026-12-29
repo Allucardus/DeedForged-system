@@ -24,12 +24,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
@@ -42,7 +42,7 @@
             "marks": 0
           },
           "REA": {
-            "marks": 0
+            "marks": 25
           },
           "AWA": {
             "marks": 0
@@ -65,7 +65,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "REA"
       },
       "items": [
         {
@@ -342,16 +343,16 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
-            "marks": 0
+            "marks": 25
           },
           "AGI": {
             "marks": 0
@@ -383,7 +384,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "MIG"
       },
       "items": [
         {
@@ -660,19 +662,19 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
             "marks": 0
           },
           "AGI": {
-            "marks": 0
+            "marks": 25
           },
           "END": {
             "marks": 0
@@ -701,7 +703,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "AGI"
       },
       "items": [
         {
@@ -975,12 +978,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
@@ -999,7 +1002,7 @@
             "marks": 0
           },
           "PRE": {
-            "marks": 0
+            "marks": 25
           }
         },
         "movement": {
@@ -1016,7 +1019,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "PRE"
       },
       "items": [
         {
@@ -1293,12 +1297,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
@@ -1314,7 +1318,7 @@
             "marks": 0
           },
           "AWA": {
-            "marks": 0
+            "marks": 25
           },
           "PRE": {
             "marks": 0
@@ -1334,7 +1338,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "AWA"
       },
       "items": [
         {
@@ -1607,12 +1612,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "mh": {
-          "value": 10,
-          "max": 10
+          "value": 7,
+          "max": 7
         },
         "stats": {
           "MIG": {
@@ -1625,7 +1630,7 @@
             "marks": 0
           },
           "REA": {
-            "marks": 0
+            "marks": 25
           },
           "AWA": {
             "marks": 0
@@ -1648,7 +1653,8 @@
         },
         "advance": true,
         "startingTier": "Novice",
-        "knownLanguages": "Common"
+        "knownLanguages": "Common",
+        "startingAttribute": "REA"
       },
       "items": [
         {
@@ -1923,12 +1929,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 5,
-          "max": 5
+          "value": 4,
+          "max": 4
         },
         "mh": {
-          "value": 7,
-          "max": 7
+          "value": 6,
+          "max": 6
         },
         "stats": {
           "MIG": {
@@ -1972,7 +1978,8 @@
         "weaknesses": {},
         "habitat": "Alderwick Museum",
         "behavior": "Defy by default. Only attack if threatened or the alarm is high. At two useful full successes, stop fighting. At 0 MH, fades safely.",
-        "hook": "A sad translucent archivist who wants the record restored."
+        "hook": "A sad translucent archivist who wants the record restored.",
+        "creatureRole": "Encounter"
       },
       "items": [
         {
@@ -2104,12 +2111,12 @@
         "healthLog": {},
         "starterChosen": true,
         "ph": {
-          "value": 5,
-          "max": 5
+          "value": 4,
+          "max": 4
         },
         "mh": {
-          "value": 5,
-          "max": 5
+          "value": 4,
+          "max": 4
         },
         "stats": {
           "MIG": {
@@ -2153,7 +2160,8 @@
         },
         "habitat": "Alderwick Museum",
         "behavior": "Rise slowly. Stops when the label is returned. Do not add it to a fight if the group is struggling.",
-        "hook": "Optional exhibit guardian for a larger group that wants another fight."
+        "hook": "Optional exhibit guardian for a larger group that wants another fight.",
+        "creatureRole": "Encounter"
       },
       "items": [
         {
@@ -2540,7 +2548,7 @@
           "type": "text",
           "text": {
             "format": 1,
-            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The reading room smells of old paper and wood polish. Tall shelves form narrow lanes, and warm lamps stand at their ends. A wide table sits near the far wall with an open ledger and loose papers. A page turns, though nobody is touching it. For a moment the name &#x27;Iona&#x27; seems to whisper between the shelves. Your footsteps sound soft on the rug. The air grows cooler near the table.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Room layout and entrances</h3><p>Rows of shelves run through the upper and middle room, with space between them. The large reading table is near the south side. Use a side passage for entry and the other side passage to reach the gallery.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Open archive ledger</h3><p>A record names Iona Vale and credits her with saving the brass tide bell after a flood. This is a free essential clue. A useful Investigation check reveals which gallery case holds the bell.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Whispering shelves</h3><p>The echo wants attention. Give players a chance to steady themselves or avoid the whisper. A real failed check may deal 1 psychic MH Harm, not to everyone by default.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Old exhibit notes</h3><p>A loose note lists the label as removed for cleaning and points to the gallery. Players can copy the ledger or carry its information; no extra roll is needed to remember the name.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What is happening</h3><p>Place heroes at the entrance. The shelves divide the room. A whisper pulls at their attention. The ledger reveals Iona Vale when the table is reached.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Teach this rule</h3><p>Introduce movement and mental Harm</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Checks and choices</h3><p>Resolve + PRE or Insight + AWA, CR 3, steadies a hero. Investigation + REA, CR 3, finds the matching artifact record.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Results</h3><p>Full: name and exhibit location. Minor: name only, with a small cost or legal opening. Fail: find the name from the ledger anyway; if the echo touches a hero, deal 1 psychic MH Harm.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">GM tip</h3><p>Show the MH tracker. The group may use legal healing after actual Harm. Roll only if risk matters; do not harm everyone automatically.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Leaving the room</h3><p>Take the record or remember the name and move through the gallery passage. Do not require a roll to open it if it is clear.</p></section>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><section style=\"margin:10px 0;padding:10px;border-left:5px solid #315c58;background:#eee2d6;color:#252421\"><h3 style=\"color:#315c58\">Read aloud</h3><p>The reading room smells of old paper and wood polish. Tall shelves form narrow lanes, and warm lamps stand at their ends. A wide table sits near the far wall with an open ledger and loose papers. A page turns, though nobody is touching it. For a moment the name &#x27;Iona&#x27; seems to whisper between the shelves. Your footsteps sound soft on the rug. The air grows cooler near the table.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Room layout and entrances</h3><p>Rows of shelves run through the upper and middle room, with space between them. The large reading table is near the south side. Use a side passage for entry and the other side passage to reach the gallery.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Open archive ledger</h3><p>A record names Iona Vale and credits her with saving the brass tide bell after a flood. This is a free essential clue. A useful Investigation check reveals which gallery case holds the bell.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Whispering shelves</h3><p>The echo wants attention. Give players a chance to steady themselves or avoid the whisper. A real failed check may deal 1 psychic MH Harm, not to everyone by default.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Old exhibit notes</h3><p>A loose note lists the label as removed for cleaning and points to the gallery. Players can copy the ledger or carry its information; no extra roll is needed to remember the name.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">What is happening</h3><p>Place heroes at the entrance. The shelves divide the room. A whisper pulls at their attention. The ledger reveals Iona Vale when the table is reached.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Teach this rule</h3><p>Introduce movement and mental Harm</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Checks and choices</h3><p>Resolve + PRE or Insight + AWA, CR 3, steadies a hero. Investigation + REA, CR 3, finds the matching artifact record.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Results</h3><p>Full: name and exhibit location. Minor: name only, with a small cost or legal opening. Fail: find the name from the ledger anyway; if the echo touches a hero, deal 1 psychic MH Harm.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">GM tip</h3><p>Show the MH tracker. The group may use legal healing after actual Harm. Roll only if risk matters; do not harm everyone automatically.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee2d6;color:#252421\"><h3 style=\"color:#38253f\">Leaving the room</h3><p>Take the record or remember the name and move through the gallery passage. Do not require a roll to open it if it is clear.</p></section>"
           },
           "title": {
             "show": true,
@@ -2591,7 +2599,7 @@
           "type": "text",
           "text": {
             "format": 1,
-            "content": "<section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Lost Echo of Iona</h3><p>A sad translucent archivist who wants the record restored. PH 5, MH 7, armor 0. Dread Whisper: 1 action, 10 ft., psychic MH, H0. Spectral touch: 1 action, 5 ft., psychic MH, H0. Psychic resistance 1; no armor or other weakness. Defy by default. Only attack if threatened or the alarm is high. At two useful full successes, stop fighting. At 0 MH, fades safely.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Porcelain Watcher</h3><p>Optional exhibit guardian for a larger group that wants another fight. PH 5, MH 5, armor 1. Ceramic arm: 1 action, 5 ft., bludgeoning PH, H0. Armor 1; weakness bludgeoning 1. Rise slowly. Stops when the label is returned. Do not add it to a fight if the group is struggling.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Healing</h3><p>One actual PH and one actual MH heal per target per encounter; max two attempts per track, failure only spends an attempt.</p></section>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><aside style=\"background:#f2e8dc;border-left:5px solid #9d6b32;padding:8px;color:#38291c\"><b>Updated stock stats (v0.4.7):</b><ul><li>Lost Echo of Iona: 4 PH / 6 MH (Encounter)</li><li>Porcelain Watcher: 4 PH / 4 MH (Encounter)</li></ul>Use these values instead of older examples or stat lines below.</aside><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Lost Echo of Iona</h3><p>A sad translucent archivist who wants the record restored. PH 4, MH 6, armor 0. Dread Whisper: 1 action, 10 ft., psychic MH, H0. Spectral touch: 1 action, 5 ft., psychic MH, H0. Psychic resistance 1; no armor or other weakness. Defy by default. Only attack if threatened or the alarm is high. At two useful full successes, stop fighting. At 0 MH, fades safely.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Porcelain Watcher</h3><p>Optional exhibit guardian for a larger group that wants another fight. PH 4, MH 4, armor 1. Ceramic arm: 1 action, 5 ft., bludgeoning PH, H0. Armor 1; weakness bludgeoning 1. Rise slowly. Stops when the label is returned. Do not add it to a fight if the group is struggling.</p></section><section style=\"margin:10px 0;padding:10px;border-left:5px solid #38253f;background:#eee8dc;color:#252421\"><h3 style=\"color:#38253f\">Healing</h3><p>One actual PH and one actual MH heal per target per encounter; max two attempts per track, failure only spends an attempt.</p></section>"
           },
           "title": {
             "show": true,
@@ -2609,7 +2617,7 @@
           "sort": 99999900,
           "text": {
             "format": 1,
-            "content": "<section class=\"df-reedwater-journal\"><h2>Adventure point rewards</h2><p>One point per player to start each pool. Cap twice the party. Carry between sessions. Reset at a new adventure, volume or distinct downtime event; keep claimed rewards during downtime. Claim each event once. No double rewards.</p><ul><li><b>Party +1</b> — Overcome a supernatural fear and return to the task</li><li><b>Party +1</b> — Recover an exhibit or witness safely</li><li><b>Party +2</b> — End the haunting without sacrificing a visitor</li><li><b>GM +1</b> — An exhibit awakens after a warning</li><li><b>GM +1</b> — A ward fails and blocks a safe route</li></ul><p>GM Desk → Manage points / rewards. Choose Start new adventure / reset; select this adventure. Use Award event when a milestone occurs.</p><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Conquer the dark</b> — Face a fear and help a companion.</li><li><b>Preserve history</b> — Recover an exhibit without damage.</li><li><b>Witness</b> — Learn why the haunting began.</li><li><b>Escort</b> — Guide a frightened visitor to safety.</li></ul><div style=\"background:#e4f0e8;color:#233b3a;padding:12px\"><h2>0.4.1: Criticals, points and boss roles</h2><p>Matching natural retained trained dice trigger criticals. Each group of n matching adds n−1 to every retained die in that target pool. If no die succeeds, one matching trained die succeeds. RP and Equipment d4 cannot trigger. No critical for initiative or defense; no extra Harm, healing, actions or Marks. Defense remains raw; matchups modify attack dice by +1 or −1.</p><p>Both shared pools start at 1 per player and cap at twice party size. Carry across sessions. Reset to the starting amount at a new adventure, volume or distinct GM-declared downtime event, not at a normal rest or combat. Downtime keeps all claimed rewards and personal goals. One named event per adventure, one personal goal reward per hero; no double awards. Award 1 for a meaningful sacrifice, accepted complication, teamwork or a distinct goal; major milestones may award 2. The group agrees and the GM approves each player spend. One point effect per check or action, no repeat rerolls, extra actions or Marks.</p><h3>Shared player points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Second Chance</td><td>Reroll one eligible die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Flash of Insight</td><td>Ask the GM for a useful clue.</td></tr><tr><td>1</td><td>Stroke of Luck</td><td>Add a small, believable story advantage with GM agreement.</td></tr><tr><td>2</td><td>Unbreakable</td><td>Reduce incoming Harm by 2 after reductions; a damaging hit still deals at least 1.</td></tr><tr><td>2</td><td>Surge of Power</td><td>One temporary eligible property or trained die rank step; obey all caps and costs.</td></tr><tr><td>2</td><td>Defy Defeat</td><td>Stay at 1 PH or MH instead of falling to zero; once per hero per encounter.</td></tr><tr><td>2</td><td>Dramatic Recovery</td><td>Allow one extra healing attempt for one track after two failed attempts; no prior successful heal.</td></tr></tbody></table><h3>GM points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Escalation</td><td>Advance a declared clock one step.</td></tr><tr><td>1</td><td>Complication</td><td>Introduce a fair story consequence; a meaningful complication accepted by the party may earn +1 player point.</td></tr><tr><td>1</td><td>Desperate Foe</td><td>Reroll one enemy die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Environmental Hazard</td><td>Introduce a minor, warned hazard with counterplay.</td></tr><tr><td>2</td><td>Reinforcements</td><td>Introduce a small group of Mobs; no surprise extra actions.</td></tr><tr><td>2</td><td>Lair Activation</td><td>Trigger a declared lair mechanic, with its full warning and counterplay.</td></tr><tr><td>2</td><td>Villain’s Contingency</td><td>Use a previously established backup plan; never undo a victory arbitrarily.</td></tr></tbody></table><p>Click the bolt to request a spend; the GM approves or declines in chat. The ledger deducts the approved cost. Dramatic Recovery allows one additional attempt after two failures, no prior success. Pending exchanges can reserve a reroll; the GM applies other effects. GM Desk: Begin downtime event / reset, give the event a distinct name. Library exceptions require GM approval in chat; normal training requests are checked by the primary GM.</p><p>Mob: fragile foe, PH1–3, H0, no reaction; optional groups share three actions. Encounter: normal rules. Solo: explicit objective, phase or telegraphed hazard, never automatic extra turns. Use Boss Battles. New maps use 100 px per 5 ft and exact diagonals.</p></div></section>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><section class=\"df-reedwater-journal\"><h2>Adventure point rewards</h2><p>One point per player to start each pool. Cap twice the party. Carry between sessions. Reset at a new adventure, volume or distinct downtime event; keep claimed rewards during downtime. Claim each event once. No double rewards.</p><ul><li><b>Party +1</b> — Overcome a supernatural fear and return to the task</li><li><b>Party +1</b> — Recover an exhibit or witness safely</li><li><b>Party +2</b> — End the haunting without sacrificing a visitor</li><li><b>GM +1</b> — An exhibit awakens after a warning</li><li><b>GM +1</b> — A ward fails and blocks a safe route</li></ul><p>GM Desk → Manage points / rewards. Choose Start new adventure / reset; select this adventure. Use Award event when a milestone occurs.</p><h2>Personal story goals</h2><p>Choose one. Complete it for one shared player point, once per hero. Use the scroll icon on the point bar. Ask your GM for a custom goal.</p><ul><li><b>Conquer the dark</b> — Face a fear and help a companion.</li><li><b>Preserve history</b> — Recover an exhibit without damage.</li><li><b>Witness</b> — Learn why the haunting began.</li><li><b>Escort</b> — Guide a frightened visitor to safety.</li></ul><div style=\"background:#e4f0e8;color:#233b3a;padding:12px\"><h2>0.4.1: Criticals, points and boss roles</h2><p>Matching natural retained trained dice trigger criticals. Each group of n matching adds n−1 to every retained die in that target pool. If no die succeeds, one matching trained die succeeds. RP and Equipment d4 cannot trigger. No critical for initiative or defense; no extra Harm, healing, actions or Marks. Defense remains raw; matchups modify attack dice by +1 or −1.</p><p>Both shared pools start at 1 per player and cap at twice party size. Carry across sessions. Reset to the starting amount at a new adventure, volume or distinct GM-declared downtime event, not at a normal rest or combat. Downtime keeps all claimed rewards and personal goals. One named event per adventure, one personal goal reward per hero; no double awards. Award 1 for a meaningful sacrifice, accepted complication, teamwork or a distinct goal; major milestones may award 2. The group agrees and the GM approves each player spend. One point effect per check or action, no repeat rerolls, extra actions or Marks.</p><h3>Shared player points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Second Chance</td><td>Reroll one eligible die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Flash of Insight</td><td>Ask the GM for a useful clue.</td></tr><tr><td>1</td><td>Stroke of Luck</td><td>Add a small, believable story advantage with GM agreement.</td></tr><tr><td>2</td><td>Unbreakable</td><td>Reduce incoming Harm by 2 after reductions; a damaging hit still deals at least 1.</td></tr><tr><td>2</td><td>Surge of Power</td><td>One temporary eligible property or trained die rank step; obey all caps and costs.</td></tr><tr><td>2</td><td>Defy Defeat</td><td>Stay at 1 PH or MH instead of falling to zero; once per hero per encounter.</td></tr><tr><td>2</td><td>Dramatic Recovery</td><td>Allow one extra healing attempt for one track after two failed attempts; no prior successful heal.</td></tr></tbody></table><h3>GM points</h3><table><thead><tr><th>Cost</th><th>Effect</th><th>Rule</th></tr></thead><tbody><tr><td>1</td><td>Escalation</td><td>Advance a declared clock one step.</td></tr><tr><td>1</td><td>Complication</td><td>Introduce a fair story consequence; a meaningful complication accepted by the party may earn +1 player point.</td></tr><tr><td>1</td><td>Desperate Foe</td><td>Reroll one enemy die before the result is final; keep the new face. No repeat reroll.</td></tr><tr><td>1</td><td>Environmental Hazard</td><td>Introduce a minor, warned hazard with counterplay.</td></tr><tr><td>2</td><td>Reinforcements</td><td>Introduce a small group of Mobs; no surprise extra actions.</td></tr><tr><td>2</td><td>Lair Activation</td><td>Trigger a declared lair mechanic, with its full warning and counterplay.</td></tr><tr><td>2</td><td>Villain’s Contingency</td><td>Use a previously established backup plan; never undo a victory arbitrarily.</td></tr></tbody></table><p>Click the bolt to request a spend; the GM approves or declines in chat. The ledger deducts the approved cost. Dramatic Recovery allows one additional attempt after two failures, no prior success. Pending exchanges can reserve a reroll; the GM applies other effects. GM Desk: Begin downtime event / reset, give the event a distinct name. Library exceptions require GM approval in chat; normal training requests are checked by the primary GM.</p><p>Mob: fragile foe, PH1–3, H0, no reaction; optional groups share three actions. Encounter: normal rules. Solo: explicit objective, phase or telegraphed hazard, never automatic extra turns. Use Boss Battles. New maps use 100 px per 5 ft and exact diagonals.</p></div></section>"
           },
           "ownership": {
             "default": -1

@@ -12,6 +12,6 @@ export async function openBossArena(){
   const list=await response.json(),f=await E.form("Fractured Horizon • boss arena",'<p>Grid: 24 × 18 squares, 5 ft each, 100 px per square. Maps are planning layouts with no walls or actors. Refer to the PDF GM key.</p>'+E.field("Arena",E.select("id",list.map(a=>E.option(a.id,a.name)))),"Create / open");if(!f)return;
   const a=list.find(a=>a.id===f.id);if(!a)throw Error("Select an arena.");
   let scene=game.scenes.contents.find(s=>s.getFlag(E.ID,"bossArena")===a.id);if(!scene)scene=await foundry.documents.Scene.create(arenaSceneSource(a));
-  await scene?.view();ui.notifications.info("Arena ready. Add tokens and walls as needed; activate when ready.");
+  await scene?.view();if(a.balance047)await E.form("Solo balance • "+a.balance047.name,"<p><b>PH "+a.balance047.ph+" / MH "+a.balance047.mh+"</b></p><p><b>Phase:</b> "+E.esc(a.balance047.phase)+"</p><p>"+E.esc(a.balance047.note)+"</p><p><b>Objective:</b> "+E.esc(a.goals)+"</p><p><b>Lair:</b> "+E.esc(a.lair)+"</p>","Close");ui.notifications.info("Arena ready. Add tokens and walls as needed; activate when ready.");
  }finally{running=false;}
 }

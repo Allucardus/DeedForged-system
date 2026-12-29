@@ -8,7 +8,7 @@ import {findMarker} from "./companion-marker.mjs";
 export const isBond=i=>i?.type==="ability"&&i.system.kind==="bond";
 export const BONDTEXT="An approved pet, familiar or other companion. One active companion shares your actions and reaction; it starts with two skills, one ability, and its own stats, PH, MH and movement. Meaningful use advances the bond and companion.";
 export const bondDraft=(name="Companion Bond")=>({name,type:"ability",img:"icons/svg/pawprint.svg",system:{kind:"bond",key:R.slug(name),attributes:"PRE",cost:1,allowed:"",description:BONDTEXT,marks:0,props:R.emptyProps(),companionProfile:{}}});
-export const newProfile=(name,kind,skills,power)=>({name,kind,skills:skills.map(x=>({name:x,marks:10})),abilities:[{name:power.name,system:{...power.system,marks:10,props:SK.validStartProps(power.system.props??{},power.system,1)?{...power.system.props}:{...R.emptyProps(),P:1}}}],stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,0])),ph:{value:10,max:10,marks:0},mh:{value:10,max:10,marks:0},movement:0,movementLog:[],healthLog:{},notes:"",commandSkill:kind==="Familiar"?"Arcana":"Animal Handling"});
+export const newProfile=(name,kind,skills,power)=>({name,kind,skills:skills.map(x=>({name:x,marks:10})),abilities:[{name:power.name,system:{...power.system,marks:10,props:SK.validStartProps(power.system.props??{},power.system,1)?{...power.system.props}:{...R.emptyProps(),P:1}}}],stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,0])),ph:{value:7,max:7,marks:0},mh:{value:7,max:7,marks:0},movement:0,movementLog:[],healthLog:{},notes:"",commandSkill:kind==="Familiar"?"Arcana":"Animal Handling"});
 export const profile=i=>i?.system?.companionProfile?.name?i.system.companionProfile:null;
 const clone=p=>JSON.parse(JSON.stringify(p));
 const esc=E.esc,field=E.field,num=E.number;
@@ -143,7 +143,7 @@ export async function defend(a,i,p,meaningful){
  if(!old||old.name!==name)q.defense={key:round,name,score:result};else q.defense=old;
  const effective=old?.name===name?Math.max(old.score??0,result??0):result;
  await save(i,q);if(meaningful)await awardBond(a,i,1);
- await E.chat(a,p.name+" • "+name,text("Defense CR "+(effective?effective+1:"base CR")+". "+(old?.name===name?"Reinforced for this attack only.":"New round defense.")+" GM applies the matchup to attack dice only."),{},roll.rolls);
+ await E.chat(a,p.name+" • "+name,text("Defense CR "+(effective!=null?effective+1:"base CR")+". "+(old?.name===name?"Reinforced for this attack only.":"New round defense.")+" GM applies the matchup to attack dice only."),{},roll.rolls);
 }
 async function awardBond(a,i,cost){if(!a.system.advance)return;await E.award(a,null,i,cost,{meaningful:true,parents:[profile(i)?.commandSkill].filter(Boolean)});}
 export async function adoptLegacy(a,i){

@@ -10,7 +10,7 @@ globalThis.ui={notifications:{warn:m=>warnings.push(m),info:()=>{}}};
 class Field{constructor(options){this.options=options}}
 class SchemaField extends Field{}
 class Sheet{constructor({document}={}){this.document=document;}async _prepareContext(){return {core:true}}}
-class ApplicationV2{}
+class ApplicationV2{async _prepareContext(){return {core:true}} render(){this.rendered=true;return this;}}
 class DataModel{}
 class Combat{}
 let count=0;
@@ -35,11 +35,11 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.4.3");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.4.9");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,2);assert.equal(settings.length,15);assert.equal(menus.length,2);assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
+assert.equal(register.length,2);assert.equal(settings.length,13);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
 for(const type of Object.values(CONFIG.Item.dataModels))assert.ok(type.defineSchema().props);
@@ -116,9 +116,9 @@ console.log("PASS actor/item sheet contexts, rank progress, v14 chat visibility.
 // Starting skills are persisted before powers open; canceled/invalid designs
 // never consume a slot. Resume from stored selections rather than a blank form.
 function applyPatch(obj,ch){for(const [k,v] of Object.entries(ch)){const keys=k.split(".");let target=obj;for(const part of keys.slice(0,-1))target=target[part]??={};target[keys.at(-1)]=structuredClone(v);}}
-function newHero(name){const ownItems=collection();return {type:"character",name,isOwner:true,system:{starterChosen:false,starterDraft:{},stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,{marks:0}]))},items:ownItems,async update(ch){applyPatch(this,ch)},async createEmbeddedDocuments(type,data){return data.map(x=>materialize(x,ownItems));},async updateEmbeddedDocuments(type,data){for(const {_id,...patch} of data)applyPatch(ownItems.get(_id),patch);return data;}};}
+function newHero(name){const ownItems=collection();return {type:"character",name,isOwner:true,system:{starterChosen:false,starterDraft:{},ph:{value:7,max:7},mh:{value:7,max:7},healthMarks:{ph:0,mh:0},stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,{marks:0}]))},items:ownItems,async update(ch){applyPatch(this,ch)},async createEmbeddedDocuments(type,data){return data.map(x=>materialize(x,ownItems));},async updateEmbeddedDocuments(type,data){for(const {_id,...patch} of data)applyPatch(ownItems.get(_id),patch);return data;}};}
 const fresh=newHero("Fresh"),starterItems=fresh.items;
-const picks={tier:"Novice",skill0:"Athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Melee Combat"};
+const picks={tier:"Novice",startingStat:"REA",skill0:"Athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Melee Combat"};
 const makePower=(name,extra={})=>({name,kind:"physical",stat:"REA",cost:"1",target:"ranged",range:"15",damageType:"fire",description:"A bolt of flame.",...extra});
 await E.seedSkills(fresh);assert.equal(starterItems.length,1);assert.equal(starterItems[0].name,"Unarmed");
 replies.push({ancestry:"Elf",background:"Sailor",originTrait1:"Keen Sense",originSource1:"ancestry",originTrait2:"Seafarer",originSource2:"background"},{...picks,skill4:"Stealth"},null);await E.chooseStarter(fresh);assert.equal(starterItems.length,1);
@@ -174,3 +174,14 @@ replies.push({category:"type:weapon",query:"Dagger"},{entry:String(E.catalog.fil
 await E.learn(fresh);
 assert.equal(fresh.items.length,beforeMenu);
 console.log("PASS categorized catalog refine, pagination, back and safe cancellation.");
+
+// GM-only encounter builder consumes existing actor data and never mutates it during planning.
+const {EncounterBuilder}=await import("../scripts/encounter-builder.mjs");
+Object.defineProperty(game.actors,"contents",{get(){return [...this]}});
+const builder=new EncounterBuilder();builder.initialized=true;builder.mode="sample";builder.rows=[{key:"stock:0",qty:2}];
+const context=await builder._prepareContext({});assert.equal(context.heroCount,4);assert.equal(context.enemyCount,2);assert.equal(context.enemyRows[0].name,"Cave Rat");
+const beforeActors=actors.length;const sourceBefore=JSON.stringify(E.actorCatalog);
+foundry.applications.api.DialogV2.confirm=async()=>false;await builder.create();assert.equal(actors.length,beforeActors);
+foundry.applications.api.DialogV2.confirm=async()=>true;await builder.create();assert.equal(actors.length,beforeActors+1);assert.equal(actors.at(-1).prototypeToken.actorLink,false);assert.equal(JSON.stringify(E.actorCatalog),sourceBefore);
+await assert.rejects(builder.create(),/already created/);game.user.isGM=false;await assert.rejects(builder._prepareContext({}),/GM only/);game.user.isGM=true;
+console.log("PASS encounter builder native GM menu, read-only party preview, canceled creation, confirmed unlinked actor copy and access gate.");

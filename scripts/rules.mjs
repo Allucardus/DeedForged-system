@@ -7,13 +7,15 @@ export const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number.isFinite(Number
 export const rank=(marks,kind="skill")=>THRESHOLDS[kind].reduce((r,x,i)=>Number(marks)>=x?i:r,0);
 export const mark=(old,delta,kind="skill")=>clamp(Number(old)+Number(delta),0,THRESHOLDS[kind][4]);
 export const speed=r=>10+5*clamp(r,0,4);
-export const healthMaximum=(r,base=10)=>base+clamp(r,0,4);
+export const healthMaximum=(r,base=7)=>base+clamp(r,0,4);
 export function gainHealthMark(marks,track){
  const next=mark(marks,1,"health"),increase=rank(next,"health")-rank(marks,"health");
  return {marks:next,increase,max:track.max+increase,value:track.value>0?Math.min(track.max+increase,track.value+increase):0};
 }
 export const die=(r,label="")=>({rank:clamp(r,0,4),label,sides:[4,4,6,8,10][clamp(r,0,4)]});
-export const threshold=(d,cr)=>d.rank===0?Math.max(4,cr):cr;
+export const rpAdjustment=d=>d.rank===0?-1:0;
+export const dieFace=d=>d.value+rpAdjustment(d);
+export const threshold=(d,cr)=>cr;
 // Natural matching trained dice, calculated independently per retained target pool.
 // Each face group contributes n-1. No damage or additional dice are created.
 export function criticalMatches(dice){
@@ -22,13 +24,13 @@ export function criticalMatches(dice){
 }
 export function evaluate(dice,cr,modifier=0,{allowCritical=true}={}){
  const matches=allowCritical?criticalMatches(dice):[],criticalBoost=matches.reduce((sum,m)=>sum+m.boost,0),critical=criticalBoost>0;
- const faces=dice.map(d=>{const adjusted=d.value+modifier+criticalBoost,t=modifier||criticalBoost?cr:threshold(d,cr),success=adjusted>=t&&(d.rank!==0||d.value===4);return {...d,adjusted,modifier,criticalBoost,threshold:t,success,forcedCritical:false,near:!success&&(d.rank===0?adjusted===Math.max(cr-1,3)&&d.value<=4:adjusted===t-1)};});
+ const faces=dice.map(d=>{const rp=rpAdjustment(d),adjusted=dieFace(d)+modifier+criticalBoost,t=threshold(d,cr),success=adjusted>=t;return {...d,adjusted,rpAdjustment:rp,modifier,criticalBoost,threshold:t,success,forcedCritical:false,near:!success&&adjusted===t-1};});
  if(critical&&!faces.some(d=>d.success)){const first=faces.find(d=>d.rank>0&&d.label!=="Equipment d4"&&matches.some(m=>m.face===d.value));if(first){first.success=true;first.near=false;first.forcedCritical=true;}}
  const successes=faces.filter(d=>d.success).length;return {cr,faces,successes,critical,criticalBoost,matches,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
 }
-// Defensive dice always roll as at least a trained d4; this is roll-only, not advancement.
-export const defensePool=pool=>pool.map(d=>d.rank===0?{...d,rank:1,sides:4}:d);
-export function defenseScore(dice){const values=dice.map(d=>d.value).filter(Number.isFinite);return values.length?Math.max(...values):null}
+// Preserve RP rank for every roll; natural faces stay available for audit.
+export const defensePool=pool=>pool.map(d=>({...d}));
+export function defenseScore(dice){const values=dice.filter(d=>Number.isFinite(d.value)).map(dieFace);return values.length?Math.max(...values):null}
 export const strikeCR=(base,score)=>Math.max(1,base,score==null?1:score+1);
 export function injury(current,max){const frac=max>0?(max-current)/max:1;return frac>=1?Infinity:frac>=.7?2:frac>=.3?1:0}
 export const injuryLabel=(value,max)=>{const f=(max-value)/max;return f>=1?"Incapacitated":f>=.9?"Critical":f>=.7?"Severe":f>=.5?"Injured":f>=.3?"Impaired":"Healthy"};

@@ -11,7 +11,7 @@ test('bond occupies one ability slot without independent actions or properties',
  const b=A.buildAbility({name:'Hound Bond',kind:'bond',stat:'PRE',approved:'on'},{gm:true,skills:[]});
  assert.ok(C.isBond(b));assert.equal(b.type,'ability');assert.equal(b.system.allowed,'');assert.deepEqual(b.system.props,R.emptyProps());assert.equal(b.system.marks,0);
  const p=C.newProfile('Ash','Pet',['Athletics','Perception'],power);
- assert.deepEqual(p.skills,[{name:'Athletics',marks:10},{name:'Perception',marks:10}]);assert.equal(p.abilities.length,1);assert.equal(p.ph.value,10);assert.equal(p.mh.max,10);assert.equal(p.movement,0);assert.equal(R.speed(R.rank(p.movement,'movement')),10);assert.equal(Object.keys(p.stats).length,6);assert.ok(Object.values(p.stats).every(x=>x===0));assert.ok(!('action' in p));assert.ok(!('reaction' in p));
+ assert.deepEqual(p.skills,[{name:'Athletics',marks:10},{name:'Perception',marks:10}]);assert.equal(p.abilities.length,1);assert.equal(p.ph.value,7);assert.equal(p.mh.max,7);assert.equal(p.movement,0);assert.equal(R.speed(R.rank(p.movement,'movement')),10);assert.equal(Object.keys(p.stats).length,6);assert.ok(Object.values(p.stats).every(x=>x===0));assert.ok(!('action' in p));assert.ok(!('reaction' in p));
 });
 test('independent growth, parent skill, stat and movement caps',()=>{
  let p=C.newProfile('Ash','Pet',['Athletics','Perception'],power);

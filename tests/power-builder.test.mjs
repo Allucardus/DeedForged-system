@@ -24,7 +24,7 @@ test("power checklist requires missing details and distinguishes each named vari
 });
 test("validating new starter choices and optional Marks",()=>{
  const names=["Athletics","Acrobatics","Stamina","Stealth","Melee Combat"],available=names.map(name=>({name})),sc={existing:[],available};
- const raw=Object.fromEntries(names.map((name,i)=>["skill"+i,name]));
+ const raw={...Object.fromEntries(names.map((name,i)=>["skill"+i,name])),startingStat:"MIG"};
  assert.deepEqual(SB.validateSkills(raw,sc).errors,[]);
  assert.ok(SB.validateSkills({...raw,skill4:"Stealth"},sc).errors.length);
  assert.ok(SB.validateSkills({...raw,tier:"Veteran",oneShotMarks:"on"},sc).errors.length);
