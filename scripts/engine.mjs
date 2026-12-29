@@ -1,4 +1,5 @@
 import * as I from "./identity.mjs";
+import {withAcquisitionLock} from "./acquisition-lock.mjs";
 import * as HT from "./healing-tracker.mjs";
 import {loadItemCatalog} from "./item-catalog.mjs";
 import {validatedDialog,issue,validation} from "./validated-dialog.mjs";
@@ -280,7 +281,7 @@ export async function rollPool(pool){const rolls=[],dice=[];for(const d of pool)
  }return {rolls,dice}}
 export const showDice=(res,{critical=true}={})=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}" class="df-die ${d.success?"yes":d.near?"near":""}">${R.DICE[d.rank]}<b>${d.value}${d.modifier||d.criticalBoost?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>${critical&&res.critical?`<p><b>Critical success!</b> +${res.criticalBoost} to each retained face in this target pool; one automatic full success if none pass. Natural matches: ${res.matches.map(m=>m.count+" × "+m.face).join(", ")}. No direct Harm/Recovery bonus.</p>`:""}`;
 export async function getSkill(a,name){return skillItem(a,name,"skill")??skillItem(a,name,"specialization")??null}
-export async function ensureSkill(a,name){if(SK.isGeneralCheck(name)||!String(name??"").trim())return null;let i=skillItem(a,name,"skill");if(i)return i;await loadCatalog();i=skillItem(a,name,"skill");if(i)return i;const data=catalog.find(c=>c.type==="skill"&&c.name===name)??{name,type:"skill",system:{attributes:"MIG"}};[i]=await a.createEmbeddedDocuments("Item",[foundry.utils.deepClone(data)]);return i}
+export async function ensureSkill(a,name){if(SK.isGeneralCheck(name)||!String(name??"").trim())return null;return withAcquisitionLock(a,"skill",name,async()=>{let i=skillItem(a,name,"skill");if(i)return i;await loadCatalog();i=skillItem(a,name,"skill");if(i)return i;const data=catalog.find(c=>c.type==="skill"&&c.name===name)??{name,type:"skill",system:{attributes:"MIG"}};[i]=await a.createEmbeddedDocuments("Item",[foundry.utils.deepClone(data)]);return i})}
 const statOptions=(defaultStat,attrs=Object.keys(R.STATS))=>attrs.map(k=>option(k,R.STATS[k]+" ("+k+")",k===defaultStat,{group:["MIG","AGI","END"].includes(k)?"Physical attributes":"Mental attributes"}));
 const trackOption=stat=>select("track",[option("ph","Physical",["MIG","AGI","END"].includes(stat)),option("mh","Mental",["REA","AWA","PRE"].includes(stat)),option("auto","By chosen attribute")]);
 const hasTag=(i,tag)=>String(i?.system?.tags??"").toLowerCase().split(/[,;\s]+/).includes(tag);
@@ -575,6 +576,7 @@ export async function declareAttack(a,i=null,existing=null){
  }finally{declaringAttacks.delete(a.uuid);}
 }
 const resolving=new Set();
+export const exchangeResolving=id=>resolving.has(id);
 export function defenseChoices(a,kind){
  const out=[{label:"No active defense",stat:"",name:"",item:null}];
  const hasShield=a.items.some(i=>i.type==="armor"&&i.system.equipped&&G.tags(i).includes("shield"));
@@ -797,17 +799,26 @@ async function optionalReroll(a,t,res,rolls,cr,usedAssist,request=null,targetInd
  const availableOpening=opening.key===roundKey(t)&&!opening.used&&(opening.source!==a.uuid||opening.self);
  const failed=res.faces.map((d,j)=>({d,j})).filter(x=>!x.d.success);
  const saved=request?.getFlag(ID,"rerollRecords")??[];
+ const grant=request?.getFlag(ID,"pointReroll"),pointAvailable=!!grant&&targetIndex===0;
  const prior=saved.find(x=>x.index===targetIndex);
  if(prior){
   if(prior.source===null)return {res,reroll:null};
-  const allowed=prior.source==="assist"?availableAssist:prior.source==="opening"?availableOpening:false;
-  if(!allowed||prior.cr!==cr||!failed.some(x=>x.j===prior.die))throw Error("A recorded reroll is no longer eligible; GM cancel or reconcile the request.");
+  const allowed=prior.source==="assist"?availableAssist:prior.source==="opening"?availableOpening:prior.source==="point"?!!grant&&targetIndex===0:false;
+  if(!allowed||prior.cr!==cr||!(prior.source==="point"?res.faces[prior.die]:failed.some(x=>x.j===prior.die)))throw Error("A recorded reroll is no longer eligible; GM cancel or reconcile the request.");
   const msg=lookupMessage(prior.messageId);if(!msg||!requestAuthor(msg)?.isGM)throw Error("Recorded GM reroll no longer available.");
   const dice=res.faces.map(d=>({...d}));
   dice[prior.die].value=nativeFaces(msg,[dice[prior.die]],[prior.face])[0].value;
   return {res:R.evaluate(dice,cr,res.faces[0]?.modifier??0),reroll:prior.source};
  }
- if(!availableAssist&&!availableOpening||!failed.length)return {res,reroll:null};
+ if(!pointAvailable&&(!availableAssist&&!availableOpening||!failed.length))return {res,reroll:null};
+ if(pointAvailable){
+  const pick=await form("Shared point reroll • "+a.name,"<p>One paid reroll. Choose any retained die in the first target pool; keep the new face. Cancel pauses this exchange.</p>"+field("Die",select("die",res.faces.map((d,j)=>option(j,d.label+" = "+d.value)))),"Roll");
+  if(!pick||!res.faces[Number(pick.die)])throw Error("Shared point reroll pending; resolve this exchange when ready.");
+  const j=Number(pick.die),dice=res.faces.map(d=>({...d})),r=await rollPool([dice[j]]);dice[j].value=r.dice[0].value;
+  const msg=await chat(a,"Shared point reroll • "+t.name,showRawDice(r.dice),{},r.rolls);
+  await request.setFlag(ID,"rerollRecords",[...saved,{index:targetIndex,source:"point",die:j,cr,face:r.dice[0].value,messageId:msg.id}]);
+  return {res:R.evaluate(dice,cr,res.faces[0]?.modifier??0),reroll:"point"};
+ }
  const f=await form("Reroll • "+a.name,`<p>${availableOpening?"Opening available. ":""}${availableAssist?"Assist available.":""} At most one reroll on this check.</p>`+field("Failed die",select("die",[option(-1,"Skip"),...failed.map(x=>option(x.j,x.d.label+" = "+x.d.value))]))+field("Source",select("source",[...(availableOpening?[option("opening","Opening")]:[]),...(availableAssist?[option("assist","Assist")]:[])])),"Reroll");
  if(!f||Number(f.die)<0){
   if(request)await request.setFlag(ID,"rerollRecords",[...saved,{index:targetIndex,source:null}]);
@@ -927,7 +938,7 @@ async function resolveRequest(message,{auto=false}={}){
   const rolled=locked?{dice:locked.filter((_,j)=>f.assigned[j]===k),rolls:[]}:await rollPool(assignedPool);
   allRolls.push(...d.rolls,...rolled.rolls);
   let res=R.evaluate(rolled.dice,cr,d.attackModifier),reroll=null;
-  if(!support){const rr=await optionalReroll(a,t,res,allRolls,cr,assistUsed,locked?message:null,k);res=rr.res;reroll=rr.reroll;if(reroll==="assist")assistUsed=true;}
+  if(!support||locked&&message.getFlag(ID,"pointReroll")&&k===0){const rr=await optionalReroll(a,t,res,allRolls,cr,assistUsed,locked?message:null,k);res=rr.res;reroll=rr.reroll;if(reroll==="assist")assistUsed=true;}
   rows.push({t,d,res,reroll,targetUuid:f.targets[rows.length]});
  }
  if(locked){
@@ -1278,28 +1289,78 @@ export async function learn(a,{types=null}={}){
  }
 }
 
-// Both library interfaces share the final review and acquisition rules.
-// null means Back; closing the dialog cancels without creating anything.
-export async function reviewCatalogItem(a,entry,title="Learn / Equip • "+a.name){
- owned(a);
- if(!catalog.includes(entry))throw Error("This entry is no longer in the catalog. Reopen the library.");
- const data=foundry.utils.deepClone(entry);
- const f=await form(title,C.reviewMarkup(data)+
-  field("Variant name (optional)",'<input name="variant" placeholder="Leave blank for catalog name">')+
-  check("override","GM-approved access / prerequisite exception"),"Add to character",[{key:"results",label:"Back to entries"}]);
- if(!f)return;
- if(f.nav==="results")return null;
- owned(a);
+// Both library interfaces share final review and acquisition rules.
+const trainingType=t=>["skill","specialization"].includes(t);
+export function acquisitionIssue(a,data){
  I.assertTraitAccess(a,data);
  const pre=data.system.prerequisite,required=data.system.prereqRank??0;
- if(data.type==="specialization"){const parent=skillItem(a,data.system.parent,"skill");if((parent?itemRank(parent):0)<2&&!f.override)throw Error("Specializations unlock when "+data.system.parent+" reaches rank 2 (30 Marks).");}
- if(pre){let prereq=skillItem(a,pre,"specialization")??skillItem(a,pre,"skill");let known=prereq?itemRank(prereq):catalog.some(x=>x.name===pre&&x.type==="skill")?0:-1;if(known<required&&!f.override)throw Error("Prerequisite not met: "+pre+" rank "+required+". GM may approve exceptions.")}
- if(["companion","project"].includes(data.type)&&!f.override)throw Error("Confirm GM-approved bond or recipe access.");
- if(data.type==="mode"&&!f.override)throw Error("Movement modes require GM approval; check approval once obtained.");
- if(f.variant?.trim()){if(["skill","specialization"].includes(data.type))throw Error("Skills use their listed names; create a custom specialization separately.");data.name=f.variant.trim();data.system.key=R.slug(data.name);}
- if(["skill","specialization"].includes(data.type)&&skillItem(a,data.name,data.type))throw Error("That skill is already learned.");
- if(data.type==="ability"&&(A.hasName(a,data.name)||SK.isBasicDefenseName(data.name)||SK.isGeneralCheck(data.name)||catalog.some(x=>["skill","specialization"].includes(x.type)&&x.name.toLowerCase()===data.name.toLowerCase())))throw Error("Choose a distinct power name, not a skill or basic defense.");
- const made=await a.createEmbeddedDocuments("Item",[data]);if(data.type==="armor"&&data.system.tags!=="shield")await equipArmor(a,made[0]);return made[0];
+ if(data.type==="specialization"){const parent=skillItem(a,data.system.parent,"skill");if((parent?itemRank(parent):0)<2)return "Specializations unlock when "+data.system.parent+" reaches rank 2 (30 Marks).";}
+ if(pre){const prereq=skillItem(a,pre,"specialization")??skillItem(a,pre,"skill"),known=prereq?itemRank(prereq):catalog.some(x=>x.name===pre&&x.type==="skill")?0:-1;if(known<required)return "Prerequisite not met: "+pre+" rank "+required+".";}
+ if(["companion","project","mode"].includes(data.type))return "GM approval required for bond, recipe or movement mode access.";
+ return "";
+}
+function acquisitionData(entry,variant){
+ const data=foundry.utils.deepClone(entry);
+ if(String(variant??"").trim()){if(trainingType(data.type))throw Error("Skills use their listed names; create a custom specialization separately.");data.name=String(variant).trim().slice(0,120);data.system.key=R.slug(data.name);}
+ return data;
+}
+function validateAcquisition(a,data){
+ if(trainingType(data.type)&&skillItem(a,data.name,data.type))throw Error("That skill is already learned.");
+ if(data.type==="ability"&&(A.hasName(a,data.name)||SK.isBasicDefenseName(data.name)||SK.isGeneralCheck(data.name)||catalog.some(x=>trainingType(x.type)&&x.name.toLowerCase()===data.name.toLowerCase())))throw Error("Choose a distinct power name, not a skill or basic defense.");
+}
+async function createAcquisition(a,data,approved=false){
+ return withAcquisitionLock(a,data.type,data.name,async()=>{
+  validateAcquisition(a,data);const problem=acquisitionIssue(a,data);if(problem&&!approved)throw Error(problem);
+  const made=await a.createEmbeddedDocuments("Item",[data]);if(data.type==="armor"&&data.system.tags!=="shield")await equipArmor(a,made[0]);return made[0];
+ });
+}
+export async function reviewCatalogItem(a,entry,title="Learn / Equip • "+a.name){
+ owned(a);if(!catalog.includes(entry))throw Error("This entry is no longer in the catalog. Reopen the library.");
+ const preview=foundry.utils.deepClone(entry);
+ const f=await form(title,C.reviewMarkup(preview)+field("Variant name (optional)",'<input name="variant" placeholder="Leave blank for catalog name">')+
+ check("override",game.user.isGM?"Approve access / prerequisite exception":"Request GM approval if access or prerequisites are missing"),"Add / request",[{key:"results",label:"Back to entries"}]);
+ if(!f)return;if(f.nav==="results")return null;
+ owned(a);const data=acquisitionData(entry,f.variant);validateAcquisition(a,data);const problem=acquisitionIssue(a,data);
+ if(game.user.isGM)return createAcquisition(a,data,!!f.override);
+ if(problem&&!f.override)throw Error(problem+" Request GM approval in the review.");
+ if(problem||trainingType(data.type)){
+  if(!game.users?.activeGM)throw Error("An active GM is required to acquire training or approve access. Try again when the GM is online.");
+  const pending=Array.from(game.messages??[]).some(m=>{const q=m.getFlag(ID,"acquisitionRequest");return q?.actorUuid===a.uuid&&q.type===entry.type&&q.key===entry.system.key&&!m.getFlag(ID,"acquisitionDecision")});
+  if(pending&&trainingType(data.type))throw Error("An acquisition request for that skill is already awaiting the GM.");
+  await chat(a,problem?"Acquisition approval requested":"Training acquisition requested","<p>"+esc(a.name+" · "+data.name)+"</p><p>"+esc(problem||"Normal training; prerequisites will be verified by the GM.")+"</p><p class='df-acquisition-status'>Pending</p>",{acquisitionRequest:{actorUuid:a.uuid,type:entry.type,key:entry.system.key,variant:String(f.variant??"").slice(0,120),exception:!!problem}});
+  ui.notifications.info(problem?"Request sent to the GM.":"Training request sent to the GM.");return;
+ }
+ return createAcquisition(a,data,false);
+}
+export async function resolveAcquisition(message,{approve=false,decline=false}={}){
+ if(!isPrimaryGM())return;
+ const q=message.getFlag(ID,"acquisitionRequest"),author=requestAuthor(message);
+ if(!q||!author||message.getFlag(ID,"acquisitionDecision"))return;
+ const a=await uuidActor(q.actorUuid);if(!a||!a.testUserPermission(author,"OWNER")&&!author.isGM)throw Error("Request author must own the actor.");
+ await loadCatalog();const entry=catalog.find(x=>x.type===q.type&&x.system.key===q.key);if(!entry)throw Error("Catalog entry no longer exists.");
+ const data=acquisitionData(entry,q.variant);
+ return withAcquisitionLock(a,"request",data.type+":"+data.name,async()=>{
+  if(message.getFlag(ID,"acquisitionDecision"))return;
+  if(decline){await message.setFlag(ID,"acquisitionDecision",{status:"declined",by:game.user.id});return;}
+  const problem=acquisitionIssue(a,data);
+  if(problem&&!approve)return; // automatic path never grants an exception
+  try{const item=await createAcquisition(a,data,approve);await message.setFlag(ID,"acquisitionDecision",{status:"added",by:game.user.id,itemId:item.id});}
+  catch(e){if(trainingType(data.type)&&skillItem(a,data.name,data.type)){await message.setFlag(ID,"acquisitionDecision",{status:"already learned",by:game.user.id});return;}throw e;}
+ });
+}
+export function registerAcquisitionHooks(){
+ const auto=m=>{const q=m.getFlag(ID,"acquisitionRequest");if(q&&!q.exception&&isPrimaryGM())resolveAcquisition(m).catch(warn);};
+ Hooks.on("createChatMessage",auto);
+ Hooks.once("ready",()=>{if(isPrimaryGM())for(const m of game.messages??[])auto(m)});
+ Hooks.on("renderChatMessageHTML",(m,html)=>{
+  const q=m.getFlag(ID,"acquisitionRequest");if(!q)return;
+  const host=html.querySelector?.(".df-chat")??html;let state=host.querySelector(".df-acquisition-status");if(!state){state=document.createElement("p");host.append(state);}
+  const done=m.getFlag(ID,"acquisitionDecision");state.textContent=done?"Acquisition: "+done.status:"Awaiting GM";
+  if(done||!isPrimaryGM())return;
+  for(const [label,fn] of [["Approve",()=>resolveAcquisition(m,{approve:true})],["Decline",()=>resolveAcquisition(m,{decline:true})]]){
+   const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){warn(e)}finally{b.disabled=false}};host.append(b);
+  }
+ });
 }
 export async function equipArmor(a,i){owned(a);if(i.type!=="armor")throw Error("Not armor.");
  if(i.system.tags.includes("shield")){await i.update({"system.equipped":!i.system.equipped});return;}

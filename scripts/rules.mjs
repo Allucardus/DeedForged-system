@@ -77,10 +77,10 @@ export const healKind=k=>["heal-ph","heal-mh"].includes(k);
 export const supportKind=k=>healKind(k)||["stabilize","cleanse"].includes(k);
 export function healingState(log,key){
  if(log===key)return {key,attempts:1,success:true};
- if(log?.key===key)return {key,attempts:clamp(log.attempts,0,2),success:!!log.success};
+ if(log?.key===key)return {key,attempts:clamp(log.attempts,0,log.extra?3:2),success:!!log.success,...(log.extra?{extra:true}:{})};
  return {key,attempts:0,success:false};
 }
-export const canHeal=state=>!state.success&&state.attempts<2;
+export const canHeal=state=>!state.success&&state.attempts<(state.extra?3:2);
 // Critical bonuses modify rolls only. Keep legacy helper for consumers; no direct H/V bonus.
 export function criticalBudget(base,cap){return clamp(base,0,cap)}
 export function validateStarterBonus(items,stats){
@@ -88,6 +88,6 @@ export function validateStarterBonus(items,stats){
  return true;
 }
 export function healingAmount(successes,recovery=0){return successes>0?successes+clamp(recovery,0,2):0}
-export function nextHealing(state,success){if(!canHeal(state))throw Error("Recipient already had a successful heal or two healing attempts this challenge.");return {...state,attempts:state.attempts+1,success:!!success}}
+export function nextHealing(state,success){if(!canHeal(state))throw Error("Recipient already had a successful heal or all allowed healing attempts this challenge.");return {...state,attempts:state.attempts+1,success:!!success}}
 export function splitRecovery(n){const first=Math.ceil(n/3),second=Math.ceil((n-first)/2);return [first,second,n-first-second]}
 export const REST_AMOUNTS={short:1,night:3,day:6};

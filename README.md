@@ -1,6 +1,8 @@
-# Deedforged 0.4.0 playtest
+# Deedforged 0.4.1 playtest
 
-See [release notes](RELEASE_0.4.0.md) and [complete install package](releases/v0.4.0/README.md). [PDF library](https://github.com/Allucardus/Deedforge-PDF-s).
+**Shared points:** Start each pool at one per player, cap twice party size, carry between sessions. Reset at new adventure/volume or a distinct GM-declared downtime event; downtime preserves claimed rewards. Player requests require GM approval. See the release notes for costs, GM spending and manual/automated effects. The two normal healing attempts have one paid Dramatic Recovery exception. Library exceptions now require an actual GM request; duplicate training requests are serialized by the primary GM.
+
+See [release notes](RELEASE_0.4.1.md) and [complete install package](releases/v0.4.1/README.md). [PDF library](https://github.com/Allucardus/Deedforge-PDF-s).
 
 # Current release: 0.3.7
 

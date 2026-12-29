@@ -5,7 +5,7 @@ import * as E from "../scripts/engine.mjs";
 import {actorState, browserEntries, openCompendiumBrowser} from "../scripts/compendium-browser.mjs";
 
 let reply;
-globalThis.game={packs:await readPackFixtures(),user:{id:"player",isGM:false}};
+globalThis.game={packs:await readPackFixtures(),user:{id:"gm",isGM:true}};
 globalThis.foundry={
   utils:{getRoute:p=>p,deepClone:structuredClone},
   applications:{api:{DialogV2:{wait:async()=>reply}}}
@@ -58,10 +58,10 @@ test("cancel, back, obsolete entries and denied access cannot create an Item",as
   reply={nav:"results"};
   assert.equal(await E.reviewCatalogItem(a,item),null);
   await assert.rejects(E.reviewCatalogItem(a,structuredClone(item)),/no longer/);
-  a.isOwner=false;
+  a.isOwner=false;game.user.isGM=false;
   await assert.rejects(openCompendiumBrowser(a),/own that actor/);
   await assert.rejects(E.reviewCatalogItem(a,item),/own that actor/);
-  assert.equal(a.items.length,0);
+  assert.equal(a.items.length,0);game.user.isGM=true;
 });
 test("movement and recipes still need the system's approval confirmation",async()=>{
   const a=hero();
@@ -91,4 +91,18 @@ test("origin trait requirements agree in search, eligibility and final review",a
   } finally {
     E.catalog.pop();
   }
+});
+
+test("player cannot self-approve gated library entry; primary GM verifies and serializes training",async()=>{
+ const a=hero();a.uuid="Actor.hero";a.testUserPermission=u=>u.id==="player";const player={id:"player",isGM:false},gm={id:"gm",isGM:true};
+ game.user=player;game.users={activeGM:gm,get:id=>id==="player"?player:gm};game.messages=[];globalThis.ui={notifications:{info:()=>{},warn:()=>{}}};
+ foundry.utils.fromUuid=async uuid=>uuid===a.uuid?{actor:a}:null;
+ foundry.documents={ChatMessage:{getSpeaker:()=>({}),create:async data=>{
+  const m={id:"m"+game.messages.length,user:player,flags:data.flags,getFlag:(ns,k)=>data.flags[ns]?.[k],async setFlag(ns,k,v){data.flags[ns][k]=v;}};game.messages.push(m);return m;}}};
+ reply={override:"on"};const mode=E.catalog.find(i=>i.type==="mode");await E.reviewCatalogItem(a,mode);
+ assert.equal(a.items.length,0);assert.equal(game.messages[0].getFlag(E.ID,"acquisitionRequest").exception,true);
+ game.user=gm;await E.resolveAcquisition(game.messages[0]);assert.equal(a.items.length,0);await E.resolveAcquisition(game.messages[0],{approve:true});assert.equal(a.items.length,1);
+ game.user=player;reply={};await E.reviewCatalogItem(a,stock("Ranged Combat"));await assert.rejects(E.reviewCatalogItem(a,stock("Ranged Combat")),/already awaiting/);
+ const m=game.messages.at(-1),dup={...m,id:"dup",flags:structuredClone(m.flags),getFlag(ns,k){return this.flags[ns]?.[k]},async setFlag(ns,k,v){this.flags[ns][k]=v}};
+ game.user=gm;await Promise.all([E.resolveAcquisition(m),E.resolveAcquisition(dup)]);assert.equal(a.items.filter(i=>i.name==="Ranged Combat").length,1);
 });

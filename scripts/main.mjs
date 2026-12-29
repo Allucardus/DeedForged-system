@@ -255,3 +255,5 @@ function queueRangeHints(){
 for(const hook of ["targetToken","controlToken","updateToken","moveToken","updateCombat","canvasReady","updateActor","updateActorDelta","deedforgedActionsChanged"])Hooks.on(hook,queueRangeHints);
 
 Hooks.on("deedforgedActionsChanged",a=>{const sheet=a.sheet;if(sheet instanceof DeedActorSheet&&sheet.rendered){sheet.refreshActionTracker();sheet.refreshTargetingHints();}});
+
+E.registerAcquisitionHooks();
