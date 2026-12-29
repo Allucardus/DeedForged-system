@@ -1,3 +1,4 @@
+import {OriginSheet,originModels} from "./origin-items.mjs";
 import {refreshStockNames} from "./stock-name-migration.mjs";
 import {wireConditionPanel,renderConditionPanel} from "./condition-panel.mjs";
 import {previewBalance047} from "./balance-047.mjs";
@@ -96,12 +97,14 @@ Hooks.once("init",()=>{
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;
+ Object.assign(CONFIG.Item.dataModels,originModels);
  CONFIG.Combat.documentClass=DeedCombat;
  CN.registerConditions(CONFIG);
  game.settings.register(ID,"conditionPanel",{name:"Show condition descriptions",hint:"Active conditions and remaining turns near the top left when selecting an owned token.",scope:"client",config:true,type:Boolean,default:true,onChange:renderConditionPanel});
  const sheetConfig=foundry.applications.apps.DocumentSheetConfig;
  sheetConfig.registerSheet(foundry.documents.Actor,ID,DeedActorSheet,{types:["character","creature"],makeDefault:true,label:"Deedforged Character / Creature"});
  sheetConfig.registerSheet(foundry.documents.Item,ID,DeedItemSheet,{types:["skill","specialization","ability","weapon","armor","mode","gear","companion","project"],makeDefault:true,label:"Deedforged Item"});
+ sheetConfig.registerSheet(foundry.documents.Item,ID,OriginSheet,{types:Object.keys(originModels),makeDefault:true,label:"Deedforged Origin"});
  registerLanding();
  P.registerPlayTools();
  game.settings.register(ID,"colorMovement",{name:"Color-coded movement ruler",hint:"Experimental v14 visual cost preview. Existing movement validation remains authoritative.",scope:"world",config:true,type:Boolean,default:true});
@@ -226,6 +229,10 @@ Hooks.on("renderChatMessageHTML",(message,html)=>{
 });
 // Ensure ability property budgets are valid even when created, copied or edited manually.
 Hooks.on("preCreateItem",(i)=>{
+ if(Object.hasOwn(originModels,i.type)&&i.parent?.documentName==="Actor"){
+  ui.notifications.warn("Origin entries are references. Use Identity on the character sheet to record your choices.");
+  return false;
+ }
  if(i.type==="weapon"&&!i.system.damageType)i.updateSource({"system.damageType":G.damageType(i)});
  if(i.type==="companion"&&i.system.vit>i.system.vitMax)i.updateSource({"system.vit":i.system.vitMax});
  if(i.type!=="ability")return;

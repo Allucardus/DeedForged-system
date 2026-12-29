@@ -39,10 +39,17 @@ assert.equal(manifest.version,"0.4.13");assert.equal(manifest.compatibility.veri
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,2);assert.equal(settings.length,14);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
+assert.equal(register.length,3);assert.equal(settings.length,14);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
-for(const type of Object.values(CONFIG.Item.dataModels))assert.ok(type.defineSchema().props);
+const origins=["ancestry","background","originTrait"];
+assert.deepEqual(register.find(r=>r[3].types.includes("originTrait"))[3].types,origins);
+for(const [name,type] of Object.entries(CONFIG.Item.dataModels)){
+ const schema=type.defineSchema();
+ if(!origins.includes(name)){assert.ok(schema.props);continue;}
+ assert.ok(schema.description&&schema.sourceBook&&!schema.props);
+ assert.equal(!!schema.originUuids,name==="originTrait");
+}
 for(const [doc,scope,sheet,options] of register){assert.equal(scope,manifest.id);assert.equal(options.makeDefault,true);for(const part of Object.values(sheet.PARTS))await fs.access(new URL("../"+part.template.split("/").slice(2).join("/"),import.meta.url));}
 await fs.access(new URL("../templates/content.hbs",import.meta.url));
 let patch;hooks.get("preCreateActor")({type:"character",updateSource:p=>patch=p},{});
@@ -185,3 +192,46 @@ foundry.applications.api.DialogV2.confirm=async()=>false;await builder.create();
 foundry.applications.api.DialogV2.confirm=async()=>true;await builder.create();assert.equal(actors.length,beforeActors+1);assert.equal(actors.at(-1).prototypeToken.actorLink,false);assert.equal(JSON.stringify(E.actorCatalog),sourceBefore);
 await assert.rejects(builder.create(),/already created/);game.user.isGM=false;await assert.rejects(builder._prepareContext({}),/GM only/);game.user.isGM=true;
 console.log("PASS encounter builder native GM menu, read-only party preview, canceled creation, confirmed unlinked actor copy and access gate.");
+
+// Origin Item sheets use the same Foundry simulation as the rest of this file.
+{
+ const Origin=register.find(r=>r[3].types.includes("originTrait"))[2];
+ const actions=Origin.DEFAULT_OPTIONS.actions;
+ const elf={name:"Elf",type:"ancestry",visible:true,uuid:"Item.elf"};
+ const sailor={name:"Sailor",type:"background",_id:"sailor"};
+ const pack={metadata:{label:"Origins"},documentName:"Item",visible:true,
+   getUuid:id=>"Compendium.world.origins.Item."+id,index:new Map([[sailor._id,sailor]])};
+ game.items=[elf,{...elf,visible:false,uuid:"Item.hidden"},{...elf,type:"weapon",uuid:"Item.weapon"}];
+ game.packs=new Map([["origins",pack],["hidden",{visible:false,documentName:"Item"}]]);
+ game.i18n={localize:k=>k.split(".").at(-1)};
+ const trait={type:"originTrait",system:{originUuids:[]},async update(p){this.system.originUuids=p["system.originUuids"];}};
+ const sheet=new Origin({document:trait});
+ let choice=elf.uuid;
+ sheet.isEditable=true;
+ sheet.element={querySelector:()=>({value:choice})};
+ const view=()=>sheet._prepareContext({});
+ const sailorId=pack.getUuid(sailor._id);
+ assert.deepEqual((await view()).available.map(s=>s.uuid),[elf.uuid,sailorId]);
+ await actions.linkOrigin.call(sheet);
+ await actions.linkOrigin.call(sheet);
+ choice=sailorId;
+ await actions.linkOrigin.call(sheet);
+ assert.deepEqual(trait.system.originUuids,[elf.uuid,sailorId]);
+ elf.name="Wood Elf";
+ assert.equal((await view()).linked[0].name,"Wood Elf");
+ assert.equal((await view()).available.length,0);
+ pack.visible=false;
+ assert.ok((await view()).linked[1].missing);
+ const remove=()=>actions.unlinkOrigin.call(sheet,null,{dataset:{uuid:elf.uuid}});
+ sheet.isEditable=false;
+ await remove();
+ assert.equal(trait.system.originUuids.length,2);
+ sheet.isEditable=true;
+ await remove();
+ assert.deepEqual(trait.system.originUuids,[sailorId]);
+ for(const type of origins){
+  assert.equal(hooks.get("preCreateItem")({type}),undefined);
+  assert.equal(hooks.get("preCreateItem")({type,parent:{documentName:"Actor"}}),false);
+ }
+ console.log("PASS origin links, permissions, renames, missing references and actor drop guard.");
+}

@@ -33,7 +33,10 @@
       "mode": {},
       "gear": {},
       "companion": {},
-      "project": {}
+      "project": {},
+      "ancestry": {},
+      "background": {},
+      "originTrait": {}
     }
   },
   "initiative": "1d4",
