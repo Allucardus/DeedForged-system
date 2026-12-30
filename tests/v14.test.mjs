@@ -39,7 +39,7 @@ assert.equal(manifest.version,"0.4.13");assert.equal(manifest.compatibility.veri
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,3);assert.equal(settings.length,16);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
+assert.equal(register.length,3);assert.equal(settings.length,17);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
 const origins=["ancestry","background","originTrait"];
@@ -149,7 +149,11 @@ await assert.rejects(E.chooseStarter(fresh),/already recorded/);
 // The same five skills should use the GM's rules for every new character.
 const tierSetting=settings.find(([,key])=>key==="startingTier")[2];
 const bonusSetting=settings.find(([,key])=>key==="allowOneShotMarks")[2];
-for(const setting of [tierSetting,bonusSetting]){
+const coinSetting=settings.find(([,key])=>key==="startingCoins")[2];
+assert.equal(coinSetting.default,40);
+assert.equal(coinSetting.type,Number);
+assert.ok(coinSetting.validate(0) && !coinSetting.validate(-1) && !coinSetting.validate(0.5));
+for(const setting of [tierSetting,bonusSetting,coinSetting]){
  assert.equal(setting.scope,"world");
  assert.equal(setting.config,true);
  assert.equal(setting.restricted,true);
@@ -168,7 +172,7 @@ for(const lockedTier of Object.keys(tierSetting.choices)){
  assert.equal(html.includes("40 one-shot Marks"),lockedTier==="Novice");
 }
 const previousGet=game.settings.get;
-const campaign={startingTier:"Novice",allowOneShotMarks:true};
+const campaign={startingCoins:40,startingTier:"Novice",allowOneShotMarks:true};
 game.settings.get=(scope,key)=>scope==="deedforged"&&Object.hasOwn(campaign,key)?campaign[key]:previousGet(scope,key);
 const {tier:ignoredTier,startingStat:ignoredStat,...skillsOnly}=picks;
 for(const [tier,marks,health,attributes] of [["Beginner",30,8,25],["Seasoned",60,9,75],["Veteran",100,10,150]]){
@@ -213,11 +217,16 @@ assert.equal(oneShot.system.startingTier,"Novice");
   {name:"Hunter",type:"background",uuid:"Item.hunter"},
   {name:"Tracker",type:"originTrait",system:{originUuids:["Item.hunter"]}}
  ];
+ const keyFor = name => {
+   const x = E.catalog.find(item=>item.name===name);
+   return x.type+":"+x.system.key;
+ };
+ const rope=keyFor("Rope (50 ft.)"), dagger=keyFor("Dagger");
  const hero = {
   name:"Ada", ancestry:"Human", background:"Hunter", traits:["Tracker"],
   skills:Object.values(skillsOnly), stat:"Reason", powers:["Wind Step","Mobility","Warm Light"],
   custom:[{t:"ability",n:"Warm Light",raw:makePower("Warm Light")}],
-  concept:"Guide",gear:["Rope"],tier:0,one:true,bonus:{Athletics:20,Reason:20}
+  concept:"Guide",cart:{[rope]:2,[dagger]:2},budget:40,tier:0,one:true,bonus:{Athletics:20,Reason:20}
  };
  const build = {hero,origins,image:"worlds/test/portrait.webp"};
  await assert.rejects(E.chooseStarter(actor,build),/GM changed/);
@@ -225,6 +234,12 @@ assert.equal(oneShot.system.startingTier,"Novice");
  campaign.allowOneShotMarks=true;
  const attempt = changes => E.chooseStarter(actor,{...build,hero:{...hero,...changes}});
  await assert.rejects(attempt({powers:["Wind Step","Wind Step","Mobility"]}),/different powers/);
+ await assert.rejects(attempt({budget:100}),/Starting Coins/);
+ await assert.rejects(attempt({cart:{[rope]:14}}),/within/);
+ await assert.rejects(attempt({cart:{[rope]:-1}}),/9999/);
+ await assert.rejects(attempt({cart:{[dagger]:1.5}}),/9999/);
+ await assert.rejects(attempt({cart:{[keyFor("Shield")]:1}}),/unavailable/);
+ await assert.rejects(attempt({cart:{[keyFor("Wind Step")]:1}}),/unavailable/);
  await assert.rejects(attempt({background:"Sailor"}),/origin for/);
  await assert.rejects(attempt({bonus:{Reason:25,Athletics:20}}),/40/);
  await assert.rejects(attempt({skills:hero.skills.slice(1)}),/exactly/);
@@ -239,15 +254,38 @@ assert.equal(oneShot.system.startingTier,"Novice");
  assert.equal(actor.system.originTrait1,"Tracker");
  assert.equal(actor.name,"Ada");
  assert.equal(actor.img,build.image);
- assert.equal(actor.system.biography,"Keep this note.\n\nGuide\n\nEquipment wishlist — Rope");
- assert.equal(actor.items.some(x=>x.name==="Rope"),false);
+ assert.equal(actor.system.biography,"Keep this note.\n\nGuide");
+ assert.equal(actor.system.coins,26);
+ assert.equal(actor.items.find(x=>x.name==="Rope (50 ft.)").system.quantity,2);
+ assert.equal(actor.items.filter(x=>x.name==="Dagger"&&!x.system.equipped).length,2);
+ // Simulate a disconnect after the items arrived but before the final update.
+ const retry=newHero("Interrupted purchase");
+ const update=retry.update.bind(retry);
+ retry.update=async changes=>{
+   if(changes["system.starterChosen"]) throw Error("Disconnected");
+   return update(changes);
+ };
+ campaign.startingCoins=8;
+ await assert.rejects(E.chooseStarter(retry,{...build,hero:{...hero,cart:{[dagger]:2},budget:8}}),/Disconnected/);
+ assert.equal(retry.items.filter(x=>x.name==="Dagger").length,2);
+ retry.update=update;
+ campaign.startingCoins=0;
+ await E.openStarter(retry);
+ assert.equal(retry.system.coins,0);
+ assert.equal(retry.items.filter(x=>x.name==="Dagger").length,2);
+ const broke=newHero("No funds");
+ await E.chooseStarter(broke,{...build,hero:{...hero,cart:{},budget:0}});
+ assert.equal(broke.system.coins,0);
+ campaign.startingCoins=40;
  assert.equal(actor.items.filter(x=>x.type==="ability").length,3);
  assert.equal(actor.items.find(x=>x.name==="Athletics").system.marks,30);
  assert.equal(actor.items.find(x=>x.name==="Wind Step").system.props.R,1);
  await assert.rejects(attempt({}),/already recorded/);
  const veteran=newHero("Veteran");
  campaign.startingTier="Veteran";
- await E.chooseStarter(veteran,{...build,hero:{...hero,tier:3,one:false,stat:""}});
+ await E.chooseStarter(veteran,{...build,hero:{...hero,tier:3,one:false,stat:"",cart:{}}});
+ assert.equal(veteran.system.coins,40);
+ console.log("PASS starter shopping, budget limits, inventory, unspent coins and interrupted delivery.");
  assert.equal(veteran.system.ph.max,10);
  assert.equal(veteran.items.find(x=>x.name==="Mobility").system.props.P,4);
  assert.equal(veteran.items.find(x=>x.name==="Athletics").system.marks,100);

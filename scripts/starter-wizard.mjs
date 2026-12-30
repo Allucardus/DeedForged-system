@@ -1,3 +1,4 @@
+import {startingCoins, quote, priced} from "./starter-shop.mjs";
 import * as E from "./engine.mjs";
 import * as SK from "./skill-system.mjs";
 import * as SB from "./starter-builder.mjs";
@@ -23,6 +24,7 @@ function wizardRows(origins) {
     o: s.originTrait,
     img: img ? route(img) : '',
     attr: s.attributes,
+    key: type + ':' + s.key,
     price: s.price,
     links: (s.originUuids || []).map(id => names.get(id)).filter(Boolean)
   })).sort((a, b) => a.n.localeCompare(b.n));
@@ -43,8 +45,8 @@ function mount(root, actor, art, origins, app) {
   const $ = s => root.querySelector(s),
     esc = x => String(x ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
     steps = ['Identity', 'Ancestry', 'Appearance', 'Background', 'Origin traits', 'Skills', 'Powers', 'Equipment', 'Review'],
-    titles = ['Who is your hero?', 'Choose an ancestry', 'Choose a portrait', 'What did you do before?', 'Choose your origin traits', 'Choose five skills', 'Choose three powers', 'Plan your equipment', 'Review your hero'],
-    tips = ['Start with a name and a short idea. You can change both later.', 'Your ancestry sets your starting language. Human is the default.', 'Choose a portrait or browse your files. Appearance has no effect on your abilities.', 'Pick a former occupation or leave it open. You can still learn any skill.', 'Choose up to two with GM approval. Both can come from the same origin.', 'Pick the broad skills you want your hero to be good at.', 'Browse the library or design a custom power.', 'Optional wishlist. Check availability and cost with your GM.', 'Select Edit to revisit any choice. Your draft stays on this device.'],
+    titles = ['Who is your hero?', 'Choose an ancestry', 'Choose a portrait', 'What did you do before?', 'Choose your origin traits', 'Choose five skills', 'Choose three powers', 'Buy starting equipment', 'Review your hero'],
+    tips = ['Start with a name and a short idea. You can change both later.', 'Your ancestry sets your starting language. Human is the default.', 'Choose a portrait or browse your files. Appearance has no effect on your abilities.', 'Pick a former occupation or leave it open. You can still learn any skill.', 'Choose up to two with GM approval. Both can come from the same origin.', 'Pick the broad skills you want your hero to be good at.', 'Browse the library or design a custom power.', 'Buy gear or sell it back at full price. Keep every coin you don’t spend.', 'Select Edit to revisit any choice. Your draft stays on this device.'],
     stats = ['Might', 'Agility', 'Endurance', 'Reason', 'Awareness', 'Presence'],
     attrs = ['Physical strength', 'Speed and coordination', 'Stamina and toughness', 'Analysis and invention', 'Noticing your surroundings', 'Influence and expression'],
     types = ['', 'ancestry', '', 'background', 'originTrait', 'skill', 'ability'],
@@ -78,7 +80,8 @@ function mount(root, actor, art, origins, app) {
       stat: '',
       skills: [],
       powers: [],
-      gear: [],
+      cart: {},
+      budget: startingCoins(),
       custom,
       bonus: {},
       step: 0,
@@ -99,6 +102,24 @@ function mount(root, actor, art, origins, app) {
     const saved = JSON.parse(localStorage.getItem(storeKey));
     if (saved) h = saved;
   } catch {}
+  // An old wishlist was never permission to spend coins. Keep it visible
+  // as a reminder while the player decides which items to buy.
+  h.budget = startingCoins();
+  h.cart ??= {};
+  if (h.gear?.length && h.step === 8) h.step = 7;
+  function bill() {
+    try {
+      const result = quote(h.cart, E.catalog, h.budget);
+      return {...result, error: result.remaining < 0 ? "Sell items to get back within budget." : ""};
+    } catch (error) {
+      return {lines:[], spent:0, remaining:h.budget, error:error.message};
+    }
+  }
+  function receipt() {
+    const {lines, spent, remaining} = bill();
+    return [...lines.map(x => x.quantity + " × " + x.item.name + " · " + x.cost + "c"),
+      spent + "c spent · " + remaining + "c left"].join("\n");
+  }
   // An allocation made at a different rank has a different point budget.
   if (!tiers[h.tier] || tiers[h.tier].name !== rules.lockedTier) h.allocations = [];
   h.allocations = h.allocations || [];
@@ -114,8 +135,7 @@ function mount(root, actor, art, origins, app) {
     group = () => ({
       4: 'traits',
       5: 'skills',
-      6: 'powers',
-      7: 'gear'
+      6: 'powers'
     })[h.step],
     source = () => [h.ancestry, h.background],
     tier = () => tiers[h.tier],
@@ -138,6 +158,7 @@ function mount(root, actor, art, origins, app) {
   // Going back is always safe. Before moving forward, flag any choices that
   // no longer work after an earlier edit. Keep the choices visible for repair.
   function issue(i) {
+    if (i === 7) return bill().error;
     if (i === 0 && !h.name.trim()) return 'Give your hero a name to continue.';
     if (i === 5 && h.skills.some(n => !by('skill', n))) return 'Replace unavailable skills.';
     if (i === 4 && h.traits.some(n => reason(findTrait(n)))) return 'Remove the highlighted traits or change your origin.';
@@ -176,7 +197,7 @@ function mount(root, actor, art, origins, app) {
   function summary() {
     let s = '<div class="hero"><div class="eyebrow">Your hero</div><div class="face"><img alt="" src="' + portrait() + '"></div><h2>' + esc(h.name.trim() || 'Unnamed hero') + '</h2><p>' + esc([h.ancestry, h.background].filter(Boolean).join(' · ')) + '</p>' + (h.step !== 2 && h.name.trim() ? btn('appearance', 'Change portrait', '', 'text') : '') + '</div><div class="stats">';
     const stat = (i, key, value, num, max) => btn('go', '<div class="flex"><small>' + key + '</small>' + (max ? '<b class="mint">' + num + ' / ' + max + '</b>' : '') + '</div>' + esc(value) + (max ? meter(num, max) : ''), i, 'stat', i > h.seen);
-    s += tierSummary() + stat(4, 'Origin traits', h.traits.join(', '), h.traits.length, 2) + stat(5, 'Skills', h.skills.join(', '), h.skills.length, 5) + stat(6, 'Powers', h.powers.join(', '), h.powers.length, 3) + stat(7, 'Equipment', h.gear.length ? h.gear.join(', ') : 'Optional') + stat(1, 'Languages', [...new Set(['Common', h.ancestry])].join(', '));
+    s += tierSummary() + stat(4, 'Origin traits', h.traits.join(', '), h.traits.length, 2) + stat(5, 'Skills', h.skills.join(', '), h.skills.length, 5) + stat(6, 'Powers', h.powers.join(', '), h.powers.length, 3) + stat(7, 'Equipment', bill().spent + 'c spent · ' + bill().remaining + 'c left') + stat(1, 'Languages', [...new Set(['Common', h.ancestry])].join(', '));
     $('aside').innerHTML = s + '</div>';
     nav();
     save();
@@ -221,8 +242,22 @@ function mount(root, actor, art, origins, app) {
     return '<button class="heritage ' + (pick ? 'pick' : '') + '" data-a="choose" data-v="' + esc(r.n) + '" aria-pressed="' + pick + '">' + image + '<span><b>' + esc(r.n) + (pick ? ' ✓' : '') + '</b><p>' + esc(r.d) + '</p>' + links + '</span></button>';
   }
 
-  // Keep selection and disclosure separate. Reading about an entry should
-  // never spend a slot, and locked powers should still explain their requirements.
+  // Opening a description never buys anything. Only Buy and Sell change the cart.
+  function shopRow(r, remaining) {
+    const qty = h.cart[r.key] || 0;
+    const open = expandedName === r.key;
+    const disabled = !priced(r.price) || remaining < r.price || qty >= 9999;
+    const price = priced(r.price) ? r.price + 'c' : 'Ask GM';
+    const label = esc(r.n);
+    const key = esc(r.key);
+    return '<div class="shop-row option-row ' + (qty ? 'picked' : '') + '">' +
+      '<button class="row-toggle" data-a="expand" data-v="' + key + '" aria-expanded="' + open + '" aria-label="Details for ' + label + '">' + (open ? '▾' : '▸') + '</button>' +
+      '<button class="row-name" data-a="expand" data-v="' + key + '">' + cardImg(r) + '<b>' + label + '</b></button>' +
+      '<span class="gold">' + price + '</span>' +
+      '<div class="trade"><button data-a="sell" data-v="' + key + '" aria-label="Sell one ' + label + '" ' + (qty ? '' : 'disabled') + '>Sell</button>' +
+      '<b>' + qty + '</b><button data-a="buy" data-v="' + key + '" aria-label="Buy one ' + label + '" ' + (disabled ? 'disabled' : '') + '>Buy</button></div>' +
+      (open ? '<div class="row-body">' + esc(r.d || 'No description supplied.') + (qty ? '<p>Subtotal · ' + (qty*r.price) + 'c</p>' : '') + '</div>' : '') + '</div>';
+  }
   function choiceRow(r, pick, why, tag) {
     const open = expandedName === r.n;
     let upgrade = '';
@@ -274,16 +309,25 @@ function mount(root, actor, art, origins, app) {
     if (i === 6) out += '<div class="note">Stock powers start with points in Power. Expand a selected power to adjust its upgrades. Use Custom to design your own.</div>';
     if (adding) out += '<div class="pane">' + field('customName', 'Custom ' + ['', 'ancestry', '', 'background', 'trait', '', 'power'][i], '', 'Name') + (i === 4 ? '<label class="field">Comes from<select id="from">' + source().filter(Boolean).map(n => '<option>' + esc(n) + '</option>').join('') + '</select></label>' : '') + '<div class="flex">' + btn('create', 'Use custom entry', '', 'primary') + btn('custom', 'Cancel') + '</div></div>';
     out += '<div class="sticky"><div class="bar"><input type="search" id="search" aria-label="Search" placeholder="Search ' + steps[i].toLowerCase() + '…" value="' + esc(query) + '">' + ([4, 6].includes(i) ? '<label><input id="eligible" type="checkbox" ' + (eligible ? 'checked' : '') + '> Eligible only</label>' : '') + ([1, 3, 4, 6].includes(i) ? btn('custom', adding ? 'Close' : '+ Custom', '', 'text') : '') + '</div>';
-    if (i === 7) out += '<div class="tags">' + ['', 'weapon', 'armor', 'gear'].map(k => btn('filter', k ? {
+    if (i === 7) {
+      const {spent, remaining, error} = bill();
+      if (h.gear?.length) out += '<small>Previous wishlist · ' + esc(h.gear.join(', ')) + ' (buy separately)</small>';
+      out += '<div class="wallet" role="status"><span>Budget <b>' + h.budget + 'c</b></span><span>Spent <b>' + spent + 'c</b></span><strong class="mint">' + remaining + 'c left</strong>' +
+        btn('empty','Clear cart','','text',!Object.keys(h.cart).length) + '</div>';
+      if (error) out += '<small class="error">' + esc(error) + '</small>';
+      out += '<div class="tags">' + ['', 'weapon', 'armor', 'gear', 'cart'].map(k => btn('filter', k ? {
+      cart: 'In cart (' + Object.values(h.cart).reduce((n,q)=>n+q,0) + ')',
       gear: 'Gear',
       weapon: 'Weapons',
       armor: 'Armor'
     }[k] : 'All', k, 'chip' + (filter === k ? ' pick' : ''))).join('') + '</div>';
+      return out + '</div><div id="results" class="choice-list"></div>';
+    }
     out += '<div class="tags">' + (limit ? '<small>' + chosen.length + ' / ' + limit + ' chosen</small>' : '') + chosen.filter(Boolean).map(n => {
       let why = g === 'powers' ? reason(findPower(n)) : g === 'traits' ? reason(findTrait(n)) : '';
       return btn(g ? 'remove' : 'stay', esc(n) + (why ? ' · ' + esc(why) : '') + (g ? ' ×' : ''), n, 'chip ' + (why ? 'error' : 'pick'));
     }).join('') + (i === 3 ? btn('clear', 'No background', '', 'chip' + (!h.background ? ' pick' : '')) : '') + '</div></div>';
-    const compact = [3, 5, 6, 7].includes(i);
+    const compact = [3, 5, 6].includes(i);
     if (compact) out += '<div class="list-hint">▸ &nbsp; Expand for details · Select a row to ' + (i === 3 ? 'choose a background' : 'add or remove it') + '</div>';
     return out + '<div id="results" class="' + (compact ? 'choice-list' : i === 1 ? 'heritages' : 'cards') + '"></div>';
   }
@@ -293,9 +337,20 @@ function mount(root, actor, art, origins, app) {
       g = group(),
       words = query.toLowerCase().trim().split(/\s+/),
       suggest = suggested();
-    let pool = [...h.custom, ...rows].filter(r => i === 7 ? filter ? r.t === filter : ['weapon', 'armor', 'gear'].includes(r.t) : r.t === t);
+    const remaining = i === 7 ? bill().remaining : 0;
+    let pool = i === 7 ? rows.filter(r => ['weapon','armor','gear'].includes(r.t) && r.n !== 'Unarmed'
+      && (!filter || (filter === 'cart' ? h.cart[r.key] : r.t === filter))) :
+      [...h.custom, ...rows].filter(r => r.t === t);
+    if (i === 7 && filter === 'cart' && !pool.length) {
+      $('#results').innerHTML = '<div class="pane">Your cart is empty. Choose All to browse equipment.</div>';
+      return;
+    }
     if (i === 5) pool.sort((a, b) => Number(suggest.includes(b.n)) - Number(suggest.includes(a.n)));
     $('#results').innerHTML = pool.map(r => {
+      if (i === 7) {
+        const label = [r.n,r.d,r.t,r.price].join(' ').toLowerCase();
+        return words.every(w=>label.includes(w)) ? shopRow(r,remaining) : '';
+      }
       let pick = g ? h[g].includes(r.n) : h[t] === r.n,
         why = reason(r),
         tag = '';
@@ -308,11 +363,6 @@ function mount(root, actor, art, origins, app) {
       if (i === 4) tag = 'From ' + r.links.join(' or ');
       if (i === 5) tag = (suggest.includes(r.n) ? 'Suggested · ' : '') + (r.attr || '');
       if (i === 6) tag = r.custom ? 'Custom draft' : r.p ? r.p + ' · rank ' + (r.r || 0) : r.k === 'bond' ? 'Companion bond' : 'No listed skill requirement';
-      if (i === 7) tag = {
-        gear: 'Gear',
-        weapon: 'Weapon',
-        armor: 'Armor'
-      }[r.t] + (r.price != null ? ' · ' + r.price + ' coins' : '');
       if (!words.every(w => (r.n + ' ' + r.d + ' ' + tag).toLowerCase().includes(w))) return '';
       if (i === 1) return ancestryCard(r, pick);
       if (i !== 4) return choiceRow(r, pick, why, tag);
@@ -321,9 +371,9 @@ function mount(root, actor, art, origins, app) {
   }
   // Keep the tier with the skills in Review so its Edit button returns to Skills.
   function review() {
-    let lines = [h.name + ' · ' + (h.concept || 'No concept entered'), h.ancestry + ' · Languages: ' + [...new Set(['Common', h.ancestry])].join(', '), h.pic < 0 ? 'Chosen portrait' : portraits[h.pic][0], h.background || 'None', h.traits.map(n => n + ' (' + findTrait(n).links.filter(l => source().includes(l)).join(' or ') + ')').join(', ') || 'None', tier().name + ' · Rank ' + tier().rank + ' · ' + tier().marks + ' Marks per skill and power · ' + tier().health + ' PH / ' + tier().health + ' MH' + (!h.tier ? ' · ' + h.stat + ' trained' : ' · ' + tier().statMarks + ' Marks per attribute') + '\n' + h.skills.join(', '), h.powers.map(n => n + (findPower(n).custom ? ' — ' + findPower(n).d : '')).join('\n'), h.gear.join(', ') || 'No equipment requested'];
+    let lines = [h.name + ' · ' + (h.concept || 'No concept entered'), h.ancestry + ' · Languages: ' + [...new Set(['Common', h.ancestry])].join(', '), h.pic < 0 ? 'Chosen portrait' : portraits[h.pic][0], h.background || 'None', h.traits.map(n => n + ' (' + findTrait(n).links.filter(l => source().includes(l)).join(' or ') + ')').join(', ') || 'None', tier().name + ' · Rank ' + tier().rank + ' · ' + tier().marks + ' Marks per skill and power · ' + tier().health + ' PH / ' + tier().health + ' MH' + (!h.tier ? ' · ' + h.stat + ' trained' : ' · ' + tier().statMarks + ' Marks per attribute') + '\n' + h.skills.join(', '), h.powers.map(n => n + (findPower(n).custom ? ' — ' + findPower(n).d : '')).join('\n'), receipt()];
     let marks = h.one ? '<div class="pane"><div class="bar"><h3>One-shot Marks</h3><b id="used">' + total() + ' / 40</b></div><p>Spend up to 20 per skill or power and 25 per attribute. Unspent Marks are lost at the table.</p><div class="marks">' + [...stats, ...h.skills, ...h.powers].map((n, i) => '<label>' + esc(n) + '<input type="number" min="0" max="' + (i < 6 ? 25 : 20) + '" data-mark="' + esc(n) + '" value="' + (Number(h.bonus[n]) || 0) + '"></label>').join('') + '</div></div>' : '';
-    return '<div class="note">Apply this build to your sheet when ready. Your concept and equipment wishlist go in Notes. Equipment must be acquired separately.</div>' + lines.map((l, i) => '<div class="pane"><div class="flex spread"><b class="gold">' + steps[i] + '</b>' + btn('go', 'Edit', i, 'text') + '</div><p>' + esc(l) + '</p></div>').join('') + marks;
+    return '<div class="note">Apply this build to your sheet when ready. Purchases go into your inventory unequipped. Any coins left go to your sheet.</div>' + lines.map((l, i) => '<div class="pane"><div class="flex spread"><b class="gold">' + steps[i] + '</b>' + btn('go', 'Edit', i, 'text') + '</div><p>' + esc(l) + '</p></div>').join('') + marks;
   }
   function paint(keep = false) {
     let i = h.step,
@@ -370,6 +420,26 @@ function mount(root, actor, art, origins, app) {
       i = h.step,
       g = group(),
       t = types[i];
+    if (i === 7 && ['buy','sell','empty'].includes(a)) {
+      if (a === 'empty') {
+        if (!confirm('Return all purchases for a full refund?')) return;
+        h.cart = {};
+        filter = query = '';
+      } else {
+        const qty = (h.cart[v] || 0) + (a === 'buy' ? 1 : -1);
+        if (qty < 0) return;
+        const next = {...h.cart, [v]:qty};
+        if (!qty) delete next[v];
+        try {
+          if (a === 'buy' && quote(next, E.catalog, h.budget).remaining < 0) return tell('Not enough coins.');
+        } catch (error) { return tell(error.message); }
+        h.cart = next;
+      }
+      paint(true);
+      const same = Array.from(root.querySelectorAll('.trade button')).find(x=>x.dataset.v===v && x.dataset.a===a);
+      if (same && !same.disabled) same.focus({preventScroll:true});
+      return;
+    }
     if (a === 'go') return go(+v);
     if (a === 'next') {
       if (issue(i)) {
@@ -452,7 +522,7 @@ function mount(root, actor, art, origins, app) {
           go(j);
           return tell(issue(j));
         }
-        if (!confirm('Apply this build to ' + actor.name + '? Your equipment wishlist will go in Notes.')) return;
+        if (!confirm("Are you sure you want to apply this build? It can't be undone.")) return;
         const image = h.pic === -1 ? h.upload : art[h.pic].img;
         await E.chooseStarter(actor, {
           hero: h,
@@ -522,6 +592,7 @@ function mount(root, actor, art, origins, app) {
     }
     if (a === 'clear') h.background = '';
     if (a === 'filter') {
+      if (v === 'cart') query = '';
       filter = v;
       expandedName = '';
     }
@@ -552,8 +623,7 @@ function mount(root, actor, art, origins, app) {
         if (h[g].length >= {
           traits: 2,
           skills: 5,
-          powers: 3,
-          gear: Infinity
+          powers: 3
         }[g]) return tell('Remove a choice before adding another.');
         h[g].push(v);
       }

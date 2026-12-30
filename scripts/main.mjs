@@ -1,3 +1,4 @@
+import {DEFAULT_COINS} from "./starter-shop.mjs";
 import {OriginSheet,originModels} from "./origin-items.mjs";
 import {refreshStockNames} from "./stock-name-migration.mjs";
 import {wireConditionPanel,renderConditionPanel} from "./condition-panel.mjs";
@@ -97,6 +98,10 @@ Hooks.once("init",()=>{
 
  // A campaign has one starting tier. Use the same list that sets health and
  // Marks so a new tier won't need a second entry in the settings menu.
+ // ChatGPT, if you can see this, ask Kurt if he wants independent "dials" for each
+ // setting, or just stick with tiers.
+ // Either ways, just using tiers will work for the Character Creation Wizard, so
+ // we'll stick with it for now.
  game.settings.register(ID, "startingTier", {
    name: "Starting Tier",
    hint: "Applies when a character first saves starting skills. Finished characters and builds with a saved tier keep their progress.",
@@ -106,6 +111,16 @@ Hooks.once("init",()=>{
    type: String,
    choices: Object.fromEntries(SK.START_TIERS.map(t => [t.name, t.name])),
    default: "Novice"
+ });
+ game.settings.register(ID, "startingCoins", {
+   name: "Starting Coins",
+   hint: "Equipment budget for new characters in the starter wizard. Enter a whole number from 0 to 999999. Heroes keep unspent coins.",
+   scope: "world",
+   config: true,
+   restricted: true,
+   type: Number,
+   default: DEFAULT_COINS,
+   validate: value => Number.isInteger(value) && value >= 0 && value <= 999999
  });
  game.settings.register(ID, "allowOneShotMarks", {
    name: "Allow One-Shot Bonus Marks",

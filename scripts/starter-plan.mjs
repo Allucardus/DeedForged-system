@@ -1,3 +1,4 @@
+import {checkout} from "./starter-shop.mjs";
 import * as E from "./engine.mjs";
 import * as R from "./rules.mjs";
 import * as SK from "./skill-system.mjs";
@@ -150,13 +151,17 @@ export function prepareBuild(actor, {
     patch.img = image;
     if (!actor.isToken && (!actor.prototypeToken?.texture?.src || actor.prototypeToken.texture.src === actor.img || actor.prototypeToken.texture.src.includes("mystery-man"))) patch["prototypeToken.texture.src"] = image;
   }
-  const notes = [hero.concept.trim(), hero.gear.length ? "Equipment wishlist — " + hero.gear.join(", ") : ""].filter(Boolean);
+  const notes = [hero.concept.trim()].filter(Boolean);
+  const order = checkout(hero, E.catalog);
+  if ((actor.system.coins ?? 0) + order.remaining > 999999)
+    throw Error("The remaining coins would exceed the character's coin limit.");
   if (notes.length) patch["system.biography"] = [actor.system.biography, ...notes].filter(Boolean).join("\n\n");
   return {
     identity,
     patch,
     selection,
     powers,
+    order,
     bonusFor
   };
 }
