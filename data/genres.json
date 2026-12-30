@@ -1,7 +1,7 @@
 {
   "fantasy": {
     "name": "Fantasy",
-    "defaultTheme": "fantasy",
+    "defaultTheme": "castle",
     "calendarTheme": "fantasy",
     "playerPoints": "Destiny Points",
     "gmPoints": "Doom Points",
@@ -10,7 +10,7 @@
   },
   "scifi": {
     "name": "Science fiction",
-    "defaultTheme": "scifi",
+    "defaultTheme": "space-opera",
     "calendarTheme": "scifi",
     "playerPoints": "Resolve Points",
     "gmPoints": "Entropy Points",
@@ -19,7 +19,7 @@
   },
   "horror": {
     "name": "Horror",
-    "defaultTheme": "horror",
+    "defaultTheme": "horror-haunted_mansion",
     "calendarTheme": "horror",
     "playerPoints": "Hope Points",
     "gmPoints": "Horror Points",
@@ -28,7 +28,7 @@
   },
   "superhero": {
     "name": "Superhero",
-    "defaultTheme": "fantasy",
+    "defaultTheme": "superhero",
     "calendarTheme": "modern",
     "playerPoints": "Cosmic Points",
     "gmPoints": "Villain Points",
@@ -37,7 +37,7 @@
   },
   "western": {
     "name": "Western",
-    "defaultTheme": "fantasy",
+    "defaultTheme": "western",
     "calendarTheme": "fantasy",
     "playerPoints": "Grit Points",
     "gmPoints": "Outlaw Points",
@@ -46,7 +46,7 @@
   },
   "postapocalyptic": {
     "name": "Post-apocalyptic",
-    "defaultTheme": "horror",
+    "defaultTheme": "postapocalyptic",
     "calendarTheme": "horror",
     "playerPoints": "Survival Points",
     "gmPoints": "Ruin Points",
@@ -55,7 +55,7 @@
   },
   "steampunk": {
     "name": "Steampunk",
-    "defaultTheme": "fantasy",
+    "defaultTheme": "steampunk",
     "calendarTheme": "steampunk",
     "playerPoints": "Ingenuity Points",
     "gmPoints": "Havoc Points",
@@ -64,7 +64,7 @@
   },
   "cyberpunk": {
     "name": "Cyberpunk",
-    "defaultTheme": "scifi",
+    "defaultTheme": "cyberpunk",
     "calendarTheme": "scifi",
     "playerPoints": "Edge Points",
     "gmPoints": "Corruption Points",
@@ -73,7 +73,7 @@
   },
   "mixed": {
     "name": "Mixed",
-    "defaultTheme": "fantasy",
+    "defaultTheme": "stargate",
     "calendarTheme": "modern",
     "playerPoints": "Fortune Points",
     "gmPoints": "Threat Points",

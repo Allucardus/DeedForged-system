@@ -71,6 +71,39 @@ test("Refresh updates the existing host, including a prefixed banner URL",()=>{
   prefs.theme="auto";
   prefs.genre="fantasy";
   setting.onChange();
-  assert.equal(host.dataset.dfTheme,"fantasy");
-  assert.equal(host.style["--df-theme-banner"],'url("/prefix/systems/deedforged/assets/landing/home.webp")');
+  assert.equal(host.dataset.dfTheme,"castle");
+  assert.equal(host.style["--df-theme-banner"],'url("/prefix/systems/deedforged/assets/themes/castle/banner.webp")');
+});
+
+test("Automatic selects the matching banner for each built-in genre", async () => {
+  const {access} = await import("node:fs/promises");
+  const defaults = {
+    fantasy:"castle", scifi:"space-opera", horror:"horror-haunted_mansion",
+    superhero:"superhero", western:"western", postapocalyptic:"postapocalyptic",
+    steampunk:"steampunk", cyberpunk:"cyberpunk", mixed:"stargate"
+  };
+  const saved = {...prefs};
+  try {
+    prefs.theme = "auto";
+    for (const [genre,id] of Object.entries(defaults)) {
+      prefs.genre = genre;
+      const theme = api.currentTheme();
+      assert.equal(theme.id,id,genre);
+      assert.equal(setting.choices[id],theme.name);
+      assert.equal(theme.banner,"assets/themes/" + id + "/banner.webp");
+      await access(new URL("../" + theme.banner,import.meta.url));
+    }
+
+    // The GM can borrow another genre's look without changing the campaign.
+    prefs.genre = "scifi";
+    prefs.theme = "cyberpunk";
+    assert.equal(api.currentTheme().id,"cyberpunk");
+    assert.equal(GENRE_THEME[prefs.genre],"scifi");
+    assert.equal(POINT_THEMES[prefs.genre][0],"Resolve Points");
+    prefs.theme = "disabled.missing";
+    assert.equal(api.currentTheme().id,"space-opera");
+    assert.equal(prefs.theme,"disabled.missing");
+  } finally {
+    Object.assign(prefs,saved);
+  }
 });

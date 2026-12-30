@@ -1,10 +1,24 @@
 # Deedforged interface themes
 
-This patch targets 0.4.16. Close Foundry, back up any local work and extract the system ZIP into Data/systems/deedforged. The archive replaces the starter assets/themes/themes.json file. The only system.json change adds styles/themes.css. Restart Foundry.
-
 ## GM settings
 
-Campaign genre keeps the original nine choices, point names and automatic calendar palettes. Interface theme defaults to Automatic and can be set independently. Fantasy is the default look for Fantasy, Western, Superhero, Steampunk and Mixed. Science Fiction covers Science fiction and Cyberpunk. Horror covers Horror and Post-apocalyptic.
+Set **Interface theme** to **Automatic** to follow **Campaign genre**. A manual choice takes priority until you switch back to Automatic. For example, Science fiction with a Cyberpunk override keeps the Science fiction point labels and calendar.
+
+| Campaign genre | Automatic theme | Theme ID |
+| --- | --- | --- |
+| Fantasy | Castle | `castle` |
+| Science fiction | Space Opera | `space-opera` |
+| Horror | Haunted Mansion | `horror-haunted_mansion` |
+| Superhero | Superhero | `superhero` |
+| Western | Western | `western` |
+| Post-apocalyptic | Post-apocalyptic | `postapocalyptic` |
+| Steampunk | Steampunk | `steampunk` |
+| Cyberpunk | Cyberpunk | `cyberpunk` |
+| Mixed | Stargate | `stargate` |
+
+Each genre points to a theme ID through `defaultTheme` in `data/genres.json`. Register the matching preset in `assets/themes/themes.json` and put the banner in `assets/themes/<theme-id>/banner.webp`. Adding a folder alone does not register a theme.
+
+These nine presets inherit their previous genre colors and fonts. The original Fantasy, Science Fiction and Horror themes remain selectable for saved worlds and available as module parents. Fantasy remains the system fallback when neither the selected theme nor the genre default is available.
 
 The setting affects the actor header and palette, character creation wizard and compendium browser. Existing health and action indicators keep their gameplay colors. Calendar controls, rules, saved actors and content filters retain their existing behavior. Adding a genre does not add a content collection.
 
@@ -52,6 +66,6 @@ Hooks.once("deedforgedRegisterGenres", api => {
 ## Visual checks in a test world
 
 1. Leave Interface theme on Automatic. Switch Campaign genre from Fantasy to Science fiction. Check the actor banner, wizard and browser accents, point labels and automatic calendar.
-2. Keep Science fiction and select Horror under Interface theme. Verify the art changes while the points still say Resolve and Entropy. Check that health colors remain recognizable.
+2. Keep Science fiction and select Cyberpunk under Interface theme. Verify the art changes while the points still say Resolve and Entropy. Check that health colors remain recognizable.
 3. With the example enabled choose Weird West and Automatic. Look for purple accents, Grit and Dread. Check that an open wizard keeps its draft when switching themes.
 4. Disable the module and reload. Confirm the sheet opens with a built-in look. Re-enable the module to check its choices return.
