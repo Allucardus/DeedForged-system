@@ -35,7 +35,7 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.4.18-local.4");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.4.18-local.5");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels).sort(),Object.keys(manifest.documentTypes.Item).sort());
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);

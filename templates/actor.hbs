@@ -149,7 +149,7 @@
       <div class="df-itemrow" data-item-id="{{id}}" data-df-search-row>
         <img src="{{img}}" alt=""><div class="df-itembody"><div class="df-itemname">{{name}} {{#if pending}}<span class="df-badge">{{pending}} upgrade!</span>{{/if}}</div>
         {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
-        {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · Harm {{harm}} · {{damageType}} · {{mastery}}{{#if reload}} · {{#if loaded}}loaded{{else}}unloaded{{/if}}{{/if}}</small>
+        {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · up to {{harm}} Harm · {{damageType}} · {{mastery}} · {{properties}}{{#if reload}} · {{#if loaded}}loaded{{else}}unloaded{{/if}}{{/if}}</small>
         {{else if mode}}<small>{{modeSpeed}} ft. · rank {{modeRank}}</small>
         {{else if armor}}<small>Armor reduction {{guard}} · {{#if equipped}}Equipped{{else}}Unequipped{{/if}} · {{tags}}</small>
         {{else if companion}}<small>{{#if activeCompanion}}ACTIVE · {{/if}}Vit {{vit}}/{{vitMax}} · {{die}} · {{companionSpeed}} ft. · {{modeText}} · Command: {{commandSkill}}</small>{{#if learnedTricks}}<div><small>Tricks: {{learnedTricks}}</small></div>{{/if}}

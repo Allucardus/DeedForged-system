@@ -8,11 +8,11 @@ const broad=skill("Melee Combat",60),spec=skill("Swordsmanship",10,"specializati
 const actor={type:"character",system:{stats:{MIG:{marks:25}},weaponMarks:{longsword:100},resistances:{fire:2},weaknesses:{silver:2},activeForm:"Wolf",activeExceptional:"mantle"},items:[broad,spec,weapon]};
 actor.items.get=id=>actor.items.find(x=>x.id===id);
 assert.equal(E.weaponH(actor,weapon),1,"mastery not legacy weapon Marks");
-assert.equal(E.weaponSkill(actor,weapon),broad);assert.equal(E.weaponSkill(actor,weapon,false,spec),spec);
-assert.equal(E.checkSkillRank(weapon,spec,actor),1,"chosen specialization pool");
-assert.equal(E.quickRangeFor(actor,weapon,spec),25);
-assert.equal(E.minimumFor(actor,weapon,spec,[25]),1);
-assert.equal(E.minimumFor(actor,weapon,spec,[25.1]),2);
+assert.equal(E.weaponSkill(actor,weapon),broad);assert.equal(E.weaponSkill(actor,weapon,false,spec),broad);
+assert.equal(E.checkSkillRank(weapon,spec,actor),3,"broad combat pool");
+assert.equal(E.quickRangeFor(actor,weapon,spec),35);
+assert.equal(E.minimumFor(actor,weapon,spec,[35]),1);
+assert.equal(E.minimumFor(actor,weapon,spec,[35.1]),2);
 assert.equal(G.rangeThreshold(4),40);
 assert.equal(R.rangePlan({base:1,distances:[35],normal:20,quickRange:35,ranged:true,actions:1}).penalties[0],3);
 assert.throws(()=>R.rangePlan({base:1,distances:[36],normal:60,quickRange:35,ranged:true,actions:1}));

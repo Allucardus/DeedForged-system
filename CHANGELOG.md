@@ -1,5 +1,5 @@
 # Deedforged — Development changelog
-**Kurt Palmer | December 29, 2026 | History through the v0.4.17 working revision**
+**Kurt Palmer | December 30, 2026 | History through 0.4.18-local.5**
 
 This is a chronological record of design decisions and documented packages, not a claim that every feature was shipped to GitHub or tested in a live Foundry world. Early milestones are grouped by development phase because exact release numbers are not established by the surviving notes. Later entries are based on the release notes in the system package. Superseded mechanics are included for historical context, not as current rules.
 
@@ -8,6 +8,13 @@ This is a chronological record of design decisions and documented packages, not 
 - Record the version/date, changed behavior, affected books or system files, compatibility and migration notes, and verification status.
 - Distinguish draft decisions, tests, and actual releases; retain superseded entries as history.
 - Maintain matching copies in all three GitHub repositories: the Foundry system, Deedforged PDF library, and system-agnostic adventure library. Update and publish the changelog with every change or correction.
+
+## 0.4.18-local.5 — weapon specialization points (2026-12-30; draft review candidate)
+- Weapon attacks roll the relevant Attribute plus broad Melee Combat or Ranged Combat. A learned matching weapon specialization awards one reusable Weapon Point per rank (10/30/60/100 Marks); equipment never gains Marks. Reallocate before each attack. Nonweapon and defense specialties retain their dice pools.
+- Legal weapon effects: H +1 available Harm, maximum 4; R +5 ft for ranged/thrown (max 4) or explicitly reach-tagged melee (max 1); A one chosen legal square per point for sweep/scatter weapons (max 4); D only on explicitly duration-enabled grapples/restraints (max 4). No weapon cone/burst templates. Effort respects the same effect caps. Damage type remains weapon-defined.
+- Martial techniques using weapon mastery share a single rank budget, max(ability rank, specialty rank), never two full budgets. Specialty points buy H, ability points buy its other eligible effects. Matching learned weapon specialty and broad combat Skill each earn Marks per paid action, once per attack.
+- Migration preserves old specialty Marks and saved dice as legacy data, credits an existing corresponding broad Skill up to the highest old specialty Marks (not their sum), flags missing parent Skills, and retires automatic sword rank perks in favor of reusable allocations; separately learned techniques remain. Active/Legacy Trait restrictions remain.
+- Updated relevant native compendium entries, roll/advancement adapters, rules cards, sheet labels, core manuscript/rules reference and all 37 books plus reference supplement (eight-page superseding appendix). 203 automated tests passed; no live Foundry session. Main and Jack’s branch remain untouched; this is for draft PR #6 only.
 
 ## 0.4.18-local.4 — reusable effects, concentration and flexible area (2026-12-30; draft review candidate)
 - Ability ranks earn reusable Ability Points (1–4 at 10/30/60/100 Marks); allocate supported effects at each activation. Existing R/A/D/H/V choices become presets, not irreversible purchases. Attribute + governing Skill; no independent ability dice or P/Q spend. Standard base range 5 ft, unless inherent or a fixed creature profile.

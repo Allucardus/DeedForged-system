@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as WP from '../scripts/weapon-points.mjs';
+import * as E from '../scripts/engine.mjs';
+import * as UR from '../scripts/unified-runtime.mjs';
+import * as AP from '../scripts/ability-points.mjs';
+const weapon=(name,tags='',extra={})=>({type:'weapon',name,id:name,system:{kind:'physical',skill:'Melee Combat',baseRange:5,tags,...extra}});
+const skill=(name,marks,type='skill',parent='')=>({type,name,id:name,system:{marks,parent,training:{version:1,size:1,quantity:0}}});
+test('weapon points are reusable, ranked and limited to authored properties',()=>{
+ const w=weapon('Greatsword','cleave');
+ const spec=skill('Swordsmanship',60,'specialization','Melee Combat');
+ assert.equal(WP.pointsFor(spec),3);
+ assert.equal(WP.isWeaponSpecialization(spec),true);
+ assert.equal(WP.isWeaponSpecialization(skill('Shield Block',60,'specialization','Melee Combat')),false);
+ assert.deepEqual(WP.properties(w),{H:4,A:4});
+ assert.equal(WP.validate(w,3,{H:1,A:2}).A,2);
+ assert.equal(WP.validate(w,3,{H:3}).H,3);
+ assert.throws(()=>WP.validate(w,3,{H:3,A:1}));
+ assert.throws(()=>WP.validate(w,3,{R:1}));
+ assert.throws(()=>WP.validate(w,3,{H:3.5}));
+ assert.throws(()=>WP.validate(w,4,{H:4},{boosts:['H']}));
+ assert.throws(()=>WP.validate(w,3,{P:1}));
+ assert.equal(WP.validate(w,3,{H:1,A:1},{boosts:['A']}).A,2);
+});
+test('ranged, thrown, reach, sweep and restraint eligibility are separate',()=>{
+ const pole=weapon('Halberd','reach cleave');
+ const bow=weapon('Longbow','',{skill:'Ranged Combat',baseRange:30});
+ assert.deepEqual(WP.properties(pole),{H:4,R:1,A:4});
+ assert.throws(()=>WP.validate(pole,4,{R:2}));
+ assert.deepEqual(WP.properties(bow),{H:4,R:4});
+ assert.equal(WP.validate(bow,4,{R:4}).R,4);
+ assert.deepEqual(WP.properties(pole,true),{H:4,R:4});
+ assert.equal(WP.properties(weapon('Grapple','grapple'))?.D,undefined);
+ assert.equal(WP.properties(weapon('Grapple','grapple weapon-duration')).D,4);
+ assert.throws(()=>WP.footprint({points:4,shape:'cone'}));
+ assert.throws(()=>WP.footprint({points:1,shape:'custom',cells:[{x:0,y:0},{x:1,y:0}]}));
+});
+test('martial powers cannot stack full ability and weapon rank budgets',()=>{
+ const p={abilityRank:3,weaponRank:2,allowed:'RADHV'};
+ assert.equal(WP.techniqueAllocation({...p,input:{H:2,R:1}}).H,2);
+ assert.throws(()=>WP.techniqueAllocation({...p,input:{H:2,R:3}}));
+ assert.throws(()=>WP.techniqueAllocation({...p,input:{H:3}}));
+ assert.throws(()=>WP.techniqueAllocation({...p,abilityRank:1,weaponRank:4,input:{A:2,H:2}}));
+ assert.equal(WP.techniqueAllocation({...p,abilityRank:1,weaponRank:4,input:{A:1,H:3}}).H,3);
+});
+test('combat always uses broad Skill, even when the specialization has a larger old die',()=>{
+ const w=weapon('Longsword');
+ const melee=skill('Melee Combat',10),spec=skill('Swordsmanship',100,'specialization','Melee Combat');
+ spec.system.training.size=4;
+ const actor={type:'character',system:{stats:{MIG:{marks:25}}},items:[melee,spec,w]};
+ actor.items.get=id=>actor.items.find(x=>x.id===id);
+ assert.equal(E.weaponSkill(actor,w,false,spec),melee);
+ assert.equal(E.weaponH(actor,w),4);
+ assert.equal(E.checkSkillRank(w,spec,actor),1);
+});
+test('migration credits only the highest previous weapon specialty to parent and preserves saved specialty data',async()=>{
+ const melee=skill('Melee Combat',10),sword=skill('Swordsmanship',60,'specialization','Melee Combat'),axe=skill('Axes',30,'specialization','Melee Combat');
+ const actor={name:'Legacy hero',type:'character',system:{},items:[melee,sword,axe]};
+ const result=await UR.migrateActor(actor,{});
+ assert.equal(result.changes.length,1);
+ assert.equal(result.changes[0]['system.marks'],60);
+ assert.deepEqual(result.changes[0]['system.training'],{version:1,size:1,quantity:0});
+ assert.equal(sword.system.marks,60);
+ assert.equal(melee.system.marks,10);
+ assert.match(result.issues[0],/highest/);
+});

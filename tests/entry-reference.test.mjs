@@ -42,3 +42,8 @@ const plan=planCreatureReference(legacy,ref);assert.ok(plan);assert.equal(plan.a
 const template=fs.readFileSync(new URL("../templates/actor.hbs",import.meta.url),"utf8");assert.ok((template.match(/data-action="itemInfo"/g)??[]).length>=3);
 const hero=mock(actors.find(a=>a.type==="character"));for(const i of catalog){const obj={...i,system:{...i.system,props:{...R.emptyProps(),...i.system.props},marks:0}};assert.ok(detailMarkup(hero,obj).includes("Description"));}
 console.log("PASS all stock rules cards and catalog entries, six creature defenses, actual attack-mode matchup, typed Harm and safe legacy migration.");
+const learnedSword={name:"Swordsmanship",type:"specialization",system:{marks:30,parent:"Melee Combat",attributes:"MIG",props:R.emptyProps(),tags:"",description:"Sword technique"}};
+const swordDetails=entryDetails(hero,learnedSword);
+assert.deepEqual(swordDetails.basics.find(([k])=>k==="Weapon Points"),["Weapon Points","2 reusable"]);
+assert.ok(!swordDetails.basics.some(([k])=>k==="Skill dice"));
+assert.ok(!entryDetails(hero,{...fire,system:{...fire.system,marks:30,rollSkill:"Arcana",attributes:"REA"}}).basics.some(([k])=>k==="Power dice"));

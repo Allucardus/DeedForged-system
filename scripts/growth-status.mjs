@@ -1,12 +1,14 @@
 // Derived advancement queue: never stores a duplicate entitlement. Jack's presentation
 // layer can consume this without depending on the local interim Growth tab.
 import * as R from "./rules.mjs";
+import * as WP from "./weapon-points.mjs";
 import * as N from "./next-rules.mjs";
 import * as U from "./unified-skill-rules.mjs";
 import * as UR from "./unified-runtime.mjs";
 export function itemGrowth(actor,item,{allowed="",recoveryCap=2}={}){
  if(!actor||!item||!N.advancementAllowed(actor,item))return {pending:0,choices:[]};
  const rank=R.rank(item.system.marks??0);
+ if(WP.isWeaponSpecialization(item))return {pending:0,choices:[],weaponPoints:rank};
  if(["skill","specialization"].includes(item.type)){
   const current=U.readSkillTraining(rank,item.system.training),pending=U.pendingSkillChoices(rank,current);
   return {pending,choices:pending?N.skillPools(rank).filter(p=>p.size>=current.size&&p.count>=current.quantity+1):[]};

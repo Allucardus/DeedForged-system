@@ -1,3 +1,6 @@
+# Local.5 weapon points verification
+203/203 serial regression tests, including mocked sweep activation with broad Skill dice, two target defenses, action payment and one award to each progression track; pure property caps, shared budget and migration. The exact single-target parity comparison uses equal rank and identical dice, CR, armor and Harm allocations. Exact single-target matched-pool parity: 160 scenarios, maximum expected Harm difference 0 (not global encounter balance). No Foundry executable was used.
+
 # Local.4 balance and verification
 Updated flexible-area stress (tools/charge-flex-area-simulation.mjs): 64 dispersed and 64 clustered scenarios across profile, CR, armor and target count. Maximum expected ratio versus two/three ordinary activations: 1.023 / 1.070 dispersed; 1.023 / 1.409 clustered. Stationary legal targets, optimistic no interruption, 1,800 samples per candidate; no encounter/geometry or injury progression model. Four-point cone/burst may offer situational advantage; test it live.
 198/198 regression checks passed on the clean serial rerun, including reusable properties, late D rejection, area point validation, pressure/ward caps, and independent native owner prompt/GM result. No actual Foundry server. Earlier area-radius analysis below is historical, not current rules.

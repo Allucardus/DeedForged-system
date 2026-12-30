@@ -11043,7 +11043,7 @@
           "catalog": "Firearms",
           "parent": "Ranged Combat",
           "attributes": "AGI/REA",
-          "description": "Mastery of guns and directed-energy weapons. Uses the higher of the parent and specialization die. Harm bonus equals specialization rank.",
+          "description": "Firearms is a character-owned weapon specialization. Roll the governing base combat Skill for attacks. Each rank grants one reusable Weapon Point for legal weapon properties; no specialization dice, no automatic Harm or free rank perks. Meaningful use earns one Mark per paid action, along with the governing Skill. Equipment does not gain ranks.",
           "sourceBook": "scifi",
           "prerequisite": "Ranged Combat",
           "prereqRank": 2

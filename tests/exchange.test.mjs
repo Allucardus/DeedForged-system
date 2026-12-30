@@ -322,3 +322,22 @@ game.user=player;replies.push({});rolls.push(1,1);P.dispatchConcentration(second
 game.user=gm;E.dispatchConcentration(messages.findLast(m=>m.getFlag(E.ID,"concentrationResponse")));await E.waitForConcentrationQueue();
 assert.equal(secondConcentration.getFlag(E.ID,"concentrationStatus"),"lost",warnings.join("; "));assert.equal(t.system.chargedAbility.id,"");assert.equal(t.system.mh.value,9);assert.equal(t.system.ph.value,9);assert.equal(t.system.action.value,3);assert.equal(t.items.get("res-online").system.marks,10);
 console.log("PASS owner concentration dialog, independently validated native response, pressure and loss without additional penalty.");
+
+// Weapon points choose a two-square sweep without the old specialty dice.
+combat.round=26;combat.combatant={actor:a};player.active=false;
+a.system.action.value=3;a.system.ph.value=10;a.system.mh.value=10;a.system.stats.MIG.marks=25;
+skill.system.marks=10;skill.system.training={version:1,size:1,quantity:0};
+const greatsword=item("greatsword","weapon","Greatsword",{tags:"cleave",baseRange:5});
+const swordsmanship=item("sword-spec","specialization","Swordsmanship",{marks:60,parent:"Melee Combat",training:{version:1,size:3,quantity:0}});
+a.items.push(greatsword,swordsmanship);
+for(const x of [t,secondTarget]){x.system.ph.value=10;x.system.mh.value=10;x.system.action.reaction=0;x.system.roundDefense={key:"combat:26",choice:null,score:null,domain:"ph",marked:false};}
+gm.targets=new Set([{actor:t,document:{uuid:t.uuid}},{actor:secondTarget,document:{uuid:secondTarget.uuid}}]);
+replies.push({stat:"MIG",cr:"3",skill:skill.id,distance0:"5",distance1:"5",meaningful:"on",agiFree:"on",wp_H:"1",wp_A:"2",wp_R:"0",wp_D:"0"},spend,spend);
+rolls.push(4,4);
+const sweep=await E.declareAttack(a,greatsword);await E.waitForExchangeQueue();
+assert.equal(status(sweep),"resolved",warnings.join("; "));
+assert.equal(sweep.rolls[1].formula,"1d4");assert.equal(sweep.getFlag(E.ID,"request").p.H,1);
+assert.equal(sweep.getFlag(E.ID,"request").p.A,2);
+assert.equal(t.system.ph.value,8);assert.equal(secondTarget.system.ph.value,8);
+assert.equal(a.system.action.value,2);assert.equal(skill.system.marks,11);assert.equal(swordsmanship.system.marks,61);
+console.log("PASS weapon sweep: reusable allocation, broad dice, single payment, independent targets and one award to each progression track.");
