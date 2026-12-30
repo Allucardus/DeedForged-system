@@ -28,6 +28,18 @@ function wizardRows(origins) {
   })).sort((a, b) => a.n.localeCompare(b.n));
 }
 function mount(root, actor, art, origins, app) {
+  // Outside the shadow root, Foundry sees the window host instead of the
+  // focused input. Keep typing here so Space doesn't also pause the game.
+  // Leave the browser's normal editing behavior and Foundry's Escape intact.
+  function keepFieldKeysLocal(event) {
+    if (event.key === "Escape") return;
+    if (event.target.matches("input, textarea, select") || event.target.isContentEditable) {
+      event.stopPropagation();
+    }
+  }
+  root.addEventListener("keydown", keepFieldKeysLocal);
+  root.addEventListener("keyup", keepFieldKeysLocal);
+
   const $ = s => root.querySelector(s),
     esc = x => String(x ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
     steps = ['Identity', 'Ancestry', 'Appearance', 'Background', 'Origin traits', 'Skills', 'Powers', 'Equipment', 'Review'],
