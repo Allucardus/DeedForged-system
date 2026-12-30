@@ -1,0 +1,12 @@
+  {{#if defeat.down}}<div class="df-defeat-notice"><b>{{defeat.label}}{{#if defeat.stable}} · Stabilized{{/if}}</b><small>{{defeat.help}}</small></div>{{/if}}
+  <div class="df-health">
+    {{#each hp}}
+    <div class="df-panel df-health-{{key}}"><div class="df-label">{{label}} <span class="df-pill">{{state}}</span></div>
+      <div class="df-gauge"><div style="width:{{pct}}%" class="{{key}}"></div></div>
+      <div class="df-vitals"><b>{{value}} / {{max}}</b> <small>{{dice}}</small></div><div class="df-flex" data-df-edit-only hidden><input type="number" name="system.{{key}}.value" min="0" max="{{max}}" value="{{value}}" aria-label="{{label}} current" {{#unless ../owner}}disabled{{/unless}}><span>/</span><input type="number" name="system.{{key}}.max" min="1" value="{{max}}" aria-label="{{label}} maximum" {{#unless ../owner}}disabled{{/unless}}><small>{{dice}}</small></div>
+      <div class="df-progressrow" data-df-edit-only hidden><progress class="df-marks" value="{{progress.stage}}" max="{{progress.stageMax}}" aria-label="{{label}} advancement"></progress><small>Rank {{progress.rank}} · {{progress.marks}} / {{progress.next}} Marks{{#if progress.maxed}} · Max{{/if}}</small></div>
+    </div>
+    {{/each}}
+    <div class="df-panel"><div class="df-label">Armor reduction <span class="df-pill">{{sys.guard.armor}}</span></div><div class="df-vitals df-armor-ph"><b>{{sys.guard.max}} Harm</b></div><div class="df-flex" data-df-edit-only hidden><input type="number" name="system.guard.max" value="{{sys.guard.max}}" min="0" max="3" aria-label="Armor damage reduction" {{#unless owner}}disabled{{/unless}}></div><small>Every PH hit · minimum 1 Harm</small><hr><div class="df-label">Mental armor reduction</div><div class="df-vitals df-armor-mh"><b>{{mentalArmorTotal}} Harm</b></div><div class="df-flex" data-df-edit-only hidden><input name="system.mentalArmor" type="number" value="{{sys.mentalArmor}}" min="0" max="3" aria-label="Mental armor reduction" {{#unless owner}}disabled{{/unless}}></div><small>Every MH hit · temporary wards: set/clear with GM</small></div>
+  </div>
+  {{#if gm}}<div class="df-heal-controls"><button type="button" data-action="correctHealing">Correct healing slots</button></div>{{/if}}

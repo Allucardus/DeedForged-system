@@ -209,7 +209,31 @@ function summarizeItem(a,i){
 }
 export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2){
  static DEFAULT_OPTIONS={classes:["deedforged","df-actor"],position:{width:860,height:790},window:{resizable:true},form:{submitOnChange:true,closeOnSubmit:false},actions:actorActions};
- static PARTS={main:{template:"systems/deedforged/templates/actor.hbs",scrollable:[".df-scroll"]}};
+ // Keep the whole sheet in one render so switching tabs keeps the same form and scroll area.
+ // Foundry loads these partials before rendering actor.hbs, including on the first open.
+ static PARTS = {
+  main: {
+   template: "systems/deedforged/templates/actor.hbs",
+   templates: [
+    "systems/deedforged/templates/actor/header.hbs",
+    "systems/deedforged/templates/actor/health.hbs",
+    "systems/deedforged/templates/actor/trackers.hbs",
+    "systems/deedforged/templates/actor/navigation.hbs",
+    "systems/deedforged/templates/actor/shared/search.hbs",
+    "systems/deedforged/templates/actor/tabs/identity.hbs",
+    "systems/deedforged/templates/actor/tabs/play.hbs",
+    "systems/deedforged/templates/actor/tabs/notes-actions.hbs",
+    "systems/deedforged/templates/actor/shared/gear-crafting.hbs",
+    "systems/deedforged/templates/actor/shared/attributes.hbs",
+    "systems/deedforged/templates/actor/shared/item-actions.hbs",
+    "systems/deedforged/templates/actor/tabs/companions.hbs",
+    "systems/deedforged/templates/actor/shared/item-groups.hbs",
+    "systems/deedforged/templates/actor/tabs/growth.hbs",
+    "systems/deedforged/templates/actor/tabs/notes.hbs"
+   ],
+   scrollable: [".df-scroll"]
+  }
+ };
  rememberTabView(){const root=this.element?.querySelector?.(".df-actor-layout");if(root){this.dfTabViews??=new Map();this.dfTabViews.set(this.dfTab??"combat",captureView(root));}}
  async _preRender(context,options){this.rememberTabView();await super._preRender?.(context,options);}
  activateUX({rerender=false}={}){

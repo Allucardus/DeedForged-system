@@ -1,0 +1,8 @@
+  <header class="df-hero">
+    <img src="{{doc.img}}" {{#if owner}}data-action="editImage" data-edit="img"{{/if}} title="Edit portrait" alt="" class="df-portrait">
+    <div class="df-identity"><div class="df-kicker">DEEDFORGED  ·  {{#if creature}}CREATURE{{else}}CHARACTER{{/if}}</div>
+      <input type="text" name="name" value="{{doc.name}}" aria-label="Name" {{#unless owner}}disabled{{/unless}}>
+      <div class="df-origin-summary"><b>{{ancestryDisplay}}</b>{{#if sys.background}} · {{sys.background}}{{/if}} <button type="button" data-df-nav="identity">Identity &amp; languages</button></div>
+    </div>
+    {{#if owner}}<button type="button" data-action="adjustResources" title="Edit actions, reaction, PH and MH">Adjust trackers</button><button type="button" data-action="editMode">Edit details</button><button type="button" data-action="chooseArtwork">Token art</button>{{/if}}<button type="button" data-action="help" title="Rules reference"><i class="fa-solid fa-book"></i> Rules</button>
+  </header>

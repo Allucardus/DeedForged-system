@@ -18,6 +18,7 @@
   ],
   "styles": [
     "styles/deedforged.css",
+    "styles/character-sheet.css",
     "styles/campaign-calendar.css"
   ],
   "documentTypes": {
