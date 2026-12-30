@@ -1,0 +1,653 @@
+import * as E from "./engine.mjs";
+import * as SK from "./skill-system.mjs";
+import * as SB from "./starter-builder.mjs";
+import * as I from "./identity.mjs";
+import { loadBrowserOrigins } from "./compendium-browser.mjs";
+import { designPower } from "./starter-plan.mjs";
+const route = path => E.esc(/^(?:https?:|\/)/i.test(path) ? path : foundry.utils.getRoute(path));
+function wizardRows(origins) {
+  const names = new Map(origins.map(x => [x.uuid, x.name]));
+  const stock = E.catalog.filter(x => ['weapon', 'armor', 'gear', 'ability'].includes(x.type) && !(x.type === 'ability' && (SK.isGeneralCheck(x.name) || SK.isBasicDefenseName(x.name))));
+  return [...origins, ...E.broadSkills(), ...stock].map(({
+    name,
+    type,
+    system: s,
+    img
+  }) => ({
+    n: name,
+    t: type,
+    d: s.description || '',
+    k: s.kind,
+    p: s.prerequisite,
+    r: s.prereqRank,
+    o: s.originTrait,
+    img: img ? route(img) : '',
+    attr: s.attributes,
+    price: s.price,
+    links: (s.originUuids || []).map(id => names.get(id)).filter(Boolean)
+  })).sort((a, b) => a.n.localeCompare(b.n));
+}
+function mount(root, actor, art, origins, app) {
+  const $ = s => root.querySelector(s),
+    esc = x => String(x ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
+    steps = ['Identity', 'Ancestry', 'Appearance', 'Background', 'Origin traits', 'Skills', 'Powers', 'Equipment', 'Review'],
+    titles = ['Who is your hero?', 'Choose an ancestry', 'Choose a portrait', 'What did you do before?', 'Choose your origin traits', 'Choose five skills', 'Choose three powers', 'Plan your equipment', 'Review your hero'],
+    tips = ['Start with a name and a short idea. You can change both later.', 'Your ancestry sets your starting language. Human is the default.', 'Choose a portrait or browse your files. Appearance has no effect on your abilities.', 'Pick a former occupation or leave it open. You can still learn any skill.', 'Choose up to two with GM approval. Both can come from the same origin.', 'Pick the broad skills you want your hero to be good at.', 'Browse the library or design a custom power.', 'Optional wishlist. Check availability and cost with your GM.', 'Select Edit to revisit any choice. Your draft stays on this device.'],
+    stats = ['Might', 'Agility', 'Endurance', 'Reason', 'Awareness', 'Presence'],
+    attrs = ['Physical strength', 'Speed and coordination', 'Stamina and toughness', 'Analysis and invention', 'Noticing your surroundings', 'Influence and expression'],
+    types = ['', 'ancestry', '', 'background', 'originTrait', 'skill', 'ability'],
+    storeKey = JSON.stringify(["deedforged.starter.v1", game.world.id, game.user.id, actor.uuid]);
+  const tiers = SK.START_TIERS;
+  const rules = SB.starterRules({});
+  const portraits = art.map(x => [x.name, route(x.img)]);
+  const artLabels = art.map(x => x.ancestry);
+  const rows = wizardRows(origins);
+  function fresh() {
+    const old = actor.img && !actor.img.includes('mystery-man') ? actor.img : '';
+    const ancestry = I.ancestryName(actor.system);
+    const first = art.findIndex(x => x.ancestry === ancestry);
+    const traits = I.originTraits(actor.system);
+    const custom = traits.filter(t => !rows.some(r => r.t === 'originTrait' && r.n === t.name)).map(t => ({
+      t: 'originTrait',
+      n: t.name,
+      links: [t.origin],
+      d: 'From the character sheet',
+      custom: true
+    }));
+    return {
+      name: actor.name,
+      concept: '',
+      pic: old ? -1 : Math.max(0, first),
+      manualPic: !!old,
+      upload: old,
+      ancestry,
+      background: actor.system.background || '',
+      traits: traits.map(x => x.name),
+      stat: '',
+      skills: [],
+      powers: [],
+      gear: [],
+      custom,
+      bonus: {},
+      step: 0,
+      seen: 0
+    };
+  }
+  // A draft belongs to this player, world and actor. Only the final review
+  // writes to Foundry. A campaign change therefore applies to unfinished drafts.
+  let h = fresh(),
+    query = '',
+    filter = '',
+    eligible = true,
+    page = 0,
+    notice,
+    adding = false,
+    busy = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(storeKey));
+    if (saved) h = saved;
+  } catch {}
+  // An allocation made at a different rank has a different point budget.
+  if (!tiers[h.tier] || tiers[h.tier].name !== rules.lockedTier) h.allocations = [];
+  h.allocations = h.allocations || [];
+  h.tier = tiers.findIndex(t => t.name === rules.lockedTier);
+  h.one = rules.oneShot;
+  if (h.tier) h.stat = '';
+  if (!h.tier && !h.stat && h.step > 5) h.step = 5;
+  if (!h.one) h.bonus = {};
+  if (!portraits[h.pic] && !(h.pic === -1 && h.upload)) h.pic = 0;
+  const by = (t, n) => rows.find(r => r.t === t && r.n === n),
+    portrait = () => h.pic === -1 ? route(h.upload) : portraits[h.pic][1],
+    cardImg = r => r.img ? '<img alt="" src="' + r.img + '">' : '',
+    group = () => ({
+      4: 'traits',
+      5: 'skills',
+      6: 'powers',
+      7: 'gear'
+    })[h.step],
+    source = () => [h.ancestry, h.background],
+    tier = () => tiers[h.tier],
+    total = () => Object.values(h.bonus).reduce((a, b) => a + b, 0),
+    findPower = n => by('ability', n) || h.custom.find(x => x.t === 'ability' && x.n === n),
+    findTrait = n => by('originTrait', n) || h.custom.find(x => x.t === 'originTrait' && x.n === n);
+  // Origin traits use either of the two selected origins. Powers check trained skills.
+  function reason(r) {
+    if (!r) return 'Missing entry';
+    if (r.t === 'originTrait') return r.links.some(n => source().includes(n)) ? '' : 'Needs ' + r.links.join(' or ');
+    if (r.t !== 'ability') return '';
+    if (r.o && !h.traits.some(n => I.identityKey(n) === I.identityKey(r.o))) return 'Requires ' + r.o;
+    if (r.k === 'bond' && h.powers.some(n => n !== r.n && findPower(n)?.k === 'bond')) return 'Only one bond';
+    if (r.p) {
+      const rank = h.skills.includes(r.p) ? tier().rank : by('skill', r.p) ? 0 : -1;
+      if (rank < (r.r || 0)) return 'Requires ' + r.p + ' at rank ' + (r.r || 0);
+    }
+    return '';
+  }
+  // Going back is always safe. Before moving forward, flag any choices that
+  // no longer work after an earlier edit. Keep the choices visible for repair.
+  function issue(i) {
+    if (i === 0 && !h.name.trim()) return 'Give your hero a name to continue.';
+    if (i === 5 && h.skills.some(n => !by('skill', n))) return 'Replace unavailable skills.';
+    if (i === 4 && h.traits.some(n => reason(findTrait(n)))) return 'Remove the highlighted traits or change your origin.';
+    if (i === 5 && !h.tier && !h.stat) return 'Choose one trained attribute.';
+    if (i === 5 && h.skills.length !== 5) return 'Choose ' + (5 - h.skills.length) + ' more skill' + (h.skills.length === 4 ? '' : 's') + '.';
+    if (i === 6 && h.powers.some(n => reason(findPower(n)))) return 'Review the highlighted powers after your changes.';
+    if (i === 6 && h.powers.length !== 3) return 'Choose ' + (3 - h.powers.length) + ' more power' + (h.powers.length === 2 ? '' : 's') + '.';
+    return '';
+  }
+  function tell(s) {
+    clearTimeout(notice);
+    $('#toast').textContent = s;
+    notice = setTimeout(() => $('#toast').textContent = '', 2900);
+  }
+  function save() {
+    try {
+      localStorage.setItem(storeKey, JSON.stringify(h));
+      $('#save').textContent = '✓ Draft saved locally';
+    } catch {
+      $('#save').textContent = 'Session only';
+    }
+  }
+  function btn(a, label, v = '', cls = 'btn', disabled = false) {
+    return '<button type="button" class="' + cls + '" data-a="' + a + '" data-v="' + esc(v) + '" ' + (disabled ? 'disabled' : '') + '>' + label + '</button>';
+  }
+  function field(id, label, value = '', placeholder = '', max = 60) {
+    return '<label class="field">' + label + '<input id="' + id + '" maxlength="' + max + '" value="' + esc(value) + '" placeholder="' + esc(placeholder) + '"></label>';
+  }
+  function meter(n, m) {
+    return '<div class="meter"><i style="width:' + 100 * n / m + '%"></i></div>';
+  }
+  function nav() {
+    $('nav').innerHTML = '<div class="eyebrow">Your journey</div>' + meter(h.step + 1, steps.length) + steps.map((s, i) => btn('go', '<span>' + (i !== h.step && i < h.seen && !issue(i) ? '✓' : i + 1) + '</span>' + s, i, i === h.step ? 'current' : i < h.seen && !issue(i) ? 'done' : '', i > h.seen)).join('');
+    $('footer').innerHTML = btn('go', '← &nbsp; Back', h.step - 1, 'btn', !h.step) + '<small class="' + (issue(h.step) && h.step !== 0 ? 'error' : '') + '">' + (h.step !== 0 && issue(h.step) || 'Step ' + (h.step + 1) + ' of ' + steps.length) + '</small>' + (h.step === 8 ? btn('finish', 'Apply build ✓', '', 'primary') : btn('next', 'Continue to ' + steps[h.step + 1] + ' &nbsp; →', '', 'primary'));
+  }
+  function summary() {
+    let s = '<div class="hero"><div class="eyebrow">Your hero</div><div class="face"><img alt="" src="' + portrait() + '"></div><h2>' + esc(h.name.trim() || 'Unnamed hero') + '</h2><p>' + esc([h.ancestry, h.background].filter(Boolean).join(' · ')) + '</p>' + (h.step !== 2 && h.name.trim() ? btn('appearance', 'Change portrait', '', 'text') : '') + '</div><div class="stats">';
+    const stat = (i, key, value, num, max) => btn('go', '<div class="flex"><small>' + key + '</small>' + (max ? '<b class="mint">' + num + ' / ' + max + '</b>' : '') + '</div>' + esc(value) + (max ? meter(num, max) : ''), i, 'stat', i > h.seen);
+    s += tierSummary() + stat(4, 'Origin traits', h.traits.join(', '), h.traits.length, 2) + stat(5, 'Skills', h.skills.join(', '), h.skills.length, 5) + stat(6, 'Powers', h.powers.join(', '), h.powers.length, 3) + stat(7, 'Equipment', h.gear.length ? h.gear.join(', ') : 'Optional') + stat(1, 'Languages', [...new Set(['Common', h.ancestry])].join(', '));
+    $('aside').innerHTML = s + '</div>';
+    nav();
+    save();
+  }
+  function identity() {
+    return field('name', 'Hero name', h.name, 'e.g. Adrian Foxglove') + field('concept', 'Character concept <small>Optional</small>', h.concept, 'e.g. A highwayman who steals back the king’s taxes', 160) + '<div class="note">Next, choose your ancestry. You’ll pick your portrait on the following screen.</div>';
+  }
+  const similarArt = {
+    Dragonkin: 'Dragonfolk',
+    Kitsune: 'Foxfolk',
+    Stoneborn: 'Lithic',
+    Riverfolk: 'Amphibious',
+    Skyfolk: 'Birdfolk',
+    Beastkin: 'Feline'
+  };
+  const allPics = portraits.map((_, i) => i);
+  let showAll = false,
+    returnStep = null,
+    expandedName = '';
+  function matchingArt(name) {
+    const label = Object.prototype.hasOwnProperty.call(similarArt, name) ? similarArt[name] : name;
+    return allPics.filter(i => artLabels[i] === label);
+  }
+  function gallery() {
+    const subset = matchingArt(h.ancestry);
+    return showAll || !subset.length ? allPics : subset;
+  }
+  function appearance() {
+    const subset = matchingArt(h.ancestry),
+      pics = gallery(),
+      count = Math.ceil(pics.length / 12);
+    const approx = subset.length && artLabels[subset[0]] !== h.ancestry;
+    const label = !subset.length ? 'No dedicated portraits for ' + esc(h.ancestry) + '. Showing the full gallery.' : approx ? 'Suggested artwork · ' + esc(artLabels[subset[0]]) + ' for ' + esc(h.ancestry) : esc(h.ancestry) + ' portraits';
+    const toggle = subset.length ? btn('allPics', showAll ? 'Show suggested portraits' : 'Show all portraits (' + portraits.length + ')', '', 'text') : '';
+    const paging = count > 1 ? '<div class="flex">' + btn('page', '‹', -1, 'btn') + '<small>' + (page + 1) + ' / ' + count + '</small>' + btn('page', '›', 1, 'btn') + '</div>' : '';
+    return '<div class="bar"><h3>' + label + '</h3>' + toggle + '</div><div class="bar"><small>' + pics.length + ' portraits</small>' + paging + '</div>' + '<div class="avatars">' + pics.slice(page * 12, page * 12 + 12).map(k => btn('pic', '<img alt="' + esc(portraits[k][0]) + '" title="' + esc(portraits[k][0]) + '" src="' + portraits[k][1] + '">', k, h.pic === k ? 'pick' : '')).join('') + '</div>' + '<div class="bar"><small>Selected · ' + esc(h.pic < 0 ? 'Your portrait' : portraits[h.pic][0]) + '</small>' + btn('upload', '↑ Browse files', '', 'text') + '</div>' + (returnStep !== null ? btn('return', 'Return to ' + steps[returnStep], '', 'primary') : '');
+  }
+  function ancestryCard(r, pick) {
+    const id = matchingArt(r.n)[0];
+    const image = id === undefined ? '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="29" r="14"/><path d="M12 72Q14 46 40 46T68 72Z"/></svg>' : '<img alt="" src="' + portraits[id][1] + '">';
+    const links = rows.filter(x => x.links?.includes(r.n)).map(x => '<small>' + esc(x.n) + '</small>').join('');
+    return '<button class="heritage ' + (pick ? 'pick' : '') + '" data-a="choose" data-v="' + esc(r.n) + '" aria-pressed="' + pick + '">' + image + '<span><b>' + esc(r.n) + (pick ? ' ✓' : '') + '</b><p>' + esc(r.d) + '</p>' + links + '</span></button>';
+  }
+
+  // Keep selection and disclosure separate. Reading about an entry should
+  // never spend a slot, and locked powers should still explain their requirements.
+  function choiceRow(r, pick, why, tag) {
+    const open = expandedName === r.n;
+    let upgrade = '';
+    if (open && pick && r.t === 'ability' && !r.custom && r.k !== 'bond') {
+      const allocation = h.allocations.find(x => x.name === r.n);
+      const props = allocation ? allocation.props : {
+        P: tier().rank
+      };
+      const points = Object.entries(props).filter(([, n]) => n).map(([key, n]) => key + ' +' + n).join(', ');
+      upgrade = '<div class="bar">' + esc(points) + btn('upgrade', 'Adjust upgrades', r.n, 'text') + '</div>';
+    }
+    const status = why && !pick ? 'Locked' : pick ? '✓' : '+';
+    const hint = why || tag;
+    const label = h.step === 3 ? 'Choose' : pick ? 'Remove' : 'Add';
+    const body = '<span class="row-name">' + cardImg(r) + '<b>' + esc(r.n) + '</b></span>' + '<span class="row-meta ' + (why ? 'error' : '') + '">' + esc(hint) + '</span><span class="row-action">' + status + '</span>';
+    return '<div class="option-row ' + (pick ? 'picked' : '') + '">' + '<button class="row-toggle" data-a="expand" data-v="' + esc(r.n) + '" aria-label="Details for ' + esc(r.n) + '" aria-expanded="' + open + '">' + (open ? '▾' : '▸') + '</button>' + '<button data-a="choose" class="row-select" data-v="' + esc(r.n) + '" aria-pressed="' + pick + '" aria-label="' + label + ' ' + esc(r.n) + '" ' + (why && !pick ? 'disabled' : '') + '>' + body + '</button>' + (open ? '<div class="row-body">' + esc(r.d || 'No description supplied.') + upgrade + (why ? '<p class="error">' + esc(why) + '</p>' : '') + '</div>' : '') + '</div>';
+  }
+  function card(a, n, d, v, pick = false, extra = '', r = {}, disabled = false) {
+    return btn(a, '<span class="flex">' + cardImg(r) + '<b>' + esc(n) + '</b><span class="' + (pick ? 'mint' : 'gold') + '">' + (pick ? '✓' : disabled ? '–' : '+') + '</span></span><p>' + esc(d) + '</p>' + extra, v, 'card' + (pick ? ' pick' : ''), disabled);
+  }
+  // The summary always shows the actual starting values for the saved tier.
+  function tierSummary() {
+    const t = tier();
+    const lock = '<svg width="13" height="15" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="7" width="12" height="10" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 11v3"/></svg>';
+    return '<div class="tier-box"><div class="flex gold"><b>' + lock + esc(t.name) + '</b><small>GM tier</small></div>' + '<small>' + t.health + ' PH / ' + t.health + ' MH · Rank ' + t.rank + '</small>' + '<small>' + t.marks + ' Marks per skill and power</small>' + (h.tier ? '<small>' + t.statMarks + ' Marks per attribute</small>' : h.stat ? '<small>' + esc(h.stat) + ' trained · d4</small>' : '') + (h.one ? '<small class="mint">40 one-shot Marks available</small>' : '') + '</div>';
+  }
+  function training() {
+    if (h.tier) return '<div class="note">' + tier().name + ' · All six attributes start with ' + tier().statMarks + ' Marks each. You can go straight to skills.</div>';
+    return '<section class="training"><b class="gold">Train one attribute</b><small>Novice heroes roll d4 for the trained attribute and d4−1 for the others.</small>' + '<div class="grid">' + stats.map(n => btn('stat', (h.stat === n ? '✓ ' : '') + n, n, 'card' + (n === h.stat ? ' pick' : ''))).join('') + '</div>' + '<small>' + (h.stat ? esc(h.stat) + ' · ' + attrs[stats.indexOf(h.stat)] : 'Select an attribute, then choose your five skills below.') + '</small></section>';
+  }
+  function suggested() {
+    return (by('background', h.background)?.d.split('choose freely)\n')[1] || '').replace(/\.$/, '').split(', ').filter(x => by('skill', x));
+  }
+  function list() {
+    let i = h.step,
+      g = group(),
+      t = types[i],
+      limit = {
+        4: 2,
+        5: 5,
+        6: 3
+      }[i],
+      suggest = suggested(),
+      out = '';
+    if (i === 5) out += training();
+    let chosen = g ? h[g] : [h[t]];
+    if (i === 4) out += '<div class="note">' + esc(source().filter(Boolean).join(' · ')) + '<br>Traits unlock options. Any power you learn still uses a power slot.</div>';
+    if (i === 5 && suggest.length === 5) out += '<div class="note">Suggested for ' + esc(h.background) + ' · ' + esc(suggest.join(', ')) + '<br>' + btn('suggest', 'Use these five skills', '', 'text') + '</div>';
+    if (i === 6) out += '<div class="note">Stock powers start with points in Power. Expand a selected power to adjust its upgrades. Use Custom to design your own.</div>';
+    if (adding) out += '<div class="pane">' + field('customName', 'Custom ' + ['', 'ancestry', '', 'background', 'trait', '', 'power'][i], '', 'Name') + (i === 4 ? '<label class="field">Comes from<select id="from">' + source().filter(Boolean).map(n => '<option>' + esc(n) + '</option>').join('') + '</select></label>' : '') + '<div class="flex">' + btn('create', 'Use custom entry', '', 'primary') + btn('custom', 'Cancel') + '</div></div>';
+    out += '<div class="sticky"><div class="bar"><input type="search" id="search" aria-label="Search" placeholder="Search ' + steps[i].toLowerCase() + '…" value="' + esc(query) + '">' + ([4, 6].includes(i) ? '<label><input id="eligible" type="checkbox" ' + (eligible ? 'checked' : '') + '> Eligible only</label>' : '') + ([1, 3, 4, 6].includes(i) ? btn('custom', adding ? 'Close' : '+ Custom', '', 'text') : '') + '</div>';
+    if (i === 7) out += '<div class="tags">' + ['', 'weapon', 'armor', 'gear'].map(k => btn('filter', k ? {
+      gear: 'Gear',
+      weapon: 'Weapons',
+      armor: 'Armor'
+    }[k] : 'All', k, 'chip' + (filter === k ? ' pick' : ''))).join('') + '</div>';
+    out += '<div class="tags">' + (limit ? '<small>' + chosen.length + ' / ' + limit + ' chosen</small>' : '') + chosen.filter(Boolean).map(n => {
+      let why = g === 'powers' ? reason(findPower(n)) : g === 'traits' ? reason(findTrait(n)) : '';
+      return btn(g ? 'remove' : 'stay', esc(n) + (why ? ' · ' + esc(why) : '') + (g ? ' ×' : ''), n, 'chip ' + (why ? 'error' : 'pick'));
+    }).join('') + (i === 3 ? btn('clear', 'No background', '', 'chip' + (!h.background ? ' pick' : '')) : '') + '</div></div>';
+    const compact = [3, 5, 6, 7].includes(i);
+    if (compact) out += '<div class="list-hint">▸ &nbsp; Expand for details · Select a row to ' + (i === 3 ? 'choose a background' : 'add or remove it') + '</div>';
+    return out + '<div id="results" class="' + (compact ? 'choice-list' : i === 1 ? 'heritages' : 'cards') + '"></div>';
+  }
+  function results() {
+    const i = h.step,
+      t = types[i],
+      g = group(),
+      words = query.toLowerCase().trim().split(/\s+/),
+      suggest = suggested();
+    let pool = [...h.custom, ...rows].filter(r => i === 7 ? filter ? r.t === filter : ['weapon', 'armor', 'gear'].includes(r.t) : r.t === t);
+    if (i === 5) pool.sort((a, b) => Number(suggest.includes(b.n)) - Number(suggest.includes(a.n)));
+    $('#results').innerHTML = pool.map(r => {
+      let pick = g ? h[g].includes(r.n) : h[t] === r.n,
+        why = reason(r),
+        tag = '';
+      if (why && eligible && !pick) return '';
+      if (i === 1 || i === 3) {
+        let links = rows.filter(x => x.links?.includes(r.n)).map(x => x.n);
+        if (links.length) tag = 'Linked traits · ' + links.join(', ');
+      }
+      if (i === 3 && !tag) tag = r.custom ? 'Custom' : r.d.includes('Suggested skills') ? '5 suggested skills' : '';
+      if (i === 4) tag = 'From ' + r.links.join(' or ');
+      if (i === 5) tag = (suggest.includes(r.n) ? 'Suggested · ' : '') + (r.attr || '');
+      if (i === 6) tag = r.custom ? 'Custom draft' : r.p ? r.p + ' · rank ' + (r.r || 0) : r.k === 'bond' ? 'Companion bond' : 'No listed skill requirement';
+      if (i === 7) tag = {
+        gear: 'Gear',
+        weapon: 'Weapon',
+        armor: 'Armor'
+      }[r.t] + (r.price != null ? ' · ' + r.price + ' coins' : '');
+      if (!words.every(w => (r.n + ' ' + r.d + ' ' + tag).toLowerCase().includes(w))) return '';
+      if (i === 1) return ancestryCard(r, pick);
+      if (i !== 4) return choiceRow(r, pick, why, tag);
+      return card('choose', r.n, r.d, r.n, pick, '<small class="' + (why ? 'error' : 'mint') + '">' + esc(why || tag) + '</small>', r, !!why && !pick);
+    }).join('') || '<div class="pane"><p>' + (i === 4 && eligible ? 'No matching traits. Try a custom trait with GM approval, or continue without one.' : 'No matches. Try clearing the search or changing the filters.') + '</p></div>';
+  }
+  // Keep the tier with the skills in Review so its Edit button returns to Skills.
+  function review() {
+    let lines = [h.name + ' · ' + (h.concept || 'No concept entered'), h.ancestry + ' · Languages: ' + [...new Set(['Common', h.ancestry])].join(', '), h.pic < 0 ? 'Chosen portrait' : portraits[h.pic][0], h.background || 'None', h.traits.map(n => n + ' (' + findTrait(n).links.filter(l => source().includes(l)).join(' or ') + ')').join(', ') || 'None', tier().name + ' · Rank ' + tier().rank + ' · ' + tier().marks + ' Marks per skill and power · ' + tier().health + ' PH / ' + tier().health + ' MH' + (!h.tier ? ' · ' + h.stat + ' trained' : ' · ' + tier().statMarks + ' Marks per attribute') + '\n' + h.skills.join(', '), h.powers.map(n => n + (findPower(n).custom ? ' — ' + findPower(n).d : '')).join('\n'), h.gear.join(', ') || 'No equipment requested'];
+    let marks = h.one ? '<div class="pane"><div class="bar"><h3>One-shot Marks</h3><b id="used">' + total() + ' / 40</b></div><p>Spend up to 20 per skill or power and 25 per attribute. Unspent Marks are lost at the table.</p><div class="marks">' + [...stats, ...h.skills, ...h.powers].map((n, i) => '<label>' + esc(n) + '<input type="number" min="0" max="' + (i < 6 ? 25 : 20) + '" data-mark="' + esc(n) + '" value="' + (Number(h.bonus[n]) || 0) + '"></label>').join('') + '</div></div>' : '';
+    return '<div class="note">Apply this build to your sheet when ready. Your concept and equipment wishlist go in Notes. Equipment must be acquired separately.</div>' + lines.map((l, i) => '<div class="pane"><div class="flex spread"><b class="gold">' + steps[i] + '</b>' + btn('go', 'Edit', i, 'text') + '</div><p>' + esc(l) + '</p></div>').join('') + marks;
+  }
+  function paint(keep = false) {
+    let i = h.step,
+      el = $('article'),
+      y = el.scrollTop;
+    el.innerHTML = '<div class="banner"><div class="eyebrow">Step 0' + (i + 1) + ' &nbsp; / &nbsp; 09 &nbsp; ◆ &nbsp; ' + steps[i] + '</div><h1>' + titles[i] + '</h1><p>' + tips[i] + '</p></div><div class="body">' + (i === 0 ? identity() : i === 2 ? appearance() : i === 8 ? review() : list()) + '</div>';
+    if ($('#results')) results();
+    el.scrollTop = keep ? y : 0;
+    summary();
+  }
+  function go(i) {
+    if (i < 0 || i >= steps.length) return;
+    for (let j = 0; j < i; j++) if (issue(j)) {
+      tell(issue(j));
+      i = j;
+      break;
+    }
+    expandedName = '';
+    if (i === 2) {
+      showAll = false;
+      page = Math.max(0, Math.floor(gallery().indexOf(h.pic) / 12));
+    } else returnStep = null;
+    h.step = i;
+    h.seen = Math.max(h.seen, i);
+    query = filter = '';
+    adding = false;
+    eligible = true;
+    paint();
+    if (root.host.clientWidth <= 860) {
+      $('nav .current').scrollIntoView({
+        inline: 'center',
+        block: 'nearest'
+      });
+      $('main').scrollTop = 0;
+    }
+  }
+  root.addEventListener('click', async ev => {
+    const b = ev.target.closest('button');
+    if (!b || b.disabled || busy) return;
+    let {
+        a,
+        v
+      } = b.dataset,
+      i = h.step,
+      g = group(),
+      t = types[i];
+    if (a === 'go') return go(+v);
+    if (a === 'next') {
+      if (issue(i)) {
+        if (!i) $('#name').focus();
+        return tell(issue(i));
+      }
+      return go(i + 1);
+    }
+    if (a === 'reset') {
+      if (confirm('Clear this local draft and start over from the character sheet?')) {
+        h = {
+          ...fresh(),
+          tier: h.tier,
+          one: h.one,
+          allocations: []
+        };
+        page = 0;
+        go(0);
+      }
+      return;
+    }
+    if (a === 'upgrade') {
+      busy = true;
+      try {
+        const stock = E.catalog.find(x => x.type === 'ability' && x.name === v);
+        const previous = h.allocations.find(x => x.name === v);
+        const power = {
+          ...stock,
+          system: {
+            ...stock.system,
+            props: previous?.props
+          }
+        };
+        const props = await E.startingUpgrade(power, tier().rank);
+        if (props) {
+          h.allocations = h.allocations.filter(x => x.name !== v);
+          h.allocations.push({
+            name: v,
+            props
+          });
+          paint(true);
+        }
+      } catch (error) {
+        ui.notifications.error(error.message);
+      } finally {
+        busy = false;
+      }
+      return;
+    }
+    if (a === 'upload') {
+      const FilePicker = foundry.applications.apps.FilePicker;
+      const Picker = FilePicker.implementation ?? FilePicker;
+      new Picker({
+        type: 'image',
+        callback: path => {
+          h.upload = path;
+          h.pic = -1;
+          h.manualPic = true;
+          paint(true);
+        }
+      }).render(true);
+      return;
+    }
+    if (a === 'custom' && i === 6 || a === 'finish') {
+      busy = true;
+      $('#frame').inert = true;
+      try {
+        if (a === 'custom') {
+          if (h.powers.length >= 3) return tell('Remove a power first.');
+          const power = await designPower(h, origins);
+          if (power) {
+            h.custom.unshift(power);
+            h.powers.push(power.n);
+            query = '';
+            paint(true);
+          }
+          return;
+        }
+        for (let j = 0; j < 8; j++) if (issue(j)) {
+          go(j);
+          return tell(issue(j));
+        }
+        if (!confirm('Apply this build to ' + actor.name + '? Your equipment wishlist will go in Notes.')) return;
+        const image = h.pic === -1 ? h.upload : art[h.pic].img;
+        await E.chooseStarter(actor, {
+          hero: h,
+          origins: await loadBrowserOrigins(game.packs),
+          image
+        });
+        if (actor.system.starterChosen) {
+          try {
+            localStorage.removeItem(storeKey);
+          } catch {}
+          await app.close();
+        } else if (actor.system.starterDraft?.originSaved) {
+          ui.notifications.info('Reopen the starter build on the sheet to finish saved choices.');
+          await app.close();
+        }
+      } catch (error) {
+        ui.notifications.error(error.message);
+        if (actor.system.starterDraft?.originSaved) await app.close();
+      } finally {
+        busy = false;
+        $('#frame').inert = false;
+      }
+      return;
+    }
+    if (a === 'expand') {
+      expandedName = expandedName === v ? '' : v;
+      const scroll = $('article'),
+        top = b.getBoundingClientRect().top;
+      results();
+      const current = Array.from(root.querySelectorAll('.row-toggle')).find(el => el.dataset.v === v);
+      if (current) {
+        current.focus({
+          preventScroll: true
+        });
+        scroll.scrollTop += current.getBoundingClientRect().top - top;
+        if (expandedName) current.parentElement.scrollIntoView({
+          block: 'nearest'
+        });
+      }
+      return;
+    }
+    if (a === 'appearance') {
+      returnStep = i;
+      return go(2);
+    }
+    if (a === 'return') {
+      const previous = returnStep;
+      returnStep = null;
+      return go(previous);
+    }
+    if (a === 'allPics') {
+      showAll = !showAll;
+      page = 0;
+    }
+    if (a === 'page') {
+      const count = Math.ceil(gallery().length / 12);
+      page = (page + Number(v) + count) % count;
+    }
+    if (a === 'pic') {
+      h.pic = Number(v);
+      h.manualPic = true;
+    }
+    if (a === 'stat' && !h.tier) h.stat = v;
+    if (a === 'suggest') {
+      if (h.skills.length && !confirm('Replace your chosen skills with the suggested five?')) return;
+      h.skills = suggested();
+    }
+    if (a === 'clear') h.background = '';
+    if (a === 'filter') {
+      filter = v;
+      expandedName = '';
+    }
+    if (a === 'custom') adding = !adding;
+    if (a === 'create') {
+      const n = $('#customName').value.trim();
+      if (!n) return tell('Fill in the custom entry first.');
+      if ([...rows, ...h.custom].some(r => (r.t === t || i === 6 && ['skill', 'specialization'].includes(r.t)) && r.n.toLowerCase() === n.toLowerCase()) || stats.some(x => x.toLowerCase() === n.toLowerCase())) return tell('That name is already in use. Choose another.');
+      if (g && h[g].length >= (i === 4 ? 2 : 3)) return tell('Remove an existing choice first.');
+      h.custom.push({
+        n,
+        t,
+        d: 'Custom entry',
+        custom: true,
+        links: i === 4 ? [$('#from').value] : []
+      });
+      v = n;
+      adding = false;
+      query = '';
+      a = 'choose';
+    }
+    if (a === 'choose' || a === 'remove') {
+      if (!g) {
+        h[t] = v;
+        // Never overwrite a portrait the player chose or uploaded.
+        if (i === 1 && !h.manualPic) h.pic = matchingArt(v)[0] ?? 0;
+      } else if (h[g].includes(v)) h[g] = h[g].filter(n => n !== v);else {
+        if (h[g].length >= {
+          traits: 2,
+          skills: 5,
+          powers: 3,
+          gear: Infinity
+        }[g]) return tell('Remove a choice before adding another.');
+        h[g].push(v);
+      }
+    }
+    for (let n of Object.keys(h.bonus)) if (![...stats, ...h.skills, ...h.powers].includes(n)) delete h.bonus[n];
+    paint(true);
+  });
+  root.addEventListener('input', ev => {
+    let el = ev.target;
+    if (el.id === 'name' || el.id === 'concept') {
+      h[el.id] = el.value;
+      summary();
+    }
+    if (el.id === 'search') {
+      query = el.value;
+      results();
+      // Keep the first matching item visible when filtering a long list.
+      const pane = $('article'),
+        sticky = $('.sticky');
+      pane.scrollTop = Math.min(pane.scrollTop, pane.scrollTop + $('#results').getBoundingClientRect().top - pane.getBoundingClientRect().top - sticky.offsetHeight - 30);
+    }
+  });
+  root.addEventListener('change', ev => {
+    const el = ev.target;
+    if (el.id === 'eligible') {
+      eligible = el.checked;
+      results();
+    }
+
+    // Subtract the previous value first so editing a full allocation still works.
+    if (el.dataset.mark) {
+      let n = el.dataset.mark,
+        v = Number(el.value);
+      if (!Number.isInteger(v) || v < 0 || v > Number(el.max) || total() - (h.bonus[n] || 0) + v > 40) {
+        el.value = h.bonus[n] || 0;
+        tell('Use whole Marks within the individual limit and 40 total.');
+        return;
+      }
+      h.bonus[n] = v;
+      $('#used').textContent = total() + ' / 40';
+      save();
+    }
+  });
+  page = Math.max(0, Math.floor(h.pic / 12));
+  go(h.step);
+}
+
+// Keep the CSS and listeners inside this actor's window. Two players' sheets
+// can be open at once without their controls sharing IDs or selection state.
+const windows = new Map();
+export async function openWizard(actor) {
+  await E.loadCatalog();
+  const previous = windows.get(actor.uuid);
+  if (previous) {
+    previous.bringToFront();
+    return previous;
+  }
+  const base = 'systems/deedforged/';
+  class StarterWizard extends foundry.applications.api.ApplicationV2 {
+    static DEFAULT_OPTIONS = {
+      classes: ['df-starter-window'],
+      window: {
+        title: 'Deedforged • Create your starter build',
+        resizable: true
+      },
+      position: {
+        width: 1290,
+        height: 820
+      }
+    };
+    async _renderHTML() {
+      const [html, css, art, origins] = await Promise.all([foundry.applications.handlebars.renderTemplate(base + 'templates/starter-wizard.hbs', {}), fetch(foundry.utils.getRoute(base + 'styles/starter-wizard.css')), fetch(foundry.utils.getRoute(base + 'data/character-art.json')), loadBrowserOrigins(game.packs)]);
+      if (!css.ok || !art.ok) throw Error('Could not load starter styles or character artwork.');
+      const host = document.createElement('div'),
+        root = host.attachShadow({
+          mode: 'open'
+        });
+      const style = document.createElement('style');
+      style.textContent = await css.text();
+      host.style.setProperty('--art', 'url("' + foundry.utils.getRoute(base + 'assets/landing/home.webp') + '")');
+      root.innerHTML = html;
+      root.prepend(style);
+      mount(root, actor, await art.json(), origins, this);
+      return host;
+    }
+    _replaceHTML(host, content) {
+      content.style.cssText += ';padding:0;overflow:hidden;min-height:0';
+      content.replaceChildren(host);
+    }
+    async _onClose(options) {
+      windows.delete(actor.uuid);
+      await super._onClose(options);
+    }
+  }
+  const app = new StarterWizard();
+  windows.set(actor.uuid, app);
+  try {
+    return await app.render({
+      force: true,
+      position: {
+        width: Math.min(1290, window.innerWidth - 24),
+        height: Math.min(820, window.innerHeight - 36)
+      }
+    });
+  } catch (error) {
+    windows.delete(actor.uuid);
+    throw error;
+  }
+}

@@ -106,7 +106,7 @@ const actorActions={
   await openCompendiumBrowser(this.document,t?.dataset.types?.split(",")??[]);
  }),
  ability:safe(async function(){await E.createCustomAbility(this.document)}),
- starter:safe(async function(){await E.chooseStarter(this.document)}),
+ starter:safe(async function(){await E.openStarter(this.document)}),
  healthMark:safe(async function(){await E.manualHealthMark(this.document)}),
  newitem:safe(async function(e,t){
   E.owned(this.document);const type=t?.dataset.type;

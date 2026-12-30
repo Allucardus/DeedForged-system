@@ -204,6 +204,54 @@ replies.push({item0:"20",item5:"20",statMIG:"25"},{item0:"20",item5:"20"},{prop_
 await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,true);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.marks,30);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.props.P,2);
 assert.equal(oneShot.items.filter(i=>i.type==="skill"&&i.system.marks===30).length,1);
 assert.equal(oneShot.system.startingTier,"Novice");
+// Exercise the same confirmation path as the nine-step window, with real
+// compendium powers and one design from the existing custom power form.
+{
+ const actor = newHero("New hero");
+ actor.system.biography = "Keep this note.";
+ const origins = [
+  {name:"Hunter",type:"background",uuid:"Item.hunter"},
+  {name:"Tracker",type:"originTrait",system:{originUuids:["Item.hunter"]}}
+ ];
+ const hero = {
+  name:"Ada", ancestry:"Human", background:"Hunter", traits:["Tracker"],
+  skills:Object.values(skillsOnly), stat:"Reason", powers:["Wind Step","Mobility","Warm Light"],
+  custom:[{t:"ability",n:"Warm Light",raw:makePower("Warm Light")}],
+  concept:"Guide",gear:["Rope"],tier:0,one:true,bonus:{Athletics:20,Reason:20}
+ };
+ const build = {hero,origins,image:"worlds/test/portrait.webp"};
+ await assert.rejects(E.chooseStarter(actor,build),/GM changed/);
+ campaign.startingTier="Novice";
+ campaign.allowOneShotMarks=true;
+ const attempt = changes => E.chooseStarter(actor,{...build,hero:{...hero,...changes}});
+ await assert.rejects(attempt({powers:["Wind Step","Wind Step","Mobility"]}),/different powers/);
+ await assert.rejects(attempt({background:"Sailor"}),/origin for/);
+ await assert.rejects(attempt({bonus:{Reason:25,Athletics:20}}),/40/);
+ await assert.rejects(attempt({skills:hero.skills.slice(1)}),/exactly/);
+ assert.equal(actor.items.length,0);
+ assert.equal(actor.name,"New hero");
+ assert.deepEqual(actor.system.starterDraft,{});
+ await assert.rejects(attempt({allocations:[{name:"Wind Step",props:{P:9}}]}),/whole upgrade/);
+ assert.equal(actor.items.length,0);
+ await attempt({allocations:[{name:"Wind Step",props:{R:1}}]});
+ assert.equal(actor.system.starterChosen,true);
+ assert.equal(actor.system.originSource1,"background");
+ assert.equal(actor.system.originTrait1,"Tracker");
+ assert.equal(actor.name,"Ada");
+ assert.equal(actor.img,build.image);
+ assert.equal(actor.system.biography,"Keep this note.\n\nGuide\n\nEquipment wishlist — Rope");
+ assert.equal(actor.items.some(x=>x.name==="Rope"),false);
+ assert.equal(actor.items.filter(x=>x.type==="ability").length,3);
+ assert.equal(actor.items.find(x=>x.name==="Athletics").system.marks,30);
+ assert.equal(actor.items.find(x=>x.name==="Wind Step").system.props.R,1);
+ await assert.rejects(attempt({}),/already recorded/);
+ const veteran=newHero("Veteran");
+ campaign.startingTier="Veteran";
+ await E.chooseStarter(veteran,{...build,hero:{...hero,tier:3,one:false,stat:""}});
+ assert.equal(veteran.system.ph.max,10);
+ assert.equal(veteran.items.find(x=>x.name==="Mobility").system.props.P,4);
+ assert.equal(veteran.items.find(x=>x.name==="Athletics").system.marks,100);
+}
 game.settings.get=previousGet;
 for(const hero of E.actorCatalog.filter(a=>a.type==="character")){
  assert.equal(hero.items.filter(i=>i.type==="skill").length,5);

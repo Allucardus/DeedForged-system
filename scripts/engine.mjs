@@ -1451,7 +1451,7 @@ export async function showStarterIdeas(){
 // Starting choices are committed in small steps. A canceled dialog cannot
 // erase a previous step, and reopening the wizard resumes from actual items.
 const starterLocks=new WeakSet();
-async function startingUpgrade(power,rank){
+export async function startingUpgrade(power,rank){
  if(power.system.kind==="bond")return R.emptyProps();
  const props=Object.fromEntries(Object.keys(R.PROPS).map(k=>[k,Number(power.system.props?.[k]??0)]));
  const used=propertyCount(props);
@@ -1460,23 +1460,43 @@ async function startingUpgrade(power,rank){
  const initial=Object.fromEntries(Object.entries(props).map(([k,v])=>["prop_"+k,v]));
  return validatedDialog({title:"Starting upgrades • "+power.name,label:"Save upgrades",width:540,initial,content:raw=>'<div class="df-builder-panel df-tone-skills"><h3>Assign '+rank+' upgrade points</h3><p>Quantity cannot exceed Power. Existing upgrades are kept in the suggested allocation.</p><div class="df-builder-props">'+Object.keys(R.PROPS).filter(k=>String(power.system.allowed??"").includes(k)).map(k=>'<label><span>'+esc(R.PROPS[k])+'</span><input type="number" name="prop_'+k+'" value="'+esc(raw["prop_"+k]??0)+'" min="0" max="'+(k==="V"?2:4)+'" step="1"></label>').join("")+'</div></div>',validate:raw=>PB.validateUpgrade(raw,power,rank)});
 }
-export async function chooseStarter(a){
+// A previous build may already have granted items and Marks. Let its original
+// dialogs finish that work instead of asking the player to start from scratch.
+export async function openStarter(a) {
+ owned(a);
+ if (a.system.starterChosen || a.type !== "character" || SB.starterProgress(a).resuming ||
+     a.system.starterDraft?.originSaved || SB.legacyBond(a)) return chooseStarter(a);
+ const {openWizard} = await import("./starter-wizard.mjs");
+ return openWizard(a);
+}
+
+export async function chooseStarter(a, wizard = null){
  owned(a);if(a.type!=="character")throw Error("Starter choices are for new characters.");
  if(a.system.starterChosen)throw Error("Starting choices already recorded.");
- if(starterLocks.has(a))return;starterLocks.add(a);
+ if(starterLocks.has(a)){if(wizard)throw Error("A build is already being saved.");return;}starterLocks.add(a);
  try{
   await loadCatalog();
   let existing=SB.starterSkills(a),cap=SB.powerCap(a),draft=a.system.starterDraft??{};
   if(a.items.some(x=>x.type==="specialization"))throw Error("Remove starting specializations first; they are learned once the parent reaches rank 2.");
   if(existing.length>5||SB.starterPowers(a).length>cap)throw Error("Existing selections exceed the starter limit. Remove unwanted entries first.");
+  // Validate the entire review before the first write. From this point on
+  // both interfaces share the same checkpoints and interruption recovery.
+  let build;
+  if (wizard) {
+   if (existing.length || SB.starterPowers(a).length || SB.legacyBond(a) || draft.tier || draft.originSaved)
+     throw Error("Starting choices changed. Close this window and reopen the build to resume.");
+   const {prepareBuild} = await import("./starter-plan.mjs");
+   build = prepareBuild(a, wizard);
+   for (const power of build.powers) validateAcquisition(a, power);
+  }
   if(!draft.originSaved){
    const initial=Object.fromEntries(["ancestry","background","originTrait1","originSource1","originTrait2","originSource2"].map(k=>[k,a.system[k]]));
-   const identity=await validatedDialog({title:"Origin & languages • "+a.name,label:"Save origin & continue",width:590,initial,
+   const identity=build?.identity ?? await validatedDialog({title:"Origin & languages • "+a.name,label:"Save origin & continue",width:590,initial,
     content:raw=>'<p>Choose an ancestry, background, or both. Blank ancestry means Human. You know Common and your ancestry language. Choose up to two traits tied to those origins; traits only unlock powers, never grant free powers or bonuses.</p>'+field("Ancestry",'<input name="ancestry" value="'+esc(raw.ancestry??"")+'" placeholder="Human">')+field("Background",'<input name="background" value="'+esc(raw.background??"")+'" placeholder="e.g. Sailor">')+[1,2].map(n=>field("Trait "+n,'<input maxlength="60" name="originTrait'+n+'" value="'+esc(raw["originTrait"+n]??"")+'" placeholder="'+(n===1?"Keen Sense":"Seafarer")+'">')+field("Trait "+n+" comes from",select("originSource"+n,[option("ancestry","Ancestry",raw["originSource"+n]!=="background"),option("background","Background",raw["originSource"+n]==="background")]))).join("")+'<p>Example: Elf → Keen Sense → Night Vision. Pick Night Vision as a normal starting power if your GM agrees.</p>',
     validate:raw=>validation(I.validateOrigin(raw).map(message=>issue("",message)),raw)});
    if(!identity)return;
    draft={...draft,originSaved:true};
-   await a.update({...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),"system.starterDraft":draft});
+   await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),"system.starterDraft":draft});
   }
   if(!draft.tier||!draft.skillsSaved||existing.length!==5||SK.startTier(draft.tier).rank===1&&!Object.hasOwn(R.STATS,draft.startingStat??"")){
    const ctx = {
@@ -1486,12 +1506,12 @@ export async function chooseStarter(a){
      lockedStat: Object.hasOwn(R.STATS, draft.startingStat ?? "") ? draft.startingStat : "",
      bond: SB.legacyBond(a)
    };
-   const selection=await validatedDialog({title:"Choose starting skills • "+a.name,label:"Save skills & design powers",width:720,content:raw=>SB.skillsHTML(raw,ctx),validate:raw=>SB.validateSkills(raw,ctx),wire:(root,form)=>SB.wireSkills(root,form,ctx)});
+   const selection=build?.selection ?? await validatedDialog({title:"Choose starting skills • "+a.name,label:"Save skills & design powers",width:720,content:raw=>SB.skillsHTML(raw,ctx),validate:raw=>SB.validateSkills(raw,ctx),wire:(root,form)=>SB.wireSkills(root,form,ctx)});
    if(!selection)return;
    // The GM can change the campaign while a player is reading this dialog.
    // Check again before we write anything, so the player sees the correct rules.
    const current = SB.starterRules(draft);
-   if (ctx.lockedTier !== current.lockedTier || ctx.oneShot !== current.oneShot) {
+   if ((build && (build.selection.tier.name !== current.lockedTier || build.selection.oneShot !== current.oneShot)) || ctx.lockedTier !== current.lockedTier || ctx.oneShot !== current.oneShot) {
      throw Error("The GM changed the starting rules. Reopen the starter build to see the new settings.");
    }
    const tier = SK.startTier(current.lockedTier);
@@ -1507,7 +1527,7 @@ export async function chooseStarter(a){
    if(upgrades.length)await a.updateEmbeddedDocuments("Item",upgrades);
    if(SB.starterSkills(a).length!==5)throw Error("Not all skills could be saved. Reopen the starter build to finish the remaining choices.");
    draft={...draft,skillsSaved:true};await a.update({"system.starterDraft":draft});
-   await seedSkills(a);ui.notifications.info("Five starting skills saved. Design powers now, or resume later.");
+   await seedSkills(a);if(!build)ui.notifications.info("Five starting skills saved. Design powers now, or resume later.");
   }
   const tier=SK.startTier(draft.tier);
   for(const x of SB.starterPowers(a)){
@@ -1521,18 +1541,21 @@ export async function chooseStarter(a){
   }
   while(SB.starterPowers(a).length<cap){
    const count=SB.starterPowers(a).length;
-   const power=await customAbilityDraft(a,{starterSlot:(count+1)+" of "+cap,startingRank:tier.rank});
+   const power=build ? build.powers[count] : await customAbilityDraft(a,{starterSlot:(count+1)+" of "+cap,startingRank:tier.rank});
    if(!power){ui.notifications.info("Your saved skills and powers are kept. Resume the starter build when ready.");return;}
    if(SB.starterPowers(a).length!==count||A.hasName(a,power.name))throw Error("Powers changed while the wizard was open. Reopen it to continue.");
-   I.assertTraitAccess(a,power);
+   if(build){
+    const problem=acquisitionIssue(a,power);
+    if(problem)throw Error(problem);
+   }else I.assertTraitAccess(a,power);
    const made=await a.createEmbeddedDocuments("Item",[power]);if(!made?.length)throw Error("Power was not saved. Reopen the starter build to retry.");
-   ui.notifications.info(power.name+" saved to your character sheet.");
+   if(!build)ui.notifications.info(power.name+" saved to your character sheet.");
   }
   if(tier.rank === 1 && draft.oneShot === true){
    let plan=draft.bonusPlan;
    if(!plan){
     const entries=[...SB.starterSkills(a),...SB.starterPowers(a)],keys=Object.keys(R.STATS);
-    const bonus=await validatedDialog({title:"Optional one-shot • 40 bonus Marks",label:"Save bonus Marks",width:650,content:raw=>SB.bonusHTML(raw,entries),validate:raw=>SB.validateBonus(raw,entries),wire:SB.wireBonus});
+    const bonus=build ? build.bonusFor(entries) : await validatedDialog({title:"Optional one-shot • 40 bonus Marks",label:"Save bonus Marks",width:650,content:raw=>SB.bonusHTML(raw,entries),validate:raw=>SB.validateBonus(raw,entries),wire:SB.wireBonus});
     if(!bonus)return;
     const items=[];
     for(const [j,x] of entries.entries()){

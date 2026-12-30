@@ -46,7 +46,7 @@ async function createHero(){
  const f=await E.form("Create a hero",E.field("Character name",'<input name="name" required placeholder="Your hero">')+E.field("Ancestry / origin",'<input name="ancestry" placeholder="Optional">')+E.field("Background",'<input name="background" placeholder="Optional">'),"Create");
  if(!f?.name?.trim())return;
  const a=await foundry.documents.Actor.create({name:f.name.trim(),type:"character",system:{ancestry:f.ancestry??"",background:f.background??""}});
- a.sheet.render({force:true});await E.chooseStarter(a);
+ a.sheet.render({force:true});await E.openStarter(a);
 }
 async function createCreature(){
  E.requireGM();
