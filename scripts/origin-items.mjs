@@ -32,33 +32,40 @@ export function originSources(){
 }
 
 // Preserve unresolved links when editing another field or linking a new source.
-export function originChoices(links,sources){
-  const index=new Map(sources.map(s=>[s.uuid,s]));
-  const selected=new Set(links);
-  return {
-    available:sources.filter(s=>!selected.has(s.uuid)),
-    linked:[...selected].map(uuid=>index.get(uuid)??{uuid,missing:true})
-  };
+function linkedOrigins(links){
+  const index=new Map(originSources().map(s=>[s.uuid,s]));
+  return [...new Set(links)].map(uuid=>{
+    const s=index.get(uuid);
+    return s?{uuid,name:s.name,detail:label(s.type)+" · "+s.location}
+      :{uuid,name:"Unavailable origin",detail:uuid};
+  });
 }
 
-async function editLink(sheet,uuid,add){
+// Serialize rapid drops so a second edit reads the first saved update.
+const pending=new WeakMap();
+function editLink(sheet,uuid,add){
   const item=sheet.document;
-  if(!sheet.isEditable||item.type!=="originTrait"||!uuid)return;
-  const links=new Set(item.system.originUuids);
-  if(add){
-    if(!originSources().some(s=>s.uuid===uuid))return ui.notifications.warn("Reopen this trait to refresh available origins.");
-    links.add(uuid);
-  }else links.delete(uuid);
-  await item.update({"system.originUuids":[...links]});
+  const task=(pending.get(item)??Promise.resolve()).then(async()=>{
+    if(!sheet.isEditable||item.type!=="originTrait"||!uuid)return;
+    const links=new Set(item.system.originUuids);
+    if(add){
+      if(!originSources().some(s=>s.uuid===uuid))
+        return ui.notifications.warn("Drop an Ancestry or Background from Items or a visible compendium.");
+      if(links.has(uuid))return ui.notifications.info("That origin is already linked.");
+      links.add(uuid);
+    }else if(!links.delete(uuid))return;
+    await item.update({"system.originUuids":[...links]});
+  }).catch(error=>ui.notifications.error(error.message));
+  pending.set(item,task);
+  return task;
 }
 
 const {api,sheets}=foundry.applications;
 export class OriginSheet extends PreserveView(api.HandlebarsApplicationMixin(sheets.ItemSheetV2)){
   static DEFAULT_OPTIONS={
-    classes:["deedforged","df-item"],position:{width:520,height:570},window:{resizable:true},
+    classes:["deedforged","df-item"],position:{width:520,height:610},window:{resizable:true},
     form:{submitOnChange:true,closeOnSubmit:false},
     actions:{
-      linkOrigin(){return editLink(this,this.element.querySelector("[data-origin-choice]")?.value,true);},
       unlinkOrigin(event,target){return editLink(this,target.dataset.uuid,false);}
     }
   };
@@ -66,9 +73,28 @@ export class OriginSheet extends PreserveView(api.HandlebarsApplicationMixin(she
   async _prepareContext(options){
     const ctx=await super._prepareContext(options),doc=this.document;
     const trait=doc.type==="originTrait";
-    const choices=trait?originChoices(doc.system.originUuids,originSources()):{linked:[],available:[]};
-    const row=s=>({...s,caption:s.missing?"Unavailable origin ("+s.uuid+")":label(s.type)+" · "+s.name+" ("+s.location+")"});
     return {...ctx,doc,sys:doc.system,canEdit:this.isEditable,kind:label(doc.type),trait,
-      linked:choices.linked.map(row),available:choices.available.map(row)};
+      linked:trait?linkedOrigins(doc.system.originUuids):[]};
+  }
+  async _onRender(context,options){
+    await super._onRender(context,options);
+    const zone=this.element.querySelector("[data-origin-drop]");
+    if(!zone||!this.isEditable)return;
+    zone.ondragover=event=>{
+      event.preventDefault();
+      event.stopPropagation();
+      zone.classList.add("is-over");
+    };
+    zone.ondragleave=()=>zone.classList.remove("is-over");
+    zone.ondrop=event=>{
+      event.preventDefault();
+      event.stopPropagation();
+      zone.classList.remove("is-over");
+      let data;
+      try{data=JSON.parse(event.dataTransfer.getData("text/plain"));}catch{}
+      if(data?.type!=="Item"||typeof data.uuid!=="string"||!data.uuid)
+        return ui.notifications.warn("Drop an Ancestry or Background Item here.");
+      return editLink(this,data.uuid,true);
+    };
   }
 }

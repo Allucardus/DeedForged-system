@@ -1,4 +1,4 @@
-<div class="df-scroll">
+<div class="df-scroll df-origin">
   <header class="df-hero">
     <img src="{{doc.img}}" class="df-portrait" alt="" {{#if canEdit}}data-action="editImage" data-edit="img"{{/if}}>
     <div class="df-identity">
@@ -6,42 +6,36 @@
       <input name="name" value="{{doc.name}}" aria-label="Name" {{#unless canEdit}}readonly{{/unless}}>
     </div>
   </header>
-  <div class="df-panel">
-    <label>Sourcebook (optional)
+  <div class="df-panel df-origin-fields">
+    <label>Sourcebook <small>(optional)</small>
       <input name="system.sourceBook" value="{{sys.sourceBook}}" placeholder="e.g. Ancestries &amp; Origins" {{#unless canEdit}}readonly{{/unless}}>
     </label>
     <label>Description
-      <textarea name="system.description" rows="5" {{#unless canEdit}}readonly{{/unless}}>{{sys.description}}</textarea>
+      <textarea name="system.description" rows="4" {{#unless canEdit}}readonly{{/unless}}>{{sys.description}}</textarea>
     </label>
   </div>
-  <section class="df-panel">
+  <section class="df-panel df-origin-links">
     {{#if trait}}
       <strong>Eligible origins</strong>
-      <p class="df-help">Any one of these origins can qualify a hero for this trait with GM approval. A trait can unlock a power. The hero must still learn it.</p>
-      {{#each linked}}
-        <div class="df-itemrow">
-          <span class="df-itembody" style="overflow-wrap:anywhere">{{caption}}</span>
-          {{#if ../canEdit}}<button type="button" data-action="unlinkOrigin" data-uuid="{{uuid}}" aria-label="Remove {{caption}}">Remove</button>{{/if}}
+      <p>With GM approval, any one of these origins qualifies a hero for this trait.</p>
+      {{#if canEdit}}
+        <div data-origin-drop>
+          <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          <span>Drop an Ancestry or Background here<small>Drag from Items or a compendium</small></span>
         </div>
       {{else}}
-        <p>No origins linked yet.</p>
-      {{/each}}
-      {{#if canEdit}}
-        {{#if available.length}}
-          <div class="df-itemrow">
-            <select data-origin-choice aria-label="Choose an ancestry or background" style="min-width:0;flex:1">
-              {{#each available}}<option value="{{uuid}}">{{caption}}</option>{{/each}}
-            </select>
-            <button type="button" data-action="linkOrigin">Link origin</button>
-          </div>
-        {{else}}
-          <p class="df-help">Create another Ancestry or Background in Items, then reopen this sheet to link it.</p>
-        {{/if}}
+        {{#unless linked.length}}<p>No origins linked.</p>{{/unless}}
       {{/if}}
+      {{#each linked}}
+        <div class="df-origin-link">
+          <span><b>{{name}}</b><small>{{detail}}</small></span>
+          {{#if ../canEdit}}<button type="button" data-action="unlinkOrigin" data-uuid="{{uuid}}" aria-label="Unlink {{name}}" title="Unlink {{name}}"><i class="fa-solid fa-link-slash" aria-hidden="true"></i> Unlink</button>{{/if}}
+        </div>
+      {{/each}}
     {{else}}
       <strong>Origin traits</strong>
-      <p class="df-help">To associate a trait with this {{kind}}, open its Origin Trait sheet and choose this entry under Eligible origins.</p>
-      <p class="df-help">A hero can choose up to two distinct traits in total. Both may come from the same origin.</p>
+      <p>Open an Origin Trait and drag this {{kind}} from Items or a compendium into its Eligible origins area.</p>
+      <p>A hero can choose up to two distinct traits. Both can come from the same origin.</p>
     {{/if}}
   </section>
 </div>
