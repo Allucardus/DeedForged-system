@@ -1,0 +1,15 @@
+{
+  "name": "Castle",
+  "inherits": "fantasy",
+  "bannerPosition": "right 18%",
+  "colors": {
+    "background": "#101b22",
+    "primary": "#172830",
+    "secondary": "#233840",
+    "accent": "#f2c57f",
+    "highlight": "#91dfc8",
+    "text": "#fff4dd",
+    "muted": "#b9cbca",
+    "border": "#53696b"
+  }
+}

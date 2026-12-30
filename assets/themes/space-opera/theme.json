@@ -1,0 +1,15 @@
+{
+  "name": "Space Opera",
+  "inherits": "scifi",
+  "bannerPosition": "right 22%",
+  "colors": {
+    "background": "#060e1e",
+    "primary": "#0e1c32",
+    "secondary": "#162b45",
+    "accent": "#80ceff",
+    "highlight": "#70f4ed",
+    "text": "#eaf6ff",
+    "muted": "#afc8df",
+    "border": "#446887"
+  }
+}

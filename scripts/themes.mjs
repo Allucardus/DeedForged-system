@@ -84,6 +84,26 @@ const [catalog, definitions] = await Promise.all([
   import("../data/genres.json", {with:{type:"json"}}).then(m=>m.default).catch(warn)
 ]);
 for (const [id,t] of Object.entries(catalog?.themes ?? {})) if (!queueTheme({...t,id})) warn("Invalid theme " + id);
+// Fetch the built-in folders together, then register them in menu order.
+// The folder name is the ID. A missing file should only affect that theme.
+async function readFolder(id) {
+  if (typeof id !== "string" || !slug.test(id)) {
+    warn("Invalid theme folder in themes.json");
+    return;
+  }
+  try {
+    const file = await import(`../assets/themes/${id}/theme.json`, {with:{type:"json"}});
+    return {banner:`assets/themes/${id}/banner.webp`, ...file.default, id};
+  } catch (error) {
+    warn(`Could not load ${id}/theme.json: ${error.message}`);
+  }
+}
+
+const folders = Array.isArray(catalog?.folders) ? catalog.folders : [];
+for (const theme of await Promise.all(folders.map(readFolder))) {
+  if (theme && !queueTheme(theme)) warn("Invalid or duplicate theme " + theme.id);
+}
+
 if (!resolveTheme("fantasy")) {
   pending.set("fantasy",base);
   resolveTheme("fantasy");
@@ -104,7 +124,22 @@ export function currentTheme() {
   return themes.get(selected) ?? themes.get(genre?.defaultTheme) ?? themes.get(defaultId);
 }
 
+// Module artwork lives beside its palette, even on servers with a route prefix.
+async function readModuleFolder(moduleId, folder) {
+  const path = `modules/${moduleId}/themes/${folder}`;
+  try {
+    const response = await fetch(foundry.utils.getRoute(path + "/theme.json"), {signal:AbortSignal.timeout(15000)});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const file = await response.json();
+    // The module owns the ID. Copying a palette must never replace a built-in.
+    return {banner:path + "/banner.webp", ...file, id:moduleId + "." + folder};
+  } catch (error) {
+    warn(`Could not load ${path}/theme.json: ${error.message}`);
+  }
+}
+
 export function installThemes(api) {
+  const requests = new Map();
   let open = true;
   function contribute(input,register) {
     try {
@@ -114,20 +149,57 @@ export function installThemes(api) {
     } catch (error) { warn(error); }
     return false;
   }
+  function registerThemeFolder(moduleId, folder) {
+    if (typeof moduleId !== "string" || !slug.test(moduleId) ||
+        typeof folder !== "string" || !slug.test(folder)) {
+      warn("Invalid module ID or theme folder");
+      return false;
+    }
+    return contribute({id:moduleId + "." + folder}, ({id}) => {
+      if (requests.has(id) || pending.has(id) || themes.has(id)) return false;
+      requests.set(id, readModuleFolder(moduleId, folder));
+      return true;
+    });
+  }
+
+  // Inline themes are available to the genre hook as before. A child whose
+  // parent is still downloading gets another chance once all files arrive.
+  function publishAvailable() {
+    if (!requests.size) return finishThemes();
+    for (const id of pending.keys()) if (resolveTheme(id)) pending.delete(id);
+  }
+
   Object.assign(api,{
-    registerTheme: input=>contribute(input,queueTheme),
+    registerThemeFolder,
+    registerTheme: input=>contribute(input,t=>!requests.has(t.id) && queueTheme(t)),
     registerGenre: input=>contribute(input,addGenre),
     getTheme: id=>themes.get(id), getGenre: id=>genres.get(id), currentTheme
   });
   Hooks.callAll?.("deedforgedRegisterThemes",api);
-  finishThemes();
+  publishAvailable();
   Hooks.callAll?.("deedforgedRegisterGenres",api);
   open = false;
-  finishThemes();
+  publishAvailable();
+  const menu = {auto:"Automatic",...choices(themes)};
   game.settings.register("deedforged","theme",{
     name:"Interface theme", hint:"Choose a look for the character sheet, creation wizard and compendium browser.",
     scope:"world", restricted:true, config:true, type:String, default:"auto",
-    choices:{auto:"Automatic",...choices(themes)}, onChange:refreshThemes
+    choices:menu, onChange:refreshThemes
+  });
+
+  // Keep init synchronous. Publish valid choices in registration order, even
+  // if the last request finishes first. Never write to the GM's saved setting.
+  api.themesReady = Promise.all(requests.values()).then(files => {
+    if (!files.length) return;
+    for (const file of files) {
+      if (file && !queueTheme(file)) warn("Invalid module theme " + file.id);
+    }
+    finishThemes();
+    Object.assign(menu, choices(themes));
+    // Foundry may keep its own copy of the setting configuration.
+    const registered = game.settings.settings?.get("deedforged.theme");
+    if (registered && registered.choices !== menu) Object.assign(registered.choices, menu);
+    refreshThemes();
   });
 }
 

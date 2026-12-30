@@ -16,73 +16,40 @@
         "muted": "#acc0c6",
         "border": "#374a52"
       },
-      "fonts": {"heading": "Lora", "body": "Inter"}
+      "fonts": {
+        "heading": "Lora",
+        "body": "Inter"
+      }
     },
     "scifi": {
       "name": "Science Fiction",
       "inherits": "fantasy",
       "banner": "assets/expansions/art/scifi-0.webp",
-      "colors": {"accent": "#70caff", "highlight": "#65f5ed"}
+      "colors": {
+        "accent": "#70caff",
+        "highlight": "#65f5ed"
+      }
     },
     "horror": {
       "name": "Horror",
       "inherits": "fantasy",
       "banner": "assets/expansions/art/horror-2.webp",
-      "colors": {"accent": "#d68b83", "highlight": "#c9bda5"}
-    },
-    "castle": {
-      "name": "Castle",
-      "inherits": "fantasy",
-      "banner": "assets/themes/castle/banner.webp",
-      "bannerPosition": "right 18%"
-    },
-    "space-opera": {
-      "name": "Space Opera",
-      "inherits": "scifi",
-      "banner": "assets/themes/space-opera/banner.webp",
-      "bannerPosition": "right 22%"
-    },
-    "horror-haunted_mansion": {
-      "name": "Haunted Mansion",
-      "inherits": "horror",
-      "banner": "assets/themes/horror-haunted_mansion/banner.webp",
-      "bannerPosition": "right 0%"
-    },
-    "superhero": {
-      "name": "Superhero",
-      "inherits": "fantasy",
-      "banner": "assets/themes/superhero/banner.webp",
-      "bannerPosition": "right 0%"
-    },
-    "western": {
-      "name": "Western",
-      "inherits": "fantasy",
-      "banner": "assets/themes/western/banner.webp",
-      "bannerPosition": "right 48%"
-    },
-    "postapocalyptic": {
-      "name": "Post-apocalyptic",
-      "inherits": "horror",
-      "banner": "assets/themes/postapocalyptic/banner.webp",
-      "bannerPosition": "right 54%"
-    },
-    "steampunk": {
-      "name": "Steampunk",
-      "inherits": "fantasy",
-      "banner": "assets/themes/steampunk/banner.webp",
-      "bannerPosition": "right 4%"
-    },
-    "cyberpunk": {
-      "name": "Cyberpunk",
-      "inherits": "scifi",
-      "banner": "assets/themes/cyberpunk/banner.webp",
-      "bannerPosition": "right 34%"
-    },
-    "stargate": {
-      "name": "Stargate",
-      "inherits": "fantasy",
-      "banner": "assets/themes/stargate/banner.webp",
-      "bannerPosition": "right 28%"
+      "colors": {
+        "accent": "#d68b83",
+        "highlight": "#c9bda5"
+      }
     }
-  }
+  },
+  "folders": [
+    "cartographers-study",
+    "castle",
+    "space-opera",
+    "horror-haunted_mansion",
+    "superhero",
+    "western",
+    "postapocalyptic",
+    "steampunk",
+    "cyberpunk",
+    "stargate"
+  ]
 }

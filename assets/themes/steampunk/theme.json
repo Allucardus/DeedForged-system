@@ -1,0 +1,15 @@
+{
+  "name": "Steampunk",
+  "inherits": "fantasy",
+  "bannerPosition": "right 4%",
+  "colors": {
+    "background": "#151419",
+    "primary": "#251f21",
+    "secondary": "#382e2c",
+    "accent": "#f1aa70",
+    "highlight": "#86dacb",
+    "text": "#ffeacf",
+    "muted": "#d7beb2",
+    "border": "#82614b"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Western",
+  "inherits": "fantasy",
+  "bannerPosition": "right 48%",
+  "colors": {
+    "background": "#1b1210",
+    "primary": "#2b1d18",
+    "secondary": "#402b21",
+    "accent": "#ffbb69",
+    "highlight": "#9cd9c2",
+    "text": "#fff0d4",
+    "muted": "#d9beaa",
+    "border": "#896249"
+  }
+}

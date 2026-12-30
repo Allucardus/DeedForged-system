@@ -1,0 +1,16 @@
+{
+  "name": "Cartographer’s Study",
+  "inherits": "fantasy",
+  "banner": "assets/landing/home.webp",
+  "bannerPosition": "right 29%",
+  "colors": {
+    "background": "#111918",
+    "primary": "#192827",
+    "secondary": "#2c3530",
+    "accent": "#ffc472",
+    "highlight": "#91d8c9",
+    "text": "#fff1d7",
+    "muted": "#d1c2a8",
+    "border": "#78664a"
+  }
+}

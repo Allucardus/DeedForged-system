@@ -1,7 +1,7 @@
 {
   "fantasy": {
     "name": "Fantasy",
-    "defaultTheme": "castle",
+    "defaultTheme": "cartographers-study",
     "calendarTheme": "fantasy",
     "playerPoints": "Destiny Points",
     "gmPoints": "Doom Points",
