@@ -3,11 +3,12 @@
   <fieldset {{#if busy}}disabled{{/if}}>
   <section class="df-enc-panel df-enc-party">
     <h3><i class="fa-solid fa-users"></i> Party <span>{{heroCount}} heroes</span></h3>
-    <div class="df-enc-controls">
+    <p>{{heroNames}}</p><div class="df-enc-controls"><button type="button" data-action="partyAuto"><i class="fa-solid fa-users"></i> Use current party</button>
       <button type="button" data-action="actual" {{#if actual}}disabled{{/if}}>Actual sheets</button>
       <button type="button" data-action="sample" {{#if sample}}disabled{{/if}}>Sample tier</button>
       <label><input name="full" type="checkbox" data-enc-config {{#if config.full}}checked{{/if}}> Assume full PH/MH</label>
     </div>
+    <details data-df-view-key="party-edit" {{#if sample}}open{{/if}}><summary>Customize party</summary>
     {{#if sample}}
     <div class="df-enc-controls"><label>Tier <select name="tier" data-enc-config>{{#each tiers}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label><label>Heroes <input type="number" name="size" data-enc-config value="{{config.size}}" min="1" max="12"></label></div>
     <small>Sample profiles are illustrative builds, not every possible hero at that tier.</small>
@@ -16,7 +17,7 @@
     {{/if}}
     <div class="df-enc-list">
       {{#each heroRows}}<div class="df-enc-row"><div><b>{{name}}</b><small>{{tier}} · PH {{ph}} · MH {{mh}} · Armor {{armor}} · {{actions}} actions</small><small>{{attacks}}</small></div>{{#if ../actual}}<button type="button" data-action="removeHero" data-key="{{key}}" aria-label="Remove {{name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</div>{{else}}<p>No heroes selected. Add character sheets or use a sample tier.</p>{{/each}}
-    </div>
+    </div></details>
   </section>
   <section class="df-enc-panel df-enc-enemy">
     <h3><i class="fa-solid fa-dragon"></i> Opposition <span>{{enemyCount}} foes · Threat {{threat}}</span></h3>
@@ -25,10 +26,10 @@
     {{#each enemyRows}}
       <div class="df-enc-row"><div><b>{{qty}} × {{name}}</b><small>{{role}} · {{tier}} · PH {{ph}} · MH {{mh}} · Armor {{armor}} · {{actions}} actions</small><small>{{attacks}}</small></div><button type="button" data-action="minus" data-key="{{key}}" aria-label="Decrease {{name}}">−</button><button type="button" data-action="plus" data-key="{{key}}" aria-label="Increase {{name}}">+</button><button type="button" data-action="remove" data-key="{{key}}" aria-label="Remove {{name}}"><i class="fa-solid fa-xmark"></i></button></div>
     {{else}}<p>Add a bestiary creature or a creature from your world.</p>{{/each}}
-    <div class="df-enc-controls"><button type="button" data-action="clear">Clear foes</button><button type="button" data-action="create" {{#if created}}disabled{{/if}}><i class="fa-solid fa-folder-plus"></i> {{#if created}}Actors created{{else}}Create actor copies{{/if}}</button></div>
+    <div class="df-enc-controls"><button type="button" data-action="clear">Clear foes</button></div>
   </section>
-  <section class="df-enc-panel">
-    <h3><i class="fa-solid fa-sliders"></i> Fight assumptions</h3>
+  <details class="df-enc-panel" data-df-view-key="fight-assumptions">
+    <summary>Advanced fight assumptions</summary>
     <div class="df-enc-controls">
       <label><input type="checkbox" name="boosts" data-enc-config {{#if config.boosts}}checked{{/if}}> Allow action boosts</label>
       <label><input type="checkbox" name="healing" data-enc-config {{#if config.healing}}checked{{/if}}> Use modeled healing powers</label>
@@ -42,17 +43,17 @@
       <label>Random seed<input name="seed" type="number" min="0" max="4294967295" data-enc-config value="{{config.seed}}"></label>
     </div>
     <small>Reserve actions for moving, interacting with objectives, or commanding companions. The model assumes every selected attack can reach its target; it does not simulate a map. Area attacks use one shared roll against up to the selected number of clustered foes. Set 1 for dispersed foes, or run both 1 and 3 for a range of results.</small>
-    <button class="df-enc-run" type="button" data-action="run"><i class="fa-solid fa-calculator"></i> Simulate encounter</button>
-  </section>
+  </details>
+  <div class="df-enc-controls df-enc-primary"><button class="df-enc-run" type="button" data-action="run"><i class="fa-solid fa-calculator"></i> Estimate difficulty</button><button type="button" data-action="create" {{#if created}}disabled{{/if}}><i class="fa-solid fa-folder-plus"></i> {{#if created}}Actors created{{else}}Create actor copies{{/if}}</button></div>
   </fieldset>
   {{#if busy}}<div class="df-enc-progress"><b data-enc-progress>Preparing simulation…</b><button type="button" data-action="cancel">Cancel</button></div>{{/if}}
   {{#if result}}
   <section class="df-enc-panel df-enc-result">
     <h3>Estimated difficulty <span data-rating="{{result.rating}}">{{result.rating}}</span></h3>
-    <div class="df-enc-metrics"><div><small>Party wins</small><strong>{{result.winText}}</strong></div><div><small>Party defeated</small><strong>{{result.lossText}}</strong></div><div><small>Any hero falls</small><strong>{{result.downText}}</strong></div><div><small>Average rounds</small><strong>{{result.roundText}}</strong></div><div><small>Avg. heroes down</small><strong>{{result.meanText}}</strong></div><div><small>Unresolved</small><strong>{{result.timeoutText}}</strong></div></div>
+    <div class="df-enc-metrics"><div><small>Party wins</small><strong>{{result.winText}}</strong></div><div><small>Party defeated</small><strong>{{result.lossText}}</strong></div><div><small>Any hero falls</small><strong>{{result.downText}}</strong></div><div><small>Average rounds</small><strong>{{result.roundText}}</strong></div></div>
     <div class="df-enc-meter" aria-label="Party win, defeat and unresolved percentages"><span style="width:{{result.winText}}"></span><span style="width:{{result.lossText}}"></span><span style="width:{{result.timeoutText}}"></span></div>
     <p><b>{{result.advice}}</b></p>{{#if result.borderline}}<small>Near a rating boundary. Try more trials or a different seed; tactics may matter more than this label.</small>{{/if}}
-    <small>{{result.trials}} trials · seed {{result.seed}} · Starting usable actions: heroes {{result.actions.heroes}}, foes {{result.actions.enemies}} · Critical attacks {{result.criticalText}}. 95% simulation intervals: party defeated {{result.lossRange}}; any hero falls {{result.downRange}}.</small>
+    <details data-df-view-key="estimate-details"><summary>Detailed statistics</summary><p>Average heroes down: {{result.meanText}} · Unresolved: {{result.timeoutText}}</p><small>{{result.trials}} trials · seed {{result.seed}} · Starting usable actions: heroes {{result.actions.heroes}}, foes {{result.actions.enemies}} · Critical attacks {{result.criticalText}}. 95% simulation intervals: party defeated {{result.lossRange}}; any hero falls {{result.downRange}}.</small></details>
     <p><button type="button" data-action="report"><i class="fa-solid fa-file-export"></i> Export estimate</button></p>
   </section>{{/if}}
   <details class="df-enc-panel"><summary>How to read this estimate</summary>

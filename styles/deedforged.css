@@ -543,3 +543,28 @@
 .df-origin .df-origin-link{display:flex;align-items:center;gap:10px;margin-top:9px;padding:8px 0 0;border-top:1px solid #455960}
 .df-origin .df-origin-link span{flex:1;min-width:0;overflow-wrap:anywhere}
 .df-origin .df-origin-link button{width:auto;flex:none}
+
+/* Compact resource displays — retain live accessible counts and manual controls. */
+.deedforged .df-armor-ph b { color: #CA7568; }
+.deedforged .df-armor-mh b { color: #7EBBB8; }
+.df-sr-only { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap; border:0!important; }
+.df-point-picker {display:grid;gap:10px}
+.df-point-balance {padding:7px 10px;border:1px solid currentColor;border-radius:6px;text-align:center}
+.df-point-balance strong {font-size:1.55rem;color:light-dark(#5d4725,#e5c07b)}
+.df-point-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.df-point-choice {display:flex!important;align-items:center;gap:6px;padding:8px;border:1px solid var(--color-border-light-primary,#827969);border-radius:6px;cursor:pointer}
+.df-point-choice span {display:grid;gap:2px;min-width:0}
+.df-point-choice:has(input:checked) {outline:2px solid #b69758;background:#b6975820}
+.df-point-choice:has(input:disabled) {opacity:.48;cursor:not-allowed}
+.df-point-detail {padding:9px;border-left:3px solid #b69758;background:#b6975818;min-height:3em;margin:0}
+.df-point-picker [hidden],.df-counter-viewers[hidden]{display:none!important}
+.df-counter-settings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.df-counter-viewers {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px}
+.df-counter-viewers label {display:inline-flex!important;align-items:center;gap:4px}
+.df-watch-number {font-size:clamp(13px,28cqw,45px)}
+.df-watch-label {font-size:clamp(7px,10cqw,15px)}
+.deedforged.df-encounter-builder details > summary {cursor:pointer;font-weight:600;padding:5px 0}
+.deedforged.df-encounter-builder details:not([open]) > :not(summary) {display:none!important}
+.deedforged.df-encounter-builder .df-enc-primary {display:flex;gap:8px;flex-wrap:wrap}
+.deedforged.df-encounter-builder .df-enc-primary button {flex:1;min-width:140px}
+.deedforged.df-encounter-builder .df-enc-primary .df-enc-run {border-color:#b69758;background:#b6975830}

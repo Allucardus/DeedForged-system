@@ -1,6 +1,7 @@
 import {GOALS,makeGoal,appendMilestone} from "./character-goals.mjs";
 import * as E from "./engine.mjs";
 import {POINT_EFFECTS,resetPointPools,spendEffect,authorizeExtraHeal} from "./point-rules.mjs";
+import {spendPointDialog} from "./point-dialog.mjs";
 export const POINT_THEMES={fantasy:["Destiny Points","Doom Points","✦","◆"],horror:["Hope Points","Horror Points","✧","☠"],scifi:["Resolve Points","Entropy Points","⬡","◈"],superhero:["Cosmic Points","Villain Points","✦","ϟ"],western:["Grit Points","Outlaw Points","★","◆"],postapocalyptic:["Survival Points","Ruin Points","◆","☢"],steampunk:["Ingenuity Points","Havoc Points","⚙","◆"],cyberpunk:["Edge Points","Corruption Points","⬡","ϟ"],mixed:["Fortune Points","Threat Points","✦","◆"]};
 const label=(v,fallback)=>typeof v==="string"&&v.trim()?v.trim().slice(0,80):fallback;
 const bounded=(v,max=99)=>Math.max(0,Math.min(max,Number.isFinite(Number(v))?Math.trunc(Number(v)):0));
@@ -112,21 +113,20 @@ export function registerPointHooks(){
 // Native chat is the transport: the request's real author and actor ownership
 // are checked by the primary GM. Costs and effects come from rules, not flags.
 const actorOptions=(side)=>game.actors.contents.filter(a=>a.isOwner&&(side==="gm"||a.type==="character"));
-const input=(name,placeholder="")=>'<input name="'+name+'" maxlength="120" placeholder="'+E.esc(placeholder)+'">';
 export async function requestPoint(side="player",exchange=null){
  const p=current();if(side==="gm"&&!E.isPrimaryGM())throw Error("Only the primary GM may use GM points.");
- const actors=actorOptions(side);const attack=exchange?.getFlag(E.ID,"request");
- const f=await E.form(side==="gm"?p.gmName:p.playerName,
-  "<p>"+p[side]+" / "+p.cap+" shared points. One effect per action/check; no extra Marks or actions. For dice rerolls use a pending exchange ID or settle with the GM before the outcome is final.</p>"+
-  E.field("Effect",E.select("effect",Object.entries(POINT_EFFECTS).filter(([k,r])=>r.side===side&&(!exchange||["secondChance","desperate"].includes(k))).map(([k,r])=>E.option(k,r.cost+" • "+r.name+" — "+r.text))))+
-  E.field("Hero / recipient (if relevant)",E.select("actor",[E.option("","None / story effect"),...actors.map(a=>E.option(a.uuid,a.name,a.uuid===attack?.actorUuid))]))+
-  E.field("Healing track (Dramatic Recovery)",E.select("track",[E.option("heal-ph","Physical"),E.option("heal-mh","Mental")]))+
-  E.field("Action / pending exchange ID (required for roll or Harm effects)",exchange?'<input name="context" readonly value="'+E.esc(exchange.id)+'">':input("context","Same ID for the same action"))+
-  E.field("Reason and exact intended effect (public)",input("reason","e.g. stabilize the failing engine"))+
-  (side==="player"?E.check("consent","The group agrees to use shared points"):""),
-  side==="gm"?"Spend":"Request GM approval");
- if(!f)return;const rule=POINT_EFFECTS[f.effect];if(!rule||rule.side!==side||!String(f.reason).trim()||side==="player"&&!f.consent)throw Error("Choose an effect, enter a reason, and confirm group agreement.");
- const payload={effect:f.effect,epoch:p.epoch,actor:f.actor,track:f.track,context:String(f.context??"").trim(),reason:String(f.reason).trim(),consent:!!f.consent};
+ const actors=actorOptions(side),attack=exchange?.getFlag(E.ID,"request"),controlled=globalThis.canvas?.tokens?.controlled?.[0]?.actor;
+ const exchanges=[];
+ if(!exchange)for(const message of [...(game.messages?.contents??[])].reverse()){const req=message.getFlag(E.ID,"request");if(!req||req.workflow!==2||message.getFlag(E.ID,"status")!=="pending"||message.visible===false||message.isContentVisible===false)continue;
+  let owner;try{owner=await E.uuidActor(req.actorUuid);}catch{continue;}if(!owner)continue;
+  const rerollEligible=!message.getFlag(E.ID,"pointReroll")&&(side==="gm"?!owner.hasPlayerOwner:owner.isOwner);
+  if(side==="gm"&&!rerollEligible)continue;
+  const item=owner.items?.get?.(req.itemId);
+  exchanges.push({id:message.id,name:owner.name+" • "+(item?.name??req.itemName??req.label??"Pending action"),rerollEligible});}
+
+ const f=await spendPointDialog({side,pool:p,actors,exchanges,exchange,defaultActor:attack?.actorUuid??controlled?.uuid});
+ if(!f)return;const rule=POINT_EFFECTS[f.effect];
+ const payload={...f,epoch:p.epoch};
  if(side==="gm")return lock(()=>approvePoint(payload,"gm-"+foundry.utils.randomID(),game.user));
  const title="Point request • "+rule.name;
  await E.chat(null,title,'<p><b>'+rule.cost+' point'+(rule.cost===1?"":"s")+'</b> · '+E.esc(rule.text)+'</p><p>'+E.esc(payload.reason)+'</p><p class="df-point-request-state">Awaiting GM approval</p>',{pointRequest:payload});
