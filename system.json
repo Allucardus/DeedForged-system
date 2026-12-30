@@ -146,6 +146,39 @@
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "ancestries",
+      "label": "Deedforged Ancestries",
+      "path": "packs/ancestries",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "backgrounds",
+      "label": "Deedforged Backgrounds",
+      "path": "packs/backgrounds",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "origin-traits",
+      "label": "Deedforged Origin Traits",
+      "path": "packs/origin-traits",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [],
