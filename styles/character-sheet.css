@@ -17,3 +17,140 @@
 .df-search-label{display:flex;align-items:center;gap:8px;padding:7px 0}.df-search-label input{flex:1;height:30px;padding:4px 8px}
 @media(max-height:820px){.df-fixed .df-health .df-label .df-pill{font-size:9px}.df-fixed .df-hero{padding:5px}.df-fixed .df-portrait{width:45px;height:45px}}
 .df-fixed .df-resource-row{gap:5px;padding:5px 7px}.df-fixed .df-resource-cell .df-resource-dots{gap:3px}
+
+/* Measure the sheet itself. A narrow Foundry window can sit on a very wide screen. */
+.df-actor .df-actor-layout { container: df-sheet / inline-size; }
+.deedforged.df-actor .df-fixed .df-banner.df-hero {
+  --surface:var(--df-theme-primary,#172831);
+  --accent:var(--df-theme-accent,#efc788);
+  --ink:var(--df-theme-text,#f6f2e7);
+  --ring:var(--df-theme-highlight,#82decb);
+  --portrait:clamp(64px,9cqi,88px);
+  --shade:color-mix(in srgb,var(--surface) var(--df-theme-overlay,65%),transparent);
+  display:grid;
+  grid-template-columns:var(--portrait) minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px 17px;
+  padding:13px 16px;
+  border:1px solid var(--df-theme-border,#374a52);
+  border-bottom-color:var(--accent);
+  border-radius:10px 10px 3px 3px;
+  background:linear-gradient(90deg,var(--surface) 5%,var(--shade) 50%,transparent 100%),
+    var(--df-theme-banner,none) var(--df-theme-position,right 55%)/cover var(--surface);
+  color:var(--ink);
+  font-family:var(--df-theme-body,system-ui,sans-serif);
+}
+.df-banner .df-medallion {
+  position:relative;
+  width:var(--portrait);
+  height:var(--portrait);
+  padding:4px;
+  background:var(--surface);
+  border:2px solid var(--accent);
+  border-radius:50%;
+  box-shadow:0 0 0 4px var(--surface),0 0 0 5px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.df-banner .df-medallion::after {
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:50%;
+  width:10px;
+  height:10px;
+  background:var(--accent);
+  border:2px solid var(--surface);
+  transform:translateX(-50%) rotate(45deg);
+  pointer-events:none;
+}
+.df-actor .df-banner .df-medallion .df-portrait {
+  display:block;
+  width:100%;
+  height:100%;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  object-fit:cover;
+}
+.df-banner .df-portrait[data-action] {cursor:pointer}
+.df-banner .df-medallion:has([data-action]:hover) {border-color:var(--ring)}
+.df-banner .df-identity {min-width:0;text-shadow:0 1px 4px #0009}
+.df-banner .df-kicker {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--accent);
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.16em;
+  line-height:1.4;
+}
+.df-banner .df-kicker i {font-size:15px}
+.df-actor .df-fixed .df-banner .df-identity > input[name=name] {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:1.2em;
+  padding:0;
+  margin:2px 0;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:4px;
+  font:400 clamp(25px,3.7cqi,36px)/1.15 var(--df-theme-heading,Georgia,serif);
+  text-overflow:ellipsis;
+  text-shadow:inherit;
+  color:var(--ink);
+  opacity:1;
+}
+.df-actor .df-fixed .df-banner .df-identity > input[name=name]:enabled:is(:hover,:focus) {
+  background:var(--surface);
+  border-color:var(--accent);
+  text-overflow:clip;
+}
+.df-banner .df-origin-summary {flex-wrap:nowrap;gap:9px;font-size:13px}
+.df-banner .df-lineage {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.df-banner .df-lineage span {color:var(--accent);font-size:.72em;vertical-align:middle}
+.df-banner .df-banner-actions {display:flex;gap:6px;align-self:start;align-items:center}
+.df-actor .df-banner button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  flex:none;
+  width:auto;
+  height:32px;
+  padding:0 9px;
+  color:var(--ink);
+  font-family:inherit; font-size:12px; font-weight:500; line-height:1.2;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,var(--surface));
+  border-radius:6px;
+  box-shadow:0 2px 6px #0003;
+}
+.df-banner .df-edit-toggle {position:relative;display:inline-flex}
+.df-banner .df-banner-actions i,.df-banner .df-origin-summary i {color:var(--accent);pointer-events:none}
+.df-banner .df-edit-toggle i {position:absolute;z-index:1;left:10px;top:50%;transform:translateY(-50%);font-size:12px}
+.df-actor .df-banner .df-edit-toggle button {padding-left:29px}
+.df-actor .df-banner .df-origin-summary button {height:23px;padding:0 6px;font-size:11px;gap:5px}
+.df-actor .df-banner button:is(:hover,.df-selected),
+.df-actor .df-editing .df-banner .df-edit-toggle button {
+  border-color:var(--accent);
+  background:var(--df-theme-secondary,#223640);
+}
+.df-actor .df-banner :is(button,input):focus-visible {outline:2px solid var(--ring);outline-offset:2px}
+
+/* Keep the changing Edit details / Done editing label visible at every size. */
+@container df-sheet (max-width: 880px) {
+  .df-banner .df-origin-summary button span {display:none}
+  .df-banner .df-banner-actions {display:grid;grid-template-columns:auto auto;gap:5px;align-self:center}
+  .df-actor .df-banner .df-banner-actions button {width:100%;height:29px}
+}
+@container df-sheet (max-width: 610px) {
+  .deedforged.df-actor .df-fixed .df-banner.df-hero {--portrait:54px;padding:10px 12px;gap:8px 14px}
+  .df-banner .df-banner-actions > button span {display:none}
+  .df-actor .df-banner .df-banner-actions > button {padding:0 7px}
+  .df-banner .df-kicker {font-size:9px;letter-spacing:.08em}
+}
+@container df-sheet (max-width: 475px) {
+  .deedforged.df-actor .df-fixed .df-banner.df-hero {grid-template-columns:var(--portrait) minmax(0,1fr)}
+  .df-banner .df-banner-actions {grid-column:1/-1;display:flex;justify-content:flex-end;flex-wrap:wrap}
+  .df-actor .df-banner .df-banner-actions button {width:auto}
+}
