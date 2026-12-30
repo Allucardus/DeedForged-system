@@ -1,3 +1,4 @@
+import {deliverEquipment} from "./starter-shop.mjs";
 import {defeatState} from "./defeat-rules.mjs";
 import * as RT from "./resource-trackers.mjs";
 import * as I from "./identity.mjs";
@@ -1496,6 +1497,7 @@ export async function chooseStarter(a, wizard = null){
     validate:raw=>validation(I.validateOrigin(raw).map(message=>issue("",message)),raw)});
    if(!identity)return;
    draft={...draft,originSaved:true};
+   if (build) draft.order = build.order;
    await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),"system.starterDraft":draft});
   }
   if(!draft.tier||!draft.skillsSaved||existing.length!==5||SK.startTier(draft.tier).rank===1&&!Object.hasOwn(R.STATS,draft.startingStat??"")){
@@ -1573,7 +1575,14 @@ export async function chooseStarter(a, wizard = null){
    await a.update(Object.fromEntries(Object.entries(plan.stats).map(([k,v])=>["system.stats."+k+".marks",v])));
   }
   await seedSkills(a);
-  await a.update({"system.starterChosen":true,"system.startingTier":tier.name,"system.starterDraft":{}});
+  // Award the change and mark the build complete in the same update.
+  // Old builds have no order and keep their previous coin balance.
+  const finish = {"system.starterChosen":true,"system.startingTier":tier.name,"system.starterDraft":{}};
+  if (draft.order) {
+    await deliverEquipment(a, draft.order, catalog);
+    finish["system.coins"] = (a.system.coins ?? 0) + draft.order.remaining;
+  }
+  await a.update(finish);
   ui.notifications.info(tier.name+" starting choices saved.");
  }finally{starterLocks.delete(a);}
 }

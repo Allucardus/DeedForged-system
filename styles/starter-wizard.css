@@ -318,3 +318,20 @@ footer{flex:none}
 
 }
 
+
+/* Keep the balance next to the filters while the player browses. */
+.wallet,.trade{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.wallet{justify-content:space-between;flex-wrap:wrap;background:#112229;border:1px solid #416064;border-radius:7px;padding:10px 14px;margin:10px 0;color:var(--m)}
+.wallet b{color:#f6efde}
+.shop-row{grid-template-columns:32px minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:5px 9px 5px 0}
+.shop-row .row-name{text-align:left}
+.shop-row .row-toggle{align-self:stretch}
+.trade{margin-left:8px;gap:5px}
+.trade b{min-width:25px;text-align:center}
+.trade button{border:1px solid #557076;border-radius:5px;padding:5px 9px;font-size:13px}
+.trade [data-a=buy]{background:#214941;color:#95ebd0;border-color:#498172}
+.trade button:hover:enabled{border-color:var(--g);color:var(--g)}
+@container (max-width:1000px){
+ .shop-row{grid-template-columns:28px minmax(0,1fr) auto}
+ .trade{grid-column:2/-1;justify-content:flex-end}
+}
