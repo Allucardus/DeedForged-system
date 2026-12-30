@@ -1,9 +1,15 @@
 > **Current playtest 0.4.12:** see [rules and review notes](RELEASE_0.4.12.md). Older release notes below are historical.
 
-## v0.4.14 — character creation and calendar
+## v0.4.15 — campaign-themed calendar
+
+- Click the standalone **Campaign Calendar** icon in the left scene toolbar (no selected token needed). The calendar opens on demand; close it to return to your scene controls. Settings and GM Desk shortcuts remain.
+- GMs: choose **Appearance** to follow the world Campaign genre, choose Fantasy, Science fiction, Gothic horror, Eastern fantasy, Steampunk or Modern, or create a custom palette and texture. Preview your changes before saving. Artwork, optional season/month images, logo, cosmetic lunar phases, and event categories are world-specific.
+- Theme and calendar-structure JSON can be shared independently without overwriting dates or events. See [v0.4.15 release notes](RELEASE_0.4.15.md).
+
+## v0.4.14 — character creation and calendar (historical)
 
 - The nine-step character wizard from the programmer branch is now integrated. Native ancestry, background and origin-trait packs appear in the compendium browser, and visible custom origin Items can also be used.
-- Open **Campaign Calendar** with the calendar icon in the token tools, through Settings, or from the GM desk. Everyone sees the same date. GMs can edit months, weekdays, era, date, recurring leap days and public events.
+- Open **Campaign Calendar** with the calendar icon in the left scene controls, through Settings, or from the GM desk. Everyone sees the same date. GMs can edit months, weekdays, era, date, recurring leap days and public events.
 - Calendar time is a campaign reference only: it deliberately does not reset combat, healing or downtime. No extra Foundry module is required.
 - See [release notes](RELEASE_0.4.14.md) and [changelog](CHANGELOG.md). Back up existing worlds before updating any system version.
 

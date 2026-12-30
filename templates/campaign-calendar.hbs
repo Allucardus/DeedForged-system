@@ -1,7 +1,9 @@
-<div class="df-scroll df-calendar">
-  <header class="df-hero df-cal-header">
-    <div><div class="df-kicker">CAMPAIGN CALENDAR</div><h2>{{calendar.name}}</h2><p class="df-cal-current"><i class="fa-solid fa-calendar-day"></i> {{dateLabel}}</p></div>
-    {{#if gm}}<button type="button" data-action="configure" title="Customize calendar"><i class="fa-solid fa-gear"></i> Edit</button>{{/if}}
+<div class="df-scroll df-calendar" data-theme="{{appearance.key}}" data-texture="{{appearance.palette.texture}}" style="{{themeStyle}}">
+  {{#if backgroundImage}}<img class="df-cal-background" src="{{backgroundImage}}" alt="">{{/if}}
+  <header class="df-cal-header">
+    {{#if logo}}<img class="df-cal-logo" src="{{logo}}" alt="">{{/if}}
+    <div class="df-cal-heading"><h2>{{calendar.name}}</h2><p class="df-cal-current"><i class="fa-solid fa-calendar-day"></i> {{dateLabel}}</p></div>
+    {{#if gm}}<div class="df-cal-header-buttons"><button type="button" data-action="appearance" title="Change calendar appearance"><i class="fa-solid fa-palette"></i> Appearance</button><button type="button" data-action="configure" title="Customize calendar"><i class="fa-solid fa-gear"></i> Edit</button></div>{{/if}}
   </header>
   {{#if gm}}
     <div class="df-cal-controls">
@@ -12,9 +14,10 @@
       <button type="button" data-action="move" data-days="1" data-week="true" title="Advance one week">+ Week</button>
     </div>
   {{/if}}
+  {{#if monthArtwork}}<img class="df-cal-month-art" src="{{monthArtwork}}" alt="">{{/if}}
   <nav class="df-cal-nav">
     <button type="button" data-action="previous" title="Previous month" {{#if atStart}}disabled{{/if}}><i class="fa-solid fa-chevron-left"></i></button>
-    <h3>{{viewLabel}}</h3><button type="button" data-action="today">Today</button>
+    <h3>{{viewLabel}}{{#if season}}<small>{{season}}</small>{{/if}}</h3><button type="button" data-action="today">Today</button>
     <button type="button" data-action="next" title="Next month" {{#if atEnd}}disabled{{/if}}><i class="fa-solid fa-chevron-right"></i></button>
   </nav>
   <div class="df-cal-grid" style="--df-cal-columns:{{columns}}">
@@ -22,16 +25,16 @@
     {{#each cells}}
       {{#if blank}}<div class="df-cal-blank" aria-hidden="true"></div>
       {{else}}
-        <div class="df-cal-day {{#if today}}is-today{{/if}} {{#if hasEvents}}has-events{{/if}}">
-          <div class="df-cal-day-top"><span>{{day}}</span>{{#if ../gm}}<button type="button" data-action="addEvent" data-day="{{day}}" title="Add public event on day {{day}}" aria-label="Add event on day {{day}}">+</button>{{/if}}</div>
-          {{#each events}}<span class="df-cal-event-tag" title="{{title}}">{{title}}</span>{{/each}}
+        <div class="df-cal-day {{#if today}}is-today{{/if}} {{#if hasEvents}}has-events{{/if}}" {{#if today}}aria-current="date"{{/if}}>
+          <div class="df-cal-day-top"><span>{{day}}</span>{{#if moon}}<span class="df-cal-moon" title="{{moon.label}}" aria-label="{{moon.label}}">{{moon.icon}}</span>{{/if}}{{#if ../gm}}<button type="button" data-action="addEvent" data-day="{{day}}" title="Add public event on day {{day}}" aria-label="Add event on day {{day}}">+</button>{{/if}}</div>
+          {{#each events}}<span class="df-cal-event-tag" style="background-color:{{color}};color:{{ink}}" title="{{categoryLabel}}: {{title}}">{{icon}} {{title}}</span>{{/each}}
         </div>
       {{/if}}
     {{/each}}
   </div>
   <section class="df-cal-events">
     <div class="df-cal-events-header"><h3>Events this month</h3>{{#if gm}}<button type="button" data-action="addEvent"><i class="fa-solid fa-plus"></i> Add event</button>{{/if}}</div>
-    {{#each monthEvents}}<div class="df-cal-event-row"><b>Day {{date.day}}</b><span>{{title}}</span>{{#if ../gm}}<button type="button" data-action="editEvent" data-id="{{id}}" title="Edit event" aria-label="Edit event"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="removeEvent" data-id="{{id}}" title="Remove event" aria-label="Remove event"><i class="fa-solid fa-trash"></i></button>{{/if}}</div>{{else}}<p>No public events this month.</p>{{/each}}
+    {{#each monthEvents}}<div class="df-cal-event-row"><b>Day {{date.day}}</b><span><span class="df-cal-event-icon" style="background-color:{{color}};color:{{ink}}" title="{{categoryLabel}}">{{icon}}</span> {{title}}</span>{{#if ../gm}}<button type="button" data-action="editEvent" data-id="{{id}}" title="Edit event" aria-label="Edit event"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="removeEvent" data-id="{{id}}" title="Remove event" aria-label="Remove event"><i class="fa-solid fa-trash"></i></button>{{/if}}</div>{{else}}<p>No public events this month.</p>{{/each}}
   </section>
   <p class="df-cal-note">Shared campaign date. {{#if gm}}Date changes do not reset actions, heal characters, or advance crafting downtime.{{else}}Ask the GM to change the date or add an event.{{/if}}</p>
 </div>

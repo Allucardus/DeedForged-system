@@ -83,11 +83,11 @@ Use Setup → Add-on Modules → Install Module, then enable in the world. Check
 ## Verification
 All 18 included Node contract test files and JavaScript syntax checks passed at packaging. Simulated two-client tests cover assisted ownership, unauthorized choices, one-packet automatic hits, damage floor, unchanged dice, and action accounting. New tests cover movement budget and undo safety. These are mock/API-contract tests, not live Foundry or browser UI tests. Ruler appearance, module integration, token marker placement, and dialog rendering need actual v14 playtest verification. Range and sheet navigation/Marks contract tests cover source/target selection, grid distance, reach, throwing, ranged CR, adjacent threats, all eight tabs, and owner corrections.
 
-## v0.4.14: Create a hero and use the calendar
+## v0.4.15: Create a hero and use the calendar
 
 Open a new hero's sheet and choose the starter build. Follow the nine steps through Review. Your draft is saved on this browser and device until you apply it. Choose five base skills, three powers, and (for a Novice) one trained attribute; the GM sets the tier and optional one-shot Marks. Origin traits are access keys, never extra powers. A gear wishlist is a note for the GM, not a free purchase. An unfinished character that already saved skills or powers resumes through the original starter dialogs. Existing heroes are not rebuilt.
 
-**Campaign Calendar:** open the calendar icon in the token controls or the Campaign Calendar entry in Settings. The GM can also open it from the GM desk.
+**Campaign Calendar:** open the standalone Calendar icon in the left scene toolbar or the Campaign Calendar entry in Settings. The GM can also open it from the GM desk.
 
 1. **Edit**: name the calendar and era. Write one weekday name per line. Write each month on its own line as `Name | Days`, such as `Raincall | 20`. Enter the number of the weekday on the very first day of Year 1. Optionally add leap days every N years (0 turns that off).
 2. **Set date**: choose year, month and day. **+ Day**, **− Day**, **+ Week**, and **− Week** move the shared game date.
@@ -96,3 +96,11 @@ Open a new hero's sheet and choose the starter build. Follow the nine steps thro
 5. Date changes do not trigger rest, healing, crafting, or point resets. Use the existing gameplay tools for those.
 
 A shortened or removed month cannot silently move an existing event or the current date. Correct the date or edit affected events first.
+
+### Calendar appearance
+
+1. Open Calendar → **Appearance** (GM only). Automatic follows the campaign genre in Settings; manually choose any of the six included presets or choose Custom. Use **Copy current preset to Custom** as a starting point.
+2. Edit colors, typography, texture, and font size. The preview updates while you edit; Save applies the appearance to everyone. Cancel leaves the world unchanged.
+3. Optionally enter shared Foundry Data image paths for a logo/background, month art (`month number | path`), and seasons (`Name | month numbers | optional path`). Month images override season images. Example: `Winter | 1,2,12 | worlds/my-world/winter.webp`. Custom calendars can assign their own seasons; none are assumed.
+4. Choose an event category when adding an event. The GM configures its icon and color (General uses the selected theme). Optional lunar cycle length and icon set are visual only; enter 0 days to hide moons.
+5. Use Import / export under Appearance to copy theme JSON, or under Edit to copy structure JSON. Paste into the matching editor, load, then Save. The current date and public events are not exported or overwritten. Image assets must be present at the same paths in the destination world.
