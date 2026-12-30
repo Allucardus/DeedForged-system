@@ -1,0 +1,97 @@
+/* Keep the palette on our two trays. Chat, its editor and the sidebar tabs
+   should all keep the user's Foundry colors and layout. */
+.df-chat-dice[data-df-theme] {
+  --tray-line:var(--df-theme-border,#78664a);
+  --tray-gold:var(--df-theme-accent,#ffc472);
+  --tray-ink:var(--df-theme-background,#111918);
+  --tray-mint:var(--df-theme-highlight,#91d8c9);
+  background:var(--df-theme-primary,#192827);
+  color:var(--df-theme-text,#fff1d7);
+  border-color:var(--tray-line);
+  font:12px/1.2 var(--df-theme-body,system-ui);
+}
+.df-chat-dice[data-df-tray] {
+  display:flex;
+  flex:0 0 auto;
+  width:100%;
+  padding:6px;
+  margin:3px 0;
+  gap:5px;
+  pointer-events:auto;
+}
+.df-chat-dice[data-df-tray] .df-tray-line {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  gap:3px;
+}
+.df-chat-dice[data-df-theme] :is(button,select,input) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  width:auto;
+  padding:2px 5px;
+  margin:0;
+  height:25px;
+  min-width:0;
+  border:1px solid var(--tray-line);
+  background:var(--df-theme-secondary,#2c3530);
+  color:inherit;
+  box-shadow:none;
+  white-space:nowrap;
+}
+.df-chat-dice[data-df-tray] button { flex:0 0 auto; }
+.df-chat-dice[data-df-tray] select { display:block; flex:1 1 0; width:0; }
+.df-chat-dice[data-df-tray] option { color:var(--df-theme-text); background:var(--tray-ink); }
+.df-chat-dice[data-df-tray] [data-mod] {
+  display:block;
+  appearance:textfield;
+  flex:0 0 40px;
+  text-align:center;
+  padding:0;
+}
+.df-chat-dice[data-df-tray] [data-mod]::-webkit-inner-spin-button,
+.df-chat-dice[data-df-tray] [data-mod]::-webkit-outer-spin-button { appearance:none; margin:0; }
+.df-chat-dice[data-df-tray] [data-formula] {
+  flex:1 1 0;
+  min-width:0;
+  font:600 12px/1.4 monospace;
+  color:var(--tray-mint);
+  overflow-wrap:anywhere;
+}
+.df-chat-dice[data-df-theme] .df-chat-dice-faces button {
+  background:var(--tray-ink);
+  width:100%;
+  padding:0;
+  height:36px;
+  min-height:36px;
+}
+.df-chat-dice[data-df-theme] .df-chat-dice-faces button .df-die-shape {
+  background:var(--df-theme-muted,#d1c2a8);
+  color:var(--tray-ink);
+  pointer-events:none;
+}
+.df-chat-dice[data-df-theme] .df-chat-dice-faces button[data-selected=true] { border-color:var(--tray-gold); }
+.df-chat-dice[data-df-theme] .df-chat-dice-faces button[data-selected=true] .df-die-shape,
+.df-chat-dice[data-df-theme] button[data-roll],
+.df-chat-dice[data-df-theme] button[aria-pressed=true] {
+  background:var(--tray-gold);
+  color:var(--tray-ink);
+  font-weight:750;
+}
+.df-chat-dice[data-df-theme] .df-chat-dice-faces output {
+  background:var(--tray-mint);
+  color:var(--tray-ink);
+  font:bold 10px/13px system-ui;
+  pointer-events:none;
+}
+.df-chat-dice[data-df-tray] button[data-roll] { flex-basis:72px; }
+.df-chat-dice[data-df-theme] button:disabled { opacity:.48; cursor:not-allowed; }
+.df-chat-dice[data-df-theme] button:not(:disabled):hover,
+.df-chat-dice[data-df-theme] :focus-visible { border-color:var(--tray-mint); outline:1px solid var(--tray-mint); outline-offset:-2px; }
+.df-chat-dice[data-df-tray].df-folded > :not(:first-child) { display:none; }
+.df-chat-dice[data-df-tray].df-folded [data-fold] span { transform:rotate(-90deg); }
+.df-chat-dice[data-df-tray] button[data-pop] { flex-basis:26px; font-size:15px; }
+.df-chat-dice[data-df-theme] :is(input,select) { display:block; }
+.df-chat-dice[data-df-theme] .df-chat-dice-mod input { width:43px; }
