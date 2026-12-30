@@ -9,6 +9,13 @@ This is a chronological record of design decisions and documented packages, not 
 - Distinguish draft decisions, tests, and actual releases; retain superseded entries as history.
 - Maintain matching copies in all three GitHub repositories: the Foundry system, Deedforged PDF library, and system-agnostic adventure library. Update and publish the changelog with every change or correction.
 
+## Unreleased draft — December 30, 2026: unified Skill dice and ability effects
+- Approved design: all ordinary checks, weapons and abilities roll Attribute + relevant Skill; abilities no longer contribute separate Power or Quantity dice. Their independent ranks buy legal effect upgrades only (Range, Area, Duration, Harm, Recovery).
+- Skill and specialization Rank 1 remains one trained d4. At Ranks 2–4, each rank buys one choice: increase every Skill die's size or add one die of the same size. Marks thresholds and the four-rank Skill/ability cap remain unchanged. Attribute Rank 8 progression remains a separate fixed track.
+- The editable core manuscript now documents the design, Skill pools, Effort and independent Marks awards. Older release PDFs are not yet synchronized.
+- Draft branch adds `scripts/unified-skill-rules.mjs`, 12 passing isolated Node tests in `tests/unified-skill-rules.test.mjs`, and `UNIFIED_SKILL_DICE_DRAFT.md` with migration stages and integration/merge gates. Legacy Skill dice are preserved; retired Power/Quantity allocations are refundable as pending ability effect points, with ambiguous builds flagged for review.
+- **Not a released or integrated Foundry feature:** the existing runtime, saved characters, compendiums and system version remain unchanged. Wire and test the engine/UI/companion/content paths with the programmer before merging; synchronize the other repository changelogs with the coordinated release.
+
 ## Before numbered release records
 ### 1. Original universal RPG design
 - Classless characters grow through relevant use of stats, skills and powers. The original rank-zero result of 1 was named Beginner's Luck; subsequent stages were d4, d6, d8 and d10.
