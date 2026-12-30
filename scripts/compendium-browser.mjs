@@ -3,13 +3,17 @@ import { STATS as attr, RANKS as ranks } from "./rules.mjs";
 import { BOOKS } from "./catalog-ui.mjs";
 import { KINDS as kinds } from "./abilities.mjs";
 import { isBasicDefenseName, isGeneralCheck } from "./skill-system.mjs";
-import { traitReason } from "./identity.mjs";
+import { traitReason, originTraits, ancestryName, identityKey } from "./identity.mjs";
 const e = E.esc;
 const books = {
   core: "Core rules",
   ...BOOKS
 };
 const paths = {
+  ancestry: 'M12 21V11 M12 15L5 8 M12 12L19 5 M8 4H3V9 M16 4H21V9 M6 21H18',
+  background: 'M3 7H21V20H3Z M8 7V4H16V7 M3 12H21 M10 12V14H14V12',
+  originTrait: 'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',
+  view: 'M2 12Q12 -3 22 12Q12 27 2 12Z M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',
   skill: 'M12 2 21 12 12 22 3 12Z M12 7v10M8 12h8',
   specialization: 'M12 2v20M2 12h20M5 5l14 14M5 19 19 5M9 3h6M3 9v6M21 9v6M9 21h6',
   ability: 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
@@ -36,9 +40,11 @@ const types = {
   armor: 'Armor',
   gear: 'Gear',
   mode: 'Movement',
-  project: 'Crafting'
+  project: 'Crafting',
+  ancestry: 'Ancestries', background: 'Backgrounds', originTrait: 'Origin Traits'
 };
 const tones = {
+  ancestry:'#86d4b5', background:'#dfbe76', originTrait:'#bda4ee',
   physical: '#eca18b',
   mental: '#c5a8ef',
   control: '#dfbe76',
@@ -53,6 +59,8 @@ const tones = {
   mode: '#a9cced'
 };
 const cols = {
+  ancestry:['Linked traits','Source'], background:['Linked traits','Source'],
+  originTrait:['Linked origins','Source'],
   all: ['Category', 'Source', 'Requires'],
   skill: ['Attributes', 'Group', 'Source'],
   specialization: ['Parent skill', 'Attributes', 'Requires'],
@@ -64,6 +72,7 @@ const cols = {
   project: ['Product', 'Rank', 'Difficulty', 'Materials']
 };
 const facets = {
+  ancestry:['Trait'], background:['Trait'], originTrait:['Ancestry','Background'],
   all: ['Category'],
   skill: ['Attribute', 'Group'],
   specialization: ['Parent skill', 'Attribute', 'Rank needed'],
@@ -80,12 +89,48 @@ const cmp = new Intl.Collator('en', {
   }).compare,
   cap = s => s ? s[0].toUpperCase() + s.slice(1) : '—',
   coins = x => x == null ? '—' : x + 'c';
+const originPacks = {ancestries:'ancestry', backgrounds:'background', 'origin-traits':'originTrait'};
+
+// Origin references stay outside the learnable catalog and its acquisition rules.
+export async function loadBrowserOrigins(packs) {
+  const groups = await Promise.all(Object.entries(originPacks).map(async ([name,type])=>{
+    try {
+      const pack = packs.get('deedforged.'+name);
+      if (!pack || pack.visible === false) return [];
+      const docs = await pack.getDocuments();
+      return docs.filter(doc=>doc.type===type).map(doc=>({
+        name:doc.name, type, system:doc.toObject().system, uuid:doc.uuid, document:doc
+      }));
+    } catch (error) {
+      console.warn('Deedforged | Could not load '+name,error);
+      ui.notifications.warn('Unable to load '+types[type]+'. Other categories are still available.');
+      return [];
+    }
+  }));
+  return groups.flat();
+}
 export function browserEntries(data) {
+  const origins = new Map(data.filter(d=>d.uuid && ['ancestry','background'].includes(d.type)).map(d=>[d.uuid,d]));
+  const traits = data.filter(d=>d.type==='originTrait');
+
   return data.map(({
     type: t,
     name: n,
     system: s
   }, id) => {
+    if (['ancestry','background','originTrait'].includes(t)) {
+      const uuid=data[id].uuid, isTrait=t==='originTrait';
+      const related=(isTrait ? (s.originUuids||[]).map(u=>origins.get(u)).filter(Boolean)
+        : traits.filter(d=>d.system.originUuids?.includes(uuid))).sort((a,b)=>cmp(a.name,b.name));
+      const names=related.map(d=>d.name);
+      const source=s.sourceBook || 'Unspecified';
+      const v={Category:types[t], Source:source.replace(/, p{1,2}\. .*$/,''), Requires:isTrait?'GM approval':'—',
+        Ancestry:related.filter(d=>d.type==='ancestry').map(d=>d.name),
+        Background:related.filter(d=>d.type==='background').map(d=>d.name),
+        Trait:isTrait?[]:names, [isTrait?'Linked origins':'Linked traits']:names.join(', ') || '—'};
+      return {t,n,s,id,v,reference:true,related,key:t+':'+uuid,
+        search:[n,types[t],source,s.description,...names].join(' ').toLowerCase()};
+    }
     const pre = s.prerequisite || (t === 'specialization' ? s.parent : ''),
       req = Math.max(s.prereqRank || 0, t === 'specialization' ? 2 : 0),
       gm = ['mode', 'project'].includes(t);
@@ -151,7 +196,17 @@ export function actorState(actor, entries) {
     if (unique(x)) reserved.add(norm(x.n));
   }
   const owned = new Set(entries.filter(x => names.has(x.t + ":" + norm(x.n))).map(x => x.id));
+  const identity={ancestry:identityKey(ancestryName(actor.system)),background:identityKey(actor.system?.background)};
+  const chosen=new Set(originTraits(actor.system).map(r=>identityKey(r.name)));
+  for(const x of entries) if(x.reference && (x.t==='originTrait'?chosen.has(identityKey(x.n)):identity[x.t]===identityKey(x.n))) owned.add(x.id);
   function issue(x) {
+    if (x.reference) {
+      if(x.t!=='originTrait'||owned.has(x.id))return '';
+      if(chosen.size>=2)return 'Both origin trait slots are filled.';
+      if(!x.related.length)return 'No linked origin available. Check with your GM.';
+      if(!x.related.some(d=>identity[d.type]===identityKey(d.name)))return 'No linked origin matches this character.';
+      return '';
+    }
     const reason = traitReason(actor, {type: x.t, system: x.s});
     if (reason) return reason;
     if (x.gm) return "GM approval required for " + (x.t === "mode" ? "movement modes" : "recipes") + ".";
@@ -223,6 +278,16 @@ export function mountBrowser(root, actor, data, initial) {
     const s = x.s,
       why = issue(x),
       has = owned.has(x.id);
+    if (x.reference) {
+      const related=x.related.map(d=>'<button class="link" data-reference="'+e(d.uuid)+'">'+e(d.name)+'</button>').join(' · ');
+      const status=has?'Selected in Identity':why || (x.t==='originTrait'?'Matching origin · GM approval required':'Reference only');
+      return '<div class="line"><h3 class="gold">'+e(x.n)+'</h3><small>'+e(s.sourceBook)+'</small></div>'+
+        '<p class="origin-copy">'+e(s.description)+'</p>'+
+        (related?'<p>'+(x.t==='originTrait'?'Linked origins':'Linked traits')+' · '+related+'</p>':'')+
+        '<div class="line"><span class="'+(has?'teal':'gold')+'">'+e(status)+'</span>'+
+        '<button class="btn" data-reference="'+e(data[x.id].uuid)+'">Open Item</button></div>'+
+        '<small class="muted">Record your choices in Identity on the character sheet.</small>';
+    }
     const fields = {
       Source: x.v.Source,
       ...Object.fromEntries(cols[x.t].map(k => [k, x.v[k]])),
@@ -245,9 +310,9 @@ export function mountBrowser(root, actor, data, initial) {
     const open = expanded === x.id,
       has = owned.has(x.id),
       why = issue(x),
-      action = has ? 'On character sheet. Show details' : why || 'Review and add',
+      action = x.reference ? 'Show origin details' : has ? 'On character sheet. Show details' : why || 'Review and add',
       c = cols[tab];
-    return '<tr class="item ' + (i % 2 ? 'alt ' : '') + (open ? 'open' : '') + '" data-row="' + x.id + '"><td><button class="name" aria-expanded="' + open + '">' + icon('arrow', 'arrow') + '<span class="glyph" style="--tone:' + (tones[x.t === 'ability' ? x.s.kind : x.t] || tones[x.t]) + '">' + icon(x.t) + '</span>' + e(x.n) + '</button></td>' + c.map((k, j) => '<td class="' + (j === 0 ? '' : j === 1 ? 'secondary' : 'optional') + (k === 'Requires' && why ? ' gold' : '') + '">' + e(x.v[k]) + '</td>').join('') + '<td><button class="star ' + (stars.has(x.id) ? 'active' : '') + '" data-star="' + x.id + '" title="Bookmark ' + e(x.n) + '" aria-pressed="' + stars.has(x.id) + '">' + icon('star') + '</button></td><td><button class="square ' + (!has && why ? 'locked' : '') + '" data-act="' + x.id + '" title="' + e(action) + '" aria-label="' + e(action + ' ' + x.n) + '">' + icon(has ? 'check' : why ? 'lock' : 'plus') + '</button></td></tr>' + (open ? '<tr><td class="detail" colspan="' + (c.length + 3) + '">' + detail(x) + '</td></tr>' : '');
+    return '<tr class="item ' + (i % 2 ? 'alt ' : '') + (open ? 'open' : '') + '" data-row="' + x.id + '"><td><button class="name" aria-expanded="' + open + '">' + icon('arrow', 'arrow') + '<span class="glyph" style="--tone:' + (tones[x.t === 'ability' ? x.s.kind : x.t] || tones[x.t]) + '">' + icon(x.t) + '</span>' + e(x.n) + '</button></td>' + c.map((k, j) => '<td class="' + (j === 0 ? '' : j === 1 ? 'secondary' : 'optional') + (k === 'Requires' && why ? ' gold' : '') + '">' + e(x.v[k]) + '</td>').join('') + '<td><button class="star ' + (stars.has(x.id) ? 'active' : '') + '" data-star="' + x.id + '" title="Bookmark ' + e(x.n) + '" aria-pressed="' + stars.has(x.id) + '">' + icon('star') + '</button></td><td><button class="square ' + (!has && why ? 'locked' : '') + '" data-act="' + x.id + '" title="' + e(action) + '" aria-label="' + e(action + ' ' + x.n) + '">' + icon(has ? 'check' : why ? 'lock' : x.reference ? 'view' : 'plus') + '</button></td></tr>' + (open ? '<tr><td class="detail" colspan="' + (c.length + 3) + '">' + detail(x) + '</td></tr>' : '');
   }
   function render(top = true) {
     ({
@@ -262,7 +327,7 @@ export function mountBrowser(root, actor, data, initial) {
     $('stars').className = 'btn star ' + (starOnly ? 'active' : '');
     $('stars').setAttribute('aria-pressed', starOnly);
     const chips = [...Object.entries(selected).flatMap(([k, a]) => a.map(v => [k, v])), ...[[book, 'book'], [genre, 'genre'], [hide && 'Unowned', 'hide'], [eligible && 'Eligible', 'eligible'], [starOnly && 'Bookmarks', 'stars']].filter(([v]) => v).map(([v, k]) => [k, v])];
-    $('summary').innerHTML = '<b>' + rows.length + '</b><span class="muted">of ' + scope().length + ' ' + (tab === 'all' ? 'entries' : types[tab].toLowerCase()) + '</span>' + chips.map(([k, v]) => '<button class="chip" data-chip="' + e(k) + '" data-value="' + e(v) + '">' + e(v) + ' ×</button>').join('') + '<span class="spacer"></span><small class="hint">+ Review &nbsp; · &nbsp; ' + icon('lock') + ' Requirement</small>';
+    $('summary').innerHTML = '<b>' + rows.length + '</b><span class="muted">of ' + scope().length + ' ' + (tab === 'all' ? 'entries' : types[tab].toLowerCase()) + '</span>' + chips.map(([k, v]) => '<button class="chip" data-chip="' + e(k) + '" data-value="' + e(v) + '">' + e(v) + ' ×</button>').join('') + '<span class="spacer"></span><small class="hint">' + (['ancestry','background','originTrait'].includes(tab) ? 'Select a name for details' : '+ Review &nbsp; · &nbsp; ' + icon('lock') + ' Requirement') + '</small>';
     list.innerHTML = rows.length ? '<table><thead><tr>' + ['Name', ...cols[tab]].map((k, j) => '<th class="' + (j <= 1 ? '' : j === 2 ? 'secondary' : 'optional') + '" aria-sort="' + (k === sort ? dir > 0 ? 'ascending' : 'descending' : 'none') + '"><button data-sort="' + k + '" class="' + (k === sort ? 'gold' : '') + '">' + k + (k === sort ? dir > 0 ? ' ↑' : ' ↓' : '') + '</button></th>').join('') + '<th colspan="2">Options</th></tr></thead><tbody>' + rows.map(row).join('') + '</tbody></table>' : '<div class="empty"><h2>' + (starOnly && !stars.size ? 'No bookmarks yet' : 'No matching entries') + '</h2><button class="btn" data-reset>Clear filters and search</button></div>';
     list.scrollTop = top ? 0 : y;
   }
@@ -278,7 +343,7 @@ export function mountBrowser(root, actor, data, initial) {
     render();
   }
   async function review(id) {
-    if (busy) return;
+    if (busy || entries[id]?.reference) return;
     busy = true;
     $("app").setAttribute("aria-busy", "true");
     try {
@@ -296,6 +361,11 @@ export function mountBrowser(root, actor, data, initial) {
     const b = ev.target.closest('button'),
       d = b?.dataset || {},
       tr = ev.target.closest('[data-row]');
+    if (d.reference) {
+      const ref=data.find(item=>item.uuid===d.reference);
+      if(ref?.document)Promise.resolve(ref.document.sheet.render({force:true})).catch(error=>E.warn(error));
+      return;
+    }
     if (d.tab) {
       category(d.tab);
       return;
@@ -348,7 +418,7 @@ export function mountBrowser(root, actor, data, initial) {
     }
     if (tr) {
       const id = +tr.dataset.row;
-      if ('act' in d && !owned.has(id) && !issue(entries[id])) {
+      if ('act' in d && !entries[id].reference && !owned.has(id) && !issue(entries[id])) {
         return review(id);
       }
       expanded = expanded === id ? null : id;
@@ -422,7 +492,7 @@ export async function openCompendiumBrowser(actor, requested = []) {
       style.textContent = await css.text();
       root.innerHTML = html;
       root.prepend(style);
-      this.refreshResults = mountBrowser(root, actor, E.catalog, requested[0]);
+      this.refreshResults = mountBrowser(root, actor, [...E.catalog, ...await loadBrowserOrigins(game.packs)], requested[0]);
       return host;
     }
     _replaceHTML(host, content) {
