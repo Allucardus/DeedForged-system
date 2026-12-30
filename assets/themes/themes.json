@@ -1,0 +1,34 @@
+{
+  "defaultTheme": "fantasy",
+  "themes": {
+    "fantasy": {
+      "name": "Fantasy",
+      "banner": "assets/landing/home.webp",
+      "bannerPosition": "right 55%",
+      "overlayOpacity": 0.65,
+      "colors": {
+        "background": "#101e25",
+        "primary": "#172831",
+        "secondary": "#223640",
+        "accent": "#efc788",
+        "highlight": "#82decb",
+        "text": "#f6f2e7",
+        "muted": "#acc0c6",
+        "border": "#374a52"
+      },
+      "fonts": {"heading": "Lora", "body": "Inter"}
+    },
+    "scifi": {
+      "name": "Science Fiction",
+      "inherits": "fantasy",
+      "banner": "assets/expansions/art/scifi-0.webp",
+      "colors": {"accent": "#70caff", "highlight": "#65f5ed"}
+    },
+    "horror": {
+      "name": "Horror",
+      "inherits": "fantasy",
+      "banner": "assets/expansions/art/horror-2.webp",
+      "colors": {"accent": "#d68b83", "highlight": "#c9bda5"}
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {genreChoices, refreshThemes} from "./themes.mjs";
 import {openCalendar,calendarControl,refreshCalendar} from "./campaign-calendar.mjs";
 import {BossBuilder,openBossBuilder} from "./boss-builder.mjs";
 import {EncounterBuilder,openEncounterBuilder} from "./encounter-builder.mjs";
@@ -116,7 +117,12 @@ export function registerPlayTools(){
  game.settings.register(ID,"pointPools",{name:"Shared point pools",scope:"world",config:false,type:Object,default:{},onChange:renderPointBars});
  game.settings.register(ID,"groupChallenge",{name:"Group challenge tracker",scope:"world",config:false,type:Object,default:{}});
  game.settings.register(ID,"automation",{name:"Combat resolution",hint:"Manual: full GM forms. Assisted: player chooses standard damage or asks GM to customize; GM confirms. Automatic: routine one-success damage and NPC first defense; special effects remain choices.",scope:"world",config:true,type:String,choices:{manual:"Manual",assisted:"Assisted (recommended)",automatic:"Automatic standard hits"},default:"assisted"});
- game.settings.register(ID,"genre",{name:"Campaign genre",hint:"Choose the genre for the shared point bars and automatic calendar appearance. All genres use identical rules.",onChange:()=>{renderPointBars();refreshCalendar()},scope:"world",config:true,type:String,choices:{fantasy:"Fantasy",scifi:"Science fiction",horror:"Horror",superhero:"Superhero",western:"Western",postapocalyptic:"Post-apocalyptic",steampunk:"Steampunk",cyberpunk:"Cyberpunk",mixed:"Mixed"},default:"fantasy"});
+ game.settings.register(ID,"genre",{
+  name:"Campaign genre", scope:"world", config:true, type:String,
+  hint:"Sets point labels and the automatic themes for the calendar and interface. All genres use identical rules.",
+  choices:genreChoices(), default:"fantasy",
+  onChange:()=>{renderPointBars();refreshCalendar();refreshThemes()}
+ });
  game.settings.register(ID,"reduceEffects",{name:"Reduce optional animation broadcasts",scope:"world",config:true,type:Boolean,default:false});
  game.settings.register(ID,"animations",{name:"Sequencer attack animations",hint:"Automatically choose JB2A effects for public resolved attacks; item settings override. Disable for reduced effects or missing modules.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.registerMenu(ID,"gmDesk",{name:"Deedforged GM desk",label:"Open GM desk",hint:"Party, checks, content, recovery, creation and pending combat.",icon:"fa-solid fa-clipboard-list",type:GMDesk,restricted:true});

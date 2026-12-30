@@ -39,7 +39,7 @@ assert.equal(manifest.version,"0.4.16");assert.equal(manifest.compatibility.veri
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,3);assert.equal(settings.length,19);assert.equal(menus.length,5);assert.ok(menus.some(x=>x[1]==="openCalendar"&&!x[2].restricted));assert.equal(typeof game.deedforged.openCalendar,"function");assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus.find(x=>x[1]==='importContent')[2].restricted,true);
+assert.equal(register.length,3);assert.equal(settings.length,20);assert.equal(menus.length,5);assert.ok(menus.some(x=>x[1]==="openCalendar"&&!x[2].restricted));assert.equal(typeof game.deedforged.openCalendar,"function");assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus.find(x=>x[1]==='importContent')[2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
 const origins=["ancestry","background","originTrait"];

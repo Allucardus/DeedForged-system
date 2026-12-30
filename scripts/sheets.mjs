@@ -1,3 +1,4 @@
+import {applyTheme} from "./themes.mjs";
 import {GOAL_SOURCES} from "./character-goals.mjs";
 import * as CN from "./conditions.mjs";
 import {defeatState} from "./defeat-rules.mjs";
@@ -259,7 +260,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
    el.textContent=hint?.text??"";el.dataset.state=hint?.state??"neutral";el.hidden=!hint;
   }
  }
- async _onRender(context,options){await super._onRender?.(context,options);this.activateUX({rerender:true});this.refreshActionTracker();this.refreshTargetingHints();}
+ async _onRender(context,options){await super._onRender?.(context,options);applyTheme(this.element);this.activateUX({rerender:true});this.refreshActionTracker();this.refreshTargetingHints();}
 
  async _prepareContext(options){
   const ctx=await super._prepareContext(options),a=this.document,s=a.system,items=a.items.map(i=>summarizeItem(a,i)).sort(byName);const groups=[["Skills & specializations",["skill","specialization"],"skills"],["Powers & techniques",["ability"],"powers"],["Weapons",["weapon"],"inventory"],["Movement modes",["mode"],"skills"],["Armor & gear",["armor","gear"],"inventory"],["Companions & familiars",["companion"],"companions"],["Artisan projects",["project"],"craft"]].map(([title,types,tab])=>({title,tab,compactGroup:types.includes("skill")||types.includes("ability"),companionGroup:types.includes("companion"),types:types.join(","),addTypes:types.filter(type=>type!=="companion").map(type=>({type,label:A.TYPES[type]})),items:items.filter(i=>types.includes(i.type))}));

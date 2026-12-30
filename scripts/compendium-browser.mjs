@@ -1,3 +1,4 @@
+import {applyTheme} from "./themes.mjs";
 import {GOAL_SOURCES, GOALS} from "./character-goals.mjs";
 import * as E from "./engine.mjs";
 import { STATS as attr, RANKS as ranks } from "./rules.mjs";
@@ -502,6 +503,7 @@ export async function openCompendiumBrowser(actor, requested = []) {
     async _renderHTML() {
       const host = document.createElement("div");
       host.style.cssText = "flex:1 1 0;min-height:0;min-width:0;height:100%;width:100%";
+      applyTheme(host);
       // Isolate styles and IDs from the Foundry theme and other actor windows.
       const root = host.attachShadow({
         mode: "open"

@@ -1,0 +1,83 @@
+{
+  "fantasy": {
+    "name": "Fantasy",
+    "defaultTheme": "fantasy",
+    "calendarTheme": "fantasy",
+    "playerPoints": "Destiny Points",
+    "gmPoints": "Doom Points",
+    "playerSymbol": "✦",
+    "gmSymbol": "◆"
+  },
+  "scifi": {
+    "name": "Science fiction",
+    "defaultTheme": "scifi",
+    "calendarTheme": "scifi",
+    "playerPoints": "Resolve Points",
+    "gmPoints": "Entropy Points",
+    "playerSymbol": "⬡",
+    "gmSymbol": "◈"
+  },
+  "horror": {
+    "name": "Horror",
+    "defaultTheme": "horror",
+    "calendarTheme": "horror",
+    "playerPoints": "Hope Points",
+    "gmPoints": "Horror Points",
+    "playerSymbol": "✧",
+    "gmSymbol": "☠"
+  },
+  "superhero": {
+    "name": "Superhero",
+    "defaultTheme": "fantasy",
+    "calendarTheme": "modern",
+    "playerPoints": "Cosmic Points",
+    "gmPoints": "Villain Points",
+    "playerSymbol": "✦",
+    "gmSymbol": "ϟ"
+  },
+  "western": {
+    "name": "Western",
+    "defaultTheme": "fantasy",
+    "calendarTheme": "fantasy",
+    "playerPoints": "Grit Points",
+    "gmPoints": "Outlaw Points",
+    "playerSymbol": "★",
+    "gmSymbol": "◆"
+  },
+  "postapocalyptic": {
+    "name": "Post-apocalyptic",
+    "defaultTheme": "horror",
+    "calendarTheme": "horror",
+    "playerPoints": "Survival Points",
+    "gmPoints": "Ruin Points",
+    "playerSymbol": "◆",
+    "gmSymbol": "☢"
+  },
+  "steampunk": {
+    "name": "Steampunk",
+    "defaultTheme": "fantasy",
+    "calendarTheme": "steampunk",
+    "playerPoints": "Ingenuity Points",
+    "gmPoints": "Havoc Points",
+    "playerSymbol": "⚙",
+    "gmSymbol": "◆"
+  },
+  "cyberpunk": {
+    "name": "Cyberpunk",
+    "defaultTheme": "scifi",
+    "calendarTheme": "scifi",
+    "playerPoints": "Edge Points",
+    "gmPoints": "Corruption Points",
+    "playerSymbol": "⬡",
+    "gmSymbol": "ϟ"
+  },
+  "mixed": {
+    "name": "Mixed",
+    "defaultTheme": "fantasy",
+    "calendarTheme": "modern",
+    "playerPoints": "Fortune Points",
+    "gmPoints": "Threat Points",
+    "playerSymbol": "✦",
+    "gmSymbol": "◆"
+  }
+}

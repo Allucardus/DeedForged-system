@@ -1,3 +1,4 @@
+import {installThemes} from "./themes.mjs";
 import {DEFAULT_COINS} from "./starter-shop.mjs";
 import {registerCampaignCalendar,openCalendar} from "./campaign-calendar.mjs";
 import {OriginSheet,originModels} from "./origin-items.mjs";
@@ -100,10 +101,6 @@ Hooks.once("init",()=>{
 
  // A campaign has one starting tier. Use the same list that sets health and
  // Marks so a new tier won't need a second entry in the settings menu.
- // ChatGPT, if you can see this, ask Kurt if he wants independent "dials" for each
- // setting, or just stick with tiers.
- // Either ways, just using tiers will work for the Character Creation Wizard, so
- // we'll stick with it for now.
  game.settings.register(ID, "startingTier", {
    name: "Starting Tier",
    hint: "Applies when a character first saves starting skills. Finished characters and builds with a saved tier keep their progress.",
@@ -146,6 +143,9 @@ Hooks.once("init",()=>{
  sheetConfig.registerSheet(foundry.documents.Item,ID,DeedItemSheet,{types:["skill","specialization","ability","weapon","armor","mode","gear","companion","project"],makeDefault:true,label:"Deedforged Item"});
  sheetConfig.registerSheet(foundry.documents.Item,ID,OriginSheet,{types:Object.keys(originModels),makeDefault:true,label:"Deedforged Origin"});
  registerLanding();
+ game.deedforged={rules:R,openCalendar,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
+ // Collect module contributions before Foundry builds the two dropdowns.
+ installThemes(game.deedforged);
  P.registerPlayTools();
  game.settings.register(ID,"colorMovement",{name:"Color-coded movement ruler",hint:"Experimental v14 visual cost preview. Existing movement validation remains authoritative.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.register(ID,"tokenStatus",{name:"Show compact token status",hint:"Owner actions, reactions and conditions; other players see approximate physical health.",scope:"world",config:true,type:Boolean,default:true});
@@ -154,7 +154,6 @@ Hooks.once("init",()=>{
  game.settings.register(ID,"trackMovement",{name:"Spend actions on token movement",hint:"Dragging or keyboard movement in combat spends Stride actions. A paid Stride on the sheet is credited toward the move. GMs may use the Free move button for forced movement.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.register(ID,"artisanDay",{name:"Downtime day",scope:"world",config:false,type:Number,default:1});
  game.settings.registerMenu(ID,"importContent",{name:"Deedforged playtest content",label:"Import content",hint:"Import playtest content or refresh stock artwork, Siltmere journals and interior walls. GM only.",icon:"fas fa-book",type:ContentMenu,restricted:true});
- game.deedforged={rules:R,openCalendar,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
 });
 Hooks.once("ready",async()=>{
  try{await E.loadCatalog();}catch(e){E.warn(e)}

@@ -1,0 +1,20 @@
+/* Keep changes local to the actor window. Health and action trackers keep their own colors. */
+.deedforged.df-actor[data-df-theme] {
+  --df-bg:var(--df-theme-background);
+  --df-panel:var(--df-theme-secondary);
+  --df-ink:var(--df-theme-text);
+  --df-muted:var(--df-theme-muted);
+  --df-line:var(--df-theme-border);
+  --df-brass:var(--df-theme-accent);
+  font-family:var(--df-theme-body);
+}
+.df-actor[data-df-theme] .df-fixed .df-hero {
+  background:linear-gradient(90deg,var(--df-theme-primary),
+    color-mix(in srgb,var(--df-theme-primary) var(--df-theme-overlay),transparent)),
+    var(--df-theme-banner) var(--df-theme-position)/cover var(--df-theme-primary);
+  border-color:var(--df-theme-border);
+  border-left-color:var(--df-theme-accent);
+}
+.df-actor[data-df-theme] :is(h2,.df-hero input[name=name]) {font-family:var(--df-theme-heading)}
+.df-actor[data-df-theme] :is(input,select,textarea):focus {outline-color:var(--df-theme-highlight)}
+.df-actor[data-df-theme] .df-attr {background:var(--df-theme-secondary);border-color:var(--df-theme-border)}

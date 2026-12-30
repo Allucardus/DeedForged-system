@@ -1,3 +1,4 @@
+import {applyTheme} from "./themes.mjs";
 import {GOALS, GOAL_SOURCES, makeGoal} from "./character-goals.mjs";
 import {startingCoins, quote, priced} from "./starter-shop.mjs";
 import * as E from "./engine.mjs";
@@ -731,7 +732,7 @@ export async function openWizard(actor) {
         });
       const style = document.createElement('style');
       style.textContent = await css.text();
-      host.style.setProperty('--art', 'url("' + foundry.utils.getRoute(base + 'assets/landing/home.webp') + '")');
+      applyTheme(host);
       root.innerHTML = html;
       root.prepend(style);
       mount(root, actor, await art.json(), origins, this);
