@@ -1,3 +1,5 @@
+import {registerCampaignCalendar,openCalendar} from "./campaign-calendar.mjs";
+import {OriginSheet,originModels} from "./origin-items.mjs";
 import {refreshStockNames} from "./stock-name-migration.mjs";
 import {wireConditionPanel,renderConditionPanel} from "./condition-panel.mjs";
 import {previewBalance047} from "./balance-047.mjs";
@@ -93,15 +95,41 @@ class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)
 }
 Hooks.once("init",()=>{
  registerSceneZoomSettings();
+ registerCampaignCalendar();
+
+ // A campaign has one starting tier. Use the same list that sets health and
+ // Marks so a new tier won't need a second entry in the settings menu.
+ game.settings.register(ID, "startingTier", {
+   name: "Starting Tier",
+   hint: "Applies when a character first saves starting skills. Finished characters and builds with a saved tier keep their progress.",
+   scope: "world",
+   config: true,
+   restricted: true,
+   type: String,
+   choices: Object.fromEntries(SK.START_TIERS.map(t => [t.name, t.name])),
+   default: "Novice"
+ });
+ game.settings.register(ID, "allowOneShotMarks", {
+   name: "Allow One-Shot Bonus Marks",
+   hint: "Novice only. Offer up to 40 extra Marks at the end of a new starter build. Higher tiers ignore this setting.",
+   scope: "world",
+   config: true,
+   restricted: true,
+   type: Boolean,
+   default: false
+ });
+
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;
+ Object.assign(CONFIG.Item.dataModels,originModels);
  CONFIG.Combat.documentClass=DeedCombat;
  CN.registerConditions(CONFIG);
  game.settings.register(ID,"conditionPanel",{name:"Show condition descriptions",hint:"Active conditions and remaining turns near the top left when selecting an owned token.",scope:"client",config:true,type:Boolean,default:true,onChange:renderConditionPanel});
  const sheetConfig=foundry.applications.apps.DocumentSheetConfig;
  sheetConfig.registerSheet(foundry.documents.Actor,ID,DeedActorSheet,{types:["character","creature"],makeDefault:true,label:"Deedforged Character / Creature"});
  sheetConfig.registerSheet(foundry.documents.Item,ID,DeedItemSheet,{types:["skill","specialization","ability","weapon","armor","mode","gear","companion","project"],makeDefault:true,label:"Deedforged Item"});
+ sheetConfig.registerSheet(foundry.documents.Item,ID,OriginSheet,{types:Object.keys(originModels),makeDefault:true,label:"Deedforged Origin"});
  registerLanding();
  P.registerPlayTools();
  game.settings.register(ID,"colorMovement",{name:"Color-coded movement ruler",hint:"Experimental v14 visual cost preview. Existing movement validation remains authoritative.",scope:"world",config:true,type:Boolean,default:true});
@@ -111,7 +139,7 @@ Hooks.once("init",()=>{
  game.settings.register(ID,"trackMovement",{name:"Spend actions on token movement",hint:"Dragging or keyboard movement in combat spends Stride actions. A paid Stride on the sheet is credited toward the move. GMs may use the Free move button for forced movement.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.register(ID,"artisanDay",{name:"Downtime day",scope:"world",config:false,type:Number,default:1});
  game.settings.registerMenu(ID,"importContent",{name:"Deedforged playtest content",label:"Import content",hint:"Import playtest content or refresh stock artwork, Siltmere journals and interior walls. GM only.",icon:"fas fa-book",type:ContentMenu,restricted:true});
- game.deedforged={rules:R,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.chooseStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
+ game.deedforged={rules:R,openCalendar,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
 });
 Hooks.once("ready",async()=>{
  try{await E.loadCatalog();}catch(e){E.warn(e)}
@@ -226,6 +254,10 @@ Hooks.on("renderChatMessageHTML",(message,html)=>{
 });
 // Ensure ability property budgets are valid even when created, copied or edited manually.
 Hooks.on("preCreateItem",(i)=>{
+ if(Object.hasOwn(originModels,i.type)&&i.parent?.documentName==="Actor"){
+  ui.notifications.warn("Origin entries are references. Use Identity on the character sheet to record your choices.");
+  return false;
+ }
  if(i.type==="weapon"&&!i.system.damageType)i.updateSource({"system.damageType":G.damageType(i)});
  if(i.type==="companion"&&i.system.vit>i.system.vitMax)i.updateSource({"system.vit":i.system.vitMax});
  if(i.type!=="ability")return;

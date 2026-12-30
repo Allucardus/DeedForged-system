@@ -1,5 +1,12 @@
 > **Current playtest 0.4.12:** see [rules and review notes](RELEASE_0.4.12.md). Older release notes below are historical.
 
+## v0.4.14 — character creation and calendar
+
+- The nine-step character wizard from the programmer branch is now integrated. Native ancestry, background and origin-trait packs appear in the compendium browser, and visible custom origin Items can also be used.
+- Open **Campaign Calendar** with the calendar icon in the token tools, through Settings, or from the GM desk. Everyone sees the same date. GMs can edit months, weekdays, era, date, recurring leap days and public events.
+- Calendar time is a campaign reference only: it deliberately does not reset combat, healing or downtime. No extra Foundry module is required.
+- See [release notes](RELEASE_0.4.14.md) and [changelog](CHANGELOG.md). Back up existing worlds before updating any system version.
+
 # Deedforged 0.4.10 — playtest
 
 **Boss creator and defeat:** GM Desk → Boss creator. At 0 PH or MH, heroes are incapacitated; no automatic death. Permanent PC death requires GM/player agreement. See [release notes](RELEASE_0.4.10.md). The [separate PDF library](https://github.com/Allucardus/Deedforge-PDF-s) contains the new handbooks and the consolidated defeat and recovery chapter.

@@ -35,14 +35,21 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.4.13");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.4.14");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,2);assert.equal(settings.length,14);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
+assert.equal(register.length,3);assert.equal(settings.length,17);assert.equal(menus.length,5);assert.ok(menus.some(x=>x[1]==="openCalendar"&&!x[2].restricted));assert.equal(typeof game.deedforged.openCalendar,"function");assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus.find(x=>x[1]==='importContent')[2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
-for(const type of Object.values(CONFIG.Item.dataModels))assert.ok(type.defineSchema().props);
+const origins=["ancestry","background","originTrait"];
+assert.deepEqual(register.find(r=>r[3].types.includes("originTrait"))[3].types,origins);
+for(const [name,type] of Object.entries(CONFIG.Item.dataModels)){
+ const schema=type.defineSchema();
+ if(!origins.includes(name)){assert.ok(schema.props);continue;}
+ assert.ok(schema.description&&schema.sourceBook&&!schema.props);
+ assert.equal(!!schema.originUuids,name==="originTrait");
+}
 for(const [doc,scope,sheet,options] of register){assert.equal(scope,manifest.id);assert.equal(options.makeDefault,true);for(const part of Object.values(sheet.PARTS))await fs.access(new URL("../"+part.template.split("/").slice(2).join("/"),import.meta.url));}
 await fs.access(new URL("../templates/content.hbs",import.meta.url));
 let patch;hooks.get("preCreateActor")({type:"character",updateSource:p=>patch=p},{});
@@ -139,12 +146,134 @@ assert.ok(starterItems.filter(i=>["skill","ability"].includes(i.type)).every(i=>
 assert.equal(fresh.items.find(i=>i.name==="Longreach Flame").system.props.R,1);
 assert.equal(fresh.system.starterChosen,true);
 await assert.rejects(E.chooseStarter(fresh),/already recorded/);
+// The same five skills should use the GM's rules for every new character.
+const tierSetting=settings.find(([,key])=>key==="startingTier")[2];
+const bonusSetting=settings.find(([,key])=>key==="allowOneShotMarks")[2];
+for(const setting of [tierSetting,bonusSetting]){
+ assert.equal(setting.scope,"world");
+ assert.equal(setting.config,true);
+ assert.equal(setting.restricted,true);
+}
+assert.equal(tierSetting.default,"Novice");
+assert.equal(bonusSetting.default,false);
+assert.deepEqual(Object.keys(tierSetting.choices),["Novice","Beginner","Seasoned","Veteran"]);
+// A player should see the campaign rules without getting controls to edit them.
+const builderRules=await import("../scripts/starter-builder.mjs");
+const starterContext={existing:[],available:[]};
+for(const lockedTier of Object.keys(tierSetting.choices)){
+ const html=builderRules.skillsHTML({}, {...starterContext,lockedTier,oneShot:true});
+ assert.ok(html.includes(lockedTier));
+ assert.doesNotMatch(html,/name="(tier|oneShotMarks)"/);
+ assert.equal(html.includes('name="startingStat"'),lockedTier==="Novice");
+ assert.equal(html.includes("40 one-shot Marks"),lockedTier==="Novice");
+}
+const previousGet=game.settings.get;
+const campaign={startingTier:"Novice",allowOneShotMarks:true};
+game.settings.get=(scope,key)=>scope==="deedforged"&&Object.hasOwn(campaign,key)?campaign[key]:previousGet(scope,key);
+const {tier:ignoredTier,startingStat:ignoredStat,...skillsOnly}=picks;
+for(const [tier,marks,health,attributes] of [["Beginner",30,8,25],["Seasoned",60,9,75],["Veteran",100,10,150]]){
+ campaign.startingTier=tier;
+ const hero=newHero(tier);
+ replies.push({ancestry:"Human"},skillsOnly,null);
+ await E.chooseStarter(hero);
+ assert.equal(hero.system.startingTier,tier);
+ assert.equal(hero.system.starterDraft.oneShot,false);
+ assert.equal(hero.system.ph.max,health);
+ assert.equal(hero.system.mh.max,health);
+ assert.ok(Object.values(hero.system.stats).every(s=>s.marks===attributes));
+ assert.equal(hero.items.filter(i=>i.type==="skill"&&i.system.marks===marks).length,5);
+}
+assert.equal(fresh.system.startingTier,"Novice");
+campaign.startingTier="Novice";
+// Change the world tier after the skills dialog opens but before it saves.
+const interrupted=newHero("Rules changed");
+let tierReads=0;
+game.settings.get=(scope,key)=>key==="startingTier"?(++tierReads===1?"Novice":"Seasoned"):false;
+replies.push({ancestry:"Human"},picks);
+await assert.rejects(E.chooseStarter(interrupted),/GM changed/);
+assert.equal(interrupted.items.length,0);
+assert.equal(interrupted.system.starterDraft.tier,undefined);
+game.settings.get=(scope,key)=>scope==="deedforged"&&Object.hasOwn(campaign,key)?campaign[key]:previousGet(scope,key);
 const oneShot=newHero("One-shot");
-replies.push({ancestry:"",background:"",originTrait1:"",originTrait2:""},{...picks,oneShotMarks:"on"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
+replies.push({ancestry:"",background:"",originTrait1:"",originTrait2:""},{...skillsOnly,startingStat:"REA"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
 await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,false);assert.equal(oneShot.items.filter(i=>i.type==="ability").length,3);
+// A saved build keeps its original rules even when the next session changes.
+campaign.startingTier="Veteran";
+campaign.allowOneShotMarks=false;
 replies.push({item0:"20",item5:"20",statMIG:"25"},{item0:"20",item5:"20"},{prop_P:"2"});
 await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,true);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.marks,30);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.props.P,2);
 assert.equal(oneShot.items.filter(i=>i.type==="skill"&&i.system.marks===30).length,1);
+assert.equal(oneShot.system.startingTier,"Novice");
+// Exercise the same confirmation path as the nine-step window, with real
+// compendium powers and one design from the existing custom power form.
+{
+ const actor = newHero("New hero");
+ actor.system.biography = "Keep this note.";
+ const origins = [
+  {name:"Hunter",type:"background",uuid:"Item.hunter"},
+  {name:"Tracker",type:"originTrait",system:{originUuids:["Item.hunter"]}}
+ ];
+ const hero = {
+  name:"Ada", ancestry:"Human", background:"Hunter", traits:["Tracker"],
+  skills:Object.values(skillsOnly), stat:"Reason", powers:["Wind Step","Mobility","Warm Light"],
+  custom:[{t:"ability",n:"Warm Light",raw:makePower("Warm Light")}],
+  concept:"Guide",gear:["Rope"],tier:0,one:true,bonus:{Athletics:20,Reason:20}
+ };
+ const build = {hero,origins,image:"worlds/test/portrait.webp"};
+ await assert.rejects(E.chooseStarter(actor,build),/GM changed/);
+ campaign.startingTier="Novice";
+ campaign.allowOneShotMarks=true;
+ const attempt = changes => E.chooseStarter(actor,{...build,hero:{...hero,...changes}});
+ await assert.rejects(attempt({powers:["Wind Step","Wind Step","Mobility"]}),/different powers/);
+ await assert.rejects(attempt({background:"Sailor"}),/origin for/);
+ await assert.rejects(attempt({bonus:{Reason:25,Athletics:20}}),/40/);
+ await assert.rejects(attempt({skills:hero.skills.slice(1)}),/exactly/);
+ assert.equal(actor.items.length,0);
+ assert.equal(actor.name,"New hero");
+ assert.deepEqual(actor.system.starterDraft,{});
+ await assert.rejects(attempt({allocations:[{name:"Wind Step",props:{P:9}}]}),/whole upgrade/);
+ assert.equal(actor.items.length,0);
+ await attempt({allocations:[{name:"Wind Step",props:{R:1}}]});
+ assert.equal(actor.system.starterChosen,true);
+ assert.equal(actor.system.originSource1,"background");
+ assert.equal(actor.system.originTrait1,"Tracker");
+ assert.equal(actor.name,"Ada");
+ assert.equal(actor.img,build.image);
+ assert.equal(actor.system.biography,"Keep this note.\n\nGuide\n\nEquipment wishlist — Rope");
+ assert.equal(actor.items.some(x=>x.name==="Rope"),false);
+ assert.equal(actor.items.filter(x=>x.type==="ability").length,3);
+ assert.equal(actor.items.find(x=>x.name==="Athletics").system.marks,30);
+ assert.equal(actor.items.find(x=>x.name==="Wind Step").system.props.R,1);
+ await assert.rejects(attempt({}),/already recorded/);
+ for(const [index,tier,marks,health] of [[1,"Beginner",30,8],[2,"Seasoned",60,9],[3,"Veteran",100,10]]){
+  const advanced=newHero(tier);campaign.startingTier=tier;
+  await E.chooseStarter(advanced,{...build,hero:{...hero,tier:index,one:false,stat:""}});
+  assert.equal(advanced.system.ph.max,health);assert.equal(advanced.system.mh.max,health);
+  assert.equal(advanced.items.find(x=>x.name==="Mobility").system.props.P,index+1);
+  assert.equal(advanced.items.find(x=>x.name==="Athletics").system.marks,marks);
+  assert.equal(advanced.items.filter(x=>x.type==="skill").length,5);
+  assert.equal(advanced.items.filter(x=>x.type==="ability").length,3);
+ }
+ // A write failure after skill and first-power saves must preserve those items.
+ const partial=newHero("Interrupted wizard");campaign.startingTier="Novice";campaign.allowOneShotMarks=false;
+ const create=partial.createEmbeddedDocuments;
+ let savedPowers=0;
+ partial.createEmbeddedDocuments=async function(type,items){
+  if(items.some(x=>x.type==="ability")&&savedPowers++===1)throw Error("Simulated connection loss");
+  return create.call(this,type,items);
+ };
+ await assert.rejects(E.chooseStarter(partial,{...build,hero:{...hero,one:false}}),/Simulated connection loss/);
+ const savedSkillIds=partial.items.filter(x=>x.type==="skill").map(x=>x.id);
+ const firstPower=partial.items.find(x=>x.type==="ability");
+ assert.equal(savedSkillIds.length,5);assert.ok(firstPower);assert.equal(partial.system.starterDraft.skillsSaved,true);
+ partial.createEmbeddedDocuments=create;
+ replies.push(makePower("Resumed Power A"),makePower("Resumed Power B"));
+ await E.openStarter(partial);
+ assert.equal(partial.system.starterChosen,true);assert.equal(partial.items.filter(x=>x.type==="ability").length,3);
+ assert.deepEqual(partial.items.filter(x=>x.type==="skill").map(x=>x.id),savedSkillIds);
+ assert.equal(partial.items.find(x=>x.id===firstPower.id).system.marks,10);
+}
+game.settings.get=previousGet;
 for(const hero of E.actorCatalog.filter(a=>a.type==="character")){
  assert.equal(hero.items.filter(i=>i.type==="skill").length,5);
  assert.equal(hero.items.filter(i=>i.type==="ability").length,3);
@@ -185,3 +314,48 @@ foundry.applications.api.DialogV2.confirm=async()=>false;await builder.create();
 foundry.applications.api.DialogV2.confirm=async()=>true;await builder.create();assert.equal(actors.length,beforeActors+1);assert.equal(actors.at(-1).prototypeToken.actorLink,false);assert.equal(JSON.stringify(E.actorCatalog),sourceBefore);
 await assert.rejects(builder.create(),/already created/);game.user.isGM=false;await assert.rejects(builder._prepareContext({}),/GM only/);game.user.isGM=true;
 console.log("PASS encounter builder native GM menu, read-only party preview, canceled creation, confirmed unlinked actor copy and access gate.");
+
+// Origin Item sheets use the same Foundry simulation as the rest of this file.
+{
+ const Origin=register.find(r=>r[3].types.includes("originTrait"))[2];
+ const actions=Origin.DEFAULT_OPTIONS.actions;
+ const elf={name:"Elf",type:"ancestry",visible:true,uuid:"Item.elf"};
+ const sailor={name:"Sailor",type:"background",_id:"sailor"};
+ const pack={metadata:{label:"Origins"},documentName:"Item",visible:true,
+   getUuid:id=>"Compendium.world.origins.Item."+id,index:new Map([[sailor._id,sailor]])};
+ game.items=[elf,{...elf,visible:false,uuid:"Item.hidden"},{...elf,type:"weapon",uuid:"Item.weapon"}];
+ game.packs=new Map([["origins",pack],["hidden",{visible:false,documentName:"Item"}]]);
+ game.i18n={localize:k=>k.split(".").at(-1)};
+ const trait={type:"originTrait",system:{originUuids:[]},async update(p){this.system.originUuids=p["system.originUuids"];}};
+ const sheet=new Origin({document:trait});
+ const zone={classList:{add(){},remove(){}}};
+ sheet.isEditable=true;
+ sheet.element={querySelector:selector=>selector==="[data-origin-drop]"?zone:null};
+ const view=()=>sheet._prepareContext({});
+ const sailorId=pack.getUuid(sailor._id);
+ await sheet._onRender(await view(),{});
+ const drop=(uuid,type="Item")=>zone.ondrop({preventDefault(){},stopPropagation(){},
+   dataTransfer:{getData:()=>JSON.stringify({type,uuid})}});
+ for(const bad of ["Item.weapon","Item.hidden","Item.missing"])await drop(bad);
+ await drop(elf.uuid,"Actor");
+ assert.deepEqual(trait.system.originUuids,[]);
+ await Promise.all([drop(elf.uuid),drop(elf.uuid),drop(sailorId)]);
+ assert.deepEqual(trait.system.originUuids,[elf.uuid,sailorId]);
+ elf.name="Wood Elf";
+ assert.equal((await view()).linked[0].name,"Wood Elf");
+ assert.equal((await view()).linked.length,2);
+ pack.visible=false;
+ assert.equal((await view()).linked[1].detail,sailorId);
+ const remove=()=>actions.unlinkOrigin.call(sheet,null,{dataset:{uuid:elf.uuid}});
+ sheet.isEditable=false;
+ await remove();
+ assert.equal(trait.system.originUuids.length,2);
+ sheet.isEditable=true;
+ await remove();
+ assert.deepEqual(trait.system.originUuids,[sailorId]);
+ for(const type of origins){
+  assert.equal(hooks.get("preCreateItem")({type}),undefined);
+  assert.equal(hooks.get("preCreateItem")({type,parent:{documentName:"Actor"}}),false);
+ }
+ console.log("PASS origin links, permissions, renames, missing references and actor drop guard.");
+}

@@ -1,0 +1,41 @@
+<div class="df-scroll df-origin">
+  <header class="df-hero">
+    <img src="{{doc.img}}" class="df-portrait" alt="" {{#if canEdit}}data-action="editImage" data-edit="img"{{/if}}>
+    <div class="df-identity">
+      <div class="df-kicker">{{kind}}</div>
+      <input name="name" value="{{doc.name}}" aria-label="Name" {{#unless canEdit}}readonly{{/unless}}>
+    </div>
+  </header>
+  <div class="df-panel df-origin-fields">
+    <label>Sourcebook <small>(optional)</small>
+      <input name="system.sourceBook" value="{{sys.sourceBook}}" placeholder="e.g. Ancestries &amp; Origins" {{#unless canEdit}}readonly{{/unless}}>
+    </label>
+    <label>Description
+      <textarea name="system.description" rows="4" {{#unless canEdit}}readonly{{/unless}}>{{sys.description}}</textarea>
+    </label>
+  </div>
+  <section class="df-panel df-origin-links">
+    {{#if trait}}
+      <strong>Eligible origins</strong>
+      <p>With GM approval, any one of these origins qualifies a hero for this trait.</p>
+      {{#if canEdit}}
+        <div data-origin-drop>
+          <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          <span>Drop an Ancestry or Background here<small>Drag from Items or a compendium</small></span>
+        </div>
+      {{else}}
+        {{#unless linked.length}}<p>No origins linked.</p>{{/unless}}
+      {{/if}}
+      {{#each linked}}
+        <div class="df-origin-link">
+          <span><b>{{name}}</b><small>{{detail}}</small></span>
+          {{#if ../canEdit}}<button type="button" data-action="unlinkOrigin" data-uuid="{{uuid}}" aria-label="Unlink {{name}}" title="Unlink {{name}}"><i class="fa-solid fa-link-slash" aria-hidden="true"></i> Unlink</button>{{/if}}
+        </div>
+      {{/each}}
+    {{else}}
+      <strong>Origin traits</strong>
+      <p>Open an Origin Trait and drag this {{kind}} from Items or a compendium into its Eligible origins area.</p>
+      <p>A hero can choose up to two distinct traits. Both can come from the same origin.</p>
+    {{/if}}
+  </section>
+</div>

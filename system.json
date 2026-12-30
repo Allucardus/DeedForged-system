@@ -1,8 +1,8 @@
 {
   "id": "deedforged",
   "title": "Deedforged",
-  "description": "Deedforged universal classless RPG. Native item compendiums and browser, map watches, token art and seven genre playtests; Foundry v14.",
-  "version": "0.4.13",
+  "description": "Deedforged universal classless RPG. Native compendiums, character creation wizard, campaign calendar, map watches and genre playtests; Foundry v14.",
+  "version": "0.4.14",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -17,7 +17,8 @@
     "scripts/main.mjs"
   ],
   "styles": [
-    "styles/deedforged.css"
+    "styles/deedforged.css",
+    "styles/campaign-calendar.css"
   ],
   "documentTypes": {
     "Actor": {
@@ -33,7 +34,10 @@
       "mode": {},
       "gear": {},
       "companion": {},
-      "project": {}
+      "project": {},
+      "ancestry": {},
+      "background": {},
+      "originTrait": {}
     }
   },
   "initiative": "1d4",
@@ -141,6 +145,39 @@
       "system": "deedforged",
       "ownership": {
         "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "ancestries",
+      "label": "Deedforged Ancestries",
+      "path": "packs/ancestries",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "backgrounds",
+      "label": "Deedforged Backgrounds",
+      "path": "packs/backgrounds",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "origin-traits",
+      "label": "Deedforged Origin Traits",
+      "path": "packs/origin-traits",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
     }

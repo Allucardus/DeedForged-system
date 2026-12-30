@@ -82,3 +82,17 @@ Use Setup → Add-on Modules → Install Module, then enable in the world. Check
 
 ## Verification
 All 18 included Node contract test files and JavaScript syntax checks passed at packaging. Simulated two-client tests cover assisted ownership, unauthorized choices, one-packet automatic hits, damage floor, unchanged dice, and action accounting. New tests cover movement budget and undo safety. These are mock/API-contract tests, not live Foundry or browser UI tests. Ruler appearance, module integration, token marker placement, and dialog rendering need actual v14 playtest verification. Range and sheet navigation/Marks contract tests cover source/target selection, grid distance, reach, throwing, ranged CR, adjacent threats, all eight tabs, and owner corrections.
+
+## v0.4.14: Create a hero and use the calendar
+
+Open a new hero's sheet and choose the starter build. Follow the nine steps through Review. Your draft is saved on this browser and device until you apply it. Choose five base skills, three powers, and (for a Novice) one trained attribute; the GM sets the tier and optional one-shot Marks. Origin traits are access keys, never extra powers. A gear wishlist is a note for the GM, not a free purchase. An unfinished character that already saved skills or powers resumes through the original starter dialogs. Existing heroes are not rebuilt.
+
+**Campaign Calendar:** open the calendar icon in the token controls or the Campaign Calendar entry in Settings. The GM can also open it from the GM desk.
+
+1. **Edit**: name the calendar and era. Write one weekday name per line. Write each month on its own line as `Name | Days`, such as `Raincall | 20`. Enter the number of the weekday on the very first day of Year 1. Optionally add leap days every N years (0 turns that off).
+2. **Set date**: choose year, month and day. **+ Day**, **− Day**, **+ Week**, and **− Week** move the shared game date.
+3. **Previous / Next** and **Today** change the view only. They never advance campaign time. Players may browse freely.
+4. **Add event** places a public note on a date; the GM can edit or remove it. Do not put GM secrets in these notes.
+5. Date changes do not trigger rest, healing, crafting, or point resets. Use the existing gameplay tools for those.
+
+A shortened or removed month cannot silently move an existing event or the current date. Correct the date or edit affected events first.

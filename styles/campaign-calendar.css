@@ -1,0 +1,27 @@
+/* Calendar is scoped to its own window; no changes to the core sidebar. */
+.deedforged.df-campaign-calendar .window-content {padding:0;overflow:hidden;min-height:0}
+.df-campaign-calendar .df-calendar {padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+.df-campaign-calendar .df-cal-header {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.df-campaign-calendar .df-cal-header h2 {margin:2px 0 3px}
+.df-campaign-calendar .df-cal-current {margin:0;color:#ddc48a;font-weight:600}
+.df-campaign-calendar .df-cal-controls {display:flex;gap:5px;flex-wrap:wrap}
+.df-campaign-calendar .df-cal-controls button {flex:1 1 auto;white-space:nowrap;min-width:65px}
+.df-campaign-calendar .df-cal-nav {display:flex;gap:7px;align-items:center}
+.df-campaign-calendar .df-cal-nav h3 {flex:1;text-align:center;margin:0;border:0;white-space:normal}
+.df-campaign-calendar .df-cal-nav button {width:auto;flex:0 0 auto}
+.df-campaign-calendar .df-cal-grid {display:grid;grid-template-columns:repeat(var(--df-cal-columns),minmax(58px,1fr));gap:3px;overflow-x:auto;padding-bottom:4px;}
+.df-campaign-calendar .df-cal-weekday {padding:5px 2px;text-align:center;font-weight:700;font-size:11px;overflow:hidden;text-overflow:ellipsis;color:#e6c88b;background:#30342e;border:1px solid #54513d;border-radius:4px}
+.df-campaign-calendar .df-cal-day,.df-campaign-calendar .df-cal-blank {min-height:53px;border-radius:4px;min-width:0}
+.df-campaign-calendar .df-cal-day {border:1px solid #494c43;padding:3px 5px;background:#262d2b;color:#e9e4d5;overflow:hidden}
+.df-campaign-calendar .df-cal-day.is-today {background:#30574d;outline:2px solid #a4d8bf;outline-offset:-2px;color:#fff}
+.df-campaign-calendar .df-cal-day.has-events:not(.is-today) {border-color:#b18b48}
+.df-campaign-calendar .df-cal-day-top {display:flex;align-items:center;justify-content:space-between;gap:2px;font-weight:700}
+.df-campaign-calendar .df-cal-day-top button {width:21px;min-height:20px;line-height:16px;padding:0;margin:0;font-size:14px}
+.df-campaign-calendar .df-cal-event-tag {display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f0dcae;background:#55442b;border-radius:3px;padding:2px 3px;margin-top:3px;font-size:10px}
+.df-campaign-calendar .df-cal-events {border-top:1px solid #615746;padding-top:8px}
+.df-campaign-calendar .df-cal-events-header,.df-campaign-calendar .df-cal-event-row {display:flex;align-items:center;gap:9px}
+.df-campaign-calendar .df-cal-events-header h3,.df-campaign-calendar .df-cal-event-row span {flex:1;min-width:0;overflow-wrap:anywhere;margin:0}
+.df-campaign-calendar .df-cal-events-header button,.df-campaign-calendar .df-cal-event-row button {width:auto;flex:0 0 auto}
+.df-campaign-calendar .df-cal-event-row {padding:6px;border-bottom:1px solid #535344}
+.df-campaign-calendar .df-cal-event-row b {color:#ddc48a;white-space:nowrap}
+.df-campaign-calendar .df-cal-note {font-size:11px;opacity:.8;margin:0}
