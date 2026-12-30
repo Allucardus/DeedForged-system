@@ -28,6 +28,7 @@ export class EncounterBuilder extends PreserveView(HandlebarsApplicationMixin(Ap
   party:safe(async function(){this.capture();const key=this.config.hero;if(!key||this.heroKeys.includes(key))return;if(this.heroKeys.length>=12)throw Error("Up to 12 heroes.");this.heroKeys.push(key);this.mode="actual";this.changed();}),
   sample:safe(async function(){this.capture();this.mode="sample";this.changed();}),
   actual:safe(async function(){this.capture();this.mode="actual";this.changed();}),
+  partyAuto:safe(async function(){this.capture();this.selectCurrentParty();this.changed();}),
   removeHero:safe(async function(_e,t){this.capture();this.heroKeys=this.heroKeys.filter(k=>k!==t.dataset.key);this.changed();}),
   add:safe(async function(){this.capture();const key=this.config.enemy;if(!key||!this.enemies().some(e=>e.key===key))throw Error("Choose an enemy.");const old=this.rows.find(r=>r.key===key),qty=R.clamp(this.config.qty,1,12);if(this.rows.reduce((n,r)=>n+r.qty,0)+qty>24)throw Error("Up to 24 enemy combatants.");if(old)old.qty+=qty;else this.rows.push({key,qty});this.changed();}),
   plus:safe(async function(_e,t){this.capture();const row=this.rows.find(r=>r.key===t.dataset.key);if(row&&this.rows.reduce((n,r)=>n+r.qty,0)<24)row.qty++;this.changed();}),
@@ -40,12 +41,18 @@ export class EncounterBuilder extends PreserveView(HandlebarsApplicationMixin(Ap
   report:safe(async function(){if(!this.result)throw Error("Run the simulation first.");foundry.utils.saveDataToFile(JSON.stringify(this.report,null,2),"application/json","deedforged-encounter-estimate.json");})
  }};
  static PARTS={main:{template:"systems/deedforged/templates/encounter-builder.hbs",scrollable:[".df-scroll"]}};
- constructor(options){super(options);this.rows=[];this.heroKeys=[];this.mode="actual";this.config={hero:"",enemy:"",enemyFilter:"",qty:1,tier:"Novice",size:4,full:false,boosts:true,healing:true,heroTax:0,enemyTax:0,areaTargets:2,baseCR:3,trials:1000,seed:71247};this.busy=false;this.result=null;this.created=false;this.initialized=false;}
+ constructor(options){super(options);this.rows=[];this.heroKeys=[];this.mode="actual";this.config={hero:"",enemy:"",enemyFilter:"",qty:1,tier:"Novice",size:4,full:false,boosts:true,healing:true,heroTax:0,enemyTax:0,areaTargets:2,baseCR:3,trials:500,seed:71247};this.busy=false;this.result=null;this.created=false;this.initialized=false;}
  heroes(){
   const actors=worldActors().filter(a=>a.type==="character").map(a=>({key:"world:"+a.id,group:"World characters",name:a.name,raw:a}));
   // Include unlinked, placed character tokens as their own actual combatants.
   for(const token of globalThis.canvas?.scene?.tokens?.contents??[]){if(!token.actorLink&&token.actor?.type==="character")actors.push({key:"token:"+token.id,group:"Current scene · unlinked",name:token.name,raw:token.actor});}
   return actors;
+ }
+ selectCurrentParty(){
+  const heroes=this.heroes(),scene=globalThis.canvas?.scene?.tokens?.contents??[],keys=new Set(scene.filter(t=>t.actor?.type==="character"&&t.actor.hasPlayerOwner).map(t=>t.actorLink?"world:"+t.actor.id:"token:"+t.id));
+  const sceneHeroes=heroes.filter(a=>keys.has(a.key)),owners=heroes.filter(a=>a.key.startsWith("world:")&&a.raw.hasPlayerOwner);
+  this.heroKeys=(sceneHeroes.length?sceneHeroes:owners.length?owners:[]).slice(0,12).map(a=>a.key);
+  this.mode=this.heroKeys.length?"actual":"sample";
  }
  enemies(){
   const stock=E.actorCatalog.filter(a=>a.type==="creature").map((a,i)=>({key:"stock:"+i,group:"Bestiary · "+(a.system.creatureRole??"Encounter"),name:a.name,raw:a}));
@@ -66,7 +73,7 @@ export class EncounterBuilder extends PreserveView(HandlebarsApplicationMixin(Ap
  }
  async _prepareContext(optionsArg){
   E.requireGM();await E.loadCatalog();const base=await super._prepareContext(optionsArg),heroes=this.heroes(),enemies=this.enemies();
-  if(!this.initialized){this.initialized=true;const owners=heroes.filter(a=>a.raw.hasPlayerOwner);this.heroKeys=(owners.length?owners:heroes.filter(a=>a.key.startsWith("world:"))).slice(0,12).map(a=>a.key);if(!this.heroKeys.length)this.mode="sample";}
+  if(!this.initialized){this.initialized=true;this.selectCurrentParty();}
   if(!heroes.some(a=>a.key===this.config.hero))this.config.hero=heroes.find(a=>!this.heroKeys.includes(a.key))?.key??heroes[0]?.key??"";
   if(!enemies.some(a=>a.key===this.config.enemy))this.config.enemy=enemies[0]?.key??"";
   const {h,rows,e}=this.profiles(),selectedHeroes=this.mode==="actual"?this.heroKeys.map(k=>({key:k,source:heroes.find(a=>a.key===k)})).filter(r=>r.source).map(r=>({...profileSummary(profile(r.source.raw,{full:this.config.full,boosts:this.config.boosts})),key:r.key})):h.map(profileSummary);
@@ -76,7 +83,7 @@ export class EncounterBuilder extends PreserveView(HandlebarsApplicationMixin(Ap
   const enemyGroups=groupBy(filtered).map(g=>({...g,entries:g.entries.map(x=>({...x,selected:x.key===this.config.enemy,label:x.name+" · PH "+(x.raw.system.ph?.max??"?")+" / MH "+(x.raw.system.mh?.max??"?")}))}));
   const notes=[...new Set([...h,...e].flatMap(p=>p.notes))];
   const cap=this.config;
-  return {...base,config:cap,sample:this.mode==="sample",actual:this.mode==="actual",heroChoices:options(heroes.filter(a=>!this.heroKeys.includes(a.key)).map(a=>({key:a.key,label:a.name+" · "+a.group})),cap.hero),enemyGroups,heroRows:selectedHeroes,enemyRows:rows.map(r=>({...profileSummary(r.p),key:r.key,qty:r.qty})),tiers:options(TIERS.map(t=>({key:t.name,label:t.name+" · "+t.health+" PH/MH"})),cap.tier),heroCount:h.length,enemyCount:e.length,threat:e.reduce((n,p)=>n+p.threat,0),notes,result:this.result?compact(this.result):null,busy:this.busy,created:this.created};
+  return {...base,config:cap,sample:this.mode==="sample",actual:this.mode==="actual",heroChoices:options(heroes.filter(a=>!this.heroKeys.includes(a.key)).map(a=>({key:a.key,label:a.name+" · "+a.group})),cap.hero),enemyGroups,heroRows:selectedHeroes,enemyRows:rows.map(r=>({...profileSummary(r.p),key:r.key,qty:r.qty})),tiers:options(TIERS.map(t=>({key:t.name,label:t.name+" · "+t.health+" PH/MH"})),cap.tier),heroNames:h.map(a=>a.name).join(", "),heroCount:h.length,enemyCount:e.length,threat:e.reduce((n,p)=>n+p.threat,0),notes,result:this.result?compact(this.result):null,busy:this.busy,created:this.created};
  }
  async _onRender(context,opts){
   await super._onRender(context,opts);

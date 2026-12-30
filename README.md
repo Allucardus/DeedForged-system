@@ -1,4 +1,13 @@
-> **Current playtest 0.4.16:** see [release notes](RELEASE_0.4.16.md). Older release notes below are historical.
+> **Current playtest 0.4.17:** see [release notes](RELEASE_0.4.17.md). Older release notes below are historical.
+
+## v0.4.17 — Simpler play, points, bosses and encounters
+
+- Character sheets show circle markers rather than duplicate action, reaction and healing numbers. Physical armor reduction is red; Mental Armor Reduction is clearly labeled.
+- Fortune and GM point spending use a compact effect picker with costs, affordability and contextual fields. Pending action references are selectable; GM approval and all existing spend limits remain.
+- Boss tier/mechanic presets fill automatically; choose up to two of 12 new rollable powers. Eight additional objective/counterplay mechanics are available as editable GM notes.
+- Encounter builder automatically selects current scene's player-owned heroes, or player-owned world heroes when none are present. Manual party and sample options remain available. Detailed assumptions and statistics are collapsible.
+- Map counters start at one grid square; GM controls individual diameter (60–200% of grid), audience (everyone, GM only, selected players) and count. Everyone can adjust local display size via the counter toolbar button. Opening the GM manager updates legacy counter appearance in place; existing labels, counts and visibility are retained. Audience controls hide the visual display, not confidential world data.
+
 
 ## v0.4.16 — Personal Goals and four-source traits
 

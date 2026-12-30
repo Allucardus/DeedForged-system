@@ -2,7 +2,7 @@
   "id": "deedforged",
   "title": "Deedforged",
   "description": "Deedforged universal classless RPG. Native compendiums, character creation wizard, campaign calendar, map watches and genre playtests; Foundry v14.",
-  "version": "0.4.16-modular-sheets",
+  "version": "0.4.17",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -18,8 +18,7 @@
   ],
   "styles": [
     "styles/deedforged.css",
-    "styles/campaign-calendar.css",
-    "styles/themes.css"
+    "styles/campaign-calendar.css"
   ],
   "documentTypes": {
     "Actor": {
