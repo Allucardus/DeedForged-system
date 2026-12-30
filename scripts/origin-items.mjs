@@ -9,7 +9,7 @@ class AncestryData extends OriginData {}
 class BackgroundData extends OriginData {}
 class TraitData extends OriginData {
   static defineSchema(){
-    return {...super.defineSchema(),originUuids:new ArrayField(text(),{required:true,nullable:false,initial:()=>[]})};
+    return {...super.defineSchema(),category:text(),goalIds:new ArrayField(text(),{required:true,nullable:false,initial:()=>[]}),originUuids:new ArrayField(text(),{required:true,nullable:false,initial:()=>[]})};
   }
 }
 export const originModels=Object.freeze({ancestry:AncestryData,background:BackgroundData,originTrait:TraitData});

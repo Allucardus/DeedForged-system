@@ -1,3 +1,4 @@
+import {makeGoal, traitCategories} from "./character-goals.mjs";
 import {checkout} from "./starter-shop.mjs";
 import * as E from "./engine.mjs";
 import * as R from "./rules.mjs";
@@ -12,21 +13,31 @@ function checked(result) {
 }
 
 // The item sheet stores UUIDs. The actor sheet stores the chosen trait's
-// name and which of the two origins supplied it.
+// name and which of the four sources supplied it.
 export function identityFor(hero, origins) {
   const identity = {
     ancestry: hero.ancestry.trim() || "Human",
     background: hero.background.trim()
   };
-  if (hero.traits.length > 2) throw Error("Choose up to two traits.");
-  for (let i = 1; i <= 2; i++) {
+  const goal=hero.goal && makeGoal(hero.goal.id,hero.goal.title,hero.goal.description);
+  if (goal) identity.personalGoal=goal;
+  if (hero.traits.length > 4) throw Error("Choose at most four traits.");
+  if (hero.requireIdentity && (!goal || hero.traits.length!==4)) throw Error("Choose one long-term personal goal and four distinct traits.");
+  for (let i = 1; i <= 4; i++) {
     const name = hero.traits[i - 1] || "";
     const traits = origins.filter(x => x.type === "originTrait" && I.identityKey(x.name) === I.identityKey(name));
     const custom = hero.custom.find(x => x.t === "originTrait" && x.n === name);
-    const source = ["ancestry", "background"].find(type => identity[type] && (traits.length ? origins.some(x => x.type === type && I.identityKey(x.name) === I.identityKey(identity[type]) && traits.some(t=>t.system.originUuids?.includes(x.uuid))) : custom?.links?.some(n=>I.identityKey(n)===I.identityKey(identity[type]))));
+    const eligible=[...new Set(traits.flatMap(x=>traitCategories(x,identity,origins)))];
+    if(!traits.length&&custom){
+      if(custom.category==="universal")eligible.push("universal");
+      else if(custom.category==="goal"&&goal&&custom.goalId===goal.id)eligible.push("goal");
+      else for(const type of ["ancestry","background"])if(identity[type]&&custom.links?.some(n=>I.identityKey(n)===I.identityKey(identity[type])))eligible.push(type);
+    }
+    const preferred=hero.traitSources?.[name];
+    const source=eligible.includes(preferred)?preferred:eligible[0];
     if (name && !source) throw Error("Review the origin for " + name + ".");
     identity["originTrait" + i] = name;
-    identity["originSource" + i] = source || "ancestry";
+    identity["originSource" + i] = source || ["ancestry","background","goal","universal"][i-1];
   }
   const errors = I.validateOrigin(identity);
   if (errors.length) throw Error(errors[0]);

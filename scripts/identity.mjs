@@ -1,3 +1,4 @@
+import {GOAL_SOURCES, GOALS, UNIVERSAL_TRAITS} from "./character-goals.mjs";
 // Origin traits are access keys, never innate effects or extra power slots.
 export const tidy=s=>String(s??"").trim().normalize("NFKC").slice(0,60);
 export const identityKey=s=>tidy(s).toLowerCase();
@@ -11,24 +12,28 @@ export const startingLanguages=s=>listLanguages(["Common",ancestryName(s)]);
 export const knownLanguages=s=>listLanguages([...startingLanguages(s),...listLanguages(s?.knownLanguages)]);
 export function originTraits(s){
  const rows=[],seen=new Set();
- for(let n=1;n<=2;n++){
-  const name=tidy(s?.["originTrait"+n]),source=s?.["originSource"+n],origin=source==="ancestry"?ancestryName(s):source==="background"?tidy(s?.background):"",key=identityKey(name);
+ for(let n=1;n<=4;n++){
+  const name=tidy(s?.["originTrait"+n]),source=s?.["originSource"+n],origin=source==="ancestry"?ancestryName(s):source==="background"?tidy(s?.background):source==="goal"?tidy(s?.personalGoal?.title):source==="universal"?"Universal":"",key=identityKey(name);
   if(name&&origin&&!seen.has(key)){seen.add(key);rows.push({name,source,origin});}
  }
  return rows;
 }
 export const traitAllowed=(s,requirement)=>!tidy(requirement)||originTraits(s).some(t=>identityKey(t.name)===identityKey(requirement));
-export function traitReason(a,i){return i?.type==="ability"&&!traitAllowed(a?.system,i.system?.originTrait)?"Requires origin trait: "+tidy(i.system.originTrait):"";}
-export function assertTraitAccess(a,i){const reason=traitReason(a,i);if(reason)throw Error(reason+". Set a matching ancestry or background trait in Identity.");}
+export function traitReason(a,i){return ["ability","specialization","mastery"].includes(i?.type)&&!traitAllowed(a?.system,i.system?.originTrait)?"Requires origin trait: "+tidy(i.system.originTrait):"";}
+export function assertTraitAccess(a,i){const reason=traitReason(a,i);if(reason)throw Error(reason+". Select the matching trait in Identity.");}
 export function validateOrigin(s){
  const errors=[],names=[];
- for(let n=1;n<=2;n++){
+ for(let n=1;n<=4;n++){
   const name=tidy(s?.["originTrait"+n]),source=s?.["originSource"+n];
   if(!name)continue;names.push(identityKey(name));
-  if(!["ancestry","background"].includes(source))errors.push("Trait "+n+": choose ancestry or background.");
+  if(!Object.hasOwn(GOAL_SOURCES,source))errors.push("Trait "+n+": choose a valid trait category.");
   if(source==="background"&&!tidy(s.background))errors.push("Trait "+n+": enter a background first.");
+  if(source==="goal"&&!tidy(s.personalGoal?.title))errors.push("Trait "+n+": choose a personal goal first.");
+  const goal=GOALS.find(g=>g.traits.some(t=>identityKey(t)===identityKey(name)));
+  if(goal&&(source!=="goal"||s.personalGoal?.id!==goal.id))errors.push("Trait "+n+": requires the "+goal.title+" personal goal.");
+  if(UNIVERSAL_TRAITS.some(([t])=>identityKey(t)===identityKey(name))&&source!=="universal")errors.push("Trait "+n+": select the Universal category.");
  }
- if(new Set(names).size!==names.length)errors.push("Choose two different traits.");
+ if(new Set(names).size!==names.length)errors.push("Choose distinct traits (maximum four).");
  return errors;
 }
 

@@ -1,3 +1,4 @@
+import {GOALS, GOAL_SOURCES, makeGoal} from "./character-goals.mjs";
 import {deliverEquipment} from "./starter-shop.mjs";
 import {defeatState} from "./defeat-rules.mjs";
 import * as RT from "./resource-trackers.mjs";
@@ -75,7 +76,7 @@ export const masteryItem=(a,i,thrown=false,weaponId="")=>{
  if(i?.system?.creatureBasic)return null;
  const name=i?.type==="ability"?G.techniqueMastery(i):G.specializationName(i,thrown);
  const key=name==="weapon"?G.specializationName(a.items.get?.(weaponId)??(weaponBound(i)?preferredBoundWeapon(a):preferredMasteryWeapon(a))):name;
- return key?skillItem(a,key,"specialization"):null;
+ const learned=key?skillItem(a,key,"specialization"):null;return learned&&!I.traitReason(a,learned)?learned:null;
 };
 export const weaponH=(a,i,thrown=false,weaponId="")=>i.system.creatureBasic?(i.system.fixedH??0):itemRank(masteryItem(a,i,thrown,weaponId)??{system:{marks:0}});
 export const characterTechnique=(a,i)=>a?.type!=="creature"&&!!G.techniqueMastery(i);
@@ -221,7 +222,7 @@ export function recoveryCapFor(a,i){
  if(!R.healKind(i?.system?.kind))return 2;
  const name=String(i.system.parent||i.system.prerequisite||"");
  const spec=a&&name?skillItem(a,name,"specialization"):null;
- return R.recoveryCap(spec?itemRank(spec):0);
+ return R.recoveryCap(spec&&!I.traitReason(a,spec)?itemRank(spec):0);
 }
 export function propertyCount(p){return Object.keys(R.PROPS).reduce((n,k)=>n+(p[k]??0),0)}
 export const effectiveAllowed=i=>{let allowed=R.healKind(i.system.kind)?(i.system.allowed.includes("V")?i.system.allowed:i.system.allowed+"V"):String(i.system.allowed).replaceAll("V","");return characterTechnique(i.parent,i)?allowed.replaceAll("H",""):allowed;};
@@ -241,7 +242,7 @@ export function poolFor(a,stat,i,p=null,{skill=null,bonus=0,steps={}}={}){
 }
 export const checkSkillRank=(i,skill,a=null)=>{
  if(i?.type==="weapon"&&i.system.creatureBasic)return itemRank(i);
- const selected=skill??(i?.type==="skill"||i?.type==="specialization"?i:null),rank=itemRank(selected??{system:{marks:0}});
+ const selected=skill??(i?.type==="skill"||i?.type==="specialization"?i:null),rank=itemRank(selected&&!I.traitReason(a,selected)?selected:{system:{marks:0}});
  const parent=selected?.type==="specialization"&&a?skillItem(a,selected.system.parent,"skill"):null;
  return Math.max(rank,parent?itemRank(parent):0);
 };
@@ -351,6 +352,7 @@ function buildCheckIntent(a,i,f,context){
  if(weapon&&!thrown&&!s.creatureBasic&&s.skill&&skill&&skill.name!==s.skill&&skill.system.parent!==s.skill)skill=null;
  if(weapon&&!s.creatureBasic)skill=weaponSkill(a,i,thrown,thrown?null:skill);
  if(!ability&&!weapon&&i)skill=i;
+ I.assertTraitAccess(a,skill);
  const minimum=distanceCheck?minimumFor(a,i,skill,distances,thrown,base):base;
  // No duplicate "actions spent" choice for attacks or powers: one extra
  // action is bought per selected boost; the distance tax never buys a boost.
@@ -423,7 +425,7 @@ export async function configureCheck(a,i=null,{attack=false,stat:preferredStat=n
  const context={attack,base,reaction,distanceCheck,declaredTargets,ability,weapon,snapshot};
  const autoThrow=weapon&&T.chooseThrown(i,snapshot.distances,"auto");
  const defaultStat=autoThrow?"AGI":preferredStat&&R.STATS[preferredStat]?preferredStat:statsFor(s.attributes)[0];
- const skillList=a.items.filter(x=>["skill","specialization"].includes(x.type)&&!SK.isGeneralCheck(x.name)).sort((x,y)=>x.name.localeCompare(y.name));
+ const skillList=a.items.filter(x=>["skill","specialization"].includes(x.type)&&!SK.isGeneralCheck(x.name)&&!I.traitReason(a,x)).sort((x,y)=>x.name.localeCompare(y.name));
  const opts=skillList.filter(x=>!weapon||!s.skill||x.name===s.skill||x.system.parent===s.skill||s.thrownRange&&x.name==="Ranged Combat").map(x=>option(x.id,x.name+" • "+R.DICE[itemRank(x)],x.name===(autoThrow?"Ranged Combat":preferredSkill||s.skill),{group:x.type==="specialization"?"Specializations":"Skills",tone:"skills"}));
  const props=ability?["T",...Object.keys(R.PROPS).filter(k=>effectiveAllowed(i).includes(k)),...(characterTechnique(a,i)?["H"]:[])]:["T","S",...(weapon&&isDamage(i)?["H"]:[]),...(weapon&&(T.isRangedWeapon(i)||s.thrownRange)?["R"]:[])];
  let controls=(combatFor(a)?'<p class="df-help"><b>'+remaining+'/'+a.system.action.max+' actions remaining</b> • '+a.system.action.reaction+' reaction remaining.</p>':"");
@@ -482,7 +484,7 @@ export async function ordinary(a,i=null,{stat=null,cr=3,skill:preferredSkill=""}
  owned(a);const f=await configureCheck(a,i,{stat,cr,skill:preferredSkill,attack:i?.type==="weapon"||i?.type==="ability"&&(["physical","mental","control"].includes(i.system.kind)||R.supportKind(i.system.kind))});if(!f)return;requireAction(a,f.actions,f.reaction);
  if(i?.type==="weapon"||i?.type==="ability"&&(["physical","mental","control"].includes(i.system.kind)||R.supportKind(i.system.kind)))return declareAttack(a,i,f);
  if(i?.type==="ability"&&i.system.kind==="defense")throw Error("Choose this defensive power during an opposed exchange instead.");
- let skill=i?.type==="ability"?null:i??a.items.get(f.skillId);
+ let skill=i?.type==="ability"?null:i??a.items.get(f.skillId);I.assertTraitAccess(a,skill);
  if(!skill&&!i&&SK.BASE_SKILLS.includes(f.skillName))skill=await ensureSkill(a,f.skillName);
  const plan=rollBoostPlan(a,i,{stat:f.stat,skill,thrown:f.thrown,boosts:f.boosts,actions:f.actions,minimum:minimumFor(a,i,skill,f.distances,f.thrown),reaction:f.reaction,weaponId:f.weaponId});
  const pool=await pickDice(poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps}),penalty(a,f.stat,f.track,f.agiFree),"Retain dice",{optional:f.adjustDice});if(!pool)return;
@@ -885,7 +887,7 @@ export function validateDeclaration(a,i,f){
  if(!thrown&&!statsFor(i.system.attributes).includes(f.stat))throw Error("Attribute is not eligible for this attack.");
  if(f.track!==(["MIG","AGI","END"].includes(f.stat)?"ph":"mh"))throw Error("Invalid injury track.");
  const skill=f.skillId?a.items.get(f.skillId):null;
- if(f.skillId&&(!skill||!["skill","specialization"].includes(skill.type)))throw Error("Declared skill is not available.");
+ if(f.skillId&&(!skill||!["skill","specialization"].includes(skill.type)))throw Error("Declared skill is not available.");I.assertTraitAccess(a,skill);
  if(thrown&&skill&&skill.name!=="Ranged Combat"&&skill.system.parent!=="Ranged Combat")throw Error("Thrown attack requires Ranged Combat.");
  if(!ability&&!thrown&&!i.system.creatureBasic&&skill&&skill.name!==i.system.skill&&skill.system.parent!==i.system.skill&&skill.name!==G.specializationName(i))throw Error("Choose an eligible weapon skill or specialization.");
  if(!ability&&!i.system.creatureBasic&&skill?.type==="specialization"&&skill.name!==G.specializationName(i,thrown))throw Error("Choose the matching weapon specialization.");
@@ -1372,7 +1374,7 @@ export function acquisitionIssue(a,data){
  I.assertTraitAccess(a,data);
  const pre=data.system.prerequisite,required=data.system.prereqRank??0;
  if(data.type==="specialization"){const parent=skillItem(a,data.system.parent,"skill");if((parent?itemRank(parent):0)<2)return "Specializations unlock when "+data.system.parent+" reaches rank 2 (30 Marks).";}
- if(pre){const prereq=skillItem(a,pre,"specialization")??skillItem(a,pre,"skill"),known=prereq?itemRank(prereq):catalog.some(x=>x.name===pre&&x.type==="skill")?0:-1;if(known<required)return "Prerequisite not met: "+pre+" rank "+required+".";}
+ if(pre){const prereq=skillItem(a,pre,"specialization")??skillItem(a,pre,"skill"),known=prereq&&!I.traitReason(a,prereq)?itemRank(prereq):catalog.some(x=>x.name===pre&&x.type==="skill")?0:-1;if(known<required)return "Prerequisite not met: "+pre+" rank "+required+".";}
  if(["companion","project","mode"].includes(data.type))return "GM approval required for bond, recipe or movement mode access.";
  return "";
 }
@@ -1387,7 +1389,7 @@ function validateAcquisition(a,data){
 }
 async function createAcquisition(a,data,approved=false){
  return withAcquisitionLock(a,data.type,data.name,async()=>{
-  validateAcquisition(a,data);const problem=acquisitionIssue(a,data);if(problem&&!approved)throw Error(problem);
+  validateAcquisition(a,data);I.assertTraitAccess(a,data);const problem=acquisitionIssue(a,data);if(problem&&!approved)throw Error(problem);
   const made=await a.createEmbeddedDocuments("Item",[data]);if(data.type==="armor"&&data.system.tags!=="shield")await equipArmor(a,made[0]);return made[0];
  });
 }
@@ -1397,7 +1399,7 @@ export async function reviewCatalogItem(a,entry,title="Learn / Equip • "+a.nam
  const f=await form(title,C.reviewMarkup(preview)+field("Variant name (optional)",'<input name="variant" placeholder="Leave blank for catalog name">')+
  check("override",game.user.isGM?"Approve access / prerequisite exception":"Request GM approval if access or prerequisites are missing"),"Add / request",[{key:"results",label:"Back to entries"}]);
  if(!f)return;if(f.nav==="results")return null;
- owned(a);const data=acquisitionData(entry,f.variant);validateAcquisition(a,data);const problem=acquisitionIssue(a,data);
+ owned(a);const data=acquisitionData(entry,f.variant);validateAcquisition(a,data);I.assertTraitAccess(a,data);const problem=acquisitionIssue(a,data);
  if(game.user.isGM)return createAcquisition(a,data,!!f.override);
  if(problem&&!f.override)throw Error(problem+" Request GM approval in the review.");
  if(problem||trainingType(data.type)){
@@ -1491,14 +1493,14 @@ export async function chooseStarter(a, wizard = null){
    for (const power of build.powers) validateAcquisition(a, power);
   }
   if(!draft.originSaved){
-   const initial=Object.fromEntries(["ancestry","background","originTrait1","originSource1","originTrait2","originSource2"].map(k=>[k,a.system[k]]));
+   const initial=Object.fromEntries(["ancestry","background",...Array.from({length:4},(_,i)=>["originTrait"+(i+1),"originSource"+(i+1)]).flat()].map(k=>[k,a.system[k]]));
    const identity=build?.identity ?? await validatedDialog({title:"Origin & languages • "+a.name,label:"Save origin & continue",width:590,initial,
-    content:raw=>'<p>Choose an ancestry, background, or both. Blank ancestry means Human. You know Common and your ancestry language. Choose up to two traits tied to those origins; traits only unlock powers, never grant free powers or bonuses.</p>'+field("Ancestry",'<input name="ancestry" value="'+esc(raw.ancestry??"")+'" placeholder="Human">')+field("Background",'<input name="background" value="'+esc(raw.background??"")+'" placeholder="e.g. Sailor">')+[1,2].map(n=>field("Trait "+n,'<input maxlength="60" name="originTrait'+n+'" value="'+esc(raw["originTrait"+n]??"")+'" placeholder="'+(n===1?"Keen Sense":"Seafarer")+'">')+field("Trait "+n+" comes from",select("originSource"+n,[option("ancestry","Ancestry",raw["originSource"+n]!=="background"),option("background","Background",raw["originSource"+n]==="background")]))).join("")+'<p>Example: Elf → Keen Sense → Night Vision. Pick Night Vision as a normal starting power if your GM agrees.</p>',
-    validate:raw=>validation(I.validateOrigin(raw).map(message=>issue("",message)),raw)});
+    content:raw=>'<p>Choose an ancestry, background, or both. Blank ancestry means Human. You know Common and your ancestry language. Choose four traits from ancestry, background, a personal goal, or Universal; traits only unlock options, never grant free powers or bonuses.</p>'+field("Ancestry",'<input name="ancestry" value="'+esc(raw.ancestry??"")+'" placeholder="Human">')+field("Background",'<input name="background" value="'+esc(raw.background??"")+'" placeholder="e.g. Sailor">')+field("Personal goal",select("goalId",[option("","Choose a goal"),...GOALS.map(g=>option(g.id,g.title,raw.goalId===g.id))]))+[1,2,3,4].map(n=>field("Trait "+n,'<input maxlength="60" name="originTrait'+n+'" value="'+esc(raw["originTrait"+n]??"")+'" placeholder="'+(n===1?"Keen Sense":"Seafarer")+'">')+field("Trait "+n+" comes from",select("originSource"+n,Object.entries(GOAL_SOURCES).map(([k,label])=>option(k,label,raw["originSource"+n]===k))))).join("")+'<p>Example: Elf → Keen Sense → Night Vision. Pick Night Vision as a normal starting power if your GM agrees.</p>',
+    validate:raw=>{const identity={...raw,personalGoal:makeGoal(raw.goalId)??a.system.personalGoal??{}};return validation(I.validateOrigin(identity).map(message=>issue("",message)),identity)}});
    if(!identity)return;
    draft={...draft,originSaved:true};
    if (build) draft.order = build.order;
-   await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),"system.starterDraft":draft});
+   await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),...(identity.personalGoal?{"system.personalGoal":identity.personalGoal}:{}),"system.starterDraft":draft});
   }
   if(!draft.tier||!draft.skillsSaved||existing.length!==5||SK.startTier(draft.tier).rank===1&&!Object.hasOwn(R.STATS,draft.startingStat??"")){
    const ctx = {

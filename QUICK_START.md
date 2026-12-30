@@ -1,3 +1,7 @@
+## v0.4.16 — Goals & Traits
+
+In the existing character creation wizard, after Background choose an enduring Personal Goal, then select four distinct traits in any combination from ancestry, background, goal and Universal. Each goal offers two trait options, not two free traits. You still choose five skills and three powers. An entry marked Universal has no trait requirement; a trait-locked entry also needs its standard prerequisites. Use the Personal story goal button by the shared points to record progress and choose an adventure milestone; only the GM may approve the existing once-per-hero-per-adventure award.
+
 ## Current defeat rules (0.4.10)
 
 At 0 PH a hero is Downed; at 0 MH they are Overwhelmed. Either prevents normal actions, reactions or active defense. Stabilization does not restore health. Both tracks must rise above 0 to act. No automatic death, death saves or death clock. Permanent player-character death requires GM and player agreement.

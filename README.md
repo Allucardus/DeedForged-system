@@ -1,4 +1,12 @@
-> **Current playtest 0.4.12:** see [rules and review notes](RELEASE_0.4.12.md). Older release notes below are historical.
+> **Current playtest 0.4.16:** see [release notes](RELEASE_0.4.16.md). Older release notes below are historical.
+
+## v0.4.16 — Personal Goals and four-source traits
+
+- The programmer's nine-step wizard, custom power designer and coin-based equipment shop are retained. Step 5 now contains one enduring Personal Goal and four distinct traits chosen freely from ancestry, background, Personal Goal and Universal.
+- Native compendiums include 16 goals (32 goal-linked traits), 12 Universal traits and the existing 11 ancestry/background traits. Owners can choose eligible custom traits with GM approval.
+- Powers, specialties and character-owned mastery can require a trait; blank requirement means universal. No free abilities, extra starting slots, changes to advancement, or automatic points.
+- Log recurring goal milestones through the existing Personal story goal control. The GM still awards the existing +1 shared point once per hero per adventure. Existing learned items and their Marks are not rewritten.
+- [Character Goals & Traits PDF](https://github.com/Allucardus/Deedforge-PDF-s/blob/main/Deedforged_Character_Goals_and_Traits_v0.4.16.pdf).
 
 ## v0.4.15 — campaign-themed calendar
 

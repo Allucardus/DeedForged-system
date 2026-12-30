@@ -14,7 +14,7 @@ test("Native origin packs have valid Items and resolve all trait references",asy
  const temp=await mkdtemp(join(tmpdir(),"deedforged-origins-"));
  const index=new Map(),traits=[];
  try{
-  for(const [name,type,count] of [["ancestries","ancestry",17],["backgrounds","background",16],["origin-traits","originTrait",11]]){
+  for(const [name,type,count] of [["ancestries","ancestry",17],["backgrounds","background",16],["origin-traits","originTrait",55]]){
    const pack=manifest.packs.find(p=>p.name===name);
    assert.equal(pack.type,"Item");
    assert.equal(pack.ownership.PLAYER,"OBSERVER");
@@ -41,6 +41,7 @@ test("Native origin packs have valid Items and resolve all trait references",asy
   const examples=new Map([["Keen Sense","Elf"],["Seafarer","Sailor"],["Machine Interface","Synthetic"],["Sure Footed","Mountain Guide"]]);
   for(const trait of traits){
    const links=trait.system.originUuids;
+   if(trait.system.category==="goal"||trait.system.category==="universal"){assert.equal(links.length,0);continue;}
    assert.ok(links.length>0);
    assert.equal(new Set(links).size,links.length);
    for(const uuid of links)assert.ok(["ancestry","background"].includes(index.get(uuid)?.type),trait.name+" → "+uuid);
@@ -54,7 +55,7 @@ test("Native origin packs have valid Items and resolve all trait references",asy
  }
  const stock=await readStockItems(),origins=await loadBrowserOrigins(packs);
  const entries=browserEntries([...stock,...origins]);
- assert.equal(entries.filter(x=>x.reference).length,44);
+ assert.equal(entries.filter(x=>x.reference).length,88);
  assert.equal(new Set(entries.map(x=>x.key)).size,entries.length);
  const find=name=>entries.find(x=>x.reference&&x.n===name);
  const keen=find("Keen Sense"),elf=find("Elf"),sailor=find("Seafarer");
@@ -72,8 +73,10 @@ test("Native origin packs have valid Items and resolve all trait references",asy
  Object.assign(actor.system,{originTrait1:"Seafarer",originSource1:"background",originTrait2:"Custom",originSource2:"ancestry"});
  state=actorState(actor,entries);
  assert.ok(state.owned.has(sailor.id));
- assert.match(state.issue(keen),/slots/);
+ assert.equal(state.issue(keen),"");
+ Object.assign(actor.system,{originTrait3:"Alertness",originSource3:"universal",originTrait4:"Athletic Training",originSource4:"universal"});
+ assert.match(actorState(actor,entries).issue(keen),/slots/);
  packs.get("deedforged.ancestries").visible=false;
- assert.equal((await loadBrowserOrigins(packs)).length,27);
+ assert.equal((await loadBrowserOrigins(packs)).length,71);
  }finally{await rm(temp,{recursive:true,force:true});}
 });

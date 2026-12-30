@@ -16,7 +16,7 @@
   </div>
   <section class="df-panel df-origin-links">
     {{#if trait}}
-      <strong>Eligible origins</strong>
+      <strong>Trait category</strong><p>{{#if sys.category}}{{sys.category}}{{else}}Ancestry / Background{{/if}}</p><strong>Eligible origins</strong>
       <p>With GM approval, any one of these origins qualifies a hero for this trait.</p>
       {{#if canEdit}}
         <div data-origin-drop>
@@ -35,7 +35,7 @@
     {{else}}
       <strong>Origin traits</strong>
       <p>Open an Origin Trait and drag this {{kind}} from Items or a compendium into its Eligible origins area.</p>
-      <p>A hero can choose up to two distinct traits. Both can come from the same origin.</p>
+      <p>A hero chooses four distinct traits from any combination of ancestry, background, personal goal and universal.</p>
     {{/if}}
   </section>
 </div>

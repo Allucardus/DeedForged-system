@@ -66,7 +66,7 @@ export function validatePower(raw,ctx){
   if(c.ranged&&(!String(f.range??"").trim()||!Number.isInteger(Number(f.range))||Number(f.range)<5||Number(f.range)>10000||Number(f.range)%5!==0))errors.push(issue("range","Enter a range of 5–10,000 feet, in 5-foot steps."));
   if(f.parent&&!ctx.skills.some(s=>norm(s)===norm(f.parent)))errors.push(issue("parent","Choose an available skill or leave related skill blank."));
  }
- if(f.originTrait&&!(ctx.originTraits??[]).some(t=>identityKey(t.name)===identityKey(f.originTrait)))errors.push(issue("originTrait","Choose a trait from your ancestry or background, or leave this power unrestricted."));
+ if(f.originTrait&&!(ctx.originTraits??[]).some(t=>identityKey(t.name)===identityKey(f.originTrait)))errors.push(issue("originTrait","Choose one of your four selected traits, or leave this power unrestricted."));
  if(!ctx.gm&&!f.approved)errors.push(issue("approved","Confirm that your GM approved the power."));
  if(!errors.length){
   try{data=makePower(f,ctx);}catch(e){const message=e.message??String(e),field=/range/i.test(message)?"range":/action|reaction/i.test(message)?"cost":/skill/i.test(message)?"parent":/area|target|self/i.test(message)?"target":"kind";errors.push(issue(field,message));}

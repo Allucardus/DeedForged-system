@@ -1,3 +1,4 @@
+import {GOALS,makeGoal,appendMilestone} from "./character-goals.mjs";
 import * as E from "./engine.mjs";
 import {POINT_EFFECTS,resetPointPools,spendEffect,authorizeExtraHeal} from "./point-rules.mjs";
 export const POINT_THEMES={fantasy:["Destiny Points","Doom Points","✦","◆"],horror:["Hope Points","Horror Points","✧","☠"],scifi:["Resolve Points","Entropy Points","⬡","◈"],superhero:["Cosmic Points","Villain Points","✦","ϟ"],western:["Grit Points","Outlaw Points","★","◆"],postapocalyptic:["Survival Points","Ruin Points","◆","☢"],steampunk:["Ingenuity Points","Havoc Points","⚙","◆"],cyberpunk:["Edge Points","Corruption Points","⬡","ϟ"],mixed:["Fortune Points","Threat Points","✦","◆"]};
@@ -55,23 +56,39 @@ async function awardAdventureEvent(old,catalog){
  for(const actor of game.actors.contents.filter(a=>a.type==="character"&&a.hasPlayerOwner)){
   const g=actor.getFlag(E.ID,"storyGoal");
   if(g?.adventure!==a.id)continue;
-  const goal=a.goals.find(x=>x.id===g.goal);if(goal&&!old.claimed.includes(a.id+":goal:"+actor.id))goals.push(E.option("goal:"+actor.id,actor.name+" • "+goal.title+" (+1)"));
+  const goal=g.goal==="campaign:"+actor.system.personalGoal?.id?actor.system.personalGoal:a.goals.find(x=>x.id===g.goal);if(goal&&!old.claimed.includes(a.id+":goal:"+actor.id))goals.push(E.option("goal:"+actor.id,actor.name+" • "+goal.title+" (+1)"));
  }
  const f=await E.form("Award adventure reward",'<p>'+E.esc(a.title)+' · select a completed event or personal goal. Once per event and once per hero per adventure.</p>'+E.field("Reward",E.select("event",[...eventOptions,...goals])),"Award");
  if(!f)return;const e=a.events.find(e=>e.id===f.event);
  if(e)return save(updatePool(current(),e.side,e.points,e.title,a.id+":"+e.id));
- if(f.event?.startsWith("goal:")&&goals.length){const id=f.event.slice(5),actor=game.actors.get(id);if(actor?.getFlag(E.ID,"storyGoal")?.adventure===a.id)return save(updatePool(current(),"player",1,actor.name+" personal goal",a.id+":"+f.event));}
+ if(f.event?.startsWith("goal:")&&goals.length){const id=f.event.slice(5),actor=game.actors.get(id);const selection=actor?.getFlag(E.ID,"storyGoal");
+  if(selection?.adventure===a.id&&(!selection.goal.startsWith("campaign:")||selection.goal==="campaign:"+actor.system.personalGoal?.id))return save(updatePool(current(),"player",1,actor.name+" personal goal milestone",a.id+":"+f.event));}
 }
 export async function chooseStoryGoal(){
- const pool=current(),a=(await adventureEvents()).find(a=>a.id===pool.adventure);
- if(!a){ui.notifications.warn("The GM must start an adventure to offer personal goals.");return;}
+ const pool=current(),adventure=(await adventureEvents()).find(a=>a.id===pool.adventure);
  const actors=game.actors.contents.filter(x=>x.type==="character"&&x.isOwner&&(game.user.isGM?x.hasPlayerOwner:true));
  if(!actors.length)throw Error("No owned hero available.");
- const f=await E.form("Personal story goal • "+a.title,E.field("Hero",E.select("actor",actors.map(x=>E.option(x.id,x.name))))+"<p>Choose one goal; when achieved, tell the GM.</p>"+E.field("Goal",E.select("goal",a.goals.map(g=>E.option(g.id,g.title+" — "+g.description)))),"Choose");
- if(!f)return;const actor=actors.find(x=>x.id===f.actor),goal=a.goals.find(g=>g.id===f.goal);
- if(!actor||!goal||!actor.isOwner)throw Error("Choose an owned hero and valid goal.");
- if(pool.claimed.includes(a.id+":goal:"+actor.id))throw Error("This hero already earned a goal reward.");
- await actor.setFlag(E.ID,"storyGoal",{adventure:a.id,goal:goal.id,title:goal.title,description:goal.description});ui.notifications.info("Personal goal: "+goal.title);
+ const pick=await E.form("Personal story goal",E.field("Hero",E.select("actor",actors.map(x=>E.option(x.id,x.name)))),"Open goal");
+ if(!pick)return;
+ const actor=actors.find(x=>x.id===pick.actor);if(!actor?.isOwner)throw Error("Choose an owned hero.");
+ let goal=actor.system.personalGoal;
+ if(!goal?.id){
+  const f=await E.form("Choose a long-term personal goal • "+actor.name,E.field("Goal",E.select("id",[...GOALS.map(g=>E.option(g.id,g.title+" — "+g.description)),E.option("custom","Custom (agree with GM)")]))+E.field("Custom goal title",'<input name="title" maxlength="60">')+E.field("Custom pursuit and milestones",'<textarea name="description" maxlength="500"></textarea>'),"Save goal");
+  if(!f)return;goal=makeGoal(f.id,f.title,f.description);
+  if(!goal)throw Error("Give your custom goal a name and enduring objective.");
+  await actor.update({"system.personalGoal":goal});
+ }
+ const old=actor.getFlag(E.ID,"storyGoal");
+ const choices=[E.option("record","Record progress (no automatic points)"),...(adventure?[E.option("campaign:"+goal.id,"Advance "+goal.title+" in this adventure"),...adventure.goals.map(g=>E.option(g.id,"Adventure milestone: "+g.title+" — "+g.description))]:[])];
+ const form=await E.form("Personal story goal • "+actor.name,"<h3>"+E.esc(goal.title)+"</h3><p>"+E.esc(goal.description)+"</p><p><b>Possible milestones:</b> "+E.esc(goal.milestones)+"</p>"+(goal.progress??[]).slice(-10).map(x=>"<p>• "+E.esc(x)+"</p>").join("")+(adventure&&old?.adventure===adventure.id?"<p>Current adventure milestone: "+E.esc(old?.title)+"</p>":"")+E.field("Action",E.select("operation",choices))+E.field("Milestone or progress note",'<textarea name="note" maxlength="500" placeholder="What changed?"></textarea>')+"<p>Only the GM can award the existing +1 personal-goal point once per hero per adventure.</p>","Save");
+ if(!form)return;
+ if(form.operation==="record"){await actor.update({"system.personalGoal":appendMilestone(goal,form.note)});return;}
+ if(!adventure||pool.claimed.includes(adventure.id+":goal:"+actor.id))throw Error("No available adventure goal reward.");
+ const selected=form.operation==="campaign:"+goal.id?goal:adventure.goals.find(g=>g.id===form.operation);
+ if(!selected)throw Error("Choose a valid milestone.");
+ if(form.note?.trim())await actor.update({"system.personalGoal":appendMilestone(goal,form.note)});
+ await actor.setFlag(E.ID,"storyGoal",{adventure:adventure.id,goal:form.operation,title:selected.title,description:selected.description});
+ ui.notifications.info("Adventure milestone: "+selected.title);
 }
 export function renderPointBars(){
  if(!globalThis.document||!game?.ready)return;

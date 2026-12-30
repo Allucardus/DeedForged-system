@@ -1,3 +1,4 @@
+import {GOALS, GOAL_SOURCES, makeGoal} from "./character-goals.mjs";
 import {startingCoins, quote, priced} from "./starter-shop.mjs";
 import * as E from "./engine.mjs";
 import * as SK from "./skill-system.mjs";
@@ -33,7 +34,7 @@ function wizardRows(origins) {
     attr: s.attributes,
     key: type + ':' + s.key,
     price: s.price,
-    links: (s.originUuids || []).map(id => names.get(id)).filter(Boolean)
+    category: s.category, goalIds: s.goalIds || [], links: (s.originUuids || []).map(id => names.get(id)).filter(Boolean)
   })).sort((a, b) => a.n.localeCompare(b.n));
 }
 function mount(root, actor, art, origins, app) {
@@ -51,9 +52,9 @@ function mount(root, actor, art, origins, app) {
 
   const $ = s => root.querySelector(s),
     esc = x => String(x ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
-    steps = ['Identity', 'Ancestry', 'Appearance', 'Background', 'Origin traits', 'Skills', 'Powers', 'Equipment', 'Review'],
-    titles = ['Who is your hero?', 'Choose an ancestry', 'Choose a portrait', 'What did you do before?', 'Choose your origin traits', 'Choose five skills', 'Choose three powers', 'Buy starting equipment', 'Review your hero'],
-    tips = ['Start with a name and a short idea. You can change both later.', 'Your ancestry sets your starting language. Human is the default.', 'Choose a portrait or browse your files. Appearance has no effect on your abilities.', 'Pick a former occupation or leave it open. You can still learn any skill.', 'Choose up to two with GM approval. Both can come from the same origin.', 'Pick the broad skills you want your hero to be good at.', 'Browse the library or design a custom power.', 'Buy gear or sell it back at full price. Keep every coin you don’t spend.', 'Select Edit to revisit any choice. Your draft stays on this device.'],
+    steps = ['Identity', 'Ancestry', 'Appearance', 'Background', 'Goals & traits', 'Skills', 'Powers', 'Equipment', 'Review'],
+    titles = ['Who is your hero?', 'Choose an ancestry', 'Choose a portrait', 'What did you do before?', 'Choose a personal goal and four traits', 'Choose five skills', 'Choose three powers', 'Buy starting equipment', 'Review your hero'],
+    tips = ['Start with a name and a short idea. You can change both later.', 'Your ancestry sets your starting language. Human is the default.', 'Choose a portrait or browse your files. Appearance has no effect on your abilities.', 'Pick a former occupation or leave it open. You can still learn any skill.', 'Set a long-term campaign goal, then choose four traits from any combination of the four sources.', 'Pick the broad skills you want your hero to be good at.', 'Browse the library or design a custom power.', 'Buy gear or sell it back at full price. Keep every coin you don’t spend.', 'Select Edit to revisit any choice. Your draft stays on this device.'],
     stats = ['Might', 'Agility', 'Endurance', 'Reason', 'Awareness', 'Presence'],
     attrs = ['Physical strength', 'Speed and coordination', 'Stamina and toughness', 'Analysis and invention', 'Noticing your surroundings', 'Influence and expression'],
     types = ['', 'ancestry', '', 'background', 'originTrait', 'skill', 'ability'],
@@ -71,7 +72,7 @@ function mount(root, actor, art, origins, app) {
     const custom = traits.filter(t => !rows.some(r => r.t === 'originTrait' && r.n === t.name)).map(t => ({
       t: 'originTrait',
       n: t.name,
-      links: [t.origin],
+      links: [t.origin], category: t.source, goalId: actor.system.personalGoal?.id,
       d: 'From the character sheet',
       custom: true
     }));
@@ -83,7 +84,7 @@ function mount(root, actor, art, origins, app) {
       upload: old,
       ancestry,
       background: actor.system.background || '',
-      traits: traits.map(x => x.name),
+      traits: traits.map(x => x.name), goal: actor.system.personalGoal?.id ? actor.system.personalGoal : null, traitSources: Object.fromEntries(traits.map(t=>[t.name,t.source])), requireIdentity: true,
       stat: '',
       skills: [],
       powers: [],
@@ -112,6 +113,7 @@ function mount(root, actor, art, origins, app) {
   // An old wishlist was never permission to spend coins. Keep it visible
   // as a reminder while the player decides which items to buy.
   h.budget = startingCoins();
+  h.requireIdentity = true; h.traitSources ??= {}; h.goal ??= null; if(h.step>4&&(!h.goal||h.traits.length!==4))h.step=4;
   h.cart ??= {};
   if (h.gear?.length && h.step === 8) h.step = 7;
   function bill() {
@@ -149,10 +151,17 @@ function mount(root, actor, art, origins, app) {
     total = () => Object.values(h.bonus).reduce((a, b) => a + b, 0),
     findPower = n => by('ability', n) || h.custom.find(x => x.t === 'ability' && x.n === n),
     findTrait = n => by('originTrait', n) || h.custom.find(x => x.t === 'originTrait' && x.n === n);
-  // Origin traits use either of the two selected origins. Powers check trained skills.
+  function traitSources(r){
+    if(!r)return [];
+    if(r.category==='universal')return ['universal'];
+    if(r.category==='goal')return h.goal?.id&&(r.goalIds?.includes(h.goal.id)||r.goalId===h.goal.id)?['goal']:[];
+    return ['ancestry','background'].filter(key=>h[key]&&r.links?.some(n=>I.identityKey(n)===I.identityKey(h[key])));
+  }
+  const traitLabel=r=>traitSources(r).map(k=>GOAL_SOURCES[k]).join(' / ') || (r?.category==='goal'?'Personal Goal':r?.links?.join(' or ')||'Unlinked trait');
+  // Powers still check normal skill prerequisites as well as selected traits.
   function reason(r) {
     if (!r) return 'Missing entry';
-    if (r.t === 'originTrait') return r.links.some(n => source().some(x=>I.identityKey(x)===I.identityKey(n))) ? '' : 'Needs ' + r.links.join(' or ');
+    if (r.t === 'originTrait') return traitSources(r).length ? '' : 'Needs ' + (r.category==='goal' ? 'matching personal goal' : r.links.join(' or '));
     if (r.t !== 'ability') return '';
     if (r.o && !h.traits.some(n => I.identityKey(n) === I.identityKey(r.o))) return 'Requires ' + r.o;
     if (r.k === 'bond' && h.powers.some(n => n !== r.n && findPower(n)?.k === 'bond')) return 'Only one bond';
@@ -168,6 +177,8 @@ function mount(root, actor, art, origins, app) {
     if (i === 7) return bill().error;
     if (i === 0 && !h.name.trim()) return 'Give your hero a name to continue.';
     if (i === 5 && h.skills.some(n => !by('skill', n))) return 'Replace unavailable skills.';
+    if(i===4 && !makeGoal(h.goal?.id,h.goal?.title,h.goal?.description))return 'Choose a long-term personal goal.';
+    if(i===4 && h.traits.length!==4)return 'Choose four distinct traits.';
     if (i === 4 && h.traits.some(n => reason(findTrait(n)))) return 'Remove the highlighted traits or change your origin.';
     if (i === 5 && !h.tier && !h.stat) return 'Choose one trained attribute.';
     if (i === 5 && h.skills.length !== 5) return 'Choose ' + (5 - h.skills.length) + ' more skill' + (h.skills.length === 4 ? '' : 's') + '.';
@@ -204,7 +215,7 @@ function mount(root, actor, art, origins, app) {
   function summary() {
     let s = '<div class="hero"><div class="eyebrow">Your hero</div><div class="face"><img alt="" src="' + portrait() + '"></div><h2>' + esc(h.name.trim() || 'Unnamed hero') + '</h2><p>' + esc([h.ancestry, h.background].filter(Boolean).join(' · ')) + '</p>' + (h.step !== 2 && h.name.trim() ? btn('appearance', 'Change portrait', '', 'text') : '') + '</div><div class="stats">';
     const stat = (i, key, value, num, max) => btn('go', '<div class="flex"><small>' + key + '</small>' + (max ? '<b class="mint">' + num + ' / ' + max + '</b>' : '') + '</div>' + esc(value) + (max ? meter(num, max) : ''), i, 'stat', i > h.seen);
-    s += tierSummary() + stat(4, 'Origin traits', h.traits.join(', '), h.traits.length, 2) + stat(5, 'Skills', h.skills.join(', '), h.skills.length, 5) + stat(6, 'Powers', h.powers.join(', '), h.powers.length, 3) + stat(7, 'Equipment', bill().spent + 'c spent · ' + bill().remaining + 'c left') + stat(1, 'Languages', [...new Set(['Common', h.ancestry])].join(', '));
+    s += tierSummary() + stat(4, 'Goals & traits', (h.goal?.title ? h.goal.title+' · ' : '')+h.traits.join(', '), h.traits.length, 4) + stat(5, 'Skills', h.skills.join(', '), h.skills.length, 5) + stat(6, 'Powers', h.powers.join(', '), h.powers.length, 3) + stat(7, 'Equipment', bill().spent + 'c spent · ' + bill().remaining + 'c left') + stat(1, 'Languages', [...new Set(['Common', h.ancestry])].join(', '));
     $('aside').innerHTML = s + '</div>';
     nav();
     save();
@@ -303,7 +314,7 @@ function mount(root, actor, art, origins, app) {
       g = group(),
       t = types[i],
       limit = {
-        4: 2,
+        4: 4,
         5: 5,
         6: 3
       }[i],
@@ -311,10 +322,15 @@ function mount(root, actor, art, origins, app) {
       out = '';
     if (i === 5) out += training();
     let chosen = g ? h[g] : [h[t]];
-    if (i === 4) out += '<div class="note">' + esc(source().filter(Boolean).join(' · ')) + '<br>Traits unlock options. Any power you learn still uses a power slot.</div>';
+    if (i === 4) {
+      out += '<section class="training"><b class="gold">Personal Goal</b><small>Choose one enduring campaign goal. Work toward milestones throughout play; the listed traits become available to select, not free traits.</small><details '+(!h.goal?'open':'')+'><summary>'+esc(h.goal?.title||'Choose a long-term goal')+'</summary><div class="choice-list">'+GOALS.map(g=>card('goal',g.title,g.description,g.id,h.goal?.id===g.id,'<small class="mint">Traits: '+esc(g.traits.join(', '))+'</small>')).join('')+card('goal','Custom goal','Define a recurring pursuit with your GM.','custom',h.goal?.id==='custom')+'</div></details>';
+      if(h.goal?.id==='custom')out += field('goalTitle','Goal name',h.goal.title,'e.g. Restore my homeland')+field('goalDescription','Long-term pursuit and recurring milestones',h.goal.description,'What will you work toward?',500);
+      else if(h.goal)out += '<div class="note">'+esc(h.goal.description)+'<br><b>Milestones:</b> '+esc(h.goal.milestones)+'<br><b>Available traits:</b> '+esc(GOALS.find(g=>g.id===h.goal.id)?.traits.join(', '))+'</div>';
+      out += '</section><div class="note">Choose exactly four traits in any combination. They unlock powers, specialties, and mastery options; each still uses its normal slot or advancement.</div><div class="tags">'+['',...Object.keys(GOAL_SOURCES)].map(k=>btn('filter',GOAL_SOURCES[k]||'All',k,'chip'+(filter===k?' pick':''))).join('')+'</div>';
+    }
     if (i === 5 && suggest.length === 5) out += '<div class="note">Suggested for ' + esc(h.background) + ' · ' + esc(suggest.join(', ')) + '<br>' + btn('suggest', 'Use these five skills', '', 'text') + '</div>';
     if (i === 6) out += '<div class="note">Stock powers start with points in Power. Expand a selected power to adjust its upgrades. Use Custom to design your own.</div>';
-    if (adding) out += '<div class="pane">' + field('customName', 'Custom ' + ['', 'ancestry', '', 'background', 'trait', '', 'power'][i], '', 'Name') + (i === 4 ? '<label class="field">Comes from<select id="from">' + source().filter(Boolean).map(n => '<option>' + esc(n) + '</option>').join('') + '</select></label>' : '') + '<div class="flex">' + btn('create', 'Use custom entry', '', 'primary') + btn('custom', 'Cancel') + '</div></div>';
+    if (adding) out += '<div class="pane">' + field('customName', 'Custom ' + ['', 'ancestry', '', 'background', 'trait', '', 'power'][i], '', 'Name') + (i === 4 ? '<label class="field">Comes from<select id="from">' + Object.entries(GOAL_SOURCES).filter(([k])=>k==='universal'||k==='goal'&&h.goal||h[k]).map(([k,n]) => '<option value="'+k+'">' + esc(n) + '</option>').join('') + '</select></label>' : '') + '<div class="flex">' + btn('create', 'Use custom entry', '', 'primary') + btn('custom', 'Cancel') + '</div></div>';
     out += '<div class="sticky"><div class="bar"><input type="search" id="search" aria-label="Search" placeholder="Search ' + steps[i].toLowerCase() + '…" value="' + esc(query) + '">' + ([4, 6].includes(i) ? '<label><input id="eligible" type="checkbox" ' + (eligible ? 'checked' : '') + '> Eligible only</label>' : '') + ([1, 3, 4, 6].includes(i) ? btn('custom', adding ? 'Close' : '+ Custom', '', 'text') : '') + '</div>';
     if (i === 7) {
       const {spent, remaining, error} = bill();
@@ -367,18 +383,19 @@ function mount(root, actor, art, origins, app) {
         if (links.length) tag = 'Linked traits · ' + links.join(', ');
       }
       if (i === 3 && !tag) tag = r.custom ? 'Custom' : r.d.includes('Suggested skills') ? '5 suggested skills' : '';
-      if (i === 4) tag = 'From ' + r.links.join(' or ');
+      if (i === 4) {if(filter && !traitSources(r).includes(filter) && !(r.category===filter&&!eligible))return ''; tag = traitLabel(r);}
       if (i === 5) tag = (suggest.includes(r.n) ? 'Suggested · ' : '') + (r.attr || '');
       if (i === 6) tag = r.custom ? 'Custom draft' : r.p ? r.p + ' · rank ' + (r.r || 0) : r.k === 'bond' ? 'Companion bond' : 'No listed skill requirement';
+      if(i===6)tag+=(r.o?' · Requires '+r.o:' · Universal');
       if (!words.every(w => (r.n + ' ' + r.d + ' ' + tag).toLowerCase().includes(w))) return '';
       if (i === 1) return ancestryCard(r, pick);
       if (i !== 4) return choiceRow(r, pick, why, tag);
       return card('choose', r.n, r.d, r.n, pick, '<small class="' + (why ? 'error' : 'mint') + '">' + esc(why || tag) + '</small>', r, !!why && !pick);
-    }).join('') || '<div class="pane"><p>' + (i === 4 && eligible ? 'No matching traits. Try a custom trait with GM approval, or continue without one.' : 'No matches. Try clearing the search or changing the filters.') + '</p></div>';
+    }).join('') || '<div class="pane"><p>' + (i === 4 && eligible ? 'No matching traits. Choose another category or create a custom trait with GM approval.' : 'No matches. Try clearing the search or changing the filters.') + '</p></div>';
   }
   // Keep the tier with the skills in Review so its Edit button returns to Skills.
   function review() {
-    let lines = [h.name + ' · ' + (h.concept || 'No concept entered'), h.ancestry + ' · Languages: ' + [...new Set(['Common', h.ancestry])].join(', '), h.pic < 0 ? 'Chosen portrait' : portraits[h.pic][0], h.background || 'None', h.traits.map(n => n + ' (' + findTrait(n).links.filter(l => source().includes(l)).join(' or ') + ')').join(', ') || 'None', tier().name + ' · Rank ' + tier().rank + ' · ' + tier().marks + ' Marks per skill and power · ' + tier().health + ' PH / ' + tier().health + ' MH' + (!h.tier ? ' · ' + h.stat + ' trained' : ' · ' + tier().statMarks + ' Marks per attribute') + '\n' + h.skills.join(', '), h.powers.map(n => n + (findPower(n).custom ? ' — ' + findPower(n).d : '')).join('\n'), receipt()];
+    let lines = [h.name + ' · ' + (h.concept || 'No concept entered'), h.ancestry + ' · Languages: ' + [...new Set(['Common', h.ancestry])].join(', '), h.pic < 0 ? 'Chosen portrait' : portraits[h.pic][0], h.background || 'None', (h.goal?.title||'No goal')+' — '+(h.goal?.description||'')+'\n'+h.traits.map(n => n + ' (' + traitLabel(findTrait(n)) + ')').join(', '), tier().name + ' · Rank ' + tier().rank + ' · ' + tier().marks + ' Marks per skill and power · ' + tier().health + ' PH / ' + tier().health + ' MH' + (!h.tier ? ' · ' + h.stat + ' trained' : ' · ' + tier().statMarks + ' Marks per attribute') + '\n' + h.skills.join(', '), h.powers.map(n => n + (findPower(n).custom ? ' — ' + findPower(n).d : '')).join('\n'), receipt()];
     let marks = h.one ? '<div class="pane"><div class="bar"><h3>One-shot Marks</h3><b id="used">' + total() + ' / 40</b></div><p>Spend up to 20 per skill or power and 25 per attribute. Unspent Marks are lost at the table.</p><div class="marks">' + [...stats, ...h.skills, ...h.powers].map((n, i) => '<label>' + esc(n) + '<input type="number" min="0" max="' + (i < 6 ? 25 : 20) + '" data-mark="' + esc(n) + '" value="' + (Number(h.bonus[n]) || 0) + '"></label>').join('') + '</div></div>' : '';
     return '<div class="note">Apply this build to your sheet when ready. Purchases go into your inventory unequipped. Any coins left go to your sheet.</div>' + lines.map((l, i) => '<div class="pane"><div class="flex spread"><b class="gold">' + steps[i] + '</b>' + btn('go', 'Edit', i, 'text') + '</div><p>' + esc(l) + '</p></div>').join('') + marks;
   }
@@ -447,6 +464,7 @@ function mount(root, actor, art, origins, app) {
       if (same && !same.disabled) same.focus({preventScroll:true});
       return;
     }
+    if(a==='goal'){if(h.goal?.id!==v)h.goal=v==='custom'?{id:'custom',title:'',description:''}:makeGoal(v);paint(true);return;}
     if (a === 'go') return go(+v);
     if (a === 'next') {
       if (issue(i)) {
@@ -608,13 +626,13 @@ function mount(root, actor, art, origins, app) {
       const n = $('#customName').value.trim();
       if (!n) return tell('Fill in the custom entry first.');
       if ([...rows, ...h.custom].some(r => (r.t === t || i === 6 && ['skill', 'specialization'].includes(r.t)) && r.n.toLowerCase() === n.toLowerCase()) || stats.some(x => x.toLowerCase() === n.toLowerCase())) return tell('That name is already in use. Choose another.');
-      if (g && h[g].length >= (i === 4 ? 2 : 3)) return tell('Remove an existing choice first.');
+      if (g && h[g].length >= (i === 4 ? 4 : 3)) return tell('Remove an existing choice first.');
       h.custom.push({
         n,
         t,
         d: 'Custom entry',
         custom: true,
-        links: i === 4 ? [$('#from').value] : []
+        category: i===4?$('#from').value:'', goalId: h.goal?.id, links: i === 4 && h[$('#from').value] ? [h[$('#from').value]] : []
       });
       v = n;
       adding = false;
@@ -628,11 +646,12 @@ function mount(root, actor, art, origins, app) {
         if (i === 1 && !h.manualPic) h.pic = matchingArt(v)[0] ?? 0;
       } else if (h[g].includes(v)) h[g] = h[g].filter(n => n !== v);else {
         if (h[g].length >= {
-          traits: 2,
+          traits: 4,
           skills: 5,
           powers: 3
         }[g]) return tell('Remove a choice before adding another.');
         h[g].push(v);
+        if(i===4){const available=traitSources(findTrait(v));h.traitSources[v]=available.includes(filter)?filter:available[0];}
       }
     }
     for (let n of Object.keys(h.bonus)) if (![...stats, ...h.skills, ...h.powers].includes(n)) delete h.bonus[n];
@@ -640,6 +659,7 @@ function mount(root, actor, art, origins, app) {
   });
   root.addEventListener('input', ev => {
     let el = ev.target;
+    if(el.id==='goalTitle'||el.id==='goalDescription'){h.goal[el.id==='goalTitle'?'title':'description']=el.value;summary();return;}
     if (el.id === 'name' || el.id === 'concept') {
       h[el.id] = el.value;
       summary();
@@ -655,6 +675,7 @@ function mount(root, actor, art, origins, app) {
   });
   root.addEventListener('change', ev => {
     const el = ev.target;
+    if(el.id==='goal'){h.goal=el.value==='custom'?{id:'custom',title:'',description:''}:makeGoal(el.value);paint(true);return;}
     if (el.id === 'eligible') {
       eligible = el.checked;
       results();

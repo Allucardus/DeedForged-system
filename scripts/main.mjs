@@ -275,16 +275,16 @@ Hooks.on("preCreateItem",(i)=>{
  }
  if(i.type==="weapon"&&!i.system.damageType)i.updateSource({"system.damageType":G.damageType(i)});
  if(i.type==="companion"&&i.system.vit>i.system.vitMax)i.updateSource({"system.vit":i.system.vitMax});
+ if(i.parent?.documentName==="Actor"){try{assertTraitAccess(i.parent,i);}catch(e){ui.notifications.warn(e.message);return false;}}
  if(i.type!=="ability")return;
  const s=i.system;
- if(i.parent?.documentName==="Actor"){try{assertTraitAccess(i.parent,i);}catch(e){ui.notifications.warn(e.message);return false;}}
  if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability property allocation.");return false;}
 });
 Hooks.on("preUpdateItem",(i,change)=>{
  if(i.type==="companion"){const m=foundry.utils.mergeObject(i.toObject(),foundry.utils.expandObject(change),{inplace:false}).system;if(m.vit>m.vitMax)foundry.utils.setProperty(change,"system.vit",m.vitMax);}
- if(i.type!=="ability")return;
+ if(!["ability","specialization"].includes(i.type))return;
  const proposed=foundry.utils.mergeObject(i.toObject(),foundry.utils.expandObject(change),{inplace:false});
- const s=proposed.system;if(i.parent?.documentName==="Actor"&&s.originTrait!==i.system.originTrait){try{assertTraitAccess(i.parent,{type:i.type,system:s});}catch(e){ui.notifications.warn(e.message);return false;}}if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability allocation: Q ≤ P, property ≤ 4, total ≤ earned rank, only eligible properties.");return false;}
+ const s=proposed.system;if(i.parent?.documentName==="Actor"&&s.originTrait!==i.system.originTrait){try{assertTraitAccess(i.parent,{type:i.type,system:s});}catch(e){ui.notifications.warn(e.message);return false;}}if(i.type!=="ability")return;if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability allocation: Q ≤ P, property ≤ 4, total ≤ earned rank, only eligible properties.");return false;}
 });
 Hooks.on("preUpdateActor",(a,change)=>{
  const d=foundry.utils.mergeObject(a.toObject(),foundry.utils.expandObject(change),{inplace:false});const oldErrors=validateOrigin(a.system),errors=validateOrigin(d.system);if(errors.length&&JSON.stringify(errors)!==JSON.stringify(oldErrors)){ui.notifications.warn(errors.join(" "));return false;}if(d.system.action.value>d.system.action.max)foundry.utils.setProperty(change,"system.action.value",d.system.action.max);for(const k of ["ph","mh","guard"]){const tr=d.system[k];if(tr.value>tr.max)foundry.utils.setProperty(change,"system."+k+".value",tr.max);}

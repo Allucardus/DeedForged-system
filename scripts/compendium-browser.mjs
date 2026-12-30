@@ -1,3 +1,4 @@
+import {GOAL_SOURCES, GOALS} from "./character-goals.mjs";
 import * as E from "./engine.mjs";
 import { STATS as attr, RANKS as ranks } from "./rules.mjs";
 import { BOOKS } from "./catalog-ui.mjs";
@@ -146,7 +147,7 @@ export function browserEntries(data) {
       const v={Category:types[t], Source:source.replace(/, p{1,2}\. .*$/,''), Requires:isTrait?'GM approval':'—',
         Ancestry:related.filter(d=>d.type==='ancestry').map(d=>d.name),
         Background:related.filter(d=>d.type==='background').map(d=>d.name),
-        Trait:isTrait?[]:names, [isTrait?'Linked origins':'Linked traits']:names.join(', ') || '—'};
+        Trait:isTrait?[]:names, [isTrait?'Linked origins':'Linked traits']:names.join(', ') || (s.category==='goal'?GOALS.filter(g=>s.goalIds?.includes(g.id)).map(g=>g.title).join(', '):GOAL_SOURCES[s.category]) || '—'};
       return {t,n,s,id,v,reference:true,related,key:t+':'+uuid,
         search:[n,types[t],source,s.description,...names].join(' ').toLowerCase()};
     }
@@ -168,7 +169,7 @@ export function browserEntries(data) {
       Range: s.self ? 'Self' : tags.includes('weapon-range') ? 'Weapon' : s.baseRange == null ? '—' : s.baseRange + ' ft',
       'Parent skill': s.parent || '—',
       'Rank needed': pre ? 'Rank ' + req : 'None',
-      Requires: pre ? pre + ' · ' + req : gm ? 'GM approval' : '—',
+      Requires: [pre?pre+' · '+req:gm?'GM approval':'',s.originTrait?'Trait: '+s.originTrait:''].filter(Boolean).join(' · ') || '—',
       Style: s.skill === 'Ranged Combat' ? 'Ranged' : n === 'Unarmed' ? 'Unarmed' : 'Melee',
       Damage: cap(s.damageType),
       Trait: tags,
@@ -221,7 +222,9 @@ export function actorState(actor, entries) {
   function issue(x) {
     if (x.reference) {
       if(x.t!=='originTrait'||owned.has(x.id))return '';
-      if(chosen.size>=2)return 'Both origin trait slots are filled.';
+      if(chosen.size>=4)return 'All four trait slots are filled.';
+      if(x.s.category==='universal')return '';
+      if(x.s.category==='goal')return x.s.goalIds?.includes(actor.system.personalGoal?.id)?'':'Requires matching personal goal.';
       if(!x.related.length)return 'No linked origin available. Check with your GM.';
       if(!x.related.some(d=>identity[d.type]===identityKey(d.name)))return 'No linked origin matches this character.';
       return '';
@@ -318,7 +321,7 @@ export function mountBrowser(root, actor, data, initial) {
       Damage: cap(s.damageType),
       Traits: s.tags,
       'Thrown range': s.thrownRange ? s.thrownRange + ' ft' : '',
-      'Origin trait': x.t === "ability" ? s.originTrait : null,
+      'Required trait': ['ability','specialization'].includes(x.t) ? s.originTrait || 'Universal' : null,
       Properties: x.t==="ability"?s.allowed:null,
       Hours: x.t==="project"?s.workHours:null,
       Goal: x.t==="project"?s.recipeGoal:null,
