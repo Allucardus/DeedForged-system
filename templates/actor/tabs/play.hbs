@@ -1,26 +1,84 @@
   <section data-df-tab="combat">
-    {{#if showStarter}}<div class="df-start"><b>Starter build:</b> {{starterProgress.skills}}/5 skills · {{starterProgress.powers}}/3 powers. <button type="button" class="df-primary" data-action="starter">{{#if starterProgress.resuming}}Resume starter build{{else}}Create your starter build{{/if}}</button></div>{{/if}}
-    {{#if pending}}<div class="df-start"><b>Breakthrough ready!</b> <button type="button" data-df-nav="advancement">Choose upgrades ({{pending.length}})</button></div>{{/if}}
-    {{#if owner}}
-    <div class="df-toolbar df-quick-controls">
-      <button type="button" class="df-primary" data-action="roll"><i class="fas fa-dice"></i> General check</button>
-      <button type="button" data-action="stride" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fas fa-person-walking"></i> Stride</button>
-      <button type="button" data-action="ridePilot" {{#if actionReason}}disabled{{/if}}>Ride / pilot</button><button type="button" data-action="movementPreview"><i class="fas fa-ruler"></i> Move budget</button>
-      <button type="button" data-action="simple" data-kind="assist" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}>Assist</button>
-      <button type="button" data-action="simple" data-kind="interact" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}>Interact</button>
-      <button type="button" data-action="simple" data-kind="stand" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}>Stand</button>
-      {{#if activeTurn}}<button type="button" data-action="endTurn" class="df-end-turn">End turn</button>{{/if}}
-    </div>
+    {{#if showStarter}}
+      <div class="df-play-notice">
+        <span><b>Starter build</b> · {{starterProgress.skills}}/5 skills · {{starterProgress.powers}}/3 powers</span>
+        <button type="button" class="df-primary" data-action="starter">{{#if starterProgress.resuming}}Resume Character Creation Wizard{{else}}Start Character Creation Wizard{{/if}}</button>
+      </div>
     {{/if}}
-    <h2>Weapons &amp; powers <small>A–Z</small></h2>
-    {{#each quick}}
-    <div class="df-quick-row" data-item-id="{{id}}" data-df-search-row>
-      <img src="{{img}}" alt="">
-      <div class="df-itembody"><b>{{name}}</b><div><small>{{cost}} {{#if weaponRange}}· equipped weapon range{{else}}· {{range}} ft.{{/if}} {{#if damage}}· Harm {{harm}} · {{damageType}}{{/if}} {{#if reason}}· {{reason}}{{/if}}</small></div>{{#if originTrait}}<span class="df-trait {{#if originLocked}}df-origin-locked{{/if}}" title="Origin trait prerequisite">Requires {{originTrait}}{{#if originLocked}} · Locked{{/if}}</span>{{/if}}{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}<small class="df-target-hint" data-df-range-hint hidden></small></div>
-      <button data-action="itemInfo" type="button" class="df-info-button" title="Read description and rules for {{name}}" aria-label="Details for {{name}}"><i class="fa-solid fa-circle-info"></i> Info</button>
-      {{#if ../owner}}<button data-action="favorite" type="button" title="Toggle favorite" aria-label="Toggle favorite">{{#if favorite}}<i class="fa-solid fa-star"></i>{{else}}<i class="fa-regular fa-star"></i>{{/if}}</button>
-      {{#if canReload}}<button data-action="reload" type="button">Reload</button>{{/if}}
-      <button data-action="{{quickAction}}" type="button" class="df-primary" {{#if reason}}disabled title="{{reason}}"{{/if}}> {{#if consumable}}Use{{else}}Roll{{/if}}</button>{{/if}}
+    {{#if pending}}
+      <div class="df-play-notice">
+        <strong>Breakthrough ready!</strong>
+        <button type="button" data-df-nav="advancement">Choose upgrades ({{pending.length}})</button>
+      </div>
+    {{/if}}
+    <div class="df-play-grid">
+      <div class="df-play-panel df-loadout">
+        <div class="df-play-heading">
+          <h2><i class="fa-solid fa-khanda" aria-hidden="true"></i> Weapons &amp; powers</h2>
+          {{#if owner}}<button type="button" class="df-primary" data-action="roll"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> General check</button>{{/if}}
+        </div>
+        <div class="df-play-search" data-df-play-search>
+          {{#if quick}}<button type="button" data-df-favorites aria-pressed="false" title="Show only starred entries"><i class="fa-solid fa-star" aria-hidden="true"></i> Favorites</button>{{/if}}
+        </div>
+        {{#each quick}}
+          <div class="df-quick-row" data-item-id="{{id}}" data-df-search-row data-df-quick="{{#if favorite}}favorite{{else}}ordinary{{/if}}">
+            {{#if ../owner}}
+              <button type="button" class="df-star" data-action="favorite" title="Toggle favorite" aria-label="Favorite {{name}}" aria-pressed="{{#if favorite}}true{{else}}false{{/if}}">
+                <i class="{{#if favorite}}fa-solid{{else}}fa-regular{{/if}} fa-star" aria-hidden="true"></i>
+              </button>
+            {{/if}}
+            <img src="{{img}}" alt="">
+            <div class="df-itembody"><b>{{name}}</b><div><small>{{cost}} {{#if weaponRange}}· equipped weapon range{{else}}· {{range}} ft.{{/if}} {{#if damage}}· Harm {{harm}} · {{damageType}}{{/if}} {{#if reason}}· {{reason}}{{/if}}</small></div>{{#if originTrait}}<span class="df-trait {{#if originLocked}}df-origin-locked{{/if}}" title="Origin trait prerequisite">Requires {{originTrait}}{{#if originLocked}} · Locked{{/if}}</span>{{/if}}{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}<small class="df-target-hint" data-df-range-hint hidden></small></div>
+            <div class="df-row-actions">
+              <button data-action="itemInfo" type="button" class="df-info-button" title="Read description and rules for {{name}}" aria-label="Details for {{name}}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button>
+              {{#if ../owner}}
+                {{#if canReload}}<button data-action="reload" type="button">Reload</button>{{/if}}
+                <button data-action="{{quickAction}}" type="button" class="df-use" {{#if reason}}disabled title="{{reason}}"{{/if}}>
+                  {{#if consumable}}<i class="fa-solid fa-flask" aria-hidden="true"></i> Use{{else}}<i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Roll{{/if}}
+                </button>
+              {{/if}}
+            </div>
+          </div>
+        {{else}}
+          <p class="df-empty">Add weapons or powers from Gear or Powers.</p>
+        {{/each}}
+        {{#if quick}}
+          <div data-df-no-matches hidden role="status">No matching entries. <button type="button" data-df-clear-search>Clear filters</button></div>
+        {{/if}}
+        <div class="df-loadout-foot">
+          <small>A–Z</small>
+          <button type="button" data-df-nav="inventory">Gear</button>
+          <button type="button" data-df-nav="powers">Powers</button>
+          {{#if owner}}<button type="button" data-action="learn">Learn / Equip</button>{{/if}}
+        </div>
+      </div>
+      {{#if owner}}
+        <div class="df-play-side">
+          <div class="df-play-panel">
+            <div class="df-play-heading">
+              <h2><i class="fa-solid fa-clock" aria-hidden="true"></i> {{#if activeTurn}}Your turn{{else}}Actions{{/if}}</h2>
+              {{#if inCombat}}<span class="df-pill">Round {{round}}</span>{{/if}}
+            </div>
+            <div class="df-turn-tools">
+              <button type="button" data-action="stride" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fa-solid fa-person-walking"></i> Stride</button>
+              <button type="button" data-action="ridePilot" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fa-solid fa-horse"></i> Ride / pilot</button>
+              <button type="button" data-action="simple" data-kind="assist" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fa-solid fa-handshake"></i> Assist</button>
+              <button type="button" data-action="simple" data-kind="interact" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fa-solid fa-hand"></i> Interact</button>
+              <button type="button" data-action="simple" data-kind="stand" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fa-solid fa-person"></i> Stand</button>
+              <button type="button" data-action="movementPreview"><i class="fa-solid fa-ruler"></i> Move budget</button>
+              {{#if activeTurn}}<button type="button" class="df-primary df-end-turn" data-action="endTurn">End turn <i class="fa-solid fa-arrow-right"></i></button>{{/if}}
+              <button type="button" data-action="initiative"><i class="fa-solid fa-dice"></i> Initiative</button>
+              {{#if gm}}{{#if inCombat}}<button type="button" data-action="freeMove" title="The next GM token drag costs no actions">Free move (GM)</button>{{/if}}{{/if}}
+            </div>
+          </div>
+          <div class="df-play-panel">
+            <div class="df-play-heading"><h2><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Recovery</h2></div>
+            <div class="df-recovery-tools">
+              <button type="button" data-action="rest"><i class="fa-solid fa-moon"></i> Rest</button>
+              {{#if gm}}<button type="button" data-action="recovery">Record downtime care</button>{{/if}}
+            </div>
+          </div>
+        </div>
+      {{/if}}
     </div>
-    {{else}}<p class="df-empty">Add weapons or powers from Gear or Powers.</p>{{/each}}
   </section>

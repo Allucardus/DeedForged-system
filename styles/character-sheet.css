@@ -9,7 +9,6 @@
 .df-vitals b{font-size:17px;color:var(--df-teal)}.df-defense-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}.df-defense-line .df-label{margin:0}
 .deedforged .df-tab-scroll{flex:1;height:auto;min-height:0;padding:9px 12px 20px;gap:8px}
 .df-tabs{display:flex;gap:3px;flex-wrap:wrap}.df-tabs button{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0;padding:7px 8px}
-.df-tabs .df-selected{background:#b98a42!important;color:#142025!important;font-weight:bold}
 .df-actor-layout [hidden]{display:none!important}.df-actor-layout .df-itemdesc>summary{background:transparent;color:#b6c5c3;padding:0;cursor:pointer;font-size:11px}
 .df-quick-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #42525a;border-radius:7px;background:#293840;margin:4px 0}
 .df-quick-row>img{height:34px;width:34px;object-fit:cover;border-radius:5px}.df-quick-row .df-itembody{flex-grow:1}
@@ -285,3 +284,210 @@
 /* Match each armor value to the track it protects. */
 .df-vital-strip .df-armor-ph b {color:#ca7568}
 .df-vital-strip .df-armor-mh b {color:#7ebbb8}
+
+/* Use the current module or system theme for both navigation and Play. */
+.df-actor .df-actor-layout {
+  --play-base:var(--df-theme-background,#101e25);
+  --play-panel:var(--df-theme-primary,#172831);
+  --play-raised:var(--df-theme-secondary,#223640);
+  --play-ink:var(--df-theme-text,#f6f2e7);
+  --play-soft:var(--df-theme-muted,#acc0c6);
+  --play-edge:var(--df-theme-border,#374a52);
+  --play-gold:var(--df-theme-accent,#efc788);
+  --play-mint:var(--df-theme-highlight,#82decb);
+}
+.df-actor .df-tabs {
+  display:grid;
+  grid-template-columns:repeat(9,auto);
+  gap:0;
+  background:var(--play-panel);
+  border-radius:6px 6px 0 0;
+}
+.df-actor .df-tabs button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:auto;
+  min-width:0;
+  height:37px;
+  padding:0 4px;
+  font:500 12px/1.2 var(--df-theme-body,system-ui,sans-serif);
+  background:transparent;
+  border:0;
+  border-bottom:3px solid transparent;
+  border-radius:0;
+  color:var(--play-soft);
+  box-shadow:none;
+}
+.df-actor .df-tabs button:hover {background:var(--play-raised);color:var(--play-ink)}
+.df-actor .df-tabs button.df-selected {
+  background:linear-gradient(transparent,color-mix(in srgb,var(--play-gold) 11%,transparent));
+  color:var(--play-gold);
+  border-bottom-color:var(--play-gold);
+}
+.df-tabs .df-badge {
+  display:inline-block;
+  min-width:16px;
+  padding:2px 4px;
+  border:none;
+  background:var(--play-gold);
+  color:#172126;
+  font-size:10px;
+  font-weight:700;
+}
+.df-actor :is(.df-tabs,[data-df-tab="combat"]) button:focus-visible {
+  outline:2px solid var(--play-mint);
+  outline-offset:-2px;
+}
+.df-actor .df-tab-scroll:has(> [data-df-tab="combat"]:not([hidden])) {background:var(--play-base)}
+.df-actor [data-df-tab="combat"] {
+  flex:none;
+  color:var(--play-ink);
+  font:13px/1.4 var(--df-theme-body,system-ui,sans-serif);
+}
+.df-play-notice,.df-play-heading,.df-loadout-foot,.df-play-search,.df-recovery-tools {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+  padding:10px 12px;
+}
+.df-play-notice,.df-play-heading {justify-content:space-between}
+.df-play-notice {
+  margin-bottom:9px;
+  background:var(--play-panel);
+  border-radius:7px;
+  border-left:3px solid var(--play-gold);
+}
+.df-play-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(254px,32cqi,315px);
+  align-items:start;
+  gap:11px;
+}
+.df-play-grid > :only-child {grid-column:1/-1}
+.df-play-side {display:grid;gap:11px;min-width:0}
+.df-play-panel {
+  min-width:0;
+  border:1px solid var(--play-edge);
+  border-radius:10px;
+  background:var(--play-panel);
+  overflow:hidden;
+}
+.df-play-heading {
+  background:var(--play-raised);
+  border-bottom:1px solid var(--play-edge);
+  min-height:46px;
+}
+.df-actor .df-play-heading h2 {
+  margin:0;
+  padding:0;
+  color:var(--play-ink);
+  font:400 19px/1.2 var(--df-theme-heading,Georgia,serif);
+  border:0;
+}
+.df-play-heading h2 i {color:var(--play-gold);font-size:15px;margin-right:3px}
+.df-actor [data-df-tab="combat"] button {
+  width:auto;
+  height:auto;
+  min-height:30px;
+  line-height:1.25;
+  padding:6px 9px;
+  border:1px solid var(--play-edge);
+  border-radius:6px;
+  background:var(--play-raised);
+  color:var(--play-ink);
+  font-family:inherit;
+  font-weight:500;
+}
+.df-actor [data-df-tab="combat"] button.df-primary {
+  background:linear-gradient(color-mix(in srgb,var(--play-gold) 78%,white),var(--play-gold));
+  border-color:var(--play-gold);
+  color:#161e22;
+  font-weight:700;
+}
+.df-actor [data-df-tab="combat"] button:enabled:hover {
+  border-color:var(--play-gold);
+  filter:brightness(1.12);
+}
+.df-play-search {background:var(--play-panel);flex-wrap:nowrap}
+.df-play-search .df-search-label {flex:1;min-width:0;padding:0}
+.df-play-search .df-search-label span {
+  position:absolute;
+  width:1px;
+  height:1px;
+  clip-path:inset(50%);
+  overflow:hidden;
+}
+.df-actor .df-play-search input {
+  min-width:0;
+  width:100%;
+  height:33px;
+  background:var(--play-base);
+  color:var(--play-ink);
+  padding:4px 9px;
+  border-color:var(--play-edge);
+}
+.df-play-search input::placeholder {color:var(--play-soft)}
+.df-actor .df-play-search button[data-df-favorites] {border-radius:18px;color:var(--play-soft)}
+.df-actor .df-play-search button[aria-pressed=true] {color:var(--play-gold);border-color:var(--play-gold)}
+.df-loadout .df-quick-row {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:0;
+  padding:8px 10px;
+  background:transparent;
+  border:0;
+  border-top:1px solid var(--play-edge);
+  border-radius:0;
+}
+.df-loadout .df-quick-row:hover {background:color-mix(in srgb,var(--play-raised) 42%,transparent)}
+.df-loadout .df-quick-row > img {object-fit:cover;border:1px solid var(--play-edge)}
+.df-loadout .df-quick-row .df-itembody {flex:1 1 125px;min-width:0;overflow-wrap:anywhere}
+.df-loadout .df-itembody small,.df-loadout-foot small {color:var(--play-soft);font-size:11px}
+.df-actor .df-loadout .df-quick-row :is(.df-star,.df-info-button) {
+  background:none;
+  border-color:transparent;
+  color:var(--play-soft);
+  padding:3px;
+  min-width:25px;
+}
+.df-actor .df-loadout .df-quick-row .df-star[aria-pressed=true] {color:var(--play-gold)}
+.df-row-actions {display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.df-actor .df-loadout .df-row-actions .df-use {
+  background:color-mix(in srgb,var(--play-mint) 13%,var(--play-panel));
+  color:var(--play-mint);
+  border-color:color-mix(in srgb,var(--play-mint) 45%,var(--play-panel));
+  min-width:67px;
+}
+.df-loadout-foot {border-top:1px solid var(--play-edge);padding:7px 10px}
+.df-loadout-foot small {margin-right:auto}
+.df-actor .df-loadout-foot button {font-size:11px;padding:4px 7px;min-height:26px}
+.df-loadout :is(.df-empty,[data-df-no-matches]) {padding:15px;text-align:center;color:var(--play-soft)}
+.df-turn-tools {display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+.df-actor .df-play-side button {white-space:normal;min-height:34px;min-width:0;padding:6px 4px}
+.df-turn-tools button i,.df-recovery-tools i {color:var(--play-gold);margin-right:3px}
+.df-turn-tools .df-end-turn i {color:inherit}
+.df-turn-tools .df-end-turn,.df-turn-tools button[data-action=initiative]:last-child {grid-column:1/-1}
+.df-recovery-tools button {flex:1 1 auto}
+
+/* Keep all tabs reachable without horizontal scrolling, even in a small pop-out. */
+@container df-sheet (max-width: 820px) {
+  .df-actor .df-tabs button {font-size:11px;padding:0 2px}
+  .df-tabs button > i {display:none}
+}
+@container df-sheet (max-width: 710px) {
+  .df-actor .df-tabs {grid-template-columns:repeat(5,1fr)}
+  .df-actor .df-tabs button {height:30px;white-space:normal}
+  .df-play-grid {grid-template-columns:minmax(0,1fr)}
+  .df-play-side {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+}
+@container df-sheet (max-width: 515px) {
+  .df-actor .df-tabs {grid-template-columns:repeat(3,1fr)}
+  .df-play-side {grid-template-columns:1fr}
+  .df-play-search {padding:8px}
+  .df-play-heading {padding:8px}
+}

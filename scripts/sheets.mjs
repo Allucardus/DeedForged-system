@@ -176,9 +176,55 @@ export async function editEntryMarks(a,i){
  if(markEntry(a,i).marks!==entry.marks)throw Error("Marks changed while editing. Reopen the tracker.");
  await entry.doc.update(patch);
 }
+// Keep a single search field so the same query follows the player between tabs.
+// The star filter is local to Play. It never hides a skill or an inventory entry.
+function wireSheetSearch(root,sheet) {
+ const input=root.querySelector("[data-df-search]");
+ if(!input)return;
+ const toggle=root.querySelector("[data-df-favorites]");
+ const empty=root.querySelector("[data-df-no-matches]");
+ const clear=root.querySelector("[data-df-clear-search]");
+ input.value=sheet.dfQuery??"";
+ function filter() {
+  sheet.dfQuery=input.value;
+  const query=input.value.trim().toLowerCase();
+  const stars=!!toggle && !!sheet.dfStarsOnly;
+  toggle?.setAttribute("aria-pressed",String(stars));
+  let matches=0;
+  for(const row of root.querySelectorAll("[data-df-search-row]")) {
+   const quick=row.hasAttribute("data-df-quick");
+   const starred=row.getAttribute("data-df-quick")==="favorite";
+   row.hidden=(quick && stars && !starred) || !row.textContent.toLowerCase().includes(query);
+   if(quick && !row.hidden) matches++;
+  }
+  if(empty)empty.hidden=matches>0;
+ }
+ // Edit details calls activateUX again on the same DOM.
+ if(!input.dataset.wired) {
+  input.dataset.wired="1";
+  input.addEventListener("input",filter);
+  toggle?.addEventListener("click",()=>{sheet.dfStarsOnly=!sheet.dfStarsOnly;filter()});
+  clear?.addEventListener("click",()=>{
+   sheet.dfStarsOnly=false;
+   input.value="";
+   filter();
+   input.focus();
+  });
+ }
+ filter();
+}
+
 export const SHEET_SECTIONS=["combat","identity","skills","powers","inventory","companions","craft","advancement","notes"];
 export function showSheetSection(root,tab){
  if(!SHEET_SECTIONS.includes(tab))tab="combat";
+ // Dock the existing label inside the weapon list on Play, or above the other tabs.
+ const search=root.querySelector?.(".df-search-label");
+ const slot=root.querySelector?.("[data-df-play-search]");
+ const pane=root.querySelector?.(".df-tab-scroll");
+ if(search && slot && pane) {
+  const destination=tab==="combat"?slot:pane;
+  if(search.parentElement!==destination)destination.prepend(search);
+ }
  for(const el of root.querySelectorAll("[data-df-tab]")){
   const visible=el.dataset.dfTab.split(" ").includes(tab);el.hidden=!visible;
   // A blank, closed details group is still opened on navigation so Add is visible.
@@ -242,6 +288,17 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
   this.dfTab=showSheetSection(root,this.dfTab??"combat");
   if(!root.dataset.dfNavWired){
    root.dataset.dfNavWired="1";
+   // Only the nine navigation buttons should respond to tab shortcuts.
+   root.querySelector(".df-tabs")?.addEventListener("keydown",event=>{
+    const tabs=[...event.currentTarget.querySelectorAll('[role="tab"]')];
+    const index=tabs.indexOf(event.target);
+    if(index<0 || event.altKey || event.ctrlKey || event.metaKey)return;
+    const next={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1};
+    if(!Object.hasOwn(next,event.key))return;
+    event.preventDefault();
+    tabs[next[event.key]].focus();
+    tabs[next[event.key]].click();
+   });
    root.addEventListener("click",event=>{
     const button=event.target.closest?.("[data-df-nav]");
     if(!button||!root.contains(button))return;
@@ -255,7 +312,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
   root.classList.toggle("df-editing",!!this.dfEditing);
   const edit=root.querySelector("[data-action=editMode]");if(edit)edit.textContent=this.dfEditing?"Done editing":"Edit details";
   for(const el of root.querySelectorAll("[data-df-edit-only]"))el.hidden=!this.dfEditing;
-  const query=root.querySelector("[data-df-search]");if(query){query.value=this.dfQuery??"";const filter=()=>{this.dfQuery=query.value;for(const row of root.querySelectorAll("[data-df-search-row]"))row.hidden=!row.textContent.toLowerCase().includes(this.dfQuery.toLowerCase().trim());};if(!query.dataset.wired){query.dataset.wired="1";query.addEventListener("input",filter);}filter();}
+  wireSheetSearch(root,this);
   restoreView(root,this.dfTabViews?.get(this.dfTab));
  }
  refreshActionTracker(){
