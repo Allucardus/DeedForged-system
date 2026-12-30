@@ -73,7 +73,12 @@
           "attributes": "MIG/END",
           "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "5583db34b5e0f439",
         "_stats": {
@@ -98,7 +103,12 @@
           "attributes": "AGI",
           "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "670c18a013c74cee",
         "_stats": {
@@ -123,7 +133,12 @@
           "attributes": "END",
           "description": "Withstand poison, fatigue, harsh conditions; Rally Breath.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "03d3d1bfbe183cc8",
         "_stats": {
@@ -148,7 +163,12 @@
           "attributes": "MIG/AGI",
           "description": "Attack in melee; see Swordsmanship (p. 8).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "95fe21b2f3160550",
         "_stats": {
@@ -173,7 +193,12 @@
           "attributes": "REA/AGI",
           "description": "Make, maintain and repair items; Repair Gear, Forge Weapon.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "4c23b6c71687b2bc",
         "_stats": {
@@ -257,7 +282,7 @@
           "reaction": false,
           "attributes": "MIG",
           "description": "Touch physical harm; compatible with heavy weapon.",
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Melee Combat",
           "prereqRank": 0,
           "parent": "Melee Combat",
@@ -268,7 +293,7 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -277,7 +302,22 @@
             "V": 0
           },
           "damageType": "bludgeoning",
-          "masterySkill": "weapon"
+          "masterySkill": "weapon",
+          "rollSkill": "Melee Combat",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQ"
+          }
         },
         "_id": "2530b087ce21e3e4",
         "_stats": {
@@ -304,18 +344,33 @@
           "parent": "Acrobatics",
           "kind": "utility",
           "cost": 1,
-          "allowed": "PQ",
+          "allowed": "",
           "baseRange": 5,
           "self": true,
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Acrobatics",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQ"
           }
         },
         "_id": "dca6f1dea70fe248",
@@ -340,7 +395,7 @@
           "reaction": false,
           "attributes": "END",
           "description": "Self: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Stamina",
           "prereqRank": 0,
           "parent": "Stamina",
@@ -350,7 +405,7 @@
           "self": true,
           "tags": "",
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -358,7 +413,22 @@
             "H": 0,
             "V": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Stamina",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQV"
+          }
         },
         "_id": "d13a2f6c6d1e95c3",
         "_stats": {
@@ -518,7 +588,12 @@
           "attributes": "MIG/END",
           "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "ad5c9773265b7295",
         "_stats": {
@@ -543,7 +618,12 @@
           "attributes": "AGI",
           "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "bf19ae1c7f9ba1a3",
         "_stats": {
@@ -568,7 +648,12 @@
           "attributes": "MIG/AGI",
           "description": "Attack in melee; see Swordsmanship (p. 8).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "e005cba230e7c526",
         "_stats": {
@@ -593,7 +678,12 @@
           "attributes": "END",
           "description": "Resist fatigue, poison and hardship; Rally Breath.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "e40983067b5fdeb7",
         "_stats": {
@@ -616,7 +706,12 @@
           "attributes": "AWA/END",
           "description": "Resist fear or influence; Focus, Center Mind.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "5dc0ebdd5d27b796",
         "_stats": {
@@ -700,7 +795,7 @@
           "reaction": false,
           "attributes": "MIG",
           "description": "Touch; physical damage or spend 2 successes for prone.",
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Unarmed Combat",
           "prereqRank": 0,
           "parent": "Unarmed Combat",
@@ -711,7 +806,7 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -720,7 +815,22 @@
             "V": 0
           },
           "damageType": "bludgeoning",
-          "masterySkill": "Unarmed Combat"
+          "masterySkill": "Unarmed Combat",
+          "rollSkill": "Melee Combat",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQ"
+          }
         },
         "_id": "37b67d98d115a578",
         "_stats": {
@@ -746,7 +856,7 @@
           "reaction": false,
           "attributes": "AGI",
           "description": "On success move up to MOV through ordinary difficult terrain; no attack.",
-          "allowed": "PR",
+          "allowed": "R",
           "prerequisite": "Acrobatics",
           "prereqRank": 0,
           "parent": "Acrobatics",
@@ -757,13 +867,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Acrobatics",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PR"
           }
         },
         "_id": "dd51ba9de35236c5",
@@ -790,7 +915,7 @@
           "reaction": false,
           "attributes": "AWA",
           "description": "Self: restore 1 MH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
@@ -800,7 +925,7 @@
           "self": true,
           "tags": "",
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -808,7 +933,22 @@
             "H": 0,
             "V": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Resolve",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQV"
+          }
         },
         "_id": "606095882cd90f19",
         "_stats": {
@@ -968,7 +1108,12 @@
           "attributes": "AGI",
           "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "818b07d26c9684ef",
         "_stats": {
@@ -993,7 +1138,12 @@
           "attributes": "REA/AGI",
           "description": "Make, maintain and repair items; Repair Gear, Forge Weapon.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "f0c9c7db4943ae36",
         "_stats": {
@@ -1018,7 +1168,12 @@
           "attributes": "REA/AWA",
           "description": "Search clues, reconstruct events, uncover patterns.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "37fe0888b9ee4aea",
         "_stats": {
@@ -1043,7 +1198,12 @@
           "attributes": "AWA",
           "description": "Notice concealed threats, details or ambushes.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "79656754b4b7db3a",
         "_stats": {
@@ -1068,7 +1228,12 @@
           "attributes": "REA",
           "description": "Identify or shape magic; learn offensive and utility spells.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "ae6ed633efa4b742",
         "_stats": {
@@ -1152,7 +1317,7 @@
           "reaction": false,
           "attributes": "REA",
           "description": "Flame Bolt: base 10 ft.; H0 packet 1; intends range.",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -1163,7 +1328,7 @@
           "tags": "ranged",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -1171,7 +1336,22 @@
             "H": 0,
             "V": 0
           },
-          "damageType": "fire"
+          "damageType": "fire",
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         },
         "_id": "a851ab7a241c6a80",
         "_stats": {
@@ -1197,7 +1377,7 @@
           "reaction": false,
           "attributes": "REA",
           "description": "Flame Bolt: base 10 ft.; H0 packet 1; intends Harm.",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -1208,7 +1388,7 @@
           "tags": "ranged",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -1216,7 +1396,22 @@
             "H": 0,
             "V": 0
           },
-          "damageType": "fire"
+          "damageType": "fire",
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         },
         "_id": "e963759d749d6a5b",
         "_stats": {
@@ -1242,7 +1437,7 @@
           "reaction": true,
           "attributes": "REA",
           "description": "Set opposed CR from highest eligible score +1.",
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -1253,13 +1448,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQR"
           }
         },
         "_id": "5328a1d58903d696",
@@ -1420,7 +1630,12 @@
           "attributes": "REA/AWA",
           "description": "Stabilize, treat injuries, prepare antidotes.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "0ccb2486a29b7ebd",
         "_stats": {
@@ -1445,7 +1660,12 @@
           "attributes": "AWA/REA",
           "description": "Rituals, spiritual guidance, healing and protection.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "3d7944aa39c01730",
         "_stats": {
@@ -1470,7 +1690,12 @@
           "attributes": "AWA",
           "description": "Read intent, recognize manipulation, assess emotion.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "5689c23b21ae8a18",
         "_stats": {
@@ -1495,7 +1720,12 @@
           "attributes": "AWA/END",
           "description": "Resist fear or influence; Focus, Center Mind.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "c70a09cf505b39d4",
         "_stats": {
@@ -1520,7 +1750,12 @@
           "attributes": "AWA/PRE",
           "description": "Soothe, guide or command animals.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "14e94e458b95b9ed",
         "_stats": {
@@ -1604,7 +1839,7 @@
           "reaction": false,
           "attributes": "AWA",
           "description": "Touch: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-          "allowed": "PQRV",
+          "allowed": "RV",
           "prerequisite": "Religion",
           "prereqRank": 0,
           "parent": "Religion",
@@ -1614,7 +1849,7 @@
           "self": false,
           "tags": "",
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -1622,7 +1857,22 @@
             "H": 0,
             "V": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Religion",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRV"
+          }
         },
         "_id": "0d129f67badb029e",
         "_stats": {
@@ -1648,7 +1898,7 @@
           "reaction": false,
           "attributes": "REA",
           "description": "Touch: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success. Medical kit required.",
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Medicine",
           "prereqRank": 0,
           "parent": "Medicine",
@@ -1658,7 +1908,7 @@
           "self": false,
           "tags": "medical-kit",
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -1666,7 +1916,22 @@
             "H": 0,
             "V": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Medicine",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQV"
+          }
         },
         "_id": "289a95f498f0edf9",
         "_stats": {
@@ -1692,7 +1957,7 @@
           "reaction": false,
           "attributes": "AWA",
           "description": "Touch: restore 1 MH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-          "allowed": "PQRV",
+          "allowed": "RV",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
@@ -1702,7 +1967,7 @@
           "self": false,
           "tags": "",
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -1710,7 +1975,22 @@
             "H": 0,
             "V": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Resolve",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRV"
+          }
         },
         "_id": "a4722b3373d8fd7f",
         "_stats": {
@@ -1924,7 +2204,12 @@
           "attributes": "AGI",
           "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "e5c3ee4d19a785b2",
         "_stats": {
@@ -1949,7 +2234,12 @@
           "attributes": "MIG/AGI",
           "description": "Attack in melee; see Swordsmanship (p. 8).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "cdbc01dd6aaabd5c",
         "_stats": {
@@ -1974,7 +2264,12 @@
           "attributes": "AGI",
           "description": "Shoot or throw; Aimed Shot, Pinning Shot.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "48050c9f3f69492d",
         "_stats": {
@@ -1999,7 +2294,12 @@
           "attributes": "AWA/END",
           "description": "Track creatures; find shelter, predict weather.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "2156aefd8062e764",
         "_stats": {
@@ -2024,7 +2324,12 @@
           "attributes": "REA",
           "description": "Identify or shape magic; learn offensive and utility spells.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "e5099fa1efd8b72c",
         "_stats": {
@@ -2142,18 +2447,33 @@
           "parent": "Acrobatics",
           "kind": "utility",
           "cost": 1,
-          "allowed": "PQ",
+          "allowed": "",
           "baseRange": 5,
           "self": true,
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Acrobatics",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQ"
           }
         },
         "_id": "772ad530a1b886f9",
@@ -2178,7 +2498,7 @@
           "reaction": false,
           "attributes": "AGI",
           "description": "On success move up to MOV through ordinary difficult terrain; no attack.",
-          "allowed": "PR",
+          "allowed": "R",
           "prerequisite": "Acrobatics",
           "prereqRank": 0,
           "parent": "Acrobatics",
@@ -2189,13 +2509,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Acrobatics",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PR"
           }
         },
         "_id": "eff578aab9dfeca7",
@@ -2222,7 +2557,7 @@
           "reaction": false,
           "attributes": "REA",
           "description": "Touch; move target 5 ft. per success or buy PH damage.",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -2233,7 +2568,7 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -2241,7 +2576,22 @@
             "H": 0,
             "V": 0
           },
-          "damageType": "force"
+          "damageType": "force",
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         },
         "_id": "1c1874b6554a4fea",
         "_stats": {
@@ -2401,7 +2751,12 @@
           "attributes": "REA",
           "description": "Identify or shape magic; learn offensive and utility spells.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "aced6afbfc682e84",
         "_stats": {
@@ -2426,7 +2781,12 @@
           "attributes": "AWA/END",
           "description": "Resist fear or influence; Focus, Center Mind.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "789979e689e86911",
         "_stats": {
@@ -2451,7 +2811,12 @@
           "attributes": "PRE/AWA",
           "description": "Seek cooperation, broker a truce, negotiate terms.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "6d071928bb495d59",
         "_stats": {
@@ -2476,7 +2841,12 @@
           "attributes": "PRE/AGI",
           "description": "Entertain, distract, rally or convey emotion.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "e37d4c9b23b6d136",
         "_stats": {
@@ -2501,7 +2871,12 @@
           "attributes": "PRE/AWA",
           "description": "Coordinate allies, direct groups, inspire morale.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         },
         "_id": "3c244187b6c1cfc3",
         "_stats": {
@@ -2585,7 +2960,7 @@
           "reaction": false,
           "attributes": "PRE",
           "description": "Touch ally; each success grants +1 to its next highest eligible defense score (max +1 per ally).",
-          "allowed": "PQRA",
+          "allowed": "RA",
           "prerequisite": "Leadership",
           "prereqRank": 0,
           "parent": "Leadership",
@@ -2596,13 +2971,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Leadership",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRA"
           }
         },
         "_id": "32eb763fbe8b68dd",
@@ -2629,7 +3019,7 @@
           "reaction": false,
           "attributes": "REA/AWA",
           "description": "Touch source; create light in 5-ft. radius on success.",
-          "allowed": "PRAD",
+          "allowed": "RAD",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -2640,13 +3030,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PRAD"
           }
         },
         "_id": "8533a912f49898f8",
@@ -2673,7 +3078,7 @@
           "reaction": false,
           "attributes": "PRE",
           "description": "Tutorial-approved Mental Harm archetype: touch; H0: 1 MH damage packet. May disrupt a magical construct.",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
@@ -2684,7 +3089,7 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -2692,7 +3097,22 @@
             "H": 0,
             "V": 0
           },
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Resolve",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         },
         "_id": "8e26ef2f7b75bcfe",
         "_stats": {

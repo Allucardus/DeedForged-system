@@ -1,0 +1,5642 @@
+[
+  {
+    "name": "Novice",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.8140666666666667,
+    "repeat2": 4.886666666666667,
+    "repeat3": 7.33,
+    "charge2": 3.2577777777777777,
+    "charge3": 4.05,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.4433333333333334,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.2577777777777777,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.05,
+      "hit": 0.81,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.8140666666666667,
+    "repeat2": 4.886666666666667,
+    "repeat3": 7.33,
+    "charge2": 2.954913037037037,
+    "charge3": 3.3319733445,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.4433333333333334,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.2577777777777777,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.05,
+      "hit": 0.81,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.8140666666666667,
+    "repeat2": 4.886666666666667,
+    "repeat3": 7.33,
+    "charge2": 2.6520482962962966,
+    "charge3": 2.683953378,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.4433333333333334,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.2577777777777777,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.05,
+      "hit": 0.81,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.8160666666666667,
+    "repeat2": 2,
+    "repeat3": 3,
+    "charge2": 1.6344444444444444,
+    "charge3": 2.3716666666666666,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 1,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.6344444444444444,
+      "hit": 0.8172222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.3716666666666666,
+      "hit": 0.7905555555555556,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.8160666666666667,
+    "repeat2": 2,
+    "repeat3": 3,
+    "charge2": 1.484130037037037,
+    "charge3": 1.955497354190741,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 1,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.6344444444444444,
+      "hit": 0.8172222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.3716666666666666,
+      "hit": 0.7905555555555556,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.8160666666666667,
+    "repeat2": 2,
+    "repeat3": 3,
+    "charge2": 1.3338156296296297,
+    "charge3": 1.5794465278740741,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 1,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.6344444444444444,
+      "hit": 0.8172222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.3716666666666666,
+      "hit": 0.7905555555555556,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.8106666666666666,
+    "repeat2": 1.5333333333333334,
+    "repeat3": 2.3000000000000003,
+    "charge2": 1.24,
+    "charge3": 1.9383333333333332,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "H"
+      ],
+      "expected": 0.7666666666666667,
+      "hit": 0.38333333333333336,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "N",
+        "H"
+      ],
+      "expected": 1.24,
+      "hit": 0.62,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 1.9383333333333332,
+      "hit": 0.6461111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.8106666666666666,
+    "repeat2": 1.5333333333333334,
+    "repeat3": 2.3000000000000003,
+    "charge2": 1.1226133333333332,
+    "charge3": 1.5887131348148147,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "H"
+      ],
+      "expected": 0.7666666666666667,
+      "hit": 0.38333333333333336,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "N",
+        "H"
+      ],
+      "expected": 1.24,
+      "hit": 0.62,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 1.9383333333333332,
+      "hit": 0.6461111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.8106666666666666,
+    "repeat2": 1.5333333333333334,
+    "repeat3": 2.3000000000000003,
+    "charge2": 1.0052266666666667,
+    "charge3": 1.2738347614814813,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "H"
+      ],
+      "expected": 0.7666666666666667,
+      "hit": 0.38333333333333336,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "N",
+        "H"
+      ],
+      "expected": 1.24,
+      "hit": 0.62,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 1.9383333333333332,
+      "hit": 0.6461111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.8128666666666666,
+    "repeat2": 1.27,
+    "repeat3": 1.905,
+    "charge2": 0.745,
+    "charge3": 0.8144444444444444,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "N"
+      ],
+      "expected": 0.635,
+      "hit": 0.635,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "S",
+        "N"
+      ],
+      "expected": 0.745,
+      "hit": 0.745,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "N"
+      ],
+      "expected": 0.8144444444444444,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.8128666666666666,
+    "repeat2": 1.27,
+    "repeat3": 1.905,
+    "charge2": 0.6752928333333333,
+    "charge3": 0.6691649747123456,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "N"
+      ],
+      "expected": 0.635,
+      "hit": 0.635,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "S",
+        "N"
+      ],
+      "expected": 0.745,
+      "hit": 0.745,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "N"
+      ],
+      "expected": 0.8144444444444444,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.8128666666666666,
+    "repeat2": 1.27,
+    "repeat3": 1.905,
+    "charge2": 0.6055856666666666,
+    "charge3": 0.5381459729234567,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "N"
+      ],
+      "expected": 0.635,
+      "hit": 0.635,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "S",
+        "N"
+      ],
+      "expected": 0.745,
+      "hit": 0.745,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "N"
+      ],
+      "expected": 0.8144444444444444,
+      "hit": 0.8144444444444444,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.812,
+    "repeat2": 0.5322222222222223,
+    "repeat3": 0.7983333333333333,
+    "charge2": 0.52,
+    "charge3": 0.8183333333333334,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0.26611111111111113,
+      "hit": 0.26611111111111113,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.52,
+      "hit": 0.26,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "H",
+        "H"
+      ],
+      "expected": 0.8183333333333334,
+      "hit": 0.2727777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.812,
+    "repeat2": 0.5322222222222223,
+    "repeat3": 0.7983333333333333,
+    "charge2": 0.47112000000000004,
+    "charge3": 0.67171746,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0.26611111111111113,
+      "hit": 0.26611111111111113,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.52,
+      "hit": 0.26,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "H",
+        "H"
+      ],
+      "expected": 0.8183333333333334,
+      "hit": 0.2727777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.812,
+    "repeat2": 0.5322222222222223,
+    "repeat3": 0.7983333333333333,
+    "charge2": 0.42224000000000006,
+    "charge3": 0.5395631733333335,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0.26611111111111113,
+      "hit": 0.26611111111111113,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.52,
+      "hit": 0.26,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "H",
+        "H"
+      ],
+      "expected": 0.8183333333333334,
+      "hit": 0.2727777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.8122,
+    "repeat2": 0.5166666666666667,
+    "repeat3": 0.7750000000000001,
+    "charge2": 0.2866666666666667,
+    "charge3": 0.4538888888888889,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0.25833333333333336,
+      "hit": 0.25833333333333336,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0.2866666666666667,
+      "hit": 0.2866666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.4538888888888889,
+      "hit": 0.4538888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.8122,
+    "repeat2": 0.5166666666666667,
+    "repeat3": 0.7750000000000001,
+    "charge2": 0.2597486666666667,
+    "charge3": 0.37265058920555555,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0.25833333333333336,
+      "hit": 0.25833333333333336,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0.2866666666666667,
+      "hit": 0.2866666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.4538888888888889,
+      "hit": 0.4538888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.8122,
+    "repeat2": 0.5166666666666667,
+    "repeat3": 0.7750000000000001,
+    "charge2": 0.23283066666666669,
+    "charge3": 0.2994163568222223,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0.25833333333333336,
+      "hit": 0.25833333333333336,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0.2866666666666667,
+      "hit": 0.2866666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.4538888888888889,
+      "hit": 0.4538888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.8156,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0.015555555555555555,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.015555555555555555,
+      "hit": 0.015555555555555555,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.8156,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0.012819346399999997,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.015555555555555555,
+      "hit": 0.015555555555555555,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.8156,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0.010347607822222223,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.015555555555555555,
+      "hit": 0.015555555555555555,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.8116666666666666,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0.018333333333333333,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.018333333333333333,
+      "hit": 0.018333333333333333,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.8116666666666666,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0.015043123842592591,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.018333333333333333,
+      "hit": 0.018333333333333333,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.8116666666666666,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0.012078050925925924,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0.018333333333333333,
+      "hit": 0.018333333333333333,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.8154666666666667,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.8154666666666667,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.8154666666666667,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.8154,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.8154,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Novice",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.8154,
+    "repeat2": 0,
+    "repeat3": 0,
+    "charge2": 0,
+    "charge3": 0,
+    "base": {
+      "n": 2,
+      "set": [
+        "T",
+        "T"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "T",
+        "T",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "T",
+        "T",
+        "S",
+        "S"
+      ],
+      "expected": 0,
+      "hit": 0,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9562666666666667,
+    "repeat2": 7.786666666666667,
+    "repeat3": 11.68,
+    "charge2": 4.855555555555555,
+    "charge3": 4.980555555555555,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.8933333333333335,
+      "hit": 0.9733333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.855555555555555,
+      "hit": 0.9711111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.980555555555555,
+      "hit": 0.9961111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9562666666666667,
+    "repeat2": 7.786666666666667,
+    "repeat3": 11.68,
+    "charge2": 4.74938074074074,
+    "charge3": 4.765120717432098,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.8933333333333335,
+      "hit": 0.9733333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.855555555555555,
+      "hit": 0.9711111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.980555555555555,
+      "hit": 0.9961111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9562666666666667,
+    "repeat2": 7.786666666666667,
+    "repeat3": 11.68,
+    "charge2": 4.643205925925926,
+    "charge3": 4.554448795654321,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.8933333333333335,
+      "hit": 0.9733333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.855555555555555,
+      "hit": 0.9711111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.980555555555555,
+      "hit": 0.9961111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9550666666666666,
+    "repeat2": 3.8666666666666667,
+    "repeat3": 5.8,
+    "charge2": 2.925,
+    "charge3": 2.995,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.9333333333333333,
+      "hit": 0.9666666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.925,
+      "hit": 0.975,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.995,
+      "hit": 0.9983333333333333,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9550666666666666,
+    "repeat2": 3.8666666666666667,
+    "repeat3": 5.8,
+    "charge2": 2.859285,
+    "charge3": 2.861936396244445,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.9333333333333333,
+      "hit": 0.9666666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.925,
+      "hit": 0.975,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.995,
+      "hit": 0.9983333333333333,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9550666666666666,
+    "repeat2": 3.8666666666666667,
+    "repeat3": 5.8,
+    "charge2": 2.79357,
+    "charge3": 2.7318962516444443,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.9333333333333333,
+      "hit": 0.9666666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.925,
+      "hit": 0.975,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.995,
+      "hit": 0.9983333333333333,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9524,
+    "repeat2": 6.76,
+    "repeat3": 10.14,
+    "charge2": 4.263888888888889,
+    "charge3": 4.680555555555555,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.38,
+      "hit": 0.845,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.263888888888889,
+      "hit": 0.8527777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.680555555555555,
+      "hit": 0.9361111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9524,
+    "repeat2": 6.76,
+    "repeat3": 10.14,
+    "charge2": 4.1624083333333335,
+    "charge3": 4.460412365,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.38,
+      "hit": 0.845,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.263888888888889,
+      "hit": 0.8527777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.680555555555555,
+      "hit": 0.9361111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9524,
+    "repeat2": 6.76,
+    "repeat3": 10.14,
+    "charge2": 4.060927777777779,
+    "charge3": 4.245571682222223,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.38,
+      "hit": 0.845,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.263888888888889,
+      "hit": 0.8527777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.680555555555555,
+      "hit": 0.9361111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9554,
+    "repeat2": 3.4,
+    "repeat3": 5.1,
+    "charge2": 2.5366666666666666,
+    "charge3": 2.84,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.7,
+      "hit": 0.85,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.5366666666666666,
+      "hit": 0.8455555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.84,
+      "hit": 0.9466666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9554,
+    "repeat2": 3.4,
+    "repeat3": 5.1,
+    "charge2": 2.480099,
+    "charge3": 2.7147483036,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.7,
+      "hit": 0.85,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.5366666666666666,
+      "hit": 0.8455555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.84,
+      "hit": 0.9466666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9554,
+    "repeat2": 3.4,
+    "repeat3": 5.1,
+    "charge2": 2.4235313333333335,
+    "charge3": 2.5923212144,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.7,
+      "hit": 0.85,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.5366666666666666,
+      "hit": 0.8455555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.84,
+      "hit": 0.9466666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9538666666666666,
+    "repeat2": 5.293333333333333,
+    "repeat3": 7.9399999999999995,
+    "charge2": 3.3694444444444445,
+    "charge3": 3.9805555555555556,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.6466666666666665,
+      "hit": 0.6616666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.3694444444444445,
+      "hit": 0.6738888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.9805555555555556,
+      "hit": 0.7961111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9538666666666666,
+    "repeat2": 5.293333333333333,
+    "repeat3": 7.9399999999999995,
+    "charge2": 3.2917225925925924,
+    "charge3": 3.799037197876543,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.6466666666666665,
+      "hit": 0.6616666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.3694444444444445,
+      "hit": 0.6738888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.9805555555555556,
+      "hit": 0.7961111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9538666666666666,
+    "repeat2": 5.293333333333333,
+    "repeat3": 7.9399999999999995,
+    "charge2": 3.2140007407407407,
+    "charge3": 3.6217547174320988,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.6466666666666665,
+      "hit": 0.6616666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.3694444444444445,
+      "hit": 0.6738888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.9805555555555556,
+      "hit": 0.7961111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9523333333333334,
+    "repeat2": 2.6222222222222222,
+    "repeat3": 3.9333333333333336,
+    "charge2": 1.94,
+    "charge3": 2.348333333333333,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.3111111111111111,
+      "hit": 0.6555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.94,
+      "hit": 0.6466666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.348333333333333,
+      "hit": 0.7827777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9523333333333334,
+    "repeat2": 2.6222222222222222,
+    "repeat3": 3.9333333333333336,
+    "charge2": 1.8937633333333332,
+    "charge3": 2.2377300296759257,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.3111111111111111,
+      "hit": 0.6555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.94,
+      "hit": 0.6466666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.348333333333333,
+      "hit": 0.7827777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9523333333333334,
+    "repeat2": 2.6222222222222222,
+    "repeat3": 3.9333333333333336,
+    "charge2": 1.8475266666666668,
+    "charge3": 2.129794563148148,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.3111111111111111,
+      "hit": 0.6555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.94,
+      "hit": 0.6466666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.348333333333333,
+      "hit": 0.7827777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9546666666666667,
+    "repeat2": 3.062222222222222,
+    "repeat3": 4.593333333333334,
+    "charge2": 2.02,
+    "charge3": 2.561111111111111,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.531111111111111,
+      "hit": 0.3827777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.02,
+      "hit": 0.505,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.561111111111111,
+      "hit": 0.5122222222222222,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9546666666666667,
+    "repeat2": 3.062222222222222,
+    "repeat3": 4.593333333333334,
+    "charge2": 1.9742133333333334,
+    "charge3": 2.4463232493827163,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.531111111111111,
+      "hit": 0.3827777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.02,
+      "hit": 0.505,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.561111111111111,
+      "hit": 0.5122222222222222,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9546666666666667,
+    "repeat2": 3.062222222222222,
+    "repeat3": 4.593333333333334,
+    "charge2": 1.9284266666666667,
+    "charge3": 2.3341670716049383,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.531111111111111,
+      "hit": 0.3827777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.02,
+      "hit": 0.505,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.561111111111111,
+      "hit": 0.5122222222222222,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9544666666666667,
+    "repeat2": 1.5044444444444445,
+    "repeat3": 2.256666666666667,
+    "charge2": 1.1116666666666666,
+    "charge3": 1.6283333333333334,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.7522222222222222,
+      "hit": 0.3761111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.1116666666666666,
+      "hit": 0.3705555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.6283333333333334,
+      "hit": 0.5427777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9544666666666667,
+    "repeat2": 1.5044444444444445,
+    "repeat3": 2.256666666666667,
+    "charge2": 1.0863577222222223,
+    "charge3": 1.5550338884314818,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.7522222222222222,
+      "hit": 0.3761111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.1116666666666666,
+      "hit": 0.3705555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.6283333333333334,
+      "hit": 0.5427777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9544666666666667,
+    "repeat2": 1.5044444444444445,
+    "repeat3": 2.256666666666667,
+    "charge2": 1.0610487777777777,
+    "charge3": 1.483422442614815,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.7522222222222222,
+      "hit": 0.3761111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.1116666666666666,
+      "hit": 0.3705555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.6283333333333334,
+      "hit": 0.5427777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9574,
+    "repeat2": 0.21777777777777776,
+    "repeat3": 0.32666666666666666,
+    "charge2": 0.17333333333333334,
+    "charge3": 0.2111111111111111,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 0.10888888888888888,
+      "hit": 0.05444444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "N",
+        "H"
+      ],
+      "expected": 0.17333333333333334,
+      "hit": 0.057777777777777775,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 0.2111111111111111,
+      "hit": 0.05277777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9574,
+    "repeat2": 0.21777777777777776,
+    "repeat3": 0.32666666666666666,
+    "charge2": 0.16964133333333334,
+    "charge3": 0.20221355677777778,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 0.10888888888888888,
+      "hit": 0.05444444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "N",
+        "H"
+      ],
+      "expected": 0.17333333333333334,
+      "hit": 0.057777777777777775,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 0.2111111111111111,
+      "hit": 0.05277777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9574,
+    "repeat2": 0.21777777777777776,
+    "repeat3": 0.32666666666666666,
+    "charge2": 0.16594933333333334,
+    "charge3": 0.19350756044444445,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 0.10888888888888888,
+      "hit": 0.05444444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "N",
+        "H"
+      ],
+      "expected": 0.17333333333333334,
+      "hit": 0.057777777777777775,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 0.2111111111111111,
+      "hit": 0.05277777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9523333333333334,
+    "repeat2": 0.1111111111111111,
+    "repeat3": 0.16666666666666666,
+    "charge2": 0.06333333333333334,
+    "charge3": 0.10888888888888888,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 0.05555555555555555,
+      "hit": 0.05555555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "N",
+        "H"
+      ],
+      "expected": 0.06333333333333334,
+      "hit": 0.06333333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 0.10888888888888888,
+      "hit": 0.05444444444444444,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9523333333333334,
+    "repeat2": 0.1111111111111111,
+    "repeat3": 0.16666666666666666,
+    "charge2": 0.061823888888888894,
+    "charge3": 0.10376037043209875,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 0.05555555555555555,
+      "hit": 0.05555555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "N",
+        "H"
+      ],
+      "expected": 0.06333333333333334,
+      "hit": 0.06333333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 0.10888888888888888,
+      "hit": 0.05444444444444444,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned size",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9523333333333334,
+    "repeat2": 0.1111111111111111,
+    "repeat3": 0.16666666666666666,
+    "charge2": 0.06031444444444445,
+    "charge3": 0.09875555580246913,
+    "base": {
+      "n": 2,
+      "set": [
+        "N",
+        "N"
+      ],
+      "expected": 0.05555555555555555,
+      "hit": 0.05555555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "N",
+        "H"
+      ],
+      "expected": 0.06333333333333334,
+      "hit": 0.06333333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "N",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 0.10888888888888888,
+      "hit": 0.05444444444444444,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9532,
+    "repeat2": 8,
+    "repeat3": 12,
+    "charge2": 5,
+    "charge3": 5,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 4,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9532,
+    "repeat2": 8,
+    "repeat3": 12,
+    "charge2": 4.883,
+    "charge3": 4.7687378,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 4,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9532,
+    "repeat2": 8,
+    "repeat3": 12,
+    "charge2": 4.766,
+    "charge3": 4.5429512,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 4,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9532666666666667,
+    "repeat2": 4,
+    "repeat3": 6,
+    "charge2": 3,
+    "charge3": 3,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9532666666666667,
+    "repeat2": 4,
+    "repeat3": 6,
+    "charge2": 2.9299,
+    "charge3": 2.8614380033333333,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9532666666666667,
+    "repeat2": 4,
+    "repeat3": 6,
+    "charge2": 2.8598,
+    "charge3": 2.7261520133333335,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9546666666666667,
+    "repeat2": 6.337777777777778,
+    "repeat3": 9.506666666666668,
+    "charge2": 3.938888888888889,
+    "charge3": 4.758333333333334,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.168888888888889,
+      "hit": 0.7922222222222223,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.938888888888889,
+      "hit": 0.7877777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.758333333333334,
+      "hit": 0.9516666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9546666666666667,
+    "repeat2": 6.337777777777778,
+    "repeat3": 9.506666666666668,
+    "charge2": 3.849607407407408,
+    "charge3": 4.54506694814815,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.168888888888889,
+      "hit": 0.7922222222222223,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.938888888888889,
+      "hit": 0.7877777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.758333333333334,
+      "hit": 0.9516666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9546666666666667,
+    "repeat2": 6.337777777777778,
+    "repeat3": 9.506666666666668,
+    "charge2": 3.760325925925926,
+    "charge3": 4.336690014814815,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.168888888888889,
+      "hit": 0.7922222222222223,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 3.938888888888889,
+      "hit": 0.7877777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 4.758333333333334,
+      "hit": 0.9516666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.954,
+    "repeat2": 3.14,
+    "repeat3": 4.71,
+    "charge2": 2.405,
+    "charge3": 2.8766666666666665,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.57,
+      "hit": 0.785,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.405,
+      "hit": 0.8016666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.8766666666666665,
+      "hit": 0.9588888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.954,
+    "repeat2": 3.14,
+    "repeat3": 4.71,
+    "charge2": 2.3496849999999996,
+    "charge3": 2.7458617566666663,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.57,
+      "hit": 0.785,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.405,
+      "hit": 0.8016666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.8766666666666665,
+      "hit": 0.9588888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.954,
+    "repeat2": 3.14,
+    "repeat3": 4.71,
+    "charge2": 2.29437,
+    "charge3": 2.6181003599999997,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.57,
+      "hit": 0.785,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.405,
+      "hit": 0.8016666666666666,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 2.8766666666666665,
+      "hit": 0.9588888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9486,
+    "repeat2": 3.473333333333333,
+    "repeat3": 5.21,
+    "charge2": 2.5766666666666667,
+    "charge3": 3.491111111111111,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 1.7366666666666666,
+      "hit": 0.8683333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 2.5766666666666667,
+      "hit": 0.8588888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3.491111111111111,
+      "hit": 0.8727777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9486,
+    "repeat2": 3.473333333333333,
+    "repeat3": 5.21,
+    "charge2": 2.5104463333333333,
+    "charge3": 3.3139738439777773,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 1.7366666666666666,
+      "hit": 0.8683333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 2.5766666666666667,
+      "hit": 0.8588888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3.491111111111111,
+      "hit": 0.8727777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9486,
+    "repeat2": 3.473333333333333,
+    "repeat3": 5.21,
+    "charge2": 2.444226,
+    "charge3": 3.1414482648,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 1.7366666666666666,
+      "hit": 0.8683333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 2.5766666666666667,
+      "hit": 0.8588888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3.491111111111111,
+      "hit": 0.8727777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9546,
+    "repeat2": 1.718888888888889,
+    "repeat3": 2.578333333333333,
+    "charge2": 1.2016666666666667,
+    "charge3": 1.6977777777777778,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.8594444444444445,
+      "hit": 0.8594444444444445,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.2016666666666667,
+      "hit": 0.40055555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 1.6977777777777778,
+      "hit": 0.8488888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9546,
+    "repeat2": 1.718888888888889,
+    "repeat3": 2.578333333333333,
+    "charge2": 1.1743888333333334,
+    "charge3": 1.621573514577778,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.8594444444444445,
+      "hit": 0.8594444444444445,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.2016666666666667,
+      "hit": 0.40055555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 1.6977777777777778,
+      "hit": 0.8488888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9546,
+    "repeat2": 1.718888888888889,
+    "repeat3": 2.578333333333333,
+    "charge2": 1.147111,
+    "charge3": 1.5471189472,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.8594444444444445,
+      "hit": 0.8594444444444445,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 1.2016666666666667,
+      "hit": 0.40055555555555555,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 1.6977777777777778,
+      "hit": 0.8488888888888889,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9532666666666667,
+    "repeat2": 1.5911111111111111,
+    "repeat3": 2.3866666666666667,
+    "charge2": 0.9555555555555556,
+    "charge3": 1.248888888888889,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.7955555555555556,
+      "hit": 0.1988888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 0.9555555555555556,
+      "hit": 0.19111111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 1.248888888888889,
+      "hit": 0.31222222222222223,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9532666666666667,
+    "repeat2": 1.5911111111111111,
+    "repeat3": 2.3866666666666667,
+    "charge2": 0.9332274074074075,
+    "charge3": 1.1912060428691358,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.7955555555555556,
+      "hit": 0.1988888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 0.9555555555555556,
+      "hit": 0.19111111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 1.248888888888889,
+      "hit": 0.31222222222222223,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9532666666666667,
+    "repeat2": 1.5911111111111111,
+    "repeat3": 2.3866666666666667,
+    "charge2": 0.9108992592592593,
+    "charge3": 1.1348869862913582,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.7955555555555556,
+      "hit": 0.1988888888888889,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 0.9555555555555556,
+      "hit": 0.19111111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 1.248888888888889,
+      "hit": 0.31222222222222223,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9554666666666667,
+    "repeat2": 0.9022222222222223,
+    "repeat3": 1.3533333333333335,
+    "charge2": 0.6033333333333334,
+    "charge3": 0.6255555555555555,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.45111111111111113,
+      "hit": 0.22555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 0.6033333333333334,
+      "hit": 0.2011111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.6255555555555555,
+      "hit": 0.31277777777777777,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9554666666666667,
+    "repeat2": 0.9022222222222223,
+    "repeat3": 1.3533333333333335,
+    "charge2": 0.5898991111111112,
+    "charge3": 0.5980076347061728,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.45111111111111113,
+      "hit": 0.22555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 0.6033333333333334,
+      "hit": 0.2011111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.6255555555555555,
+      "hit": 0.31277777777777777,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9554666666666667,
+    "repeat2": 0.9022222222222223,
+    "repeat3": 1.3533333333333335,
+    "charge2": 0.5764648888888889,
+    "charge3": 0.5710800203061729,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 0.45111111111111113,
+      "hit": 0.22555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "H",
+        "H",
+        "H"
+      ],
+      "expected": 0.6033333333333334,
+      "hit": 0.2011111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.6255555555555555,
+      "hit": 0.31277777777777777,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9521333333333334,
+    "repeat2": 0.0044444444444444444,
+    "repeat3": 0.006666666666666666,
+    "charge2": 0.0033333333333333335,
+    "charge3": 0.0033333333333333335,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.0022222222222222222,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.0033333333333333335,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "D"
+      ],
+      "expected": 0.0033333333333333335,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 1
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9521333333333334,
+    "repeat2": 0.0044444444444444444,
+    "repeat3": 0.006666666666666666,
+    "charge2": 0.0032535555555555555,
+    "charge3": 0.003175687125925926,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.0022222222222222222,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.0033333333333333335,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "D"
+      ],
+      "expected": 0.0033333333333333335,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 1
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9521333333333334,
+    "repeat2": 0.0044444444444444444,
+    "repeat3": 0.006666666666666666,
+    "charge2": 0.003173777777777778,
+    "charge3": 0.0030218596148148154,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.0022222222222222222,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.0033333333333333335,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "D"
+      ],
+      "expected": 0.0033333333333333335,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 1
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9560666666666666,
+    "repeat2": 0.0011111111111111111,
+    "repeat3": 0.0016666666666666666,
+    "charge2": 0.002777777777777778,
+    "charge3": 0.0022222222222222222,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.0005555555555555556,
+      "hit": 0.0005555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "A"
+      ],
+      "expected": 0.002777777777777778,
+      "hit": 0.002777777777777778,
+      "area": 1,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.0022222222222222222,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9560666666666666,
+    "repeat2": 0.0011111111111111111,
+    "repeat3": 0.0016666666666666666,
+    "charge2": 0.0027167592592592595,
+    "charge3": 0.0021256648913580245,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.0005555555555555556,
+      "hit": 0.0005555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "A"
+      ],
+      "expected": 0.002777777777777778,
+      "hit": 0.002777777777777778,
+      "area": 1,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.0022222222222222222,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Seasoned quantity",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9560666666666666,
+    "repeat2": 0.0011111111111111111,
+    "repeat3": 0.0016666666666666666,
+    "charge2": 0.0026557407407407406,
+    "charge3": 0.0020312521580246913,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.0005555555555555556,
+      "hit": 0.0005555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "A"
+      ],
+      "expected": 0.002777777777777778,
+      "hit": 0.002777777777777778,
+      "area": 1,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.0022222222222222222,
+      "hit": 0.0011111111111111111,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9724666666666667,
+    "repeat2": 10,
+    "repeat3": 15,
+    "charge2": 5,
+    "charge3": 5,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9724666666666667,
+    "repeat2": 10,
+    "repeat3": 15,
+    "charge2": 4.931166666666666,
+    "charge3": 4.863280938888888,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 3,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9724666666666667,
+    "repeat2": 10,
+    "repeat3": 15,
+    "charge2": 4.862333333333334,
+    "charge3": 4.72845708888889,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 5,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9724666666666667,
+    "repeat2": 6,
+    "repeat3": 9,
+    "charge2": 3,
+    "charge3": 3,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9724666666666667,
+    "repeat2": 6,
+    "repeat3": 9,
+    "charge2": 2.9587,
+    "charge3": 2.917968563333333,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 3,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9724666666666667,
+    "repeat2": 6,
+    "repeat3": 9,
+    "charge2": 2.9174,
+    "charge3": 2.8370742533333337,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3,
+      "hit": 1,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9704,
+    "repeat2": 9.733333333333333,
+    "repeat3": 14.599999999999998,
+    "charge2": 4.933333333333334,
+    "charge3": 4.983333333333333,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 4.866666666666666,
+      "hit": 0.9733333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 4.933333333333334,
+      "hit": 0.9866666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 4.983333333333333,
+      "hit": 0.9966666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9704,
+    "repeat2": 9.733333333333333,
+    "repeat3": 14.599999999999998,
+    "charge2": 4.860320000000001,
+    "charge3": 4.836918216000001,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 4.866666666666666,
+      "hit": 0.9733333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 4.933333333333334,
+      "hit": 0.9866666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 4.983333333333333,
+      "hit": 0.9966666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 5,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9704,
+    "repeat2": 9.733333333333333,
+    "repeat3": 14.599999999999998,
+    "charge2": 4.787306666666667,
+    "charge3": 4.692686197333334,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 4.866666666666666,
+      "hit": 0.9733333333333334,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 4.933333333333334,
+      "hit": 0.9866666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 4.983333333333333,
+      "hit": 0.9966666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9718666666666667,
+    "repeat2": 5.836666666666667,
+    "repeat3": 8.755,
+    "charge2": 2.973333333333333,
+    "charge3": 2.993333333333333,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.9183333333333334,
+      "hit": 0.9727777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.973333333333333,
+      "hit": 0.9911111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.993333333333333,
+      "hit": 0.9977777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9718666666666667,
+    "repeat2": 5.836666666666667,
+    "repeat3": 8.755,
+    "charge2": 2.9315084444444444,
+    "charge3": 2.909713183081481,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.9183333333333334,
+      "hit": 0.9727777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.973333333333333,
+      "hit": 0.9911111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.993333333333333,
+      "hit": 0.9977777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 5,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9718666666666667,
+    "repeat2": 5.836666666666667,
+    "repeat3": 8.755,
+    "charge2": 2.8896835555555556,
+    "charge3": 2.8272776212148147,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.9183333333333334,
+      "hit": 0.9727777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.973333333333333,
+      "hit": 0.9911111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "N",
+        "H",
+        "H"
+      ],
+      "expected": 2.993333333333333,
+      "hit": 0.9977777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9691333333333333,
+    "repeat2": 7.311111111111111,
+    "repeat3": 10.966666666666667,
+    "charge2": 4.441666666666666,
+    "charge3": 4.716666666666667,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.6555555555555554,
+      "hit": 0.7311111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 4.441666666666666,
+      "hit": 0.8883333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 4.716666666666667,
+      "hit": 0.9433333333333334,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9691333333333333,
+    "repeat2": 7.311111111111111,
+    "repeat3": 10.966666666666667,
+    "charge2": 4.373116944444444,
+    "charge3": 4.5722023412407395,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.6555555555555554,
+      "hit": 0.7311111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 4.441666666666666,
+      "hit": 0.8883333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 4.716666666666667,
+      "hit": 0.9433333333333334,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 7,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9691333333333333,
+    "repeat2": 7.311111111111111,
+    "repeat3": 10.966666666666667,
+    "charge2": 4.3045672222222215,
+    "charge3": 4.429984920518518,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 3.6555555555555554,
+      "hit": 0.7311111111111112,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 4.441666666666666,
+      "hit": 0.8883333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 4.716666666666667,
+      "hit": 0.9433333333333334,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9706,
+    "repeat2": 4.39,
+    "repeat3": 6.584999999999999,
+    "charge2": 2.685,
+    "charge3": 2.8266666666666667,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.195,
+      "hit": 0.7316666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.685,
+      "hit": 0.895,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.8266666666666667,
+      "hit": 0.9422222222222222,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9706,
+    "repeat2": 4.39,
+    "repeat3": 6.584999999999999,
+    "charge2": 2.6455305,
+    "charge3": 2.744173481066667,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.195,
+      "hit": 0.7316666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.685,
+      "hit": 0.895,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.8266666666666667,
+      "hit": 0.9422222222222222,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 7,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9706,
+    "repeat2": 4.39,
+    "repeat3": 6.584999999999999,
+    "charge2": 2.606061,
+    "charge3": 2.6629019242666665,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 2.195,
+      "hit": 0.7316666666666667,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.685,
+      "hit": 0.895,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.8266666666666667,
+      "hit": 0.9422222222222222,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9696666666666667,
+    "repeat2": 4.43,
+    "repeat3": 6.645,
+    "charge2": 2.811111111111111,
+    "charge3": 3.6,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 2.215,
+      "hit": 0.7383333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 2.811111111111111,
+      "hit": 0.7027777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3.6,
+      "hit": 0.72,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9696666666666667,
+    "repeat2": 4.43,
+    "repeat3": 6.645,
+    "charge2": 2.7684759259259257,
+    "charge3": 3.4916281,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 2.215,
+      "hit": 0.7383333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 2.811111111111111,
+      "hit": 0.7027777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3.6,
+      "hit": 0.72,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 9,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9696666666666667,
+    "repeat2": 4.43,
+    "repeat3": 6.645,
+    "charge2": 2.7258407407407406,
+    "charge3": 3.3849124,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 2.215,
+      "hit": 0.7383333333333333,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 2.811111111111111,
+      "hit": 0.7027777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 3.6,
+      "hit": 0.72,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9720666666666666,
+    "repeat2": 2.296666666666667,
+    "repeat3": 3.4450000000000003,
+    "charge2": 1.4255555555555555,
+    "charge3": 2.13,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.1483333333333334,
+      "hit": 0.3827777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 1.4255555555555555,
+      "hit": 0.7127777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.13,
+      "hit": 0.71,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9720666666666666,
+    "repeat2": 2.296666666666667,
+    "repeat3": 3.4450000000000003,
+    "charge2": 1.4056452962962962,
+    "charge3": 2.0709174943666664,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.1483333333333334,
+      "hit": 0.3827777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 1.4255555555555555,
+      "hit": 0.7127777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.13,
+      "hit": 0.71,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 9,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9720666666666666,
+    "repeat2": 2.296666666666667,
+    "repeat3": 3.4450000000000003,
+    "charge2": 1.385735037037037,
+    "charge3": 2.0126659774666664,
+    "base": {
+      "n": 2,
+      "set": [
+        "H",
+        "H"
+      ],
+      "expected": 1.1483333333333334,
+      "hit": 0.3827777777777778,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 1.4255555555555555,
+      "hit": 0.7127777777777777,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 2.13,
+      "hit": 0.71,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 0,
+    "concentration": 0.9704666666666667,
+    "repeat2": 0.6333333333333333,
+    "repeat3": 0.95,
+    "charge2": 0.3688888888888889,
+    "charge3": 0.4888888888888889,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.31666666666666665,
+      "hit": 0.10555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.3688888888888889,
+      "hit": 0.09222222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.4888888888888889,
+      "hit": 0.09777777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 0.5,
+    "concentration": 0.9704666666666667,
+    "repeat2": 0.6333333333333333,
+    "repeat3": 0.95,
+    "charge2": 0.36344162962962967,
+    "charge3": 0.4745569747654322,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.31666666666666665,
+      "hit": 0.10555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.3688888888888889,
+      "hit": 0.09222222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.4888888888888889,
+      "hit": 0.09777777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 11,
+    "armor": 0,
+    "harmChance": 1,
+    "concentration": 0.9704666666666667,
+    "repeat2": 0.6333333333333333,
+    "repeat3": 0.95,
+    "charge2": 0.35799437037037035,
+    "charge3": 0.46043826943209876,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.31666666666666665,
+      "hit": 0.10555555555555556,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.3688888888888889,
+      "hit": 0.09222222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.4888888888888889,
+      "hit": 0.09777777777777778,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 0,
+    "concentration": 0.9694,
+    "repeat2": 0.17888888888888888,
+    "repeat3": 0.2683333333333333,
+    "charge2": 0.16444444444444445,
+    "charge3": 0.26,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.08944444444444444,
+      "hit": 0.08944444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.16444444444444445,
+      "hit": 0.08222222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.26,
+      "hit": 0.08666666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 0.5,
+    "concentration": 0.9694,
+    "repeat2": 0.17888888888888888,
+    "repeat3": 0.2683333333333333,
+    "charge2": 0.16192844444444446,
+    "charge3": 0.25210486340000005,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.08944444444444444,
+      "hit": 0.08944444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.16444444444444445,
+      "hit": 0.08222222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.26,
+      "hit": 0.08666666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  },
+  {
+    "name": "Veteran",
+    "cr": 11,
+    "armor": 2,
+    "harmChance": 1,
+    "concentration": 0.9694,
+    "repeat2": 0.17888888888888888,
+    "repeat3": 0.2683333333333333,
+    "charge2": 0.15941244444444447,
+    "charge3": 0.24433145360000005,
+    "base": {
+      "n": 2,
+      "set": [
+        "S",
+        "S"
+      ],
+      "expected": 0.08944444444444444,
+      "hit": 0.08944444444444444,
+      "area": 0,
+      "duration": 0
+    },
+    "r2": {
+      "n": 3,
+      "set": [
+        "S",
+        "S",
+        "H"
+      ],
+      "expected": 0.16444444444444445,
+      "hit": 0.08222222222222222,
+      "area": 0,
+      "duration": 0
+    },
+    "r3": {
+      "n": 4,
+      "set": [
+        "S",
+        "S",
+        "H",
+        "H"
+      ],
+      "expected": 0.26,
+      "hit": 0.08666666666666667,
+      "area": 0,
+      "duration": 0
+    }
+  }
+]

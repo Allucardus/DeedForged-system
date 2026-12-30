@@ -6789,14 +6789,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "3582f34ac57fe1d3",
         "folder": "14a88770b82e7749",
@@ -6817,14 +6822,19 @@
           "cost": 1,
           "kind": "control",
           "baseRange": 10,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
           "tags": "ranged",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "51ebca0c70378ef5",
         "folder": "14a88770b82e7749",
@@ -6845,14 +6855,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Aeromancy",
           "prereqRank": 1,
           "parent": "Aeromancy",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "0ace5bbf192e0efb",
         "folder": "14a88770b82e7749",
@@ -6873,14 +6888,19 @@
           "cost": 1,
           "kind": "defense",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Aeromancy",
           "prereqRank": 2,
           "parent": "Aeromancy",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": true
+          "reaction": true,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "db846c172292487f",
         "folder": "14a88770b82e7749",
@@ -6901,14 +6921,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Aeromancy",
           "prereqRank": 0,
           "parent": "Aeromancy",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "84f612b3a60c36f2",
         "folder": "14a88770b82e7749",
@@ -6929,14 +6954,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "9807f39fddefc792",
         "folder": "14a88770b82e7749",
@@ -6957,7 +6987,7 @@
           "cost": 3,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Shapeshifting",
           "prereqRank": 1,
           "parent": "Shapeshifting",
@@ -6965,7 +6995,12 @@
           "area": false,
           "self": true,
           "reaction": false,
-          "originTrait": "Natural Weapons"
+          "originTrait": "Natural Weapons",
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "24e2ae17ee7b6a9c",
         "folder": "14a88770b82e7749",
@@ -6986,14 +7021,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Size Weaving",
           "prereqRank": 1,
           "parent": "Size Weaving",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "f868ea62b3dfa0d4",
         "folder": "14a88770b82e7749",
@@ -7014,14 +7054,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Size Weaving",
           "prereqRank": 1,
           "parent": "Size Weaving",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "ddaf3339c3985d2b",
         "folder": "14a88770b82e7749",
@@ -7042,7 +7087,7 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Biomancy",
           "prereqRank": 1,
           "parent": "Biomancy",
@@ -7050,7 +7095,12 @@
           "area": false,
           "self": true,
           "reaction": false,
-          "originTrait": "Adaptable"
+          "originTrait": "Adaptable",
+          "rollSkill": "Medicine",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "01cbcb5d7cff6a72",
         "folder": "14a88770b82e7749",
@@ -7071,14 +7121,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "dd3ac7793748a67b",
         "folder": "14a88770b82e7749",
@@ -7099,14 +7154,19 @@
           "cost": 3,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Spatial Magic",
           "prereqRank": 1,
           "parent": "Spatial Magic",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "da75807e69b89e8f",
         "folder": "14a88770b82e7749",
@@ -7127,14 +7187,19 @@
           "cost": 1,
           "kind": "control",
           "baseRange": 10,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Gravity Weaving",
           "prereqRank": 0,
           "parent": "Gravity Weaving",
           "tags": "ranged",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "c2a623a264cb6b42",
         "folder": "14a88770b82e7749",
@@ -7155,14 +7220,19 @@
           "cost": 2,
           "kind": "control",
           "baseRange": 5,
-          "allowed": "PQRD",
+          "allowed": "RD",
           "prerequisite": "Dimensional Binding",
           "prereqRank": 1,
           "parent": "Dimensional Binding",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "4dcbf9fd5cf4c6b6",
         "folder": "14a88770b82e7749",
@@ -7183,14 +7253,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Timeweaving",
           "prereqRank": 0,
           "parent": "Timeweaving",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "10abed091061b37c",
         "folder": "14a88770b82e7749",
@@ -7211,14 +7286,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Timeweaving",
           "prereqRank": 1,
           "parent": "Timeweaving",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "6e956acd8b6ef50b",
         "folder": "14a88770b82e7749",
@@ -7239,14 +7319,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQRD",
+          "allowed": "RD",
           "prerequisite": "Geomancy",
           "prereqRank": 0,
           "parent": "Geomancy",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "876627f0ad4d29f6",
         "folder": "14a88770b82e7749",
@@ -7267,14 +7352,19 @@
           "cost": 2,
           "kind": "control",
           "baseRange": 5,
-          "allowed": "PQRD",
+          "allowed": "RD",
           "prerequisite": "Nature Magic",
           "prereqRank": 0,
           "parent": "Nature Magic",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "62be17ed939ef607",
         "folder": "14a88770b82e7749",
@@ -7295,7 +7385,7 @@
           "cost": 1,
           "kind": "physical",
           "baseRange": 10,
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Hydromancy",
           "prereqRank": 0,
           "parent": "Hydromancy",
@@ -7303,7 +7393,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "45cf4660dec30857",
         "folder": "14a88770b82e7749",
@@ -7324,7 +7419,7 @@
           "cost": 2,
           "kind": "physical",
           "baseRange": 10,
-          "allowed": "PQRAH",
+          "allowed": "RAH",
           "prerequisite": "Stormcraft",
           "prereqRank": 1,
           "parent": "Stormcraft",
@@ -7332,7 +7427,12 @@
           "area": true,
           "self": false,
           "reaction": false,
-          "damageType": "sonic"
+          "damageType": "sonic",
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "3ed3c71e72904247",
         "folder": "14a88770b82e7749",
@@ -7353,7 +7453,7 @@
           "cost": 1,
           "kind": "physical",
           "baseRange": 10,
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Lightweaving",
           "prereqRank": 0,
           "parent": "Lightweaving",
@@ -7361,7 +7461,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "c670305fe5271cf4",
         "folder": "14a88770b82e7749",
@@ -7382,14 +7487,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Shadowcraft",
           "prereqRank": 0,
           "parent": "Shadowcraft",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "ab67722af2e8e58d",
         "folder": "14a88770b82e7749",
@@ -7410,14 +7520,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 10,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Psionics",
           "prereqRank": 0,
           "parent": "Psionics",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Resolve",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "8611c134fdebaf5b",
         "folder": "14a88770b82e7749",
@@ -7438,7 +7553,7 @@
           "cost": 2,
           "kind": "mental",
           "baseRange": 10,
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Dreamwalking",
           "prereqRank": 1,
           "parent": "Dreamwalking",
@@ -7446,7 +7561,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Resolve",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "5695d2ed253325f7",
         "folder": "14a88770b82e7749",
@@ -7467,7 +7587,7 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Spiritbinding",
           "prereqRank": 0,
           "parent": "Spiritbinding",
@@ -7475,7 +7595,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Spirit Seeker"
+          "originTrait": "Spirit Seeker",
+          "rollSkill": "Religion",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "7ea11e423e34389c",
         "folder": "14a88770b82e7749",
@@ -7496,14 +7621,19 @@
           "cost": 2,
           "kind": "control",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Necromancy",
           "prereqRank": 1,
           "parent": "Necromancy",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Religion",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "b6473e8da6e7217f",
         "folder": "14a88770b82e7749",
@@ -7524,7 +7654,7 @@
           "cost": 2,
           "kind": "mental",
           "baseRange": 10,
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Sound Magic",
           "prereqRank": 0,
           "parent": "Sound Magic",
@@ -7532,7 +7662,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Performance",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "176cce3a393252b2",
         "folder": "14a88770b82e7749",
@@ -7553,14 +7688,19 @@
           "cost": 1,
           "kind": "defense",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Runecraft",
           "prereqRank": 1,
           "parent": "Runecraft",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": true
+          "reaction": true,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "741f2b4faff4aa7c",
         "folder": "14a88770b82e7749",
@@ -7581,7 +7721,7 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Astral Travel",
           "prereqRank": 1,
           "parent": "Astral Travel",
@@ -7589,7 +7729,12 @@
           "area": false,
           "self": true,
           "reaction": false,
-          "originTrait": "Mystic"
+          "originTrait": "Mystic",
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "73a6de6f2f700e93",
         "folder": "14a88770b82e7749",
@@ -7952,14 +8097,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 10,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Leadership",
           "prereqRank": 0,
           "parent": "Leadership",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Leadership",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "82f4d802edeaa8fa",
         "folder": "0b2676b9956ff686",
@@ -7980,14 +8130,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Perception",
           "prereqRank": 0,
           "parent": "Perception",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Perception",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "02913435db8e9fc8",
         "folder": "0b2676b9956ff686",
@@ -8008,14 +8163,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Lore",
           "prereqRank": 0,
           "parent": "Lore",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Lore",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "b654ba87b730f100",
         "folder": "0b2676b9956ff686",
@@ -8036,14 +8196,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Acrobatics",
           "prereqRank": 0,
           "parent": "Acrobatics",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Acrobatics",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "6d56610b1f7f4438",
         "folder": "0b2676b9956ff686",
@@ -8064,7 +8229,7 @@
           "cost": 2,
           "kind": "heal-mh",
           "baseRange": 5,
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
@@ -8072,7 +8237,12 @@
           "area": false,
           "self": true,
           "reaction": false,
-          "originTrait": "Steadfast"
+          "originTrait": "Steadfast",
+          "rollSkill": "Resolve",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "046ff731c63b0bae",
         "folder": "0b2676b9956ff686",
@@ -8093,14 +8263,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Arcana",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "f5f7483d2b734b0c",
         "folder": "0b2676b9956ff686",
@@ -8121,14 +8296,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Survival",
           "prereqRank": 0,
           "parent": "Survival",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Survival",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "0880c27506ab9013",
         "folder": "0b2676b9956ff686",
@@ -8149,7 +8329,7 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Perception",
           "prereqRank": 0,
           "parent": "Perception",
@@ -8157,7 +8337,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Keen Sense"
+          "originTrait": "Keen Sense",
+          "rollSkill": "Perception",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "2627be7a3af65e19",
         "folder": "0b2676b9956ff686",
@@ -8178,7 +8363,7 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Survival",
           "prereqRank": 0,
           "parent": "Survival",
@@ -8186,7 +8371,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Aquatic"
+          "originTrait": "Aquatic",
+          "rollSkill": "Survival",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "96ade65512498639",
         "folder": "0b2676b9956ff686",
@@ -8207,14 +8397,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Religion",
           "prereqRank": 0,
           "parent": "Religion",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Religion",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "6f627783ad1284b1",
         "folder": "0b2676b9956ff686",
@@ -8235,7 +8430,7 @@
           "cost": 2,
           "kind": "heal-ph",
           "baseRange": 5,
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Technology",
           "prereqRank": 0,
           "parent": "Technology",
@@ -8243,7 +8438,12 @@
           "area": false,
           "self": true,
           "reaction": false,
-          "originTrait": "Construct"
+          "originTrait": "Construct",
+          "rollSkill": "Technology",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "db0b5d1d1f940393",
         "folder": "0b2676b9956ff686",
@@ -8264,14 +8464,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Survival",
           "prereqRank": 0,
           "parent": "Survival",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Survival",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "0d9c851516c53643",
         "folder": "0b2676b9956ff686",
@@ -9026,7 +9231,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "f54ed2260ab5e299"
           },
@@ -9039,7 +9249,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "ea5fd6b9a546f5f6"
           },
@@ -9158,7 +9373,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "f2b07c3a8bb1bc2c"
           },
@@ -9171,7 +9391,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "afee0a9ece910ef5"
           },
@@ -9290,7 +9515,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "69b0487c199f0494"
           },
@@ -9303,7 +9533,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "2f6b79555463be9e"
           },
@@ -9422,7 +9657,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "6b6a2e9271e629b2"
           },
@@ -9435,7 +9675,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "e7ea1cce98a82df6"
           },
@@ -9554,7 +9799,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "9ad80dc77aef1de3"
           },
@@ -9567,7 +9817,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "eb040240a2ff1785"
           },
@@ -9686,7 +9941,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "f9e7f0c27a02a921"
           },
@@ -9699,7 +9959,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "038705d76967d28a"
           },
@@ -9974,7 +10239,7 @@
           "cost": 1,
           "kind": "physical",
           "baseRange": 10,
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Technology",
           "prereqRank": 0,
           "parent": "Technology",
@@ -9982,7 +10247,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "damageType": "piercing"
+          "damageType": "piercing",
+          "rollSkill": "Technology",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "873e44866fcb02ba",
         "folder": "75b82cb58bcabe15",
@@ -10003,14 +10273,19 @@
           "cost": 1,
           "kind": "defense",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Technology",
           "prereqRank": 0,
           "parent": "Technology",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": true
+          "reaction": true,
+          "rollSkill": "Technology",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "a0cf20b21087f274",
         "folder": "75b82cb58bcabe15",
@@ -10031,14 +10306,19 @@
           "cost": 2,
           "kind": "control",
           "baseRange": 10,
-          "allowed": "PQRD",
+          "allowed": "RD",
           "prerequisite": "Technology",
           "prereqRank": 0,
           "parent": "Technology",
           "tags": "ranged",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Technology",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "38a36a28e6d52fd4",
         "folder": "75b82cb58bcabe15",
@@ -10059,14 +10339,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 10,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Technology",
           "prereqRank": 0,
           "parent": "Technology",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Technology",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "288e47af3091e40d",
         "folder": "75b82cb58bcabe15",
@@ -10087,7 +10372,7 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Technology",
           "prereqRank": 0,
           "parent": "Technology",
@@ -10095,7 +10380,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Machine Interface"
+          "originTrait": "Machine Interface",
+          "rollSkill": "Technology",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "af93e4058527b4e3",
         "folder": "75b82cb58bcabe15",
@@ -10116,7 +10406,7 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Technology",
           "prereqRank": 0,
           "parent": "Technology",
@@ -10124,7 +10414,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Technical Aptitude"
+          "originTrait": "Technical Aptitude",
+          "rollSkill": "Technology",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "b6b99626c7db4476",
         "folder": "75b82cb58bcabe15",
@@ -10145,7 +10440,7 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 10,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Lore",
           "prereqRank": 0,
           "parent": "Lore",
@@ -10153,7 +10448,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Investigator"
+          "originTrait": "Investigator",
+          "rollSkill": "Lore",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "fd34267158fdcb8e",
         "folder": "75b82cb58bcabe15",
@@ -10174,14 +10474,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Piloting",
           "prereqRank": 0,
           "parent": "Piloting",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Piloting",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "b403596c8148a22f",
         "folder": "75b82cb58bcabe15",
@@ -10202,14 +10507,19 @@
           "cost": 1,
           "kind": "defense",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Piloting",
           "prereqRank": 0,
           "parent": "Piloting",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": true
+          "reaction": true,
+          "rollSkill": "Piloting",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "e665ea0aaf6b1ab3",
         "folder": "75b82cb58bcabe15",
@@ -10230,14 +10540,19 @@
           "cost": 2,
           "kind": "heal-ph",
           "baseRange": 5,
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Medicine",
           "prereqRank": 0,
           "parent": "Medicine",
           "tags": "medical-kit",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Medicine",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "513f86068b4eabbf",
         "folder": "75b82cb58bcabe15",
@@ -10258,14 +10573,19 @@
           "cost": 2,
           "kind": "heal-mh",
           "baseRange": 5,
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Resolve",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "d246f269cd34a9e2",
         "folder": "75b82cb58bcabe15",
@@ -10286,7 +10606,7 @@
           "cost": 2,
           "kind": "physical",
           "baseRange": 10,
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Ship Systems",
           "prereqRank": 1,
           "parent": "Ship Systems",
@@ -10294,7 +10614,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Technology",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "3cdf57dd0a472656",
         "folder": "75b82cb58bcabe15",
@@ -11148,7 +11473,12 @@
               "catalog": "Resolve",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Resist mental strain and recover composure."
+              "description": "Resist mental strain and recover composure.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "a7cb7df8740602ec"
           },
@@ -11161,7 +11491,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "db82d944e7924194"
           },
@@ -11176,7 +11511,12 @@
               "attributes": "AWA",
               "marks": 0,
               "tags": "",
-              "description": "Read emotions and offer nonmagical mental support."
+              "description": "Read emotions and offer nonmagical mental support.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             }
           },
           {
@@ -11294,7 +11634,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "50e1d7e6123b46c3"
           },
@@ -11307,7 +11652,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "4310cd2ddeb529f7"
           },
@@ -11422,7 +11772,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "49e07fb76f3b0ebe"
           },
@@ -11435,7 +11790,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "c31446c9e0bafaa1"
           },
@@ -11554,7 +11914,12 @@
               "catalog": "Resolve",
               "attributes": "AWA",
               "marks": 10,
-              "description": "Resist mental strain and recover composure."
+              "description": "Resist mental strain and recover composure.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "53e5ff13a25a7457"
           },
@@ -11567,7 +11932,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "bd2e0b7995719617"
           },
@@ -11582,7 +11952,12 @@
               "attributes": "AWA",
               "marks": 10,
               "tags": "",
-              "description": "Read emotions and offer nonmagical mental support."
+              "description": "Read emotions and offer nonmagical mental support.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             }
           },
           {
@@ -11700,7 +12075,12 @@
               "catalog": "Acrobatics",
               "attributes": "AGI",
               "marks": 10,
-              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+              "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+              "training": {
+                "version": 1,
+                "size": 1,
+                "quantity": 0
+              }
             },
             "_id": "2bbbc72a2350a809"
           },
@@ -11713,7 +12093,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "d9162f20622116a5"
           },
@@ -11832,7 +12217,12 @@
               "catalog": "Resolve",
               "attributes": "AWA",
               "marks": 30,
-              "description": "Resist mental strain and recover composure."
+              "description": "Resist mental strain and recover composure.",
+              "training": {
+                "version": 1,
+                "size": 2,
+                "quantity": 0
+              }
             },
             "_id": "e692edaa91274931"
           },
@@ -11845,7 +12235,12 @@
               "catalog": "Perception",
               "attributes": "AWA",
               "marks": 0,
-              "description": "Notice concealed threats, details or ambushes."
+              "description": "Notice concealed threats, details or ambushes.",
+              "training": {
+                "version": 1,
+                "size": 0,
+                "quantity": 0
+              }
             },
             "_id": "fdcb4ab76636eb08"
           },
@@ -11860,7 +12255,12 @@
               "attributes": "AWA",
               "marks": 30,
               "tags": "",
-              "description": "Read emotions and offer nonmagical mental support."
+              "description": "Read emotions and offer nonmagical mental support.",
+              "training": {
+                "version": 1,
+                "size": 2,
+                "quantity": 0
+              }
             }
           },
           {
@@ -12082,7 +12482,7 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Investigation",
           "prereqRank": 0,
           "parent": "Investigation",
@@ -12090,7 +12490,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Social Insight"
+          "originTrait": "Social Insight",
+          "rollSkill": "Investigation",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "5d183e135403fa0e",
         "folder": "734ed43f0570c317",
@@ -12111,14 +12516,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Religion",
           "prereqRank": 0,
           "parent": "Religion",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Religion",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "90ae995b5d0f0ec9",
         "folder": "734ed43f0570c317",
@@ -12139,14 +12549,19 @@
           "cost": 2,
           "kind": "heal-mh",
           "baseRange": 5,
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
           "tags": "",
           "area": false,
           "self": true,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Resolve",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "4bfb4cd0aae55578",
         "folder": "734ed43f0570c317",
@@ -12167,14 +12582,19 @@
           "cost": 2,
           "kind": "heal-mh",
           "baseRange": 5,
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Insight",
           "prereqRank": 0,
           "parent": "Insight",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Insight",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "00236cf448cd13c7",
         "folder": "734ed43f0570c317",
@@ -12195,7 +12615,7 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Survival",
           "prereqRank": 0,
           "parent": "Survival",
@@ -12203,7 +12623,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Trailblazer"
+          "originTrait": "Trailblazer",
+          "rollSkill": "Survival",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "2f16134532f7780b",
         "folder": "734ed43f0570c317",
@@ -12224,14 +12649,19 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQD",
+          "allowed": "D",
           "prerequisite": "Ritual Practice",
           "prereqRank": 0,
           "parent": "Ritual Practice",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Religion",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "54de7ec2b8529307",
         "folder": "734ed43f0570c317",
@@ -12252,7 +12682,7 @@
           "cost": 1,
           "kind": "mental",
           "baseRange": 10,
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Religion",
           "prereqRank": 0,
           "parent": "Religion",
@@ -12260,7 +12690,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Religion",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "f4a17e1eba68c8f0",
         "folder": "734ed43f0570c317",
@@ -12281,7 +12716,7 @@
           "cost": 2,
           "kind": "mental",
           "baseRange": 10,
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
@@ -12289,7 +12724,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Resolve",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "3765ee2b596ed494",
         "folder": "734ed43f0570c317",
@@ -12310,14 +12750,19 @@
           "cost": 3,
           "kind": "heal-mh",
           "baseRange": 5,
-          "allowed": "PQAV",
+          "allowed": "AV",
           "prerequisite": "Ritual Practice",
           "prereqRank": 1,
           "parent": "Ritual Practice",
           "tags": "",
           "area": true,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Religion",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "f3e1216681202d3a",
         "folder": "734ed43f0570c317",
@@ -12338,14 +12783,19 @@
           "cost": 2,
           "kind": "control",
           "baseRange": 5,
-          "allowed": "PQRD",
+          "allowed": "RD",
           "prerequisite": "Ritual Practice",
           "prereqRank": 1,
           "parent": "Ritual Practice",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Religion",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "94bc71639c426ac4",
         "folder": "734ed43f0570c317",
@@ -12366,14 +12816,19 @@
           "cost": 1,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Haunt Lore",
           "prereqRank": 0,
           "parent": "Haunt Lore",
           "tags": "",
           "area": false,
           "self": false,
-          "reaction": false
+          "reaction": false,
+          "rollSkill": "Lore",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "6ebd62eca9f207b7",
         "folder": "734ed43f0570c317",
@@ -12394,7 +12849,7 @@
           "cost": 2,
           "kind": "utility",
           "baseRange": 5,
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Safe Routes",
           "prereqRank": 0,
           "parent": "Safe Routes",
@@ -12402,7 +12857,12 @@
           "area": false,
           "self": false,
           "reaction": false,
-          "originTrait": "Survivor"
+          "originTrait": "Survivor",
+          "rollSkill": "Survival",
+          "props": {
+            "P": 0,
+            "Q": 0
+          }
         },
         "_id": "84d8092613b49a58",
         "folder": "734ed43f0570c317",

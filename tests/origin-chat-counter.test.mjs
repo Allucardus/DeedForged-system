@@ -21,8 +21,8 @@ test("Two origin slots require real origin, not extra benefits; trait checks pre
  assert.equal(I.originTraits({...sys,background:""}).length,1);
 });
 test("Power design links origin trait without an extra rank or property",()=>{
- const ctx={gm:true,skills:[],catalog:[],names:()=>[],originTraits:[{name:"Keen Sense",origin:"Elf",source:"ancestry"}]};
- const raw={name:"Night Vision",kind:"utility",stat:"AWA",cost:1,description:"See in dim light",target:"self",originTrait:"Keen Sense"};
+ const ctx={gm:true,skills:["Perception"],catalog:[],names:()=>[],originTraits:[{name:"Keen Sense",origin:"Elf",source:"ancestry"}]};
+ const raw={name:"Night Vision",kind:"utility",stat:"AWA",cost:1,description:"See in dim light",target:"self",parent:"Perception",originTrait:"Keen Sense"};
  const p=PB.validatePower(raw,ctx);assert.deepEqual(p.errors,[]);assert.equal(p.value.system.originTrait,"Keen Sense");assert.equal(p.value.system.marks,0);assert.equal(PB.validatePower({...raw,originTrait:"Flight"},ctx).errors[0].field,"originTrait");
 });
 test("GM controlled token uses token name; explicit OOC, roll and whisper are untouched",()=>{

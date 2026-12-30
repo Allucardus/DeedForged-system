@@ -17,7 +17,7 @@ test("Exactly 25 nonoverlapping base skills; defense specs unlock from base",asy
 });
 test("Four starter tiers and exact legal property points",()=>{
  assert.deepEqual(SK.START_TIERS.map(t=>[t.name,t.rank,t.marks,t.statMarks]),[["Novice",1,10,0],["Beginner",2,30,25],["Seasoned",3,60,75],["Veteran",4,100,150]]);
- for(const t of SK.START_TIERS){const p={...R.emptyProps(),P:t.rank};assert.ok(SK.validStartProps(p,{allowed:"PQH",kind:"physical"},t.rank));assert.ok(!SK.validStartProps({...p,H:1},{allowed:"PQH",kind:"physical"},t.rank));}
+ for(const t of SK.START_TIERS){const p={...R.emptyProps(),H:t.rank};assert.ok(SK.validStartProps(p,{allowed:"H",kind:"physical"},t.rank));assert.ok(!SK.validStartProps({...p,P:1},{allowed:"H",kind:"physical"},t.rank));}
 });
 test("Optional dice removal and compulsory minimum",()=>{
  const pool=[R.die(0,"stat"),R.die(1,"skill"),R.die(2,"bonus")];

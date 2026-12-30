@@ -27,6 +27,7 @@ function normalized(raw){
  s.stats??={};s.guard??={max:0,armor:"clothing"};s.conditions??={};s.action??={max:source.type==="creature"&&s.creatureRole==="Mob"?2:3,reaction:1};
  for(const tr of ["ph","mh"]){s[tr]??={max:7,value:7};}
  const items=(source.items??[]).map((i,k)=>({...i,id:i._id??i.id??"local-"+k,system:{cost:1,equipped:true,loaded:true,quantity:1,marks:0,allowed:"PQ",tags:"",attributes:"MIG",kind:"utility",skill:"Melee Combat",...i.system,props:{...R.emptyProps(),...i.system?.props}}}));
+ for(const i of items)if(i.type==="ability"&&i.system.kind!=="bond"&&source.type==="creature"){const p=i.system.props;i.system.npcTraining=i.system.npcTraining?.version?i.system.npcTraining:{version:1,size:p.P,quantity:p.Q};i.system.rollSkill=i.system.rollSkill||i.system.parent||({mental:"Resolve","heal-ph":"Medicine","heal-mh":"Resolve",physical:"Melee Combat"}[i.system.kind]);}
  items.get=id=>items.find(i=>i.id===id);source.items=items;for(const i of items)Object.defineProperty(i,"parent",{value:source});
  return source;
 }
@@ -36,8 +37,8 @@ export function tierHero(tierName="Novice",style="melee"){
  const skill=(name,attributes)=>({name,type:"skill",system:{attributes,marks:t.marks}});
  const spec={name:style==="ranged"?"Bows":"Blunt Weapons",type:"specialization",system:{parent:style==="ranged"?"Ranged Combat":"Melee Combat",marks:R.THRESHOLDS.skill[t.rank-1]}};
  const items=[skill("Melee Combat","MIG/AGI"),skill("Ranged Combat","AGI"),skill("Acrobatics","AGI"),skill("Resolve","PRE"),skill("Perception","AWA"),...(t.rank>1?[spec]:[])];
- const power=t.rank===1?{P:1}:t.rank===2?{P:1,Q:1}:t.rank===3?{P:2,Q:1}: {P:2,Q:1,H:1};
- if(style==="mental")items.push({name:"Mind pulse",type:"ability",system:{attributes:"PRE",cost:1,kind:"mental",damageType:"psychic",allowed:"PQH",props:power,marks:t.marks}});
+ const power={H:t.rank===4?1:0};
+ if(style==="mental")items.push({name:"Mind pulse",type:"ability",system:{attributes:"PRE",cost:1,kind:"mental",damageType:"psychic",rollSkill:"Resolve",allowed:"H",props:power,marks:t.marks}});
  else items.push({name:style==="ranged"?"Shortbow":"Mace",type:"weapon",system:{attributes:stat,kind:"physical",skill:style==="ranged"?"Ranged Combat":"Melee Combat",masterySkill:spec.name,damageType:style==="ranged"?"piercing":"bludgeoning",tags:style==="ranged"?"ranged, long-range":"",baseRange:style==="ranged"?30:5}});
  return {name:t.name+" "+style+" sample",type:"character",system:{stats,startingTier:t.name,ph:{value:t.health,max:t.health},mh:{value:t.health,max:t.health},guard:{max:style==="melee"?1:0,armor:style==="melee"?"light":"clothing"},action:{max:3}},items};
 }
@@ -56,7 +57,7 @@ export function profile(raw,{full=false,boosts=true}={}){
   const weapon=E.usesWeaponRange(i)?eligible.find(T.isRangedWeapon):G.techniqueMastery(i)==="weapon"?eligible.filter(w=>!T.isRangedWeapon(w)).sort((a1,b1)=>E.weaponH(a,b1)-E.weaponH(a,a1))[0]:null;
   if(E.usesWeaponRange(i)&&!weapon){notes.add("Weapon-bound power without eligible weapon excluded");continue;}
   const base=R.clamp(x.cost,1,3),isHeal=R.healKind(x.kind);
-  const tags=G.tags(i),boostKeys=i.type==="weapon"?["T","S","H"]:isHeal?["T","P","Q","V"]:["T","P","Q","H"];
+  const tags=G.tags(i),boostKeys=i.type==="weapon"?["T","S","N","H"]:isHeal?["T","S","N","V"]:["T","S","N","H"];
   for(const stat of E.statsFor(x.attributes)){
    for(let n=0;n<=(boosts?3-base:0);n++)for(const extra of choices(boostKeys,n)){
     try{
@@ -94,7 +95,7 @@ function meanScore(pool){
  meanScoreCache.set(key,v);return v;
 }
 // A fast decision heuristic; all actual generated outcomes use R.evaluate,
-// including forced matching-trained-dice criticals and threshold modifiers.
+// including adjusted natural matching-trained-dice criticals and threshold modifiers.
 const chanceCache=new Map();
 export function exactChance(pool,cr,modifier=0){
  if(pool.reduce((n,d)=>n*d.sides,1)>100000)throw Error("Exact probability check exceeds 100,000 outcomes; use simulation.");
@@ -105,13 +106,32 @@ export function exactChance(pool,cr,modifier=0){
   for(let v=1;v<=pool[i].sides;v++)walk(i+1,[...dice,{...pool[i],value:v}]);}
  walk(0,[]);const r={hit:hit/total,critical:crit/total,total};if(chanceCache.size<20000)chanceCache.set(key,r);return r;
 }
-function chance(pool,cr,mod=0){
- if(pool.length<=3)return exactChance(pool,cr,mod).hit;
- const miss=pool.reduce((a,d)=>a*Math.max(0,Math.min(1,(cr-1-mod+(d.rank===0?1:0))/d.sides)),1);
- const trained=pool.filter(d=>d.rank>0&&!gearCrit(d));let noPair=1;
- for(let i=0;i<trained.length;i++)for(let j=0;j<i;j++)noPair*=1-1/Math.max(trained[i].sides,trained[j].sides);
- return 1-miss*noPair;
+// Count failing outcomes by assigning disjoint subsets of trained dice to each
+// natural face. A group is a failure only when face + group size - 1 + mod < CR.
+// This is exact, O(10 * 3^n) for the small supported pools; unlike the old
+// any-pair heuristic, low-face matches cannot turn impossible checks into hits.
+const hitCache=new Map();
+export function exactHitChance(pool,cr,mod=0){
+ const key=pool.map(d=>d.rank+":"+Number(gearCrit(d))+":"+d.sides).join()+"/"+cr+"/"+mod;
+ if(hitCache.has(key))return hitCache.get(key);
+ const trained=pool.filter(d=>d.rank>0&&!gearCrit(d)),other=pool.filter(d=>d.rank===0||gearCrit(d));
+ if(trained.length>12)throw Error("Too many trained dice for exact encounter probability.");
+ const count=1<<trained.length,full=count-1,bits=new Uint8Array(count);
+ for(let i=1;i<count;i++)bits[i]=bits[i>>1]+(i&1);
+ let dp=new Float64Array(count);dp[0]=1;
+ for(let face=1;face<=10;face++){
+  let eligible=0;for(let i=0;i<trained.length;i++)if(trained[i].sides>=face)eligible|=1<<i;
+  const next=new Float64Array(count);
+  for(let mask=0;mask<count;mask++)if(dp[mask]){
+   const available=eligible&~mask;next[mask]+=dp[mask];
+   for(let sub=available;sub;sub=(sub-1)&available)if(face+bits[sub]-1+mod<cr)next[mask|sub]+=dp[mask];
+  }
+  dp=next;
+ }
+ const total=trained.reduce((n,d)=>n*d.sides,1),otherMiss=other.reduce((a,d)=>a*Math.max(0,Math.min(1,(cr-1-mod+(d.rank===0?1:0))/d.sides)),1);
+ const hit=1-otherMiss*dp[full]/total;if(hitCache.size<20000)hitCache.set(key,hit);return hit;
 }
+function chance(pool,cr,mod=0){return pool.length<=3?exactChance(pool,cr,mod).hit:exactHitChance(pool,cr,mod);}
 function bestDefense(x,ctx){
  const key=[x.ph,x.mh,ctx.ranged,ctx.area,ctx.mental,ctx.physical,ctx.weapon,ctx.power,ctx.control].join("|");
  if(x.defOptions.has(key))return x.defOptions.get(key);

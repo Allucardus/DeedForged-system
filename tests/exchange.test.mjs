@@ -145,9 +145,9 @@ combat.combatants.push({actor:secondTarget});combat.round=7;
 t.system.action.reaction=0;secondTarget.system.action.reaction=0;a.system.action.value=3;
 for(const x of [t,secondTarget])x.system.roundDefense={key:"combat:7",choice:null,score:null,domain:"ph",marked:false};
 gm.targets=new Set([{actor:t,document:{uuid:t.uuid}},{actor:secondTarget,document:{uuid:secondTarget.uuid}}]);
-const area=item("burst","ability","Burst",{area:true,attributes:"MIG",kind:"physical",baseRange:5,allowed:"PQH"});a.items.push(area);
+const area=item("burst","ability","Burst",{area:true,attributes:"MIG",kind:"physical",rollSkill:"Melee Combat",baseRange:5,allowed:"H"});a.items.push(area);
 rolls.push(4,4);replies.push(spend,spend);
-const seventh=await E.declareAttack(a,area,{...config(),skillId:"",skillName:"Untrained",distances:[5,5],p:R.emptyProps()});
+const seventh=await E.declareAttack(a,area,{...config(),skillId:"",skillName:"Melee Combat",distances:[5,5],p:R.emptyProps()});
 await E.waitForExchangeQueue();
 assert.equal(status(seventh),"resolved",warnings.join("; "));
 assert.equal(evaluated,16);assert.equal(t.system.ph.value,6);assert.equal(secondTarget.system.ph.value,9);
@@ -156,9 +156,9 @@ console.log("PASS area attack shares the actual rolled pool and resolves two ind
 // Support attacks roll immediately but do not prompt a recipient to defend.
 combat.round=8;a.system.action.value=3;gm.targets=new Set([{actor:t,document:{uuid:t.uuid}}]);
 t.system.action.reaction=1;
-const heal=item("heal","ability","Mend",{kind:"heal-ph",attributes:"REA",allowed:"PQV"});a.items.push(heal);
+const heal=item("heal","ability","Mend",{kind:"heal-ph",attributes:"REA",rollSkill:"Medicine",allowed:"V"});a.items.push(heal,item("medicine","skill","Medicine",{marks:0}));
 rolls.push(4,4);
-const eighth=await E.declareAttack(a,heal,{...config(),stat:"REA",track:"mh",skillId:"",skillName:"Untrained",p:R.emptyProps()});await E.waitForExchangeQueue();
+const eighth=await E.declareAttack(a,heal,{...config(),stat:"REA",track:"mh",skillId:"",skillName:"Medicine",p:R.emptyProps()});await E.waitForExchangeQueue();
 assert.equal(status(eighth),"resolved",warnings.join("; "));
 assert.equal(evaluated,18);assert.equal(t.system.ph.value,8);assert.equal(t.system.action.reaction,1);assert.equal(a.system.action.value,2);
 console.log("PASS immediate recovery roll does not trigger a defense or spend recipient reaction.");
@@ -178,7 +178,7 @@ assert.equal(warnings.length,0,warnings.join("; "));
 // Round defense: first defense is free, reroll only improves this one attack,
 // same-attack reinforcement, permanent switches even on a worse result.
 t.system.ph.value=10;t.system.mh.value=10;t.system.guard={value:0,max:3,armor:"clothing"};
-t.system.stats.AGI.marks=75;t.items.get("acro").system.marks=30;
+t.system.stats.AGI.marks=75;t.items.get("acro").system.marks=30;t.items.get("acro").system.training={version:1,size:2,quantity:0};
 t.system.stats.MIG.marks=25;t.items.push(item("parryskill","skill","Melee Combat",{marks:10,attributes:"MIG"}));
 game.user=gm;gm.targets=new Set([{actor:t,document:{uuid:t.uuid}}]);combat.round=10;t.system.action.reaction=1;
 async function roundStrike(faces,def){
@@ -209,8 +209,8 @@ console.log("PASS first free defense, temporary reinforcement, weaker permanent 
 
 // An expensive attack spends all three actions once, even on a failure.
 combat.round=14;a.system.action.value=3;t.system.roundDefense={key:"combat:14",choice:null,score:null,domain:"ph",marked:false};t.system.action.reaction=0;
-const heavy=item("heavy","ability","Heavy Strike",{cost:3,kind:"physical",attributes:"MIG",allowed:"PQH"});a.items.push(heavy);
-rolls.push(1,1);const last=await E.declareAttack(a,heavy,{...config(),actions:3,skillId:"",skillName:"Untrained",p:R.emptyProps()});
+const heavy=item("heavy","ability","Heavy Strike",{cost:3,kind:"physical",attributes:"MIG",rollSkill:"Melee Combat",allowed:"H"});a.items.push(heavy);
+rolls.push(1,1);const last=await E.declareAttack(a,heavy,{...config(),actions:3,skillId:"",skillName:"Melee Combat",p:R.emptyProps()});
 assert.equal(a.system.action.value,0);await E.waitForExchangeQueue();assert.equal(status(last),"resolved",warnings.join("; "));assert.equal(a.system.action.value,0);assert.equal(a.system.actionPayment.used,true);
 console.log("PASS 3-action attack consumes all actions immediately and never charges twice.");
 
@@ -244,11 +244,11 @@ console.log("PASS automatic standard hit applies exactly one packet without an a
 
 
 // Weapon boosts: authoritative reconstruction, fixed Harm, action and skill Mark accounting.
-combat.round=17;a.system.action.value=3;a.system.stats.MIG.marks=25;skill.system.marks=10;a.system.weaponMarks={dagger:0};
+combat.round=17;a.system.action.value=3;a.system.stats.MIG.marks=25;skill.system.marks=10;skill.system.training={version:1,size:1,quantity:0};a.system.weaponMarks={dagger:0};
 t.system.ph.value=10;t.system.guard.max=0;t.system.action.reaction=0;t.system.roundDefense={key:"combat:17",choice:null,score:null,domain:"ph",marked:false};
 rolls.push(1,6);replies.push({stat:"MIG",cr:"3",skill:skill.id,distance0:"5",meaningful:"on",agiFree:"on",boost0:"S",boost1:"H"});
 const boosted=await E.declareAttack(a,dagger);assert.equal(a.system.action.value,0);
-assert.equal(boosted.rolls[1].formula,"1d6");assert.match(boosted.content,/Temporary boosts/);await E.waitForExchangeQueue();
+assert.equal(boosted.rolls[1].formula,"1d6");assert.match(boosted.content,/Temporary Effort/);await E.waitForExchangeQueue();
 assert.equal(status(boosted),"resolved",warnings.join("; "));assert.equal(t.system.ph.value,8);assert.equal(a.system.action.value,0);assert.equal(skill.system.marks,13);assert.equal(a.system.weaponMarks.dagger,0);
 console.log("PASS weapon Skill and Harm boosts, one fixed damage packet and three actions paid once.");
 
@@ -274,3 +274,51 @@ assert.equal(a.system.action.value,2);assert.equal(potion.system.quantity,1);ass
 a.items.push(item("care-medicine","skill","Medicine",{marks:10}));game.user=gm;rolls.push(4,4);await E.resolveRequest(drink);
 assert.equal(status(drink),"resolved",warnings.join("; "));assert.equal(a.system.action.value,2);assert.equal(potion.system.quantity,0);assert.equal(a.system.ph.value,9);
 console.log("PASS player consumable payment reduces Actions immediately, GM consumes receipt without double charging.");
+
+// Charge the same native ability over three turns, then resolve exactly once.
+// No roll, Harm, resource refund or Marks until release.
+const newPower=item("charge-power","ability","Charged Strike",{attributes:"MIG",rollSkill:"Melee Combat",allowed:"H",baseRange:5});
+a.items.push(newPower,item("sta","skill","Stamina",{marks:10}),item("resolve","skill","Resolve",{marks:10}));a.system.stats.END.marks=25;a.system.stats.PRE.marks=25;
+combat.round=21;a.system.action.value=3;a.system.ph.value=10;a.system.mh.value=10;t.system.ph.value=10;t.system.action.reaction=0;t.system.roundDefense={key:"combat:21",choice:null,score:null,domain:"ph",marked:false};
+game.user=gm;player.active=false;
+const prevRolls=evaluated,prevMarks=newPower.system.marks;
+replies.push({stat:"MIG",cr:"3",skill:skill.id,distance0:"5",meaningful:"on",agiFree:"on",boost0:"H",boost1:"S",startCharge:"on"});
+await E.declareAttack(a,newPower);assert.equal(a.system.action.value,0);assert.equal(evaluated,prevRolls);assert.equal(newPower.system.marks,prevMarks);assert.equal(t.system.ph.value,10);assert.ok(a.system.chargedAbility.id);
+a.system.ph.value=9;rolls.push(4,1);await E.checkChargeConcentration(a);assert.ok(a.system.chargedAbility.id);assert.equal(a.system.chargedAbility.ph,9);assert.equal(a.items.get("sta").system.marks,10);
+combat.round=22;a.system.action.value=3;replies.push({choice:"H"});await E.declareAttack(a,newPower);assert.equal(a.system.action.value,1);assert.deepEqual(a.system.chargedAbility.paid,[3,2,0]);
+combat.round=23;a.system.action.value=3;t.system.roundDefense={key:"combat:23",choice:null,score:null,domain:"ph",marked:false};replies.push({choice:"H"});await E.declareAttack(a,newPower);assert.equal(a.system.action.value,0);assert.deepEqual(a.system.chargedAbility.paid,[3,2,3]);
+replies.push({choice:"release"},{cr:"3",distance0:"5",meaningful:"on",agiFree:"on"},{...spend,harm:"3"});rolls.push(1,6);
+const chargedRelease=await E.declareAttack(a,newPower);await E.waitForExchangeQueue();
+assert.equal(status(chargedRelease),"resolved",warnings.join("; "));assert.equal(a.system.action.value,0);assert.equal(a.system.chargedAbility.id,"");assert.equal(a.system.actionPayment.used,true);assert.equal(t.system.ph.value,6);assert.equal(newPower.system.marks,prevMarks+3);assert.equal(evaluated,prevRolls+4);assert.equal(rolls.length,0);assert.equal(replies.length,0);
+console.log("PASS three-round charge: 3+2+3 actions, physical concentration, zero-cost release, one roll and one capped advancement award.");
+
+combat.round=24;a.system.action.value=3;replies.push({stat:"MIG",cr:"3",skill:skill.id,distance0:"5",meaningful:"on",agiFree:"on",startCharge:"on"});await E.declareAttack(a,newPower);
+a.system.mh.value=9;rolls.push(1,1);await E.checkChargeConcentration(a);assert.equal(a.system.chargedAbility.id,"");assert.equal(a.system.action.value,2);assert.equal(a.items.get("resolve").system.marks,10);
+console.log("PASS failed mental concentration cancels without refunds or advancement.");
+
+// Online charging player receives the check, not the GM rolling silently.
+// Pending prompts lock the charge; valid native response is adjudicated once.
+const CH=await import("../scripts/charge-rules.mjs");
+combat.round=25;combat.combatant={actor:t};player.active=true;t.system.ph.value=10;t.system.mh.value=10;t.system.action.value=3;
+const playerPower=item("charge-online","ability","Online Charge",{rollSkill:"Arcana",attributes:"REA",allowed:"RDH"});
+t.items.push(playerPower,item("sta-online","skill","Stamina",{marks:10}),item("res-online","skill","Resolve",{marks:10}));
+t.system.stats.END.marks=25;t.system.stats.PRE.marks=25;
+t.system.chargedAbility=CH.beginCharge({id:"online",combat:combat.id,round:combat.round,itemId:playerPower.id,stat:"REA",skillId:"",minimum:1,boosts:[],ph:10,mh:10});
+game.user=gm;t.system.ph.value=9;const oldRoll=evaluated;
+await E.checkChargeConcentration(t);
+assert.equal(evaluated,oldRoll);assert.equal(t.system.chargedAbility.pending.length,1);
+const concRequest=messages.findLast(m=>m.getFlag(E.ID,"concentrationRequest"));
+assert.ok(concRequest);assert.equal(concRequest.getFlag(E.ID,"concentrationStatus"),"pending");
+game.user=other;assert.equal(await P.canRespondConcentration(concRequest),false);
+game.user=player;replies.push({});rolls.push(4,4);P.dispatchConcentration(concRequest);await P.waitForConcentrationQueue();
+const concResponse=messages.findLast(m=>m.getFlag(E.ID,"concentrationResponse"));assert.equal(concResponse.user,player.id);
+game.user=gm;E.dispatchConcentration(concResponse);await E.waitForConcentrationQueue();
+assert.equal(concRequest.getFlag(E.ID,"concentrationStatus"),"maintained",warnings.join("; "));assert.equal(t.system.chargedAbility.id,"online");assert.equal(t.system.chargedAbility.pending.length,0);assert.equal(t.system.action.value,3);
+await E.checkChargeConcentration(t,{kind:"pressure",scope:"magic",track:"mh",modifier:2});
+assert.equal(t.system.chargedAbility.pressure,2);
+t.system.mh.value=9;await E.checkChargeConcentration(t);assert.equal(t.system.chargedAbility.pending[0].cr,5);
+const secondConcentration=messages.findLast(m=>m.getFlag(E.ID,"concentrationRequest"));
+game.user=player;replies.push({});rolls.push(1,1);P.dispatchConcentration(secondConcentration);await P.waitForConcentrationQueue();
+game.user=gm;E.dispatchConcentration(messages.findLast(m=>m.getFlag(E.ID,"concentrationResponse")));await E.waitForConcentrationQueue();
+assert.equal(secondConcentration.getFlag(E.ID,"concentrationStatus"),"lost",warnings.join("; "));assert.equal(t.system.chargedAbility.id,"");assert.equal(t.system.mh.value,9);assert.equal(t.system.ph.value,9);assert.equal(t.system.action.value,3);assert.equal(t.items.get("res-online").system.marks,10);
+console.log("PASS owner concentration dialog, independently validated native response, pressure and loss without additional penalty.");

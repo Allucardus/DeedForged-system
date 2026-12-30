@@ -1,3 +1,5 @@
+import {validateStartingTraits} from "./next-rules.mjs";
+import {makeOrder} from "./sep-wizard-adapter.mjs";
 import {makeGoal, traitCategories} from "./character-goals.mjs";
 import {checkout} from "./starter-shop.mjs";
 import * as E from "./engine.mjs";
@@ -41,6 +43,7 @@ export function identityFor(hero, origins) {
   }
   const errors = I.validateOrigin(identity);
   if (errors.length) throw Error(errors[0]);
+  if(hero.requireIdentity)validateStartingTraits(identity);
   return identity;
 }
 function context(hero, identity, rank, otherNames) {
@@ -163,8 +166,8 @@ export function prepareBuild(actor, {
     if (!actor.isToken && (!actor.prototypeToken?.texture?.src || actor.prototypeToken.texture.src === actor.img || actor.prototypeToken.texture.src.includes("mystery-man"))) patch["prototypeToken.texture.src"] = image;
   }
   const notes = [hero.concept.trim()].filter(Boolean);
-  const order = checkout(hero, E.catalog);
-  if ((actor.system.coins ?? 0) + order.remaining > 999999)
+  const order = makeOrder(actor,hero,E.themedEquipment);
+  if ((actor.system.coins ?? 0) + order.coins > 999999)
     throw Error("The remaining coins would exceed the character's coin limit.");
   if (notes.length) patch["system.biography"] = [actor.system.biography, ...notes].filter(Boolean).join("\n\n");
   return {

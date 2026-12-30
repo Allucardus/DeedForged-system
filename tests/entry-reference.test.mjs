@@ -17,7 +17,7 @@ for(const stock of actors){
   const html=detailMarkup(a,i);assert.ok(html.includes("df-info-basics")&&html.includes("Description"),i.name);
   if(["physical","mental","control"].includes(i.system.kind)&&["ability","weapon"].includes(i.type))assert.ok(html.includes("Against the six defenses"),i.name);
  }
- if(a.type==="creature"){const list=E.defenseChoices(a,"physical");assert.ok(list.length>=7,a.name);const d=D.preferredBasicDefense(a.system.defense);assert.equal(list[1].stat,d.stat);assert.equal(list[1].name,d.specialization);}
+ if(a.type==="creature"){const list=E.defenseChoices(a,"physical");assert.ok(list.length>=7,a.name);const d=D.preferredBasicDefense(a.system.defense);assert.equal(list[1].stat,d.stat);assert.ok([d.skill,d.specialization].includes(list[1].name));}
 }
 const wolf=mock(actors.find(a=>a.name==="Werewolf")),dragon=mock(actors.find(a=>a.name==="Ancient Dragon"));
 assert.equal(wolf.system.weaknesses.silver,2);

@@ -1,3 +1,4 @@
+import {traitAccess} from "./next-rules.mjs";
 import {GOAL_SOURCES, GOALS, UNIVERSAL_TRAITS} from "./character-goals.mjs";
 // Origin traits are access keys, never innate effects or extra power slots.
 export const tidy=s=>String(s??"").trim().normalize("NFKC").slice(0,60);
@@ -16,10 +17,11 @@ export function originTraits(s){
   const name=tidy(s?.["originTrait"+n]),source=s?.["originSource"+n],origin=source==="ancestry"?ancestryName(s):source==="background"?tidy(s?.background):source==="goal"?tidy(s?.personalGoal?.title):source==="universal"?"Universal":"",key=identityKey(name);
   if(name&&origin&&!seen.has(key)){seen.add(key);rows.push({name,source,origin});}
  }
+ if(s?.traitState?.version===1){const state=s.traitState;return state.active.map(name=>rows.find(r=>identityKey(r.name)===identityKey(name))??{name,source:"milestone",origin:"Campaign milestone"});}
  return rows;
 }
-export const traitAllowed=(s,requirement)=>!tidy(requirement)||originTraits(s).some(t=>identityKey(t.name)===identityKey(requirement));
-export function traitReason(a,i){return ["ability","specialization","mastery"].includes(i?.type)&&!traitAllowed(a?.system,i.system?.originTrait)?"Requires origin trait: "+tidy(i.system.originTrait):"";}
+export const traitAllowed=(s,requirement)=>traitAccess(s,requirement).learn;
+export function traitReason(a,i){return ["ability","specialization","mastery","attributeTalent"].includes(i?.type)&&!traitAccess(a?.system,i.system?.originTrait,!!i?.id&&i.parent===a).use?"Requires origin trait: "+tidy(i.system.originTrait):"";}
 export function assertTraitAccess(a,i){const reason=traitReason(a,i);if(reason)throw Error(reason+". Select the matching trait in Identity.");}
 export function validateOrigin(s){
  const errors=[],names=[];

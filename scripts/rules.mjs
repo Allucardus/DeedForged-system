@@ -1,11 +1,12 @@
 // Pure, testable Deedforged v0.8 rules; no Foundry dependencies.
 export const STATS={MIG:"Might",AGI:"Agility",END:"Endurance",REA:"Reason",AWA:"Awareness",PRE:"Presence"};
-export const DICE=["RP","d4","d6","d8","d10"], RANKS=["Unproven","Novice","Adept","Expert","Master"];
-export const THRESHOLDS={skill:[0,10,30,60,100],stat:[0,25,75,150,250],movement:[0,8,20,35,55],health:[0,8,20,35,55]};
+export const DICE=["RP","d4","d6","d8","d10"], RANKS=["Unproven","Novice","Adept","Expert","Master","Rank 5","Rank 6","Rank 7","Rank 8"];
+export const THRESHOLDS={skill:[0,10,30,60,100],stat:[0,25,75,150,250,375,525,700,900],movement:[0,8,20,35,55],health:[0,8,20,35,55]};
+export const ATTRIBUTE_DICE=["RP","d4","d6","d8","d10","d10 + d4","d10 + d6","d10 + d8","d10 + d10"];
 export const PROPS={P:"Power",Q:"Quantity",R:"Range",A:"Area",D:"Duration",H:"Harm",V:"Recovery"};
 export const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number.isFinite(Number(n))?Math.trunc(Number(n)):min));
 export const rank=(marks,kind="skill")=>THRESHOLDS[kind].reduce((r,x,i)=>Number(marks)>=x?i:r,0);
-export const mark=(old,delta,kind="skill")=>clamp(Number(old)+Number(delta),0,THRESHOLDS[kind][4]);
+export const mark=(old,delta,kind="skill")=>clamp(Number(old)+Number(delta),0,THRESHOLDS[kind].at(-1));
 export const speed=r=>10+5*clamp(r,0,4);
 export const roundFeet=n=>Math.max(0,Math.round(Math.max(0,Number(n)||0)/5)*5);
 export const areaRadius=(innate=false,rank=0)=>5*((innate?1:0)+clamp(rank,0,4));
@@ -23,21 +24,21 @@ export const die=(r,label="")=>({rank:clamp(r,0,4),label,sides:[4,4,6,8,10][clam
 export const rpAdjustment=d=>d.rank===0?-1:0;
 export const dieFace=d=>d.value+rpAdjustment(d);
 export const threshold=(d,cr)=>cr;
-// Natural matching trained dice, calculated independently per retained target pool.
-// Each face group contributes n-1. No damage or additional dice are created.
+// Natural matching trained dice are grouped independently per retained target pool.
+// RP and the explicit Equipment d4 never join a group. Raw faces remain unchanged.
+export const isMatchingDie=d=>d.rank>=1&&d.rank<=4&&d.label!=="Equipment d4"&&Number.isInteger(d.value)&&d.value>=1&&d.value<=[4,4,6,8,10][d.rank];
 export function criticalMatches(dice){
- const groups=new Map();for(const d of dice){if(d.rank<1||d.rank>4||d.label==="Equipment d4"||!Number.isInteger(d.value)||d.value<1||d.value>[4,4,6,8,10][d.rank])continue;groups.set(d.value,(groups.get(d.value)??0)+1)}
+ const groups=new Map();for(const d of dice){if(!isMatchingDie(d))continue;groups.set(d.value,(groups.get(d.value)??0)+1)}
  return [...groups].filter(([,n])=>n>=2).map(([face,count])=>({face,count,boost:count-1}));
 }
 export function evaluate(dice,cr,modifier=0,{allowCritical=true}={}){
- const matches=allowCritical?criticalMatches(dice):[],criticalBonus=matches.reduce((sum,m)=>sum+m.boost,0),critical=criticalBonus>0;
- const faces=dice.map(d=>{const rp=rpAdjustment(d),adjusted=dieFace(d)+modifier,t=threshold(d,cr),success=adjusted>=t;return {...d,adjusted,rpAdjustment:rp,modifier,criticalBoost:0,threshold:t,success,forcedCritical:false,near:!success&&adjusted===t-1};});
- const normalSuccesses=faces.filter(d=>d.success).length;
- // Each natural trained match beyond the first grants one effect success. No face changes.
- // Mark a failing matched die visually for each guaranteed group, without counting twice.
- for(const m of matches){const group=faces.filter(d=>d.rank>0&&d.label!=="Equipment d4"&&d.value===m.face);if(group.length&&!group.some(x=>x.success))for(const d of group.slice(0,m.boost)){d.forcedCritical=true;d.near=false;}}
- const successes=normalSuccesses+criticalBonus;
- return {cr,faces,successes,normalSuccesses,critical,criticalBonus,criticalBoost:criticalBonus,matches,minor:successes===0&&faces.some(d=>d.near),outcome:successes?(["","Standard","Enhanced","Exceptional","Extraordinary"][successes]||"Legendary"):faces.some(d=>d.near)?"Minor Success":"Failure"};
+ const matchGroups=allowCritical?criticalMatches(dice).map(m=>({...m,adjusted:m.face+m.boost+modifier,qualifies:m.face+m.boost+modifier>=cr})):[],byFace=new Map(matchGroups.map(m=>[m.face,m]));
+ // Every eligible die in a natural group receives n-1 to its evaluated face.
+ // The group grants n-1 bonus full results only if its adjusted face meets CR.
+ // Do not cap at the physical die size, or form new matches from adjusted faces.
+ const faces=dice.map(d=>{const rp=rpAdjustment(d),matchAdjustment=isMatchingDie(d)?(byFace.get(d.value)?.boost??0):0,adjusted=dieFace(d)+modifier+matchAdjustment,t=threshold(d,cr),success=adjusted>=t;return {...d,adjusted,rpAdjustment:rp,modifier,matchAdjustment,criticalBoost:matchAdjustment,threshold:t,success,forcedCritical:false,near:!success&&adjusted===t-1};});
+ const normalSuccesses=faces.filter(d=>d.success).length,matches=matchGroups.filter(m=>m.qualifies),criticalBonus=matches.reduce((sum,m)=>sum+m.boost,0),critical=criticalBonus>0,successes=normalSuccesses+criticalBonus;
+ return {cr,faces,successes,normalSuccesses,critical,criticalBonus,criticalBoost:criticalBonus,matches,matchGroups,minor:successes===0&&faces.some(d=>d.near),outcome:successes?("1 Success"+(successes>1?" and "+(successes-1)+" Boost"+(successes>2?"s":""):"")):faces.some(d=>d.near)?"Minor Success":"Failure"};
 }
 // Preserve RP rank for every roll; natural faces stay available for audit.
 export const defensePool=pool=>pool.map(d=>({...d}));
@@ -50,18 +51,18 @@ export function retain(pool,indices,penalty){const count=retainedCount(pool,pena
 export const defaultRetain=(pool,penalty)=>pool.map((d,i)=>({i,r:d.rank})).sort((a,b)=>b.r-a.r).slice(0,retainedCount(pool,penalty)).map(x=>x.i).sort((a,b)=>a-b);
 export const emptyProps=()=>Object.fromEntries(Object.keys(PROPS).map(k=>[k,0]));
 export function legalProps(p,{budget=4,allowed="PQRADH",damaging=true,vCap=2}={}){return Object.keys(PROPS).every(k=>Number.isInteger(p[k]??0)&&(p[k]??0)>=0&&(p[k]??0)<=(k==="V"?clamp(vCap,2,4):4)&&(!(p[k]??0)||allowed.includes(k))&& (k!=="H"||!p[k]||damaging))&&(p.Q??0)<=(p.P??0)&&Object.keys(PROPS).reduce((a,k)=>a+(p[k]??0),0)<=budget}
-export function amplify(p,boosts,allowed,spent,min,damaging,vCap=2){
- if(!legalProps(p,{allowed,damaging,vCap})||spent<min||spent>3||boosts.length!==spent-min)throw Error("Invalid ability or action amplification.");
+export function amplify(p,boosts,allowed,spent,min,damaging,vCap=2,charged=false){
+ if(!legalProps(p,{allowed,damaging,vCap})||spent<min||spent>(charged?5:3)||boosts.length!==spent-min)throw Error("Invalid ability or action amplification.");
  const x={...emptyProps(),...p};for(const k of boosts){if(!allowed.includes(k)||!Object.hasOwn(PROPS,k)||(k==="H"&&!damaging)||x[k]>=(k==="V"?clamp(vCap,2,4):4))throw Error("Invalid boost: "+k);x[k]++;}
- if(!legalProps(x,{budget:6,allowed,damaging,vCap}))throw Error("Quantity cannot exceed Power. Properties max at 4.");return x
+ if(!legalProps(x,{budget:charged?8:6,allowed,damaging,vCap}))throw Error("Quantity cannot exceed Power. Properties max at 4.");return x
 }
 // One temporary step per extra action. Attribute/skill dice cap at d10,
 // weapon Harm remains a fixed +1 per step, and only ranged weapons get Range.
-export const BOOST_NAMES={T:"Attribute die",S:"Skill die",C:"Companion die",P:"Power die",Q:"Quantity",R:"Range",A:"Area",D:"Duration",H:"Harm",V:"Recovery"};
-export function actionBoosts(boosts,{minimum=1,actions=minimum,reaction=false,allowed=[],ranks={}}={}){
+export const BOOST_NAMES={T:"Attribute die",S:"Skill die",N:"Add Skill die",C:"Companion die",P:"Power die",Q:"Quantity",R:"Range",A:"Area",D:"Duration",H:"Harm",V:"Recovery"};
+export function actionBoosts(boosts,{minimum=1,actions=minimum,reaction=false,allowed=[],ranks={},charged=false}={}){
  if(reaction&&minimum>1)throw Error("Reaction attack exceeds one-action reach.");
  if(Number.isInteger(minimum)&&Number.isInteger(actions)&&actions<minimum)throw Error("Range requires at least "+minimum+" actions.");
- if(!Array.isArray(boosts)||!Number.isInteger(minimum)||!Number.isInteger(actions)||minimum<1||actions>3||boosts.length!==actions-minimum||reaction&&boosts.length)throw Error("Each extra action buys exactly one eligible boost (no reaction boosts).");
+ if(!Array.isArray(boosts)||!Number.isInteger(minimum)||!Number.isInteger(actions)||minimum<1||actions>(charged?5:3)||boosts.length!==actions-minimum||reaction&&boosts.length)throw Error("Each extra action buys exactly one eligible boost (no reaction boosts).");
  const steps={};
  for(const key of boosts){
   if(!allowed.includes(key))throw Error("This roll cannot use "+(BOOST_NAMES[key]??key)+" as a boost.");

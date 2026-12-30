@@ -35,7 +35,7 @@
     <button type="button" data-df-nav="inventory" role="tab">Gear</button>
     <button type="button" data-df-nav="companions" role="tab">Companions</button>
     <button type="button" data-df-nav="craft" role="tab">Craft</button>
-    <button type="button" data-df-nav="advancement" role="tab">Growth {{#if pending}}<span class="df-badge">{{pending.length}}</span>{{/if}}</button>
+    <button type="button" data-df-nav="advancement" role="tab">Growth {{#if growthCount}}<span class="df-badge">{{growthCount}}</span>{{/if}}</button>
     <button type="button" data-df-nav="notes" role="tab">Notes{{#if gm}} / GM{{/if}}</button>
   </nav>
 </div>
@@ -59,7 +59,7 @@
   </section>
   <section data-df-tab="combat">
     {{#if showStarter}}<div class="df-start"><b>Starter build:</b> {{starterProgress.skills}}/5 skills · {{starterProgress.powers}}/3 powers. <button type="button" class="df-primary" data-action="starter">{{#if starterProgress.resuming}}Resume starter build{{else}}Create your starter build{{/if}}</button></div>{{/if}}
-    {{#if pending}}<div class="df-start"><b>Breakthrough ready!</b> <button type="button" data-df-nav="advancement">Choose upgrades ({{pending.length}})</button></div>{{/if}}
+    {{#if growthCount}}<div class="df-start"><b>Breakthrough ready!</b> <button type="button" data-df-nav="advancement">Choose upgrades ({{growthCount}})</button></div>{{/if}}
     {{#if owner}}
     <div class="df-toolbar df-quick-controls">
       <button type="button" class="df-primary" data-action="roll"><i class="fas fa-dice"></i> General check</button>
@@ -89,8 +89,8 @@
   <section data-df-tab="inventory craft" hidden>
   {{#unless creature}}<div class="df-panel"><div class="df-flex"><label>Optional coin purse <input type="number" name="system.coins" min="0" value="{{sys.coins}}" {{#unless owner}}disabled{{/unless}}></label><small>Downtime day {{artisanDay}} · projects: up to 2 periods/day; 8-hour construction uses the whole day.</small>{{#if gm}}<button type="button" data-action="craftDay">Next downtime day (GM)</button>{{/if}}</div></div>{{/unless}}
   </section>
-  <section data-df-tab="skills advancement" hidden><h2>Attributes <span>Raw Potential → d10</span></h2>
-  <div class="df-stats">{{#each stats}}<div class="df-attr"><span>{{name}}</span><b>{{die}}</b>{{#if ../owner}}<button type="button" data-action="stat" data-stat="{{key}}" title="Check with this attribute">Roll</button>{{/if}}<small>{{key}} · rank {{rank}}</small><label>Marks <input type="number" name="system.stats.{{key}}.marks" min="0" max="250" value="{{marks}}" {{#unless ../owner}}disabled{{/unless}}> / {{next}}</label><progress class="df-marks" value="{{stage}}" max="{{stageMax}}" aria-label="{{name}} advancement"></progress>{{#if maxed}}<small>Max rank</small>{{/if}}</div>{{/each}}
+  <section data-df-tab="skills advancement" hidden><h2>Attributes <span>Raw Potential → 2d10</span></h2>
+  <div class="df-stats">{{#each stats}}<div class="df-attr"><span>{{name}}</span><b>{{die}}</b>{{#if ../owner}}<button type="button" data-action="stat" data-stat="{{key}}" title="Check with this attribute">Roll</button>{{/if}}<small>{{key}} · rank {{rank}}</small><label>Marks <input type="number" name="system.stats.{{key}}.marks" min="0" max="900" value="{{marks}}" {{#unless ../owner}}disabled{{/unless}}> / {{next}}</label><progress class="df-marks" value="{{stage}}" max="{{stageMax}}" aria-label="{{name}} advancement"></progress>{{#if maxed}}<small>Max rank</small>{{/if}}</div>{{/each}}
     <div class="df-attr"><span>Movement</span><b>{{movementSpeed}}′</b><small>Rank {{movementRank}}</small><label>Marks <input name="system.movement.marks" type="number" min="0" max="55" value="{{sys.movement.marks}}" {{#unless owner}}disabled{{/unless}}> / {{movementProgress.next}}</label><progress class="df-marks" value="{{movementProgress.stage}}" max="{{movementProgress.stageMax}}" aria-label="Movement advancement"></progress>{{#if movementProgress.maxed}}<small>Max rank</small>{{/if}}</div>
   </div>
   </section>
@@ -127,7 +127,7 @@
         </summary>
         <div class="df-expanded">
           {{#if ability}}
-            {{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}}{{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}
+            {{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}}{{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}
           {{else}}
             {{attributes}}{{#if parentLabel}} · {{parentLabel}}{{/if}}
           {{/if}}
@@ -140,7 +140,7 @@
             {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}
             {{#if ability}}
               <button type="button" data-action="variant">New variant</button>
-              {{#if pending}}<button type="button" class="df-primary" data-action="upgrade">Purchase permanent property</button>{{/if}}
+              {{#if pending}}<button type="button" class="df-primary" data-action="upgrade">Choose permanent upgrade</button>{{/if}}
             {{/if}}
           {{/if}}
         </div>
@@ -148,7 +148,7 @@
       {{else}}
       <div class="df-itemrow" data-item-id="{{id}}" data-df-search-row>
         <img src="{{img}}" alt=""><div class="df-itembody"><div class="df-itemname">{{name}} {{#if pending}}<span class="df-badge">{{pending}} upgrade!</span>{{/if}}</div>
-        {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
+        {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
         {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · Harm {{harm}} · {{damageType}} · {{mastery}}{{#if reload}} · {{#if loaded}}loaded{{else}}unloaded{{/if}}{{/if}}</small>
         {{else if mode}}<small>{{modeSpeed}} ft. · rank {{modeRank}}</small>
         {{else if armor}}<small>Armor reduction {{guard}} · {{#if equipped}}Equipped{{else}}Unequipped{{/if}} · {{tags}}</small>
@@ -161,7 +161,7 @@
         {{#if ../../owner}}<div class="df-itemactions">
           {{#if bond}}<button type="button" data-action="companionSheet">Open companion</button>{{else if companion}}{{#if legacyBondId}}<small>Archived (converted)</small>{{else}}<button type="button" data-action="companionAdopt">Convert to Companion Bond</button>{{/if}}{{else if project}}{{#unless projectClaimed}}<button type="button" data-action="projectWork">Work</button><button type="button" data-action="projectClaim">Claim</button>{{/unless}}{{else if mode}}{{else if armor}}<button type="button" data-action="equip" title="Equip / toggle"><i class="fa-solid fa-shield"></i></button>{{else if gear}}<button type="button" data-action="equip">{{#if equipped}}Unequip{{else}}Equip{{/if}}</button>{{#if itemUse}}<button type="button" data-action="gearUse">Use / details</button>{{/if}}{{#if consumable}}<button type="button" data-action="consume" title="Use one dose"><i class="fa-solid fa-flask"></i> Use</button>{{/if}}{{else}}<button type="button" data-action="roll" title="Roll now"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
           {{#if weapon}}{{#if reload}}<button type="button" data-action="reload" title="Reload"><i class="fa-solid fa-rotate"></i></button>{{/if}}{{/if}}
-          {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}{{#if ability}}{{#unless bond}}<button type="button" data-action="variant" title="New independent variant"><i class="fa-solid fa-copy"></i></button>{{#if pending}}<button type="button" class="df-primary" data-action="upgrade" title="Purchase permanent property"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}{{/unless}}{{/if}}
+          {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}{{#if ability}}{{#unless bond}}<button type="button" data-action="variant" title="New independent variant"><i class="fa-solid fa-copy"></i></button>{{#if pending}}<button type="button" class="df-primary" data-action="upgrade" title="Choose permanent upgrade"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}{{/unless}}{{/if}}
           <button type="button" data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="deleteItem" title="Remove"><i class="fa-solid fa-trash"></i></button>
         </div>{{/if}}
       </div>
@@ -170,8 +170,9 @@
     </details>
   {{/each}}
   <section data-df-tab="advancement" hidden><h2>Ready to upgrade</h2>
-  {{#each pending}}<div class="df-quick-row" data-item-id="{{id}}"><img src="{{img}}" alt=""><div class="df-itembody"><b>{{name}}</b><small> · {{pending}} unspent rank(s)</small></div><button data-action="itemInfo" type="button" class="df-info-button" title="Details for {{name}}"><i class="fa-solid fa-circle-info"></i> Info</button>{{#if ../owner}}<button type="button" class="df-primary" data-action="upgrade">Choose upgrade</button>{{/if}}</div>{{else}}<p>All earned power upgrades have been chosen.</p>{{/each}}
-  <p>Progress bars show earned Marks. Use Edit Marks on a skill, power or companion to correct its cumulative total. Skill and specialization advancement happen automatically; weapon Harm comes from mastery. Use each power independently; upgrades apply only to that power.</p></section>
+  {{#each pending}}<div class="df-quick-row" data-item-id="{{id}}"><img src="{{img}}" alt=""><div class="df-itembody"><b>{{name}}</b><small> · {{pending}} unspent rank(s)</small></div><button data-action="itemInfo" type="button" class="df-info-button" title="Details for {{name}}"><i class="fa-solid fa-circle-info"></i> Info</button>{{#if ../owner}}<button type="button" class="df-primary" data-action="upgrade">Choose upgrade</button>{{/if}}</div>{{else}}<p>No unspent legal Skill or Ability upgrades.</p>{{/each}}
+  <h3>Attribute talents</h3>{{#each talentGrowth}}<div class="df-quick-row"><div class="df-itembody"><b>{{label}} • {{kind}}</b><small> · {{open}} earned slot(s), {{eligible}} eligible choices</small></div>{{#if eligible}}{{#if ../owner}}<button type="button" class="df-primary" data-action="talentGrowth" data-attribute="{{attribute}}" data-kind="{{kind}}">Choose talent</button>{{/if}}{{else}}<small>No eligible choices</small>{{/if}}</div>{{else}}<p>No open Attribute talent slots.</p>{{/each}}
+  <p>Meaningful deeds award Marks automatically. Rank 1 Skill establishes d4; choose final dice pools for earned ranks 2–4. Ability upgrades change effects, not dice. Attribute talent selections require GM approval. Legacy Traits lock further growth; learned abilities remain usable.</p></section>
   <section data-df-tab="notes" hidden><h2>Conditions & notes</h2><button type="button" data-action="conditionsOpen" class="df-popnote"><i class="fa-solid fa-up-right-from-square"></i> View conditions</button><div class="df-panel"><button type="button" data-action="formOpen" class="df-popnote" title="Open forms in a larger window"><i class="fa-solid fa-up-right-from-square"></i> Open forms</button><b>Form: {{#if sys.activeForm}}{{sys.activeForm}}{{else}}Normal{{/if}}</b>{{#if owner}}<div class="df-toolbar"><button type="button" data-action="formSave">Save form</button><button type="button" data-action="formChange">Change form / revert</button></div>{{/if}}{{#each forms}}<span class="df-pill">{{name}} · {{cost}} actions</span>{{/each}}</div><div class="df-panel"><b>Damage defenses</b><div>{{#each typedDefenses}}<span class="df-pill">{{label}}</span>{{else}}<small>No innate resistance or weakness</small>{{/each}}</div>{{#if gm}}<button type="button" data-action="damageDefenses">Edit resistances / weaknesses</button>{{/if}}</div>{{#if sys.stabilized}}<span class="df-pill">Stabilized · no restored health</span>{{/if}}
   <div class="df-flex df-wrap">{{#each conditions}}<span class="df-pill">{{name}} · {{duration}}</span>{{else}}<small>No active conditions</small>{{/each}}</div>
   {{#if gm}}<div class="df-toolbar"><button type="button" data-action="healthMark">Award hardship Mark</button><button type="button" data-action="condition">Manage conditions</button><button type="button" data-action="assistGrant">Grant Assist reroll</button><button type="button" data-action="reset">Reset resources</button></div>{{/if}}

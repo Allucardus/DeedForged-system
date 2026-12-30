@@ -1,8 +1,8 @@
 {
   "id": "deedforged",
   "title": "Deedforged",
-  "description": "Deedforged universal classless RPG. Native compendiums, character creation wizard, campaign calendar, map watches and genre playtests; Foundry v14.",
-  "version": "0.4.17",
+  "description": "LOCAL PLAYTEST - Deedforged universal RPG; unified Skill dice, reusable Ability Points, flexible areas, concentration, Attribute talents and hybrid party SEP. Test in a copied world only.",
+  "version": "0.4.18-local.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -37,7 +37,8 @@
       "project": {},
       "ancestry": {},
       "background": {},
-      "originTrait": {}
+      "originTrait": {},
+      "attributeTalent": {}
     }
   },
   "initiative": "1d4",
@@ -174,6 +175,28 @@
       "name": "origin-traits",
       "label": "Deedforged Origin Traits",
       "path": "packs/origin-traits",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "themed-equipment",
+      "label": "Deedforged \u2014 Equipment by Genre",
+      "path": "packs/themed-equipment",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "attribute-talents",
+      "label": "Deedforged \u2014 Attribute Talents",
+      "path": "packs/attribute-talents",
       "type": "Item",
       "system": "deedforged",
       "ownership": {

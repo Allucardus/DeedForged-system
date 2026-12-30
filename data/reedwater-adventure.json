@@ -78,7 +78,12 @@
             "attributes": "AWA",
             "marks": 10,
             "tags": "",
-            "description": "Notice concealed threats, details or ambushes."
+            "description": "Notice concealed threats, details or ambushes.",
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "6840cd293cdd466a"
         },
@@ -92,7 +97,12 @@
             "attributes": "AGI",
             "marks": 0,
             "tags": "",
-            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+            "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+            "training": {
+              "version": 1,
+              "size": 0,
+              "quantity": 0
+            }
           },
           "_id": "e6f6c5ee55cd9bab"
         },
@@ -132,7 +142,7 @@
             "rangeText": "Touch",
             "area": false,
             "kind": "mental",
-            "allowed": "PQRH",
+            "allowed": "RH",
             "marks": 0,
             "props": {
               "P": 0,
@@ -144,7 +154,13 @@
             },
             "description": "It growls to unsettle the target. Psychic MH Harm (1 success) or distract for 1 success.",
             "tags": "",
-            "damageType": "psychic"
+            "damageType": "psychic",
+            "rollSkill": "Intimidation",
+            "npcTraining": {
+              "version": 1,
+              "size": 0,
+              "quantity": 0
+            }
           },
           "_id": "73e6a2569bf2f20a"
         }
@@ -230,7 +246,12 @@
             "catalog": "Perception",
             "attributes": "AWA",
             "tags": "",
-            "description": "Notice concealed threats, details or ambushes."
+            "description": "Notice concealed threats, details or ambushes.",
+            "training": {
+              "version": 1,
+              "size": 0,
+              "quantity": 0
+            }
           },
           "_id": "5835f685b3b721f1"
         },
@@ -243,7 +264,12 @@
             "catalog": "Stamina",
             "attributes": "END",
             "tags": "",
-            "description": "Resist fatigue, poison and hardship; Rally Breath."
+            "description": "Resist fatigue, poison and hardship; Rally Breath.",
+            "training": {
+              "version": 1,
+              "size": 0,
+              "quantity": 0
+            }
           },
           "_id": "6d2e508f25e8faa5"
         },
@@ -276,17 +302,33 @@
             "attributes": "MIG",
             "cost": 2,
             "kind": "physical",
-            "allowed": "PQH",
+            "allowed": "H",
             "props": {
-              "P": 1,
-              "Q": 1,
+              "P": 0,
+              "Q": 0,
               "H": 1
             },
             "marks": 60,
             "area": true,
             "description": "It sweeps a lantern-lit arc around itself. Roll once; compare to each target; H1 per eligible target; 2 successes buy prone.",
             "tags": "",
-            "damageType": "bludgeoning"
+            "damageType": "bludgeoning",
+            "rollSkill": "Melee Combat",
+            "npcTraining": {
+              "version": 1,
+              "size": 1,
+              "quantity": 1
+            },
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 1,
+                "H": 1
+              },
+              "allowed": "PQH",
+              "refunded": 2
+            }
           },
           "_id": "4d1af98286241fda"
         }
@@ -350,7 +392,12 @@
             "attributes": "MIG/END",
             "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "5583db34b5e0f439"
         },
@@ -364,7 +411,12 @@
             "attributes": "AGI",
             "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "670c18a013c74cee"
         },
@@ -378,7 +430,12 @@
             "attributes": "END",
             "description": "Withstand poison, fatigue, harsh conditions; Rally Breath.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "03d3d1bfbe183cc8"
         },
@@ -392,7 +449,12 @@
             "attributes": "MIG/AGI",
             "description": "Attack in melee; see Swordsmanship (p. 8).",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "95fe21b2f3160550"
         },
@@ -406,7 +468,12 @@
             "attributes": "REA/AGI",
             "description": "Make, maintain and repair items; Repair Gear, Forge Weapon.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "4c23b6c71687b2bc"
         },
@@ -455,7 +522,7 @@
             "reaction": false,
             "attributes": "MIG",
             "description": "Touch physical harm; compatible with heavy weapon.",
-            "allowed": "PQ",
+            "allowed": "",
             "prerequisite": "Melee Combat",
             "prereqRank": 0,
             "parent": "Melee Combat",
@@ -468,13 +535,28 @@
             "masterySkill": "weapon",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Melee Combat",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "2530b087ce21e3e4"
@@ -491,18 +573,33 @@
             "parent": "Acrobatics",
             "kind": "utility",
             "cost": 1,
-            "allowed": "PQ",
+            "allowed": "",
             "baseRange": 5,
             "self": true,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Acrobatics",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "dca6f1dea70fe248"
@@ -518,7 +615,7 @@
             "reaction": false,
             "attributes": "END",
             "description": "Self: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-            "allowed": "PQV",
+            "allowed": "V",
             "prerequisite": "Stamina",
             "prereqRank": 0,
             "parent": "Stamina",
@@ -529,14 +626,29 @@
             "tags": "",
             "props": {
               "V": 0,
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0
             },
-            "marks": 10
+            "marks": 10,
+            "rollSkill": "Stamina",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "V": 0,
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0
+              },
+              "allowed": "PQV",
+              "refunded": 1
+            }
           },
           "_id": "d13a2f6c6d1e95c3"
         },
@@ -621,7 +733,12 @@
             "attributes": "MIG/END",
             "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "ad5c9773265b7295"
         },
@@ -635,7 +752,12 @@
             "attributes": "AGI",
             "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "bf19ae1c7f9ba1a3"
         },
@@ -649,7 +771,12 @@
             "attributes": "MIG/AGI",
             "description": "Attack in melee; see Swordsmanship (p. 8).",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "e005cba230e7c526"
         },
@@ -663,7 +790,12 @@
             "attributes": "END",
             "description": "Resist fatigue, poison and hardship; Rally Breath.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "e40983067b5fdeb7"
         },
@@ -677,7 +809,12 @@
             "attributes": "AWA/END",
             "description": "Resist fear or influence; Focus, Center Mind.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "5dc0ebdd5d27b796"
         },
@@ -726,7 +863,7 @@
             "reaction": false,
             "attributes": "MIG",
             "description": "Touch; physical damage or spend 2 successes for prone.",
-            "allowed": "PQ",
+            "allowed": "",
             "prerequisite": "Unarmed Combat",
             "prereqRank": 0,
             "parent": "Unarmed Combat",
@@ -739,13 +876,28 @@
             "masterySkill": "Unarmed Combat",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Melee Combat",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "37b67d98d115a578"
@@ -761,7 +913,7 @@
             "reaction": false,
             "attributes": "AGI",
             "description": "On success move up to MOV through ordinary difficult terrain; no attack.",
-            "allowed": "PR",
+            "allowed": "R",
             "prerequisite": "Acrobatics",
             "prereqRank": 0,
             "parent": "Acrobatics",
@@ -772,13 +924,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Acrobatics",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PR",
+              "refunded": 1
             }
           },
           "_id": "dd51ba9de35236c5"
@@ -794,7 +961,7 @@
             "reaction": false,
             "attributes": "AWA",
             "description": "Self: restore 1 MH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-            "allowed": "PQV",
+            "allowed": "V",
             "prerequisite": "Resolve",
             "prereqRank": 0,
             "parent": "Resolve",
@@ -805,14 +972,29 @@
             "tags": "",
             "props": {
               "V": 0,
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0
             },
-            "marks": 10
+            "marks": 10,
+            "rollSkill": "Resolve",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "V": 0,
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0
+              },
+              "allowed": "PQV",
+              "refunded": 1
+            }
           },
           "_id": "606095882cd90f19"
         },
@@ -897,7 +1079,12 @@
             "attributes": "AGI",
             "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "818b07d26c9684ef"
         },
@@ -911,7 +1098,12 @@
             "attributes": "REA/AGI",
             "description": "Make, maintain and repair items; Repair Gear, Forge Weapon.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "f0c9c7db4943ae36"
         },
@@ -925,7 +1117,12 @@
             "attributes": "REA/AWA",
             "description": "Search clues, reconstruct events, uncover patterns.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "37fe0888b9ee4aea"
         },
@@ -939,7 +1136,12 @@
             "attributes": "AWA",
             "description": "Notice concealed threats, details or ambushes.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "79656754b4b7db3a"
         },
@@ -953,7 +1155,12 @@
             "attributes": "REA",
             "description": "Identify or shape magic; learn offensive and utility spells.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "ae6ed633efa4b742"
         },
@@ -1002,7 +1209,7 @@
             "reaction": false,
             "attributes": "REA",
             "description": "Flame Bolt: base 10 ft.; H0 packet 1; intends range.",
-            "allowed": "PQRH",
+            "allowed": "RH",
             "prerequisite": "Arcana",
             "prereqRank": 0,
             "parent": "Arcana",
@@ -1014,13 +1221,28 @@
             "damageType": "fire",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Arcana",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRH",
+              "refunded": 1
             }
           },
           "_id": "a851ab7a241c6a80"
@@ -1036,7 +1258,7 @@
             "reaction": false,
             "attributes": "REA",
             "description": "Flame Bolt: base 10 ft.; H0 packet 1; intends Harm.",
-            "allowed": "PQRH",
+            "allowed": "RH",
             "prerequisite": "Arcana",
             "prereqRank": 0,
             "parent": "Arcana",
@@ -1048,13 +1270,28 @@
             "damageType": "fire",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Arcana",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRH",
+              "refunded": 1
             }
           },
           "_id": "e963759d749d6a5b"
@@ -1070,7 +1307,7 @@
             "reaction": true,
             "attributes": "REA",
             "description": "Set opposed CR from highest eligible score +1.",
-            "allowed": "PQR",
+            "allowed": "R",
             "prerequisite": "Arcana",
             "prereqRank": 0,
             "parent": "Arcana",
@@ -1081,13 +1318,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Arcana",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQR",
+              "refunded": 1
             }
           },
           "_id": "5328a1d58903d696"
@@ -1173,7 +1425,12 @@
             "attributes": "REA/AWA",
             "description": "Stabilize, treat injuries, prepare antidotes.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "0ccb2486a29b7ebd"
         },
@@ -1187,7 +1444,12 @@
             "attributes": "AWA/REA",
             "description": "Rituals, spiritual guidance, healing and protection.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "3d7944aa39c01730"
         },
@@ -1201,7 +1463,12 @@
             "attributes": "AWA",
             "description": "Read intent, recognize manipulation, assess emotion.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "5689c23b21ae8a18"
         },
@@ -1215,7 +1482,12 @@
             "attributes": "AWA/END",
             "description": "Resist fear or influence; Focus, Center Mind.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "c70a09cf505b39d4"
         },
@@ -1229,7 +1501,12 @@
             "attributes": "AWA/PRE",
             "description": "Soothe, guide or command animals.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "14e94e458b95b9ed"
         },
@@ -1278,7 +1555,7 @@
             "reaction": false,
             "attributes": "AWA",
             "description": "Touch: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-            "allowed": "PQRV",
+            "allowed": "RV",
             "prerequisite": "Religion",
             "prereqRank": 0,
             "parent": "Religion",
@@ -1289,14 +1566,29 @@
             "tags": "",
             "props": {
               "V": 0,
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0
             },
-            "marks": 10
+            "marks": 10,
+            "rollSkill": "Religion",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "V": 0,
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0
+              },
+              "allowed": "PQRV",
+              "refunded": 1
+            }
           },
           "_id": "0d129f67badb029e"
         },
@@ -1311,7 +1603,7 @@
             "reaction": false,
             "attributes": "REA",
             "description": "Touch: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success. Medical kit required.",
-            "allowed": "PQV",
+            "allowed": "V",
             "prerequisite": "Medicine",
             "prereqRank": 0,
             "parent": "Medicine",
@@ -1322,14 +1614,29 @@
             "tags": "medical-kit",
             "props": {
               "V": 0,
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0
             },
-            "marks": 10
+            "marks": 10,
+            "rollSkill": "Medicine",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "V": 0,
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0
+              },
+              "allowed": "PQV",
+              "refunded": 1
+            }
           },
           "_id": "289a95f498f0edf9"
         },
@@ -1344,7 +1651,7 @@
             "reaction": false,
             "attributes": "AWA",
             "description": "Touch: restore 1 MH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-            "allowed": "PQRV",
+            "allowed": "RV",
             "prerequisite": "Resolve",
             "prereqRank": 0,
             "parent": "Resolve",
@@ -1355,14 +1662,29 @@
             "tags": "",
             "props": {
               "V": 0,
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0
             },
-            "marks": 10
+            "marks": 10,
+            "rollSkill": "Resolve",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "V": 0,
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0
+              },
+              "allowed": "PQRV",
+              "refunded": 1
+            }
           },
           "_id": "a4722b3373d8fd7f"
         },
@@ -1477,7 +1799,12 @@
             "attributes": "AGI",
             "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "e5c3ee4d19a785b2"
         },
@@ -1491,7 +1818,12 @@
             "attributes": "MIG/AGI",
             "description": "Attack in melee; see Swordsmanship (p. 8).",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "cdbc01dd6aaabd5c"
         },
@@ -1505,7 +1837,12 @@
             "attributes": "AGI",
             "description": "Shoot or throw; Aimed Shot, Pinning Shot.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "48050c9f3f69492d"
         },
@@ -1519,7 +1856,12 @@
             "attributes": "AWA/END",
             "description": "Track creatures; find shelter, predict weather.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "2156aefd8062e764"
         },
@@ -1533,7 +1875,12 @@
             "attributes": "REA",
             "description": "Identify or shape magic; learn offensive and utility spells.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "e5099fa1efd8b72c"
         },
@@ -1604,18 +1951,33 @@
             "parent": "Acrobatics",
             "kind": "utility",
             "cost": 1,
-            "allowed": "PQ",
+            "allowed": "",
             "baseRange": 5,
             "self": true,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Acrobatics",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "772ad530a1b886f9"
@@ -1631,7 +1993,7 @@
             "reaction": false,
             "attributes": "AGI",
             "description": "On success move up to MOV through ordinary difficult terrain; no attack.",
-            "allowed": "PR",
+            "allowed": "R",
             "prerequisite": "Acrobatics",
             "prereqRank": 0,
             "parent": "Acrobatics",
@@ -1642,13 +2004,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Acrobatics",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PR",
+              "refunded": 1
             }
           },
           "_id": "eff578aab9dfeca7"
@@ -1664,7 +2041,7 @@
             "reaction": false,
             "attributes": "REA",
             "description": "Touch; move target 5 ft. per success or buy PH damage.",
-            "allowed": "PQRH",
+            "allowed": "RH",
             "prerequisite": "Arcana",
             "prereqRank": 0,
             "parent": "Arcana",
@@ -1676,13 +2053,28 @@
             "damageType": "force",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Arcana",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRH",
+              "refunded": 1
             }
           },
           "_id": "1c1874b6554a4fea"
@@ -1768,7 +2160,12 @@
             "attributes": "REA",
             "description": "Identify or shape magic; learn offensive and utility spells.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "aced6afbfc682e84"
         },
@@ -1782,7 +2179,12 @@
             "attributes": "AWA/END",
             "description": "Resist fear or influence; Focus, Center Mind.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "789979e689e86911"
         },
@@ -1796,7 +2198,12 @@
             "attributes": "PRE/AWA",
             "description": "Seek cooperation, broker a truce, negotiate terms.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "6d071928bb495d59"
         },
@@ -1810,7 +2217,12 @@
             "attributes": "PRE/AGI",
             "description": "Entertain, distract, rally or convey emotion.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "e37d4c9b23b6d136"
         },
@@ -1824,7 +2236,12 @@
             "attributes": "PRE/AWA",
             "description": "Coordinate allies, direct groups, inspire morale.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "3c244187b6c1cfc3"
         },
@@ -1873,7 +2290,7 @@
             "reaction": false,
             "attributes": "PRE",
             "description": "Touch ally; each success grants +1 to its next highest eligible defense score (max +1 per ally).",
-            "allowed": "PQRA",
+            "allowed": "RA",
             "prerequisite": "Leadership",
             "prereqRank": 0,
             "parent": "Leadership",
@@ -1884,13 +2301,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Leadership",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRA",
+              "refunded": 1
             }
           },
           "_id": "32eb763fbe8b68dd"
@@ -1906,7 +2338,7 @@
             "reaction": false,
             "attributes": "REA/AWA",
             "description": "Touch source; create light in 5-ft. radius on success.",
-            "allowed": "PRAD",
+            "allowed": "RAD",
             "prerequisite": "Arcana",
             "prereqRank": 0,
             "parent": "Arcana",
@@ -1917,13 +2349,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Arcana",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PRAD",
+              "refunded": 1
             }
           },
           "_id": "8533a912f49898f8"
@@ -1939,7 +2386,7 @@
             "reaction": false,
             "attributes": "PRE",
             "description": "Tutorial-approved Mental Harm archetype: touch; H0: 1 MH damage packet. May disrupt a magical construct.",
-            "allowed": "PQRH",
+            "allowed": "RH",
             "prerequisite": "Resolve",
             "prereqRank": 0,
             "parent": "Resolve",
@@ -1951,13 +2398,28 @@
             "damageType": "psychic",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Resolve",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRH",
+              "refunded": 1
             }
           },
           "_id": "8e26ef2f7b75bcfe"
@@ -3217,7 +3679,7 @@
           "sort": 400000,
           "text": {
             "format": 1,
-            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><aside style=\"background:#e4f0e8;color:#203338;border-left:5px solid #28746d;padding:12px;margin:10px 0\"><h3>Current playtest: optional one-shot Marks and criticals</h3><p>Novice heroes may receive 40 bonus Marks at creation if the GM agrees. Spend up to 20 on a chosen skill or power, and up to 25 on a stat. No more than 40 total. Raise ranks and choose legal power upgrades now. No extra slots, gear Marks, health or movement Marks. In Foundry use the optional one-shot checkbox in the starter dialog. Ready-made heroes can use the normal Marks editor.</p><p>Two or more matching natural trained dice on the same target pool cause a critical. Each group of n matching natural trained dice gives n−1 bonus successes, even if none meet CR. Do not change the faces. Raw Potential and Equipment d4 do not trigger criticals. Use final faces after rerolls. no initiative criticals; defense matches grant Perfect Defense. No extra Harm, Recovery, dice, Marks, actions or packets; normal success costs and caps apply.</p></aside><aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><b>Combat rules v0.9</b> • First attack each round: choose and roll one free defense. Highest eligible face + 1 sets the CR floor. Keep that defense this round. Spend your one reaction to roll again and keep the higher score for this attack only, or switch and keep the new roll this round. Armor reduces every physical damage packet, minimum 1 Harm; never runs out. No Reserve Defense. <a href=\"https://github.com/Allucardus/Deedforge-PDF-s/blob/main/Deedforged_Combat_Update_v0.9.pdf\">Read the combat update.</a></aside><div class=\"df-reedwater-journal\" style=\"background:#fcfbf4;color:#263238;border:1px solid #c5d0c6;border-radius:8px;padding:16px 20px;line-height:1.55;font-size:1em;\"><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">20 minutes</p><p>New players can pick a ready-made hero (pp. 20-25) or make their own (p. 26). No classes.</p></blockquote><blockquote class=\"df-rw-callout df-rw-read\" style=\"background:#e8f1fb;color:#263238;border:0;border-left:5px solid #285d8a;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#1c4268;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Read aloud</p><p>The people of Siltmere know you by your work, your family or the small promises you have kept. Tonight the village needs volunteers, not heroes with titles. Who are you, and why are you willing to help?</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">Walk the table through character creation</h2><ul><li><strong>Identity:</strong> Pick or create a name, ancestry, background, motivation and relationship to Siltmere. Starting concepts are not classes or fixed advancement paths.</li><li><strong>Stats:</strong> Might (MIG), Agility (AGI), Endurance (END), Reason (REA), Awareness (AWA), Presence (PRE) all start at Level 0 / Raw Potential (RP), <strong>0 Marks</strong>. Movement (MOV) starts at 10 ft. per move, <strong>0 Marks</strong>.</li><li><strong>Skills:</strong> Choose five general skills at RP and <strong>0 Marks</strong>. Any other plausible broad skill may be tried at RP and listed when used. Skill specializations are not trained at character creation.</li><li><strong>Abilities:</strong> Choose three Unproven abilities or variants with eligible prerequisites. Each begins at <strong>0 Marks</strong>, Power RP, Quantity 1, H0 if damaging, base range as listed. See the pregens for accessible examples.</li><li><strong>Health &amp; gear:</strong> Start with 10 Physical Health (PH) and 10 Mental Health (MH): rank 0, <strong>0 Marks</strong>, 0 damage. Use clothing (armor 0) or light armor (armor 1). Weapons start at Harm rank 0, <strong>0 Marks</strong>. Choose a kit and note which weapon is in hand.</li></ul><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">What not to explain yet</h2><p>Ask each person who they are and what they want to do. Show the stat, skill, power and health sections on their sheet. For now, tell them: say what you try; we pick one stat and one skill or power; roll and count the dice that meet the number. Do not add the dice together.</p><blockquote class=\"df-rw-callout df-rw-example\" style=\"background:#eee9f8;color:#263238;border:0;border-left:5px solid #74629b;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#544479;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">GM coaching prompt</p><p>Hand each player two four-sided dice (d4s). Every starting die is Raw Potential: a d4 that needs at least a 4. A plausible unlisted skill can be tried too. Your background tells your story; it does not raise starting dice.</p></blockquote><p>Core reference: pp. 4-7, 26, 35.</p><p class=\"df-rw-nav\" style=\"border:1px solid #c4d3cc;background:#eef4ef;color:#263b37;padding:9px 11px;margin:0 0 1em;border-radius:5px;line-height:1.6;\"><strong>Quick links:</strong> @UUID[JournalEntry.1ae255c34a2c70e5.JournalEntryPage.89f587247a966974]{Start here} &nbsp;·&nbsp; @UUID[JournalEntry.1ae255c34a2c70e5.JournalEntryPage.82dee96bdd2f4365]{Previous: Before the session} &nbsp;·&nbsp; @UUID[JournalEntry.1ae255c34a2c70e5.JournalEntryPage.2815ed2823e936d7]{Next: 1 • Lantern Square}</p><h2>Character ideas (not classes)</h2><p>Choose five broad skills and three eligible powers; all start at RP and 0 Marks. A theme is not a free power. A specialization opens when its parent reaches level 2, then starts at RP. Custom powers require GM approval.</p><table style=\"border-collapse:collapse;width:100%;margin:1em 0\"><thead><tr><th style=\"background:#315c58;color:#fff;padding:6px\">Theme</th><th style=\"background:#315c58;color:#fff;padding:6px\">Broad skills</th><th style=\"background:#315c58;color:#fff;padding:6px\">Later focus</th><th style=\"background:#315c58;color:#fff;padding:6px\">Power ideas</th></tr></thead><tbody><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Sword fighter</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Melee Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Swordsmanship</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Power Strike; Guarded Strike (once eligible); custom sword technique</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Archer or hunter</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Ranged Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Archery; Crossbows</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Ranged weapon attack; custom aimed shot; later Aimed Shot</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Brawler</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Unarmed Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Grappling; Striking</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Takedown; custom grapple</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Defender</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Acrobatics; Melee Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Evasion; Shield Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Dodge; custom shield defense</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Fire magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Arcana</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Pyromancy</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Flame Bolt; Light; custom flame trick</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Ice or storm magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Arcana</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Cryomancy; Lightning</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Frost Touch; custom spark; later Lightning Strike</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Illusion or force magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Arcana</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Illusion; Telekinesis</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Illusion; Force Push; Magical Barrier</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Healing magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Religion</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Restoration; Purification</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Healing Touch; custom protective blessing</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Field healer</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Medicine</td><td style=\"border:1px solid #b9c9c2;padding:6px\">First Aid; Herbalism; Surgery</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Treat Injury; Stabilize; later Herbal Remedy</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Mental support</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Insight; Resolve; Leadership</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Empathy; Counseling; Meditation</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Calm Mind; Focus; Inspiring Words; Comforting Presence</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Nature &amp; beasts</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Survival; Animal Handling</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Tracking; Beast Training</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Custom animal calming or plant power</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Scout or infiltrator</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Stealth; Thievery; Acrobatics</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Infiltration; Lockpicking</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Tumble; custom hidden step</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Inventor or alchemist</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Crafting; Engineering</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Alchemy; Medical Equipment</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Repair Gear; custom tool or remedy</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Diplomat or leader</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Persuasion; Leadership</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Diplomacy</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Battle Cry; Inspiring Words; custom negotiation power</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Scholar or explorer</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Lore; Investigation; Navigation</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Research; Cartography</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Light; custom clue or travel technique</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Survivor</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Stamina; Survival</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Physical Conditioning; Resistance</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Rally Breath; custom endurance technique</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Mind magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Resolve; Arcana</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Mental Defense; Illusion</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Focus; custom mental ward; later Psychic Blast</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Future genre hero</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Crafting; Engineering</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Artifice; new GM-approved skill</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Reskin Flame Bolt as energy shot; Healing Touch as medical tech</td></tr></tbody></table></div>"
+            "content": "<aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><h3>Current rules • v0.4.7</h3><p><b>Raw Potential (RP):</b> roll d4 and subtract 1 on every check, attack, defense and initiative. A natural 4 is 3. Use adjusted faces for CR and defense; RP never triggers trained doubles. A zero defense is valid. The attacker must beat the stored defense and meet base CR (usually 3).</p><p><b>New hero:</b> 7 PH and 7 MH; choose one attribute at d4 (25 Marks), five skills and three powers at rank 1. Other attributes are RP. Health grows separately at 8/20/35/55 Marks (+1 each; max 11). New higher-tier starts: Beginner 8, Seasoned 9, Veteran 10 PH/MH each. Earned Veteran test heroes have 11 each. Companions start with 7 each, two trained skills and one trained power; all companion attributes RP. Keep movement at 10 ft. Existing actors keep their saved values until GM review.</p></aside><aside style=\"background:#e4f0e8;color:#203338;border-left:5px solid #28746d;padding:12px;margin:10px 0\"><h3>Current playtest: optional one-shot Marks and criticals</h3><p>Novice heroes may receive 40 bonus Marks at creation if the GM agrees. Spend up to 20 on a chosen skill or power, and up to 25 on a stat. No more than 40 total. Raise ranks and choose legal power upgrades now. No extra slots, gear Marks, health or movement Marks. In Foundry use the optional one-shot checkbox in the starter dialog. Ready-made heroes can use the normal Marks editor.</p><p>For each group of n naturally matching retained trained dice on the same target pool, add n−1 to every matching die. Apply other modifiers, then compare with CR. Only if the adjusted group reaches CR, count each successful die and add n−1 extra Critical Boosts. Otherwise the match grants no extra full results. Preserve natural faces; do not form new matches from adjusted faces. Raw Potential and Equipment d4 cannot match. Charge eligible non-reaction combat abilities on your turn instead of rolling. Pay normal cost and first-round Effort (up to 3 actions); buy one extra Effort for 2 actions in round 2 or 3 actions in round 3; release on your turn by the end of round 3. Choose Duration only with rank points and first-round Effort. Later Effort applies only on release, not to continuing effects. No effect or Marks before release. After actual PH or MH Harm the owner makes a free CR 3 concentration check (Endurance + Stamina or Presence + Resolve; current injury penalties apply). One full Success maintains the charge; failure or Minor Success loses only the unreleased charge and spent actions, without further ill effect. Incapacitation or inability to use the ability cancels. Concentration wards reduce CR by 1 (minimum 2); enemy pressure adds up to 2, does not stack, and is consumed by the next check. One meaningful release award, capped at three Skill/Ability Marks. Each ability rank at 10/30/60/100 Marks gives one reusable Ability Point, not a permanent purchase. Allocate legal R/A/D/H/V before each activation; normal caps apply. Standard base range is 5 ft unless inherent or a fixed creature profile. One Area Point selects one distinct 5-ft square within legal range; a 15-ft cone or 20-ft-diameter burst costs 4 Area Points. Separate squares are allowed. Roll once and compare each target independently. Use final faces after rerolls. no initiative criticals; defense matches grant Perfect Defense. No extra Harm, Recovery, dice, Marks, actions or packets; normal success costs and caps apply.</p></aside><aside style=\"background:#e5f0e8;color:#243b32;border-left:5px solid #315c58;padding:10px;margin:8px 0\"><b>Combat rules v0.9</b> • First attack each round: choose and roll one free defense. Highest eligible face + 1 sets the CR floor. Keep that defense this round. Spend your one reaction to roll again and keep the higher score for this attack only, or switch and keep the new roll this round. Armor reduces every physical damage packet, minimum 1 Harm; never runs out. No Reserve Defense. <a href=\"https://github.com/Allucardus/Deedforge-PDF-s/blob/main/Deedforged_Combat_Update_v0.9.pdf\">Read the combat update.</a></aside><div class=\"df-reedwater-journal\" style=\"background:#fcfbf4;color:#263238;border:1px solid #c5d0c6;border-radius:8px;padding:16px 20px;line-height:1.55;font-size:1em;\"><blockquote class=\"df-rw-callout df-rw-rule\" style=\"background:#e3f1ee;color:#263238;border:0;border-left:5px solid #397b70;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#20584e;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">20 minutes</p><p>New players can pick a ready-made hero (pp. 20-25) or make their own (p. 26). No classes.</p></blockquote><blockquote class=\"df-rw-callout df-rw-read\" style=\"background:#e8f1fb;color:#263238;border:0;border-left:5px solid #285d8a;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#1c4268;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">Read aloud</p><p>The people of Siltmere know you by your work, your family or the small promises you have kept. Tonight the village needs volunteers, not heroes with titles. Who are you, and why are you willing to help?</p></blockquote><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">Walk the table through character creation</h2><ul><li><strong>Identity:</strong> Pick or create a name, ancestry, background, motivation and relationship to Siltmere. Starting concepts are not classes or fixed advancement paths.</li><li><strong>Stats:</strong> Might (MIG), Agility (AGI), Endurance (END), Reason (REA), Awareness (AWA), Presence (PRE) all start at Level 0 / Raw Potential (RP), <strong>0 Marks</strong>. Movement (MOV) starts at 10 ft. per move, <strong>0 Marks</strong>.</li><li><strong>Skills:</strong> Choose five general skills at RP and <strong>0 Marks</strong>. Any other plausible broad skill may be tried at RP and listed when used. Skill specializations are not trained at character creation.</li><li><strong>Abilities:</strong> Choose three Unproven abilities or variants with eligible prerequisites. Each begins at <strong>0 Marks</strong>, Power RP, Quantity 1, H0 if damaging, base range as listed. See the pregens for accessible examples.</li><li><strong>Health &amp; gear:</strong> Start with 10 Physical Health (PH) and 10 Mental Health (MH): rank 0, <strong>0 Marks</strong>, 0 damage. Use clothing (armor 0) or light armor (armor 1). Weapons start at Harm rank 0, <strong>0 Marks</strong>. Choose a kit and note which weapon is in hand.</li></ul><h2 style=\"border:0;border-bottom:2px solid #b9c9c2;color:#285956;font-weight:750;font-size:1.23em;margin:1.25em 0 .5em;padding:0 0 .3em;\">What not to explain yet</h2><p>Ask each person who they are and what they want to do. Show the stat, skill, power and health sections on their sheet. For now, tell them: say what you try; we pick one stat and one skill or power; roll and count the dice that meet the number. Do not add the dice together.</p><blockquote class=\"df-rw-callout df-rw-example\" style=\"background:#eee9f8;color:#263238;border:0;border-left:5px solid #74629b;border-radius:5px;margin:1em 0;padding:12px 15px;font-style:normal;\"><p class=\"df-rw-label\" style=\"font-weight:800;color:#544479;margin:0 0 6px;font-size:0.88em;text-transform:uppercase;letter-spacing:.04em;\">GM coaching prompt</p><p>Hand each player two four-sided dice (d4s). Every starting die is Raw Potential: a d4 that needs at least a 4. A plausible unlisted skill can be tried too. Your background tells your story; it does not raise starting dice.</p></blockquote><p>Core reference: pp. 4-7, 26, 35.</p><p class=\"df-rw-nav\" style=\"border:1px solid #c4d3cc;background:#eef4ef;color:#263b37;padding:9px 11px;margin:0 0 1em;border-radius:5px;line-height:1.6;\"><strong>Quick links:</strong> @UUID[JournalEntry.1ae255c34a2c70e5.JournalEntryPage.89f587247a966974]{Start here} &nbsp;·&nbsp; @UUID[JournalEntry.1ae255c34a2c70e5.JournalEntryPage.82dee96bdd2f4365]{Previous: Before the session} &nbsp;·&nbsp; @UUID[JournalEntry.1ae255c34a2c70e5.JournalEntryPage.2815ed2823e936d7]{Next: 1 • Lantern Square}</p><h2>Character ideas (not classes)</h2><p>Choose five broad skills and three eligible powers; all start at RP and 0 Marks. A theme is not a free power. A specialization opens when its parent reaches level 2, then starts at RP. Custom powers require GM approval.</p><table style=\"border-collapse:collapse;width:100%;margin:1em 0\"><thead><tr><th style=\"background:#315c58;color:#fff;padding:6px\">Theme</th><th style=\"background:#315c58;color:#fff;padding:6px\">Broad skills</th><th style=\"background:#315c58;color:#fff;padding:6px\">Later focus</th><th style=\"background:#315c58;color:#fff;padding:6px\">Power ideas</th></tr></thead><tbody><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Sword fighter</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Melee Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Swordsmanship</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Power Strike; Guarded Strike (once eligible); custom sword technique</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Archer or hunter</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Ranged Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Archery; Crossbows</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Ranged weapon attack; custom aimed shot; later Aimed Shot</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Brawler</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Unarmed Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Grappling; Striking</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Takedown; custom grapple</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Defender</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Acrobatics; Melee Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Evasion; Shield Combat</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Dodge; custom shield defense</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Fire magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Arcana</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Pyromancy</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Flame Bolt; Light; custom flame trick</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Ice or storm magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Arcana</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Cryomancy; Lightning</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Frost Touch; custom spark; later Lightning Strike</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Illusion or force magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Arcana</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Illusion; Telekinesis</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Illusion; Force Push; Magical Barrier</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Healing magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Religion</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Restoration; Purification</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Healing Touch; custom protective blessing</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Field healer</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Medicine</td><td style=\"border:1px solid #b9c9c2;padding:6px\">First Aid; Herbalism; Surgery</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Treat Injury; Stabilize; later Herbal Remedy</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Mental support</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Insight; Resolve; Leadership</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Empathy; Counseling; Meditation</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Calm Mind; Focus; Inspiring Words; Comforting Presence</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Nature &amp; beasts</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Survival; Animal Handling</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Tracking; Beast Training</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Custom animal calming or plant power</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Scout or infiltrator</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Stealth; Thievery; Acrobatics</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Infiltration; Lockpicking</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Tumble; custom hidden step</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Inventor or alchemist</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Crafting; Engineering</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Alchemy; Medical Equipment</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Repair Gear; custom tool or remedy</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Diplomat or leader</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Persuasion; Leadership</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Diplomacy</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Battle Cry; Inspiring Words; custom negotiation power</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Scholar or explorer</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Lore; Investigation; Navigation</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Research; Cartography</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Light; custom clue or travel technique</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Survivor</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Stamina; Survival</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Physical Conditioning; Resistance</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Rally Breath; custom endurance technique</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Mind magic</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Resolve; Arcana</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Mental Defense; Illusion</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Focus; custom mental ward; later Psychic Blast</td></tr><tr><td style=\"border:1px solid #b9c9c2;padding:6px\">Future genre hero</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Crafting; Engineering</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Artifice; new GM-approved skill</td><td style=\"border:1px solid #b9c9c2;padding:6px\">Reskin Flame Bolt as energy shot; Healing Touch as medical tech</td></tr></tbody></table></div>"
           },
           "ownership": {
             "default": -1

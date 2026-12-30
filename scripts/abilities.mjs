@@ -33,15 +33,15 @@ export function buildAbility(f,{gm=false,skills=[]}={}){
  if(area&&!(damaging||kind==="control"||R.supportKind(kind)))throw Error("Innate area is for attacks, control or support powers.");
  const parent=String(f.parent??"").trim();
  const match=skills.find(s=>norm(s)===norm(parent));
- if(parent&&!match)throw Error("Choose an existing or catalog skill/specialization, or leave the parent blank.");
- let allowed=kind==="stabilize"?"P":"PQ";
+ if(!match)throw Error("Choose the governing Skill for this ability.");
+ let allowed="";
  if(!self&&!defense&&(ranged||f.rangeUpgrade))allowed+="R";
  if(!self&&!defense&&(damaging||kind==="control"||R.supportKind(kind))&&(area||f.areaUpgrade))allowed+="A";
  if(!damaging&&!R.supportKind(kind)&&!defense&&f.duration)allowed+="D";
  if(damaging)allowed+="H";
  if(healing)allowed+="V";
  const tags=[ranged?"ranged":"",f.longRange?"long-range":""].filter(Boolean).join(" ");
- return {name,type:"ability",img:"icons/svg/aura.svg",system:{catalog:"Custom power",key:R.slug(name),kind,attributes:stat,description:String(f.description??"").trim(),parent:match??"",prerequisite:"",prereqRank:0,marks:0,props:R.emptyProps(),cost,allowed,reaction,self,area,baseRange,tags}};
+ return {name,type:"ability",img:"icons/svg/aura.svg",system:{catalog:"Custom power",key:R.slug(name),kind,attributes:stat,description:String(f.description??"").trim(),rollSkill:match,parent:match??"",prerequisite:"",prereqRank:0,marks:0,props:R.emptyProps(),cost,allowed,reaction,self,area,baseRange,tags}};
 }
 export function catalogGroups(entries,query=""){
  const tokens=norm(query).split(/\s+/).filter(Boolean);

@@ -15,7 +15,7 @@ function actor(id){
  };a.items.get=id=>a.items.find(i=>i.id===id);return a;
 }
 function item(id,type,system){return {id,name:id,type,system:{marks:0,modeMarks:0,attributes:"MIG",kind:"utility",allowed:"PQ",props:R.emptyProps(),cost:1,self:true,...system},async update(p){change(this,p);return this;}};}
-const a=actor("Hero"),npc=actor("NPC"),skill=item("Climb","skill",{}),power=item("Utility","ability",{cost:2,kind:"utility"});
+const a=actor("Hero"),npc=actor("NPC"),skill=item("Climb","skill",{}),power=item("Utility","ability",{cost:2,kind:"utility",rollSkill:"Climb"});
 a.items.push(skill,power);
 const swim=item("Swimming","mode",{modeMarks:20});a.items.push(swim);
 const token={id:"t1",uuid:"Scene.s.Token.t1",actor:a},npcToken={id:"t2",uuid:"Scene.s.Token.t2",actor:npc};
@@ -33,16 +33,16 @@ const skillReply={...abilityReply,actions:"1"};
 // zero, and cancellation before a roll leaves action counter unchanged.
 forced.push(1,1);replies.push(skillReply);await E.ordinary(a,skill);
 assert.equal(a.system.action.value,2);assert.equal(skill.system.marks,1);assert.match(messages.at(-1).content,/2\/3 actions remaining/);
-replies.push(abilityReply);forced.push(4,3);await E.ordinary(a,power);assert.equal(a.system.action.value,0);assert.equal(power.system.marks,2);
+replies.push(abilityReply);forced.push(4,3);await E.ordinary(a,power);assert.equal(a.system.action.value,0);assert.equal(power.system.marks,2);assert.equal(skill.system.marks,3);
 const count=rollCount;await assert.rejects(E.ordinary(a,skill),/Not enough actions/);assert.equal(rollCount,count);
 combat.round++;await E.startTurn(a,E.currentTurnKey(a));replies.push(null);await E.ordinary(a,skill);assert.equal(a.system.action.value,3);assert.equal(rollCount,count);
 console.log("PASS failures spend one action, two-action abilities spend two, zero blocks rolls and canceled forms cost nothing.");
 // General skill check boosts use the real configured dice and consume both extra actions.
-a.system.stats.MIG.marks=25;skill.system.marks=10;
+a.system.stats.MIG.marks=25;skill.system.marks=10;skill.system.training={version:1,size:1,quantity:0};
 replies.push({...skillReply,boost0:"T",boost1:"S"});forced.push(6,6);await E.ordinary(a,skill);
 assert.equal(a.system.action.value,0);assert.equal(skill.system.marks,13);assert.equal(a.system.stats.MIG.marks,26);
 assert.equal(messages.at(-1).rolls[0].formula,"1d6");assert.equal(messages.at(-1).rolls[1].formula,"1d6");
-assert.match(messages.at(-1).content,/Temporary boosts/);
+assert.match(messages.at(-1).content,/Temporary Effort/);
 combat.round++;await E.startTurn(a,E.currentTurnKey(a));
 console.log("PASS skill and attribute boosts, three-action payment and temporary ranks.");
 function path(id,passed,pending=0,method="dragging",costs=null){return {id,method,passed:{distance:passed,cost:costs?.[0]??passed},pending:{distance:pending,cost:costs?.[1]??pending}};}

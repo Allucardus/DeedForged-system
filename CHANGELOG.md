@@ -9,6 +9,30 @@ This is a chronological record of design decisions and documented packages, not 
 - Distinguish draft decisions, tests, and actual releases; retain superseded entries as history.
 - Maintain matching copies in all three GitHub repositories: the Foundry system, Deedforged PDF library, and system-agnostic adventure library. Update and publish the changelog with every change or correction.
 
+## 0.4.18-local.4 — reusable effects, concentration and flexible area (2026-12-30; draft review candidate)
+- Ability ranks earn reusable Ability Points (1–4 at 10/30/60/100 Marks); allocate supported effects at each activation. Existing R/A/D/H/V choices become presets, not irreversible purchases. Attribute + governing Skill; no independent ability dice or P/Q spend. Standard base range 5 ft, unless inherent or a fixed creature profile.
+- Each Area Point selects one distinct 5-ft square within legal range, including separated squares. 15-ft cone and 20-ft-diameter burst cost 4 points. Shared roll, individual defenses and one Harm packet per target; GM confirms shape/footprint.
+- Duration can be bought only with rank points and first-turn Effort. Later Effort applies on the release round only; sustained effects use the first-round property allocation and eligible targets. Existing three-round charge and critical rules kept.
+- Actual PH/MH Harm prompts the charging owner for a free concentration check; only a full Success maintains; failure loses charge and spent actions with no additional ill effect. Pending checks block release/strengthening. Primary GM validates native roll and checks ownership, handles offline actors; no extra actions or Marks.
+- 10 concentration powers (six interventions/pressure, four passive wards), four reusable power families (Fire/Frost/Force Magic, Energy Projection), governing Skills, prerequisite Traits and native compendium records. Pressure max +2, wards −1 min CR 2, no stacking; no direct Harm on disruption. Existing learned powers retained.
+- Consolidates the earlier local.1–.3 backend/content: unified Skill pools, fixed eight-rank Attributes and 90 talents, active/legacy Trait validation, hybrid SEP, curated themed equipment, corrected crits and charge lifecycle. See handoff and QA summary for integration gates. 198 automated checks, including native response mock, flexible allocation/shape/cap checks, owner prompts, and all v14 registration/content fixtures. No live Foundry server used.
+- All 37 rules/adventure books plus equipment/talent supplement get seven-page superseding current rules reference; historical illustrated pages remain intact. No weapon point system added pending design approval. No merge to main or Jack's branches.
+ 
+## 0.4.18-local.3 — criticals and charged ability playtest (2026-12-30; not pushed)
+- Natural trained groups of n adjust every matching face by n−1; qualifying groups produce n−1 extra Critical Boosts after CR comparison. RP/Equipment d4 excluded; no cascading; initiative and Perfect Defense unchanged. Exact large-pool hit odds now use the matching threshold.
+- Eligible non-reaction combat abilities can be charged for up to three turns; first turn normal paid action/Effort, next turns 2 then 3 actions per extra Effort. One deferred native roll and paid receipt, target/range revalidation, normal die/property caps; no multiple Marks. Actual PH/MH loss checks free CR 3 Endurance + Stamina / Presence + Resolve. Failed concentration, incapacity, invalid usage or expiration loses payment.
+- Added pure lifecycle rules and simulated document/actor exchange tests for three-round release, successful/failed concentration and payment verification. Updated native book excerpts, local book appendices and rules reference. 
+- Local-only candidate; live Foundry (particularly synthetic actors, UI, GM/client synchronization and handoff to Jack) must be tested before merge.
+
+## 0.4.18-local.2 — local quality-assurance candidate (2026-12-30; not pushed)
+- Implemented derived Advancement/Growth queue and existing GM acquisition approval for eligible Attribute talents; validates Trait, slot, rank at confirmation, auto clears completed options.
+- Corrected Attribute Marks field max to 900, locked dependent Legacy Trait growth, required complete origins before saving starter identity. Kept presentation adapter minimal for Jack.
+- Fixed native Museum source/pack governing Skill discrepancies and boss Dread command name collision.
+- Updated regression fixtures for the approved unified dice/rules/SEP; added focused growth and critical cases. 190/190 tests passed, none skipped, no live Foundry verification.
+- Ran exact Skill/Effort/defense, injury, harm and alternative critical calculations and 5,400 seeded simulated boss fights. Quantity critical dominance flagged; no balance rule was altered. Raw data and summary in qa-results.
+- Created four separate native editable review Docs in the user's DeedForged folder; all local/current rules and catalog review. No changes to GitHub main, Jack's branch, or PR.
+- Install only in a copied world; the prior local.1 package and books are retained. Local.2 is not a public release.
+
 ## Unreleased draft — December 30, 2026: unified Skill dice and ability effects
 - Approved design: all ordinary checks, weapons and abilities roll Attribute + relevant Skill; abilities no longer contribute separate Power or Quantity dice. Their independent ranks buy legal effect upgrades only (Range, Area, Duration, Harm, Recovery).
 - Skill and specialization Rank 1 remains one trained d4. At Ranks 2–4, each rank buys one choice: increase every Skill die's size or add one die of the same size. Marks thresholds and the four-rank Skill/ability cap remain unchanged. Attribute Rank 8 progression remains a separate fixed track.
@@ -141,3 +165,11 @@ Conversation design and playtest decisions; PLAYTEST_v0.3.0.md; RELEASE_0.3.3_PR
 - Simplified boss builder with automatic tier/mechanic presets and expandable customization. Added 12 optional rollable special powers and eight GM-run mechanics with warnings, costs and counterplay. Encounter builder defaults to current scene/player-owned party or sample, offers a refresh button, collapses advanced assumptions and detailed statistics, and defaults estimates to 500 trials.
 - Map counters default to roughly one grid square; GM can adjust each counter's size and visibility (everyone, GM only, selected players). Each user can independently resize their own display. Legacy counter drawings are normalized on opening the GM manager, retaining center, values and previous audience. This is presentation visibility, not confidential storage.
 - Foundry-only update targeting v14.371; no changes to PDFs, compendium content or prior programmer wizard/checkout work. All 154 automated tests passed, including focused counter, boss-power, point-picker and sheet regressions. Modified templates compiled and both builder forms rendered for inspection. Live multiplayer/UI testing remains necessary.
+
+## 0.4.18-local.1 — local test candidate (2026-12-30; not pushed)
+- Unified Attribute + governing Skill checks, Skill size/quantity allocation, direct final pool choice, Attribute Rank 8 and separate PH/MH advancement preserved.
+- Retired ability P/Q from new effect allocation, retained legacy snapshots and fixed NPC governing Skill presets. Added explicit governing Skills, stock and pregen/adventure migrations, and GM preview/assignment.
+- Added 60 Attribute Specializations, 30 Attribute Masteries, Active/Legacy Trait backend and GM test controls.
+- Hybrid party SEP resources: 4/6/8/10/14/18/24 per hero by GM resource tier, half protected; group divides remainder. Default 5 coins per unused allocated SEP, configurable 4. Native curated genre equipment packs; basic kit abstraction and meaningful tracked items.
+- Added six boss power options, modeled unified checks in encounter helper, and adapted companion pools and growth.
+- Local-only interim wizard adapter and sheet display changes; Jack's branch and main are untouched. See LOCAL_PLAYTEST_HANDOFF.md for testing and review gates.

@@ -31,8 +31,8 @@ assert.equal(t.system.ph.value,6);assert.equal(a.system.action.value,1);assert.e
 combat.round=2;await E.resetRound(t,"combat:2");await E.resetRound(a,"combat:2");await E.startTurn(a,"combat:2:one");assert.equal(t.system.guard.value,2);assert.equal(a.system.action.reaction,1);assert.equal(a.system.action.value,3);
 assert.equal(a.system.harmUsed[R.slug(t.uuid)],undefined);
 // A meaningful ability activation counts its actions, plus attribute and parent only once.
-const spell=mkItem("spell","ability","Flame",{marks:8,parent:"Melee Combat"}),variant=mkItem("variant","ability","Flame variant",{marks:0});a.items.push(spell,variant);
-await E.award(a,"REA",spell,3);assert.equal(spell.system.marks,11);assert.equal(variant.system.marks,0);assert.equal(skill.system.marks,12);assert.equal(a.system.stats.REA.marks,1);
+const spell=mkItem("spell","ability","Flame",{marks:8,parent:"Melee Combat",rollSkill:"Melee Combat"}),variant=mkItem("variant","ability","Flame variant",{marks:0});a.items.push(spell,variant);
+await E.award(a,"REA",spell,3);assert.equal(spell.system.marks,11);assert.equal(variant.system.marks,0);assert.equal(skill.system.marks,14);assert.equal(a.system.stats.REA.marks,1);
 a.system.conditions={staggered:{turns:1}};await E.startTurn(a,"combat:2:two");assert.equal(a.system.action.value,2);await E.endTurn(a);assert.equal(a.system.conditions.staggered,undefined);
 // Actual opposed roll: RP Dodge natural 4 raises CR to 4, preventing both RP/d4 attack dice from full success.
 combat.round=3;await E.resetRound(a,"combat:3");await E.resetRound(t,"combat:3");await E.startTurn(a,"combat:3:one");
@@ -54,9 +54,9 @@ for(const modify of [
 console.error=oldError;assert.equal(warns.length,5);warns.length=0;
 console.log("PASS active Dodge, CR 5, defense advancement and five forged/stale request rejections.");
 // Healing uses the same dice, does not spend defender reactions, and is limited per track.
-const heal=mkItem("heal","ability","Mend",{kind:"heal-ph",attributes:"REA",reaction:false,props:R.emptyProps(),allowed:"PQR",baseRange:5});a.items.push(heal);
+const heal=mkItem("heal","ability","Mend",{kind:"heal-ph",attributes:"REA",rollSkill:"Medicine",reaction:false,props:R.emptyProps(),allowed:"PQR",baseRange:5});a.items.push(heal,mkItem("medicine","skill","Medicine",{marks:0}));
 t.system.ph.value=7;
-const recovery=()=>({actorUuid:a.uuid,itemId:heal.id,skillId:"",skillName:"Untrained",stat:"REA",track:"mh",actions:1,reaction:false,p:R.emptyProps(),boosts:[],cr:3,range:5,meaningful:true,agiFree:true,agile:false,visual:false,targets:[t.uuid],distances:[5],engaged:false,pool:E.poolFor(a,"REA",heal),assigned:[0,0],createdRound:E.roundKey(a),createdTurn:E.currentTurnKey(a)});
+const recovery=()=>({actorUuid:a.uuid,itemId:heal.id,skillId:"",skillName:"Medicine",stat:"REA",track:"mh",actions:1,reaction:false,p:R.emptyProps(),boosts:[],cr:3,range:5,meaningful:true,agiFree:true,agile:false,visual:false,targets:[t.uuid],distances:[5],engaged:false,pool:E.poolFor(a,"REA",heal),assigned:[0,0],createdRound:E.roundKey(a),createdTurn:E.currentTurnKey(a)});
 rollValues.push(4,4);const recovered=message(recovery());await E.resolveRequest(recovered);assert.equal(recovered.getFlag(E.ID,"status"),"resolved",warns.join("; "));assert.equal(t.system.ph.value,9);assert.equal(heal.system.marks,1);
 console.error=()=>{};const limited=message(recovery());await E.resolveRequest(limited);console.error=oldError;assert.equal(limited.getFlag(E.ID,"status"),"pending");assert.match(warns.pop(),/Already healed/);
 assert.equal(warns.length,0);

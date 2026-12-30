@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 const manifest=JSON.parse(await fs.readFile(new URL("../system.json",import.meta.url),"utf8"));
 const hooks=new Map(),register=[],settings=[],menus=[],messages=[],routes=[],warnings=[];
-globalThis.Hooks={on:(k,f)=>hooks.set(k,f),once:(k,f)=>hooks.set(k,f)};
+globalThis.Hooks={on:(k,f)=>{if(k==="preCreateItem"&&hooks.has(k)){const prev=hooks.get(k);hooks.set(k,(...args)=>prev(...args)===false?false:f(...args));}else hooks.set(k,f);},once:(k,f)=>hooks.set(k,f)};
 globalThis.CONFIG={Actor:{dataModels:{}},Item:{dataModels:{}},Combat:{}};
 globalThis.ui={notifications:{warn:m=>warnings.push(m),info:()=>{}}};
 class Field{constructor(options){this.options=options}}
@@ -25,7 +25,7 @@ globalThis.foundry={
  data:{fields:{StringField:Field,NumberField:Field,BooleanField:Field,SchemaField,ObjectField:Field,ArrayField:Field}},
  abstract:{TypeDataModel:DataModel},
  utils:{getRoute:p=>"/prefix/"+p,deepClone:structuredClone},
- applications:{api:{ApplicationV2,HandlebarsApplicationMixin:Base=>class extends Base{},DialogV2:{prompt:async d=>{formBodies.push(d.content);return replies.shift();},wait:async d=>{formBodies.push(d.content);return replies.shift()}}},sheets:{ActorSheetV2:Sheet,ItemSheetV2:Sheet},apps:{DocumentSheetConfig:{registerSheet:(...a)=>register.push(a)}}},
+ applications:{api:{ApplicationV2,HandlebarsApplicationMixin:Base=>class extends Base{},DialogV2:{prompt:async d=>{formBodies.push(d.content);if(d.window.title==="Final starting Skill pools")return Object.fromEntries([...d.content.matchAll(/name="(pool_[^"]+)" value="([^"]+)" checked/g)].map(m=>[m[1],m[2]]));return replies.shift();},wait:async d=>{formBodies.push(d.content);return replies.shift()}}},sheets:{ActorSheetV2:Sheet,ItemSheetV2:Sheet},apps:{DocumentSheetConfig:{registerSheet:(...a)=>register.push(a)}}},
  documents:{Combat,Actor:makeDoc(actors),Item:makeDoc(items),JournalEntry:makeDoc(journal),Folder:{create:async d=>materialize(d,folders)},ChatMessage:{getSpeaker:({actor})=>({alias:actor.name}),applyMode:(d,mode)=>({...d,mode:mode??"gm"}),create:async d=>{messages.push(d);return d}}}
 };
 globalThis.fetch=async path=>{
@@ -35,11 +35,11 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.4.17");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.4.18-local.4");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
-assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
+assert.deepEqual(Object.keys(CONFIG.Item.dataModels).sort(),Object.keys(manifest.documentTypes.Item).sort());
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,3);assert.equal(settings.length,19);assert.equal(menus.length,5);assert.ok(menus.some(x=>x[1]==="openCalendar"&&!x[2].restricted));assert.equal(typeof game.deedforged.openCalendar,"function");assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus.find(x=>x[1]==='importContent')[2].restricted,true);
+assert.equal(register.length,3);assert.equal(settings.length,22);assert.equal(menus.length,5);assert.ok(menus.some(x=>x[1]==="openCalendar"&&!x[2].restricted));assert.equal(typeof game.deedforged.openCalendar,"function");assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus.find(x=>x[1]==='importContent')[2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
 const origins=["ancestry","background","originTrait"];
@@ -70,10 +70,10 @@ packs.set("deedforged.items",savedItemPack);
 routes.length=0;
 await assert.rejects(fs.access(new URL("../data/catalog.json",import.meta.url)),{code:"ENOENT"});
 await Promise.all([hooks.get("ready")(),E.loadCatalog(),E.loadCatalog()]);
-assert.equal(routes.length,2);assert.ok(!routes.some(r=>r.endsWith("/catalog.json")));assert.ok(routes.every(r=>r.startsWith("/prefix/systems/deedforged/data/")));
-assert.equal(E.catalog.length,577);assert.equal(E.actorCatalog.length,68);assert.equal(E.journals.length,16);
+assert.equal(routes.length,5);assert.ok(!routes.some(r=>r.endsWith("/catalog.json")));assert.ok(routes.every(r=>r.startsWith("/prefix/systems/deedforged/data/")));
+assert.equal(E.catalog.length,591);assert.equal(E.actorCatalog.length,68);assert.equal(E.journals.length,16);
 replies.push({creatures:"on",heroes:"on",items:"on",journals:"on"});
-await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,577);assert.equal(journal.length,16);
+await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,591);assert.equal(journal.length,16);
 const creature=actors.find(a=>a.type==="creature"),hero=actors.find(a=>a.type==="character");assert.equal(creature.prototypeToken.actorLink,false);assert.equal(hero.prototypeToken.actorLink,true);assert.equal(hero.prototypeToken.bar1.attribute,"ph");
 assert.equal(journal.find(j=>j.name.includes("GM walkthrough")).ownership.default,0);
 assert.equal(journal.find(j=>j.flags?.deedforged?.starterRules).ownership.default,2);
@@ -85,7 +85,7 @@ for(const a of actors){
 assert.equal(typeof game.deedforged.refreshStockArtwork,"function");
 const folderCount=folders.length;
 replies.push({creatures:"on",heroes:"on",items:"on",journals:"on"});
-await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,577);assert.equal(journal.length,16);assert.equal(folders.length,folderCount);
+await E.importContent();assert.equal(actors.length,68);assert.equal(items.length,591);assert.equal(journal.length,16);assert.equal(folders.length,folderCount);
 console.log("PASS prefix-aware catalog and all 656 documents imported exactly once.");
 // Standalone hero import recognizes heroes already imported via any method.
 assert.equal(typeof game.deedforged.importPregeneratedHeroes,"function");
@@ -105,7 +105,7 @@ await assert.rejects(E.importPregeneratedHeroes,/GM only/);
 game.user.isGM=true;
 
 assert.deepEqual(S.markProgress(11),{rank:1,marks:11,next:30,stage:1,stageMax:20,maxed:false});
-assert.equal(S.markProgress(250,"stat").maxed,true);assert.equal(S.markProgress(54,"movement").stage,19);
+assert.equal(S.markProgress(250,"stat").maxed,false);assert.equal(S.markProgress(900,"stat").maxed,true);assert.equal(S.markProgress(54,"movement").stage,19);
 // Exercise the actual application context generation, with Foundry-style model fields.
 const actor={name:"Test hero",img:"icons/svg/mystery-man.svg",type:"character",isOwner:true,
  system:{stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,{marks:0}])),ph:{value:10,max:10},mh:{value:8,max:10},guard:{value:0,max:0,armor:"clothing"},action:{max:3,value:3,reaction:1,reserve:0},conditions:{},movement:{marks:7},weaponMarks:{}},
@@ -114,7 +114,7 @@ const aSheet=new S.DeedActorSheet({document:actor}),ctx=await aSheet._prepareCon
 assert.equal(ctx.stats.length,6);assert.equal(ctx.hp.length,2);assert.equal(ctx.movementSpeed,10);assert.equal(ctx.movementProgress.stage,7);assert.equal(ctx.groups.find(g=>g.title==="Skills & specializations").items[0].progress.next,10);assert.equal(ctx.groups.find(g=>g.title==="Skills & specializations").items[0].progress.stage,9);
 const item={name:"Flame",type:"ability",isOwner:true,system:{marks:10,props:R.emptyProps(),kind:"physical"}};
 const iSheet=new S.DeedItemSheet({document:item}),ictx=await iSheet._prepareContext({});
-assert.equal(ictx.pending,1);
+assert.equal(ictx.pending,0);
 await E.chat(actor,"Test","<p>Test</p>",{},[],"blind");assert.equal(messages.at(-1).mode,"blind");
 await E.chat(actor,"Exchange","<p>Test</p>");assert.equal(messages.at(-1).mode,undefined);
 assert.equal(warnings.length,0);
@@ -123,12 +123,13 @@ console.log("PASS actor/item sheet contexts, rank progress, v14 chat visibility.
 // Starting skills are persisted before powers open; canceled/invalid designs
 // never consume a slot. Resume from stored selections rather than a blank form.
 function applyPatch(obj,ch){for(const [k,v] of Object.entries(ch)){const keys=k.split(".");let target=obj;for(const part of keys.slice(0,-1))target=target[part]??={};target[keys.at(-1)]=structuredClone(v);}}
-function newHero(name){const ownItems=collection();return {type:"character",name,isOwner:true,system:{starterChosen:false,starterDraft:{},ph:{value:7,max:7},mh:{value:7,max:7},healthMarks:{ph:0,mh:0},stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,{marks:0}]))},items:ownItems,async update(ch){applyPatch(this,ch)},async createEmbeddedDocuments(type,data){return data.map(x=>materialize(x,ownItems));},async updateEmbeddedDocuments(type,data){for(const {_id,...patch} of data)applyPatch(ownItems.get(_id),patch);return data;}};}
+function newHero(name){const ownItems=collection();return {id:"hero"+(++count),uuid:"Actor.hero"+count,type:"character",name,isOwner:true,system:{starterChosen:false,starterDraft:{},ph:{value:7,max:7},mh:{value:7,max:7},healthMarks:{ph:0,mh:0},stats:Object.fromEntries(Object.keys(R.STATS).map(k=>[k,{marks:0}]))},items:ownItems,async update(ch){applyPatch(this,ch)},async createEmbeddedDocuments(type,data){return data.map(x=>materialize(x,ownItems));},async updateEmbeddedDocuments(type,data){for(const {_id,...patch} of data)applyPatch(ownItems.get(_id),patch);return data;}};}
 const fresh=newHero("Fresh"),starterItems=fresh.items;
 const picks={tier:"Novice",startingStat:"REA",skill0:"Athletics",skill1:"Acrobatics",skill2:"Stamina",skill3:"Stealth",skill4:"Melee Combat"};
-const makePower=(name,extra={})=>({name,kind:"physical",stat:"REA",cost:"1",target:"ranged",range:"15",damageType:"fire",description:"A bolt of flame.",...extra});
+const makePower=(name,extra={})=>({name,kind:"physical",stat:"REA",cost:"1",target:"ranged",range:"15",damageType:"fire",description:"A bolt of flame.",parent:"Arcana",...extra});
+const origin={ancestry:"Human",background:"",goalId:"wealth",originTrait1:"Entrepreneur",originSource1:"goal",originTrait2:"Alertness",originSource2:"universal",originTrait3:"Adaptable",originSource3:"universal",originTrait4:"Field Medicine",originSource4:"universal"};
 await E.seedSkills(fresh);assert.equal(starterItems.length,1);assert.equal(starterItems[0].name,"Unarmed");
-replies.push({ancestry:"Elf",background:"Sailor",originTrait1:"Keen Sense",originSource1:"ancestry",originTrait2:"Seafarer",originSource2:"background"},{...picks,skill4:"Stealth"},null);await E.chooseStarter(fresh);assert.equal(starterItems.length,1);
+replies.push({...origin,ancestry:"Elf",background:"Sailor"},{...picks,skill4:"Stealth"},null);await E.chooseStarter(fresh);assert.equal(starterItems.length,1);
 replies.push(picks,null);await E.chooseStarter(fresh);
 assert.equal(starterItems.filter(i=>i.type==="skill").length,5);
 assert.equal(starterItems.filter(i=>i.type==="ability").length,0);
@@ -153,7 +154,8 @@ const coinSetting=settings.find(([,key])=>key==="startingCoins")[2];
 assert.equal(coinSetting.default,40);
 assert.equal(coinSetting.type,Number);
 assert.ok(coinSetting.validate(0) && !coinSetting.validate(-1) && !coinSetting.validate(0.5));
-for(const setting of [tierSetting,bonusSetting,coinSetting]){
+assert.equal(coinSetting.config,false);
+for(const setting of [tierSetting,bonusSetting]){
  assert.equal(setting.scope,"world");
  assert.equal(setting.config,true);
  assert.equal(setting.restricted,true);
@@ -172,13 +174,13 @@ for(const lockedTier of Object.keys(tierSetting.choices)){
  assert.equal(html.includes("40 one-shot Marks"),lockedTier==="Novice");
 }
 const previousGet=game.settings.get;
-const campaign={startingCoins:40,startingTier:"Novice",allowOneShotMarks:true};
+const campaign={startingCoins:40,startingTier:"Novice",allowOneShotMarks:true,resourceLevel:"standard",sepRate:5,genre:"fantasy",sepParty:{}};
 game.settings.get=(scope,key)=>scope==="deedforged"&&Object.hasOwn(campaign,key)?campaign[key]:previousGet(scope,key);
 const {tier:ignoredTier,startingStat:ignoredStat,...skillsOnly}=picks;
 for(const [tier,marks,health,attributes] of [["Beginner",30,8,25],["Seasoned",60,9,75],["Veteran",100,10,150]]){
  campaign.startingTier=tier;
  const hero=newHero(tier);
- replies.push({ancestry:"Human"},skillsOnly,null);
+ replies.push(origin,skillsOnly,null);
  await E.chooseStarter(hero);
  assert.equal(hero.system.startingTier,tier);
  assert.equal(hero.system.starterDraft.oneShot,false);
@@ -193,19 +195,19 @@ campaign.startingTier="Novice";
 const interrupted=newHero("Rules changed");
 let tierReads=0;
 game.settings.get=(scope,key)=>key==="startingTier"?(++tierReads===1?"Novice":"Seasoned"):false;
-replies.push({ancestry:"Human"},picks);
+replies.push(origin,picks);
 await assert.rejects(E.chooseStarter(interrupted),/GM changed/);
 assert.equal(interrupted.items.length,0);
 assert.equal(interrupted.system.starterDraft.tier,undefined);
 game.settings.get=(scope,key)=>scope==="deedforged"&&Object.hasOwn(campaign,key)?campaign[key]:previousGet(scope,key);
 const oneShot=newHero("One-shot");
-replies.push({ancestry:"",background:"",originTrait1:"",originTrait2:""},{...skillsOnly,startingStat:"REA"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
+replies.push(origin,{...skillsOnly,startingStat:"REA"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
 await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,false);assert.equal(oneShot.items.filter(i=>i.type==="ability").length,3);
 // A saved build keeps its original rules even when the next session changes.
 campaign.startingTier="Veteran";
 campaign.allowOneShotMarks=false;
-replies.push({item0:"20",item5:"20",statMIG:"25"},{item0:"20",item5:"20"},{prop_P:"2"});
-await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,true);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.marks,30);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.props.P,2);
+replies.push({item0:"20",item5:"20",statMIG:"25"},{item0:"20",item5:"20"},{prop_H:"2"});
+await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,true);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.marks,30);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.props.H,2);
 assert.equal(oneShot.items.filter(i=>i.type==="skill"&&i.system.marks===30).length,1);
 assert.equal(oneShot.system.startingTier,"Novice");
 // Exercise the same confirmation path as the nine-step window, with real
@@ -215,18 +217,19 @@ assert.equal(oneShot.system.startingTier,"Novice");
  actor.system.biography = "Keep this note.";
  const origins = [
   {name:"Hunter",type:"background",uuid:"Item.hunter"},
-  {name:"Tracker",type:"originTrait",system:{originUuids:["Item.hunter"]}}
+  {name:"Tracker",type:"originTrait",system:{originUuids:["Item.hunter"]}},
+  ...["Alertness","Adaptable","Field Medicine"].map(name=>({name,type:"originTrait",system:{category:"universal"}}))
  ];
  const keyFor = name => {
    const x = E.catalog.find(item=>item.name===name);
    return x.type+":"+x.system.key;
  };
- const rope=keyFor("Rope (50 ft.)"), dagger=keyFor("Dagger");
+ const rope= "sep:"+E.themedEquipment.find(x=>x.system.gearGenre==="fantasy"&&x.name.includes("Adventurer")).system.key, dagger="coins:"+E.themedEquipment.find(x=>x.system.gearGenre==="fantasy"&&x.name==="Dagger").system.key;
  const hero = {
-  name:"Ada", ancestry:"Human", background:"Hunter", traits:["Tracker"],
+  name:"Ada", ancestry:"Human", background:"Hunter", traits:["Tracker","Alertness","Adaptable","Field Medicine"],goal:{id:"wealth"},requireIdentity:true,
   skills:Object.values(skillsOnly), stat:"Reason", powers:["Wind Step","Mobility","Warm Light"],
   custom:[{t:"ability",n:"Warm Light",raw:makePower("Warm Light")}],
-  concept:"Guide",cart:{[rope]:2,[dagger]:2},budget:40,tier:0,one:true,bonus:{Athletics:20,Reason:20}
+  concept:"Guide",cart:{[rope]:1,[dagger]:2},budget:10,tier:0,one:true,bonus:{Athletics:20,Reason:20}
  };
  const build = {hero,origins,image:"worlds/test/portrait.webp"};
  await assert.rejects(E.chooseStarter(actor,build),/GM changed/);
@@ -234,19 +237,19 @@ assert.equal(oneShot.system.startingTier,"Novice");
  campaign.allowOneShotMarks=true;
  const attempt = changes => E.chooseStarter(actor,{...build,hero:{...hero,...changes}});
  await assert.rejects(attempt({powers:["Wind Step","Wind Step","Mobility"]}),/different powers/);
- await assert.rejects(attempt({budget:100}),/Starting Coins/);
- await assert.rejects(attempt({cart:{[rope]:14}}),/within/);
- await assert.rejects(attempt({cart:{[rope]:-1}}),/9999/);
- await assert.rejects(attempt({cart:{[dagger]:1.5}}),/9999/);
- await assert.rejects(attempt({cart:{[keyFor("Shield")]:1}}),/unavailable/);
- await assert.rejects(attempt({cart:{[keyFor("Wind Step")]:1}}),/unavailable/);
+ await assert.rejects(attempt({cart:{[dagger]:100}}),/quantity|budget/);
+ await assert.rejects(attempt({cart:{[rope]:14}}),/quantity/);
+ await assert.rejects(attempt({cart:{[rope]:-1}}),/quantity/);
+ await assert.rejects(attempt({cart:{[dagger]:1.5}}),/quantity/);
+ await assert.rejects(attempt({cart:{[keyFor("Shield")]:1}}),/Previous coin cart|Not available/);
+ await assert.rejects(attempt({cart:{[keyFor("Wind Step")]:1}}),/Previous coin cart|Not available/);
  await assert.rejects(attempt({background:"Sailor"}),/origin for/);
  await assert.rejects(attempt({bonus:{Reason:25,Athletics:20}}),/40/);
  await assert.rejects(attempt({skills:hero.skills.slice(1)}),/exactly/);
  assert.equal(actor.items.length,0);
  assert.equal(actor.name,"New hero");
  assert.deepEqual(actor.system.starterDraft,{});
- await assert.rejects(attempt({allocations:[{name:"Wind Step",props:{P:9}}]}),/whole upgrade/);
+ await assert.rejects(attempt({allocations:[{name:"Wind Step",props:{R:9}}]}),/whole upgrade/);
  assert.equal(actor.items.length,0);
  await attempt({allocations:[{name:"Wind Step",props:{R:1}}]});
  assert.equal(actor.system.starterChosen,true);
@@ -255,8 +258,8 @@ assert.equal(oneShot.system.startingTier,"Novice");
  assert.equal(actor.name,"Ada");
  assert.equal(actor.img,build.image);
  assert.equal(actor.system.biography,"Keep this note.\n\nGuide");
- assert.equal(actor.system.coins,26);
- assert.equal(actor.items.find(x=>x.name==="Rope (50 ft.)").system.quantity,2);
+ assert.equal(actor.system.coins,37);
+ assert.equal(actor.items.find(x=>x.name.includes("Adventurer")).system.quantity,1);
  assert.equal(actor.items.filter(x=>x.name==="Dagger"&&!x.system.equipped).length,2);
  // Simulate a disconnect after the items arrived but before the final update.
  const retry=newHero("Interrupted purchase");
@@ -265,18 +268,18 @@ assert.equal(oneShot.system.startingTier,"Novice");
    if(changes["system.starterChosen"]) throw Error("Disconnected");
    return update(changes);
  };
- campaign.startingCoins=8;
- await assert.rejects(E.chooseStarter(retry,{...build,hero:{...hero,cart:{[dagger]:2},budget:8}}),/Disconnected/);
+ campaign.resourceLevel="poor";
+ await assert.rejects(E.chooseStarter(retry,{...build,hero:{...hero,cart:{[dagger]:2},budget:6}}),/Disconnected/);
  assert.equal(retry.items.filter(x=>x.name==="Dagger").length,2);
  retry.update=update;
- campaign.startingCoins=0;
+ 
  await E.openStarter(retry);
- assert.equal(retry.system.coins,0);
+ assert.equal(retry.system.coins,22);
  assert.equal(retry.items.filter(x=>x.name==="Dagger").length,2);
- const broke=newHero("No funds");
+ campaign.resourceLevel="destitute";const broke=newHero("No gear");
  await E.chooseStarter(broke,{...build,hero:{...hero,cart:{},budget:0}});
- assert.equal(broke.system.coins,0);
- campaign.startingCoins=40;
+ assert.equal(broke.system.coins,20);
+ campaign.resourceLevel="standard";
  assert.equal(actor.items.filter(x=>x.type==="ability").length,3);
  assert.equal(actor.items.find(x=>x.name==="Athletics").system.marks,30);
  assert.equal(actor.items.find(x=>x.name==="Wind Step").system.props.R,1);
@@ -284,9 +287,9 @@ assert.equal(oneShot.system.startingTier,"Novice");
  for(const [index,tier,marks,health] of [[1,"Beginner",30,8],[2,"Seasoned",60,9],[3,"Veteran",100,10]]){
   const advanced=newHero(tier);campaign.startingTier=tier;
   await E.chooseStarter(advanced,{...build,hero:{...hero,tier:index,one:false,stat:"",cart:{}}});
-  assert.equal(advanced.system.coins,40);
+  assert.equal(advanced.system.coins,50);
   assert.equal(advanced.system.ph.max,health);assert.equal(advanced.system.mh.max,health);
-  assert.equal(advanced.items.find(x=>x.name==="Mobility").system.props.P,index+1);
+  assert.equal(advanced.items.find(x=>x.name==="Mobility").system.props.P,0);
   assert.equal(advanced.items.find(x=>x.name==="Athletics").system.marks,marks);
   assert.equal(advanced.items.filter(x=>x.type==="skill").length,5);
   assert.equal(advanced.items.filter(x=>x.type==="ability").length,3);
@@ -321,7 +324,7 @@ assert.equal(fresh.items.find(i=>i.name==="Star Needle").system.kind,"physical")
 assert.equal(fresh.items.find(i=>i.name==="Star Needle").system.catalog,"Custom power");
 replies.push(makePower("Lightning Palm",{kind:"mental",stat:"AWA",cost:"2",range:"10",damageType:"psychic",description:"A flash of mental energy."}));
 await E.createCustomAbility(fresh);
-assert.equal(fresh.items.find(i=>i.name==="Lightning Palm").system.allowed,"PQRH");
+assert.equal(fresh.items.find(i=>i.name==="Lightning Palm").system.allowed,"RH");
 replies.push({category:"all",query:"Dagger"});
 const available=E.catalog.filter(i=>i.type==="weapon");
 replies.push({entry:String(available.findIndex(x=>x.name==="Dagger"))});

@@ -94,7 +94,7 @@ Read [the private release and verification notes](RELEASE_0.3.3_PRIVATE.md) befo
 This release starts from the merged GitHub contribution c5ff2bdeecf86825523970a4e428ea548ce307a5 (merge 19046b4a2aa6418111263fa8d8ade7b3b0438daf). Its compact expandable rows, A–Z display sorting, always-visible owner edit/delete controls and description correction are retained exactly. No contributor-edited source files were changed.
 
 - Optional Novice one-shot: GM approves 40 bonus Marks at character creation, capped at 20 per chosen skill/power and 25 per attribute. Spend no more than 40 total; no gear, movement, PH/MH or specialty Marks. Unspent points vanish. Existing pregens use the Marks editor and select pending power upgrades.
-- **Standard critical success:** a trained die shows its natural maximum and passes the adjusted CR. RP, initiative and defense do not trigger criticals. Use final dice after any reroll. One activation can earn one extra H or V within H4/V2 and the existing shared budget/recipient limits, or a small story benefit or task progress. No exploding dice, extra success, extra packet, extra action, extra Mark. The engine increases the available shared H/V budget by one when eligible; if the extra budget is not used, choose a narrative benefit with the GM. Ordinary skill checks show the critical reminder in chat. Existing armor, resistance and weakness still apply.
+- **Current critical success (local.3):** group naturally matching retained trained faces after rerolls. For a group of n dice, add n−1 to every die in that group, then apply all other modifiers and compare with CR. If the group reaches CR, count its successful dice and add n−1 Critical Boosts; otherwise no extra full results. Raw Potential and Equipment d4 cannot join a group; no cascading matches or maximum-face cap. Initiative ignores matching. Defense retains its existing independent Perfect Defense rule; no score modifier. No automatic Harm, Recovery, extra dice, packets, actions or Marks.
 - Full updated PDF rulebooks are distributed separately in the Library; the bundled book PDFs are also refreshed. Already imported journals may need re-importing from Compendiums. Back up worlds first. Automated tests are not a substitute for testing on a live Foundry server.
 
 # Deedforged v0.3.0 — character creation & combat quality-of-life
@@ -187,7 +187,7 @@ Game design: Kurt Palmer. Standalone game system; no Trailfinder, D&D, Simple Wo
 - No rule changes; core v0.8 stays in place. Tested with automated Foundry API mocks, not a running Foundry installation.
 
 ## New in 0.1.9 (core v0.8)
-- Healing uses one health per full success plus Recovery (V), capped at +2, using the same permanent property and action boost budget. V applies once per activation and is shared across all successful recipients.
+- Healing uses one health per full success plus Recovery (V), capped at +2, using the same reusable Ability Point and action boost budget. V applies once per activation and is shared across all successful recipients.
 - Each recipient gets two attempts per health track in a meaningful encounter or a real recovery scene. Stop after the first successful heal. Potions use one action, one dose, and the same shared attempt limit; no Marks. Stabilization and condition-only treatment do not use this limit.
 - The character sheet displays recovery status, supply counts, a consumable-use button and Character ideas. GM can record downtime care after a normal skill check. Kits, herbal supplies and antidotes must be possessed; eligible condition removal requires GM confirmation. Long rests are GM controlled.
 - New healing support powers, specializations and supplies, 18 starter themes and updated rule journals. Keep existing skills, powers and Marks. After backing up and replacing the system folder, open Import game content and use **Refresh healing templates** to update matching stock healing entries, plus **Refresh Siltmere journals** for previously imported adventure journals. Custom edits are preserved. Re-import the native adventure only for a new world; existing maps and encounters remain unchanged.
@@ -236,7 +236,7 @@ This is a local ZIP distribution, not a package published in Foundry's directory
 3. Use each section’s Add or Browse library buttons to create gear or learn additional entries during play. Choose a movement mode only after GM approval. The catalog checks prerequisite ranks; check the GM-approved exception only with permission. The game has no character classes or overall character level.
 4. Create a custom entry when an ability, skill, weapon or mode is not listed. Edit its data and fiction. For a second fire spell, use the Copy button on an existing power, provide a new name, and the new ability starts with 0 Marks / RP / P0 Q0 R0 A0 D0 H0 V0.
 5. Click the dice button beside a skill or General check. Choose attribute, CR, actions and whether use is meaningful. If injured, select the exact dice to keep. Face results and outcomes appear in chat.
-6. All advancement is cumulative. Stat 25/75/150/250; skills, powers and weapon Harm 10/30/60/100; MOV, modes, PH and MH 8/20/35/55. PH/MH require qualifying hardship, not action spending. Reaching a threshold posts a Breakthrough card. Skills and stats update immediately after the check. Click the illuminated upgrade button for a power to assign each newly earned permanent property before the next activation. A pending unspent upgrade never retroactively changes the completed roll.
+6. All advancement is cumulative. Stat 25/75/150/250/375/525/700/900; skills, powers and weapon Harm 10/30/60/100; MOV, modes, PH and MH 8/20/35/55. PH/MH require qualifying hardship, not action spending. Reaching a threshold posts a Breakthrough card. Skills and stats update immediately after the check. Ability ranks add reusable points that may be reallocated before each use; saved effect allocations are presets.
 7. Basic weapon attacks mark a shared weapon-type Harm track. Click the weapon's H control to view or adjust its Marks. Named powers have their own H and never stack with a weapon's H.
 
 ## Updating an existing world
@@ -272,7 +272,7 @@ This is a playtest implementation, not a complete tactical simulator. The GM rem
 - [ ] Roll initiative and start combat; check 3 actions/1 reaction and Guard.
 - [ ] Target Guardian as Tamsin, use Warhammer, resolve once with Dodge/Brace and once without defense. Check HP, Guard, Marks, and cards.
 - [ ] Temporarily set Warhammer training to 100 Marks. Test two hits: first H4 packet max 5; subsequent same-target packet 1; new round renews H.
-- [ ] Use Elin's Longreach Flame and Furnace Flame; verify different Mark tracks. Set one to 9 Marks, perform a meaningful action and buy a permanent property.
+- [ ] Use Elin's Longreach Flame and Furnace Flame; verify different Mark tracks. Set one to 9 Marks, perform a meaningful action and verify a reusable Ability Point becomes available.
 - [ ] Use Stride twice in the same combat; MOV gains only one Mark. Test a movement mode. Test a failed heal followed by a retry. After a successful heal, or two failures, a third attempt on that track is blocked.
 - [ ] End round and confirm the stored defense clears, reactions refresh and next turn actions reset. Test stagger and condition expiry.
 
@@ -391,3 +391,6 @@ See [RELEASE_0.3.5.md](RELEASE_0.3.5.md) for the two expanded adventures and ins
 ## 0.3.6 starter adventure storytelling
 
 See [RELEASE_0.3.6.md](RELEASE_0.3.6.md) for the revised GM backstories, player introductions, clue guides and room details.
+
+### Multi-round Effort (local.3)
+On an eligible non-reaction combat ability select **Charge instead of rolling now**. Pay its base cost and optional first-round Effort. Click the same ability on your next turn to spend 2 actions for one more eligible Effort; on the third turn spend 3 actions for one more. Click again to release by the end of your third turn; release is prepaid. Current targets/range are checked; the Attribute, Skill, required weapon and Effort are locked. Normal dice Effort limits and individual effect caps apply. Actual PH or MH Harm triggers a free CR 3 Endurance + Stamina or Presence + Resolve concentration check, respectively; failure/Minor Success, incapacitation or loss of access cancels without refund. No Marks until one meaningful release, capped at three Skill/Ability Marks. GM can cancel narrative interruptions through the ability menu.
