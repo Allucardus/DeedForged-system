@@ -39,7 +39,7 @@ assert.equal(manifest.version,"0.4.13");assert.equal(manifest.compatibility.veri
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,3);assert.equal(settings.length,14);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
+assert.equal(register.length,3);assert.equal(settings.length,16);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
 const origins=["ancestry","background","originTrait"];
@@ -146,12 +146,65 @@ assert.ok(starterItems.filter(i=>["skill","ability"].includes(i.type)).every(i=>
 assert.equal(fresh.items.find(i=>i.name==="Longreach Flame").system.props.R,1);
 assert.equal(fresh.system.starterChosen,true);
 await assert.rejects(E.chooseStarter(fresh),/already recorded/);
+// The same five skills should use the GM's rules for every new character.
+const tierSetting=settings.find(([,key])=>key==="startingTier")[2];
+const bonusSetting=settings.find(([,key])=>key==="allowOneShotMarks")[2];
+for(const setting of [tierSetting,bonusSetting]){
+ assert.equal(setting.scope,"world");
+ assert.equal(setting.config,true);
+ assert.equal(setting.restricted,true);
+}
+assert.equal(tierSetting.default,"Novice");
+assert.equal(bonusSetting.default,false);
+assert.deepEqual(Object.keys(tierSetting.choices),["Novice","Beginner","Seasoned","Veteran"]);
+// A player should see the campaign rules without getting controls to edit them.
+const builderRules=await import("../scripts/starter-builder.mjs");
+const starterContext={existing:[],available:[]};
+for(const lockedTier of Object.keys(tierSetting.choices)){
+ const html=builderRules.skillsHTML({}, {...starterContext,lockedTier,oneShot:true});
+ assert.ok(html.includes(lockedTier));
+ assert.doesNotMatch(html,/name="(tier|oneShotMarks)"/);
+ assert.equal(html.includes('name="startingStat"'),lockedTier==="Novice");
+ assert.equal(html.includes("40 one-shot Marks"),lockedTier==="Novice");
+}
+const previousGet=game.settings.get;
+const campaign={startingTier:"Novice",allowOneShotMarks:true};
+game.settings.get=(scope,key)=>scope==="deedforged"&&Object.hasOwn(campaign,key)?campaign[key]:previousGet(scope,key);
+const {tier:ignoredTier,startingStat:ignoredStat,...skillsOnly}=picks;
+for(const [tier,marks,health,attributes] of [["Beginner",30,8,25],["Seasoned",60,9,75],["Veteran",100,10,150]]){
+ campaign.startingTier=tier;
+ const hero=newHero(tier);
+ replies.push({ancestry:"Human"},skillsOnly,null);
+ await E.chooseStarter(hero);
+ assert.equal(hero.system.startingTier,tier);
+ assert.equal(hero.system.starterDraft.oneShot,false);
+ assert.equal(hero.system.ph.max,health);
+ assert.equal(hero.system.mh.max,health);
+ assert.ok(Object.values(hero.system.stats).every(s=>s.marks===attributes));
+ assert.equal(hero.items.filter(i=>i.type==="skill"&&i.system.marks===marks).length,5);
+}
+assert.equal(fresh.system.startingTier,"Novice");
+campaign.startingTier="Novice";
+// Change the world tier after the skills dialog opens but before it saves.
+const interrupted=newHero("Rules changed");
+let tierReads=0;
+game.settings.get=(scope,key)=>key==="startingTier"?(++tierReads===1?"Novice":"Seasoned"):false;
+replies.push({ancestry:"Human"},picks);
+await assert.rejects(E.chooseStarter(interrupted),/GM changed/);
+assert.equal(interrupted.items.length,0);
+assert.equal(interrupted.system.starterDraft.tier,undefined);
+game.settings.get=(scope,key)=>scope==="deedforged"&&Object.hasOwn(campaign,key)?campaign[key]:previousGet(scope,key);
 const oneShot=newHero("One-shot");
-replies.push({ancestry:"",background:"",originTrait1:"",originTrait2:""},{...picks,oneShotMarks:"on"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
+replies.push({ancestry:"",background:"",originTrait1:"",originTrait2:""},{...skillsOnly,startingStat:"REA"},makePower("Ember"),makePower("Spark"),makePower("Glow"),null);
 await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,false);assert.equal(oneShot.items.filter(i=>i.type==="ability").length,3);
+// A saved build keeps its original rules even when the next session changes.
+campaign.startingTier="Veteran";
+campaign.allowOneShotMarks=false;
 replies.push({item0:"20",item5:"20",statMIG:"25"},{item0:"20",item5:"20"},{prop_P:"2"});
 await E.chooseStarter(oneShot);assert.equal(oneShot.system.starterChosen,true);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.marks,30);assert.equal(oneShot.items.find(i=>i.name==="Ember").system.props.P,2);
 assert.equal(oneShot.items.filter(i=>i.type==="skill"&&i.system.marks===30).length,1);
+assert.equal(oneShot.system.startingTier,"Novice");
+game.settings.get=previousGet;
 for(const hero of E.actorCatalog.filter(a=>a.type==="character")){
  assert.equal(hero.items.filter(i=>i.type==="skill").length,5);
  assert.equal(hero.items.filter(i=>i.type==="ability").length,3);

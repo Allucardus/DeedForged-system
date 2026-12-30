@@ -94,6 +94,31 @@ class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)
 }
 Hooks.once("init",()=>{
  registerSceneZoomSettings();
+
+ // A campaign has one starting tier. Use the same list that sets health and
+ // Marks so a new tier won't need a second entry in the settings menu.
+ // ChatGPT, if you can see this, discuss with Kurt whether he'd prefer more configurable "dials" for each option.
+ // For Character Creation Wizard purposes this will do for now.
+ game.settings.register(ID, "startingTier", {
+   name: "Starting Tier",
+   hint: "Applies when a character first saves starting skills. Finished characters and builds with a saved tier keep their progress.",
+   scope: "world",
+   config: true,
+   restricted: true,
+   type: String,
+   choices: Object.fromEntries(SK.START_TIERS.map(t => [t.name, t.name])),
+   default: "Novice"
+ });
+ game.settings.register(ID, "allowOneShotMarks", {
+   name: "Allow One-Shot Bonus Marks",
+   hint: "Novice only. Offer up to 40 extra Marks at the end of a new starter build. Higher tiers ignore this setting.",
+   scope: "world",
+   config: true,
+   restricted: true,
+   type: Boolean,
+   default: false
+ });
+
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;

@@ -1479,10 +1479,24 @@ export async function chooseStarter(a){
    await a.update({...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),"system.starterDraft":draft});
   }
   if(!draft.tier||!draft.skillsSaved||existing.length!==5||SK.startTier(draft.tier).rank===1&&!Object.hasOwn(R.STATS,draft.startingStat??"")){
-   const ctx={existing,available:broadSkills().filter(x=>!existing.some(y=>y.name.toLowerCase()===x.name.toLowerCase())),lockedTier:draft.tier??"",lockedStat:draft.startingStat??"",oneShot:!!draft.oneShot,bond:SB.legacyBond(a)};
+   const ctx = {
+     ...SB.starterRules(draft),
+     existing,
+     available: broadSkills().filter(skill => !existing.some(item => item.name.toLowerCase() === skill.name.toLowerCase())),
+     lockedStat: Object.hasOwn(R.STATS, draft.startingStat ?? "") ? draft.startingStat : "",
+     bond: SB.legacyBond(a)
+   };
    const selection=await validatedDialog({title:"Choose starting skills • "+a.name,label:"Save skills & design powers",width:720,content:raw=>SB.skillsHTML(raw,ctx),validate:raw=>SB.validateSkills(raw,ctx),wire:(root,form)=>SB.wireSkills(root,form,ctx)});
    if(!selection)return;
-   const {tier,oneShot,picked,startingStat}=selection;
+   // The GM can change the campaign while a player is reading this dialog.
+   // Check again before we write anything, so the player sees the correct rules.
+   const current = SB.starterRules(draft);
+   if (ctx.lockedTier !== current.lockedTier || ctx.oneShot !== current.oneShot) {
+     throw Error("The GM changed the starting rules. Reopen the starter build to see the new settings.");
+   }
+   const tier = SK.startTier(current.lockedTier);
+   const {oneShot} = current;
+   const {picked, startingStat} = selection;
    if(SB.starterSkills(a).map(x=>x.id).join()!==existing.map(x=>x.id).join())throw Error("Skills changed while the wizard was open. Reopen it to continue.");
    draft={...draft,tier:tier.name,oneShot,startingStat,skillsSaved:false};
    const statPatch=Object.fromEntries(Object.keys(R.STATS).map(k=>["system.stats."+k+".marks",SK.startingStatMarks(tier,startingStat,k,a.system.stats?.[k]?.marks??0)]));
@@ -1514,7 +1528,7 @@ export async function chooseStarter(a){
    const made=await a.createEmbeddedDocuments("Item",[power]);if(!made?.length)throw Error("Power was not saved. Reopen the starter build to retry.");
    ui.notifications.info(power.name+" saved to your character sheet.");
   }
-  if(draft.oneShot){
+  if(tier.rank === 1 && draft.oneShot === true){
    let plan=draft.bonusPlan;
    if(!plan){
     const entries=[...SB.starterSkills(a),...SB.starterPowers(a)],keys=Object.keys(R.STATS);
