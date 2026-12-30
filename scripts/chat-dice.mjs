@@ -81,10 +81,13 @@ export async function rollGeneric(formula,mode="default"){
  if(typeof RollClass.validate==="function"&&!RollClass.validate(safe))throw Error("Foundry cannot parse that dice formula.");
  const roll=await new RollClass(safe).evaluate();
  if(!Number.isFinite(roll.total))throw Error("This formula has no finite result.");
- // No user-supplied markup, no action/Mark/critical/healing hooks. Visibility
- // is applied by ChatMessage.applyMode through the existing engine helper.
+ // Keep the selected token as speaker, just as for an ordinary chat roll.
  const actor=globalThis.canvas?.tokens?.controlled?.map(t=>t.actor).find(a=>a&&(a.isOwner||game.user.isGM))??game.user.character??null;
- await E.chat(actor,"Free roll","<p>"+E.esc(safe)+"</p>",{},[roll],visibility);
+ const speaker=foundry.documents.ChatMessage.getSpeaker({actor,token:actor?.isToken?actor.token:undefined});
+ // Supplying our own message body hid the result. Let Foundry render the
+ // evaluated dice, total and breakdown, and honor the user's chat mode.
+ const options=visibility==="default"?{}:{messageMode:visibility};
+ await roll.toMessage({speaker,flavor:"Free roll"},options);
  return roll;
 }
 const modeOptions=mode=>Object.entries(MODES).map(([k,v])=>'<option value="'+k+'"'+(k===mode?" selected":"")+'>'+v+'</option>').join("");

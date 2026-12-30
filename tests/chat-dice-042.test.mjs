@@ -25,14 +25,40 @@ test("keypad builds valid sums and replaces the selected text",()=>{
  assert.equal(keypadEdit("5 + 2",5,5,"back").value,"5 + ");
  assert.equal(keypadEdit("1d4",3,3,"clear").value,"");
 });
-test("free rolls use native visibility and no character advancement or attack flags",async()=>{
- const messages=[],modes=[],evaluated=[];
+test("free rolls send the evaluated roll to Foundry without overriding the result card",async t=>{
+ const sent=[],evaluated=[];
+ const token={id:"token"},actor={isOwner:true,isToken:true,token};
+ const old={game:globalThis.game,foundry:globalThis.foundry,canvas:globalThis.canvas};
+ t.after(()=>Object.assign(globalThis,old));
  globalThis.game={user:{id:"u",character:null,isGM:false}};
- globalThis.foundry={dice:{Roll:class {static validate(f){return !!f;}constructor(f){this.formula=f;}async evaluate(){this.total=3;evaluated.push(this.formula);return this;}}},documents:{ChatMessage:{getSpeaker:()=>({alias:"User"}),applyMode:(d,m)=>{modes.push(m);return {...d,visibility:m};},create:async d=>{messages.push(d);return d;}}}};
- for(const mode of ["default","public","gm","blind","self"])await rollGeneric("d4+1",mode);
- assert.deepEqual(modes,[undefined,"public","gm","blind","self"]);assert.equal(messages.length,5);
- for(const m of messages){assert.deepEqual(m.flags.deedforged,{});assert.equal(m.rolls[0].total,3);assert.equal(m.rolls[0].formula,"1d4 + 1");}
- await assert.rejects(()=>rollGeneric("1d4","unsupported"),/visibility/);await assert.rejects(()=>rollGeneric("invalid"),/ordinary dice/);assert.equal(evaluated.length,5);
+ globalThis.canvas={tokens:{controlled:[{actor}]}};
+ class Roll {
+  constructor(formula){this.formula=formula;}
+  async evaluate(){this.total=6;evaluated.push(this);return this;}
+  async toMessage(data,options){
+   assert.equal(this.total,6);
+   sent.push({roll:this,data,options});
+  }
+ }
+ globalThis.foundry={dice:{Roll},documents:{ChatMessage:{getSpeaker:args=>{
+  assert.equal(args.actor,actor);
+  assert.equal(args.token,token);
+  return {alias:"Hero"};
+ }}}};
+ for(const mode of ["default","public","gm","blind","self"]){
+  const roll=await rollGeneric("1d4 + 1d6 - 1",mode);
+  assert.equal(roll,sent.at(-1).roll);
+ }
+ assert.equal(sent.length,5);
+ assert.deepEqual(sent.map(m=>m.options),[{},...["public","gm","blind","self"].map(messageMode=>({messageMode}))]);
+ for(const [i,m] of sent.entries()){
+  assert.equal(m.roll,evaluated[i]);
+  assert.equal(m.roll.formula,"1d4 + 1d6 - 1");
+  assert.deepEqual(m.data,{speaker:{alias:"Hero"},flavor:"Free roll"});
+ }
+ await assert.rejects(()=>rollGeneric("1d4","unsupported"),/visibility/);
+ await assert.rejects(()=>rollGeneric("invalid"),/ordinary dice/);
+ assert.equal(evaluated.length,5);
  assert.throws(()=>normalizeMode("__proto__"),/visibility/);
 });
 test("calculator converts validated form to a native submission and preserves selected visibility",async()=>{
