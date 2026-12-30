@@ -16,6 +16,13 @@ This is a chronological record of design decisions and documented packages, not 
 - Draft branch adds `scripts/unified-skill-rules.mjs`, 12 passing isolated Node tests in `tests/unified-skill-rules.test.mjs`, and `UNIFIED_SKILL_DICE_DRAFT.md` with migration stages and integration/merge gates. Legacy Skill dice are preserved; retired Power/Quantity allocations are refundable as pending ability effect points, with ambiguous builds flagged for review.
 - **Not a released or integrated Foundry feature:** the existing runtime, saved characters, compendiums and system version remain unchanged. Wire and test the engine/UI/companion/content paths with the programmer before merging; synchronize the other repository changelogs with the coordinated release.
 
+## Unreleased draft — December 30, 2026: cross-book/system consistency review
+- Compared the current editable core manuscript against the v0.4.18 consolidated book collection and Foundry v0.4.17 main/draft.
+- Added `scripts/unified-consistency.mjs`, the read-only `tools/review-unified-actors.mjs` preview, and 12 additional regression tests. Explicit roll Skill assignment, fixed Attribute progression, specialization selection, effect refunds, outcome wording, Attribute talent context, Active/Legacy access, and goal milestone reward checks are represented in isolated helpers.
+- Stock JSON preview: 74 actors, 192 Skill/specialization entries, 96 non-Bond ability entries requiring explicit roll Skill assignment, and 130 retired P/Q points pending review. No saved content changed. All 24 focused tests pass; full package tests need the missing classic-level development dependency (127 tests pass, 14 test files blocked on import).
+- The revised tabletop books use unified Skill dice and effect-only abilities; historical profiles requiring designer/GM conversion remain explicitly flagged. This is a tabletop rules-review edition, not a Foundry release.
+- No main, runtime engine, schemas, sheets, packs, equipment or programmer branches modified. Continue review and coordinate live wiring before changing the release version or synchronizing published repositories.
+
 ## Before numbered release records
 ### 1. Original universal RPG design
 - Classless characters grow through relevant use of stats, skills and powers. The original rank-zero result of 1 was named Beginner's Luck; subsequent stages were d4, d6, d8 and d10.

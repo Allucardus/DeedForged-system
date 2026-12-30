@@ -49,3 +49,29 @@ Example: Reason d6, Arcana Rank 3 (2d6), and Fire Bolt Rank 2 with R1/H1. The ch
 - [ ] Review alongside the programmer's ongoing branch; synchronize changelogs and PDF companion documents, then bump version and publish only after approval.
 
 Run the isolated regression tests with `node --test tests/unified-skill-rules.test.mjs`. This does not demonstrate Foundry runtime integration or live-world compatibility.
+
+## Phase 2 — rules consistency audit (December 30)
+Reviewed main `72e9150f1f3d3142fe51026d606bc6324491b99a` and the original draft `047ef00d1d45c08513374bdb04e73ed379720c18`. Both are v0.4.17; the new tabletop rules are not the released system.
+
+Added read-only `scripts/unified-consistency.mjs` with actual Attribute threshold/mark calculations, linked-Skill check preview (including selection of the entire specialization pool), consistent Success/Boost outcome, legacy allocation and NPC preset preview, context-limited Attribute talent CR, Active/Legacy Trait access and once-per-hero/adventure goal reward checks. `tools/review-unified-actors.mjs` reads JSON exports and writes a review plan to stdout only. It cannot change a world. Sample stock run:
+
+```sh
+node tools/review-unified-actors.mjs data/actors.json data/reedwater-heroes.json > migration-review.json
+node --test tests/unified-skill-rules.test.mjs tests/unified-consistency.test.mjs
+```
+
+74 actors, 192 skill/specialization entries, 96 non-Bond ability entries; 96 need explicit roll Skill assignment; 130 old P/Q points would return to unspent choices. One hundred percent of previewed ability entries require designer/GM review. This is **not** a count of all native packs or user-world actors. No stock data was changed. All 24 focused tests pass. The package baseline ran 127 tests successfully; 14 test files cannot load because `classic-level` is not installed in this environment. Repeat full native pack tests in the programmer's dev environment.
+
+### Integration blockers by subsystem
+| Area | Current main behavior | Required review / coordinated integration |
+|---|---|---|
+| Data/schema | `models.mjs` stat tally max 250; ability props contain P/Q; default `skill` is weapon-oriented | Add Attribute max 900 and separate talent selections; add optional Skill allocation + explicit ability rollSkill; preserve legacy fields until migrated. |
+| Checks/attack/defense | `engine.mjs` poolFor uses P/Q; checkSkillRank chooses max single rank; quickRangeFor uses P; rollBoostPlan exposes P/Q | Consolidate calls through unified pool helper and validate entire Skill pool choice, marks, Effort, range and retention. Include ordinary/attack/defense/reaction/healing/GM/socket validation. |
+| Advancement | `award` caps stats and advances old automatic Skill dice; `upgrade` uses old property list | Snapshot training before new Mark; grant pending choices; effect-only upgrades; reject Legacy-gated advancement while allowing learned use. |
+| Creation and sheets | `starter-wizard.mjs`, `starter-builder.mjs`, `sheets.mjs`, templates reflect legacy P/Q | Keep programmer's existing 9-step wizard and checkout; add size/quantity options, linked Skill, Attribute rank 8 choices and Active/Legacy controls in current UI after programmer review. |
+| Companion, boss and encounter | `companion-profile.mjs`, `boss-builder.mjs`, `encounter-builder.mjs`, encounter math, stock compendia use old pools | Preserve preset encounter accuracy, convert all stock profiles with GM/designer review, extend companion pools and testers together. |
+| Text | `rules.mjs` outcomes Standard/Enhanced/etc; builder and chat use pre-roll boost/P/Q | Adopt Success + Boost and pre-roll Effort, keep mechanical result counts stable and update locale strings, tooltips and tutorials. |
+| Traits/goal | Existing origin/goal wizard and shared pool ledger; only four starting slots in actor schema | Keep four freely assigned starting traits and one long goal; support eight Active and unlimited Legacy, learned use versus advancement, once-per-hero/adventure milestone ledger. |
+| Existing correct rules | Physical/Mental Health, reduction, range cost, per-round defense, critical trained matches, minimum Harm, healing slots | Keep regression coverage; inspect first-incoming-attack defense timing, area H and equipment interaction in a world. Equipment design change deferred. |
+
+**Release gate:** programmer signs off on schema and UI ownership; back up a disposable test world; assign roll Skills to stock abilities; run native compendium and all regression tests; test multiplayer player/GM exchange, reaction, defense and injury retention, companion, boss, encounters, rank-up/trait migration, and existing checkout. Only then coordinate a release, synchronize PDFs and changelogs, and bump manifest. Main, other developer branches, live settings and world documents are unchanged by this phase.
