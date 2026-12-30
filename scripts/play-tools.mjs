@@ -1,3 +1,4 @@
+import {openCalendar,calendarControl} from "./campaign-calendar.mjs";
 import {BossBuilder,openBossBuilder} from "./boss-builder.mjs";
 import {EncounterBuilder,openEncounterBuilder} from "./encounter-builder.mjs";
 import {openBossArena} from "./boss-arenas.mjs";
@@ -91,7 +92,7 @@ class GMDesk extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)){
  static DEFAULT_OPTIONS={id:"deedforged-gm-desk",classes:["deedforged","df-gm-desk"],window:{title:"Deedforged • GM desk"},position:{width:620,height:650},actions:{
   open:safe(async(_e,t)=>{E.requireGM();(await actorById(t.dataset.uuid))?.sheet.render({force:true})}),
   tutorial:safe(async()=>E.form("First session • Siltmere walkthrough","<ol><li>Open the Compendium sidebar → Free Starter Adventures → import The Beacon at Siltmere.</li><li>Import Siltmere heroes from this desk and assign each player OWNER access. Or create a new hero.</li><li>Open the Lantern Square scene and let players try a general check. Use Request check from this desk when ready.</li><li>At the washed road, show the Move budget and a meaningful movement challenge. Confirm terrain with the GM.</li><li>When combat begins, select a token, target an opponent, and use its Play tab or the token toolbar die. Review actions, range, and first defense.</li><li>Let players pick standard damage or ask for special effects. Show the automatic health and Marks updates.</li><li>At the end, use rest and advancement snapshot. Follow the adventure journals for actual encounter details.</li></ol>","Close")),
-  points:safe(async()=>{await editPointPools();refreshGMDesk()}),challenge:safe(async()=>E.newChallenge()),group:safe(groupChallenge),loot:safe(loot),craft:safe(async()=>X.nextDay()),request:safe(requestCheck),hero:safe(createHero),creature:safe(createCreature),encounter:safe(openEncounterBuilder),boss:safe(openBossBuilder),
+  calendar:safe(openCalendar),points:safe(async()=>{await editPointPools();refreshGMDesk()}),challenge:safe(async()=>E.newChallenge()),group:safe(groupChallenge),loot:safe(loot),craft:safe(async()=>X.nextDay()),request:safe(requestCheck),hero:safe(createHero),creature:safe(createCreature),encounter:safe(openEncounterBuilder),boss:safe(openBossBuilder),
   importHeroes:safe(async()=>E.importPregeneratedHeroes()),importContent:safe(async()=>E.importContent()),landing:safe(async()=>createOrOpenLanding()),bossArena:safe(openBossArena),
   recovery:safe(async()=>{const a=await pickActor();if(a)await E.manualRecovery(a)}),rest:safe(async()=>{const a=await pickActor();if(a)await E.rest(a)}),
   hardship:safe(async()=>{const a=await pickActor();if(a)await E.manualHealthMark(a)}),summary:safe(sessionSummary),portal:safe(async()=>{const a=await pickActor({characters:true});if(a)await portalCredit(a)}),
@@ -123,6 +124,7 @@ export function registerPlayTools(){
  game.settings.registerMenu(ID,"bossBuilder",{name:"Deedforged Boss creator",label:"Open boss creator",hint:"Create Solo creatures with phase notes and compare encounter estimates.",icon:"fa-solid fa-dragon",type:BossBuilder,restricted:true});
  Hooks.on("getSceneControlButtons",controls=>{
   if(!controls.tokens?.tools)return;const tools=controls.tokens.tools;
+  calendarControl(controls);
   tools.deedPlay={name:"deedPlay",title:"Deedforged quick play (selected token)",icon:"fa-solid fa-dice-d20",order:Object.keys(tools).length,button:true,onChange:()=>quickAction().catch(E.warn)};
   if(game.user.isGM)tools.deedEncounter={name:"deedEncounter",title:"Deedforged encounter builder",icon:"fa-solid fa-scale-balanced",order:Object.keys(tools).length,button:true,visible:true,onChange:openEncounterBuilder};
   if(game.user.isGM)tools.deedBoss={name:"deedBoss",title:"Deedforged boss creator",icon:"fa-solid fa-dragon",order:Object.keys(tools).length,button:true,visible:true,onChange:openBossBuilder};

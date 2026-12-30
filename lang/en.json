@@ -13,7 +13,10 @@
       "mode": "Mode",
       "gear": "Gear",
       "companion": "Companion",
-      "project": "Craft project"
+      "project": "Craft project",
+      "ancestry": "Ancestry",
+      "background": "Background",
+      "originTrait": "Origin Trait"
     }
   }
 }

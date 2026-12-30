@@ -1,4 +1,5 @@
 import {DEFAULT_COINS} from "./starter-shop.mjs";
+import {registerCampaignCalendar,openCalendar} from "./campaign-calendar.mjs";
 import {OriginSheet,originModels} from "./origin-items.mjs";
 import {refreshStockNames} from "./stock-name-migration.mjs";
 import {wireConditionPanel,renderConditionPanel} from "./condition-panel.mjs";
@@ -95,6 +96,7 @@ class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)
 }
 Hooks.once("init",()=>{
  registerSceneZoomSettings();
+ registerCampaignCalendar();
 
  // A campaign has one starting tier. Use the same list that sets health and
  // Marks so a new tier won't need a second entry in the settings menu.
@@ -152,7 +154,7 @@ Hooks.once("init",()=>{
  game.settings.register(ID,"trackMovement",{name:"Spend actions on token movement",hint:"Dragging or keyboard movement in combat spends Stride actions. A paid Stride on the sheet is credited toward the move. GMs may use the Free move button for forced movement.",scope:"world",config:true,type:Boolean,default:true});
  game.settings.register(ID,"artisanDay",{name:"Downtime day",scope:"world",config:false,type:Number,default:1});
  game.settings.registerMenu(ID,"importContent",{name:"Deedforged playtest content",label:"Import content",hint:"Import playtest content or refresh stock artwork, Siltmere journals and interior walls. GM only.",icon:"fas fa-book",type:ContentMenu,restricted:true});
- game.deedforged={rules:R,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
+ game.deedforged={rules:R,openCalendar,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
 });
 Hooks.once("ready",async()=>{
  try{await E.loadCatalog();}catch(e){E.warn(e)}

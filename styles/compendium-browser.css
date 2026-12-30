@@ -162,3 +162,5 @@ nav button{font-size:12px}
 .detail .origin-copy{white-space:pre-line}
 .detail [data-reference]{white-space:normal;text-align:left}
 @media (max-width:750px){#tabs button{padding:7px 6px}}
+
+.origin-summary{display:flex;gap:10px;align-items:flex-start}.origin-icon{width:44px;height:44px;object-fit:cover;border:1px solid #66523b;border-radius:6px;flex:0 0 44px}.origin-copy{flex:1;min-width:0}

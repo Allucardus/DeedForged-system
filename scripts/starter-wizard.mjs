@@ -8,8 +8,15 @@ import { designPower } from "./starter-plan.mjs";
 const route = path => E.esc(/^(?:https?:|\/)/i.test(path) ? path : foundry.utils.getRoute(path));
 function wizardRows(origins) {
   const names = new Map(origins.map(x => [x.uuid, x.name]));
+  // Character identity is free text. Same-name reference copies share their links, but remain independent documents in the browser.
+  const originRows=new Map();
+  for(const origin of origins){
+    const key=origin.type+':'+I.identityKey(origin.name),old=originRows.get(key);
+    if(!old)originRows.set(key,{...origin,system:{...origin.system,originUuids:[...(origin.system.originUuids??[])]}});
+    else old.system.originUuids=[...new Set([...old.system.originUuids,...(origin.system.originUuids??[])])];
+  }
   const stock = E.catalog.filter(x => ['weapon', 'armor', 'gear', 'ability'].includes(x.type) && !(x.type === 'ability' && (SK.isGeneralCheck(x.name) || SK.isBasicDefenseName(x.name))));
-  return [...origins, ...E.broadSkills(), ...stock].map(({
+  return [...originRows.values(), ...E.broadSkills(), ...stock].map(({
     name,
     type,
     system: s,
@@ -145,7 +152,7 @@ function mount(root, actor, art, origins, app) {
   // Origin traits use either of the two selected origins. Powers check trained skills.
   function reason(r) {
     if (!r) return 'Missing entry';
-    if (r.t === 'originTrait') return r.links.some(n => source().includes(n)) ? '' : 'Needs ' + r.links.join(' or ');
+    if (r.t === 'originTrait') return r.links.some(n => source().some(x=>I.identityKey(x)===I.identityKey(n))) ? '' : 'Needs ' + r.links.join(' or ');
     if (r.t !== 'ability') return '';
     if (r.o && !h.traits.some(n => I.identityKey(n) === I.identityKey(r.o))) return 'Requires ' + r.o;
     if (r.k === 'bond' && h.powers.some(n => n !== r.n && findPower(n)?.k === 'bond')) return 'Only one bond';

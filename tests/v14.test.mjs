@@ -35,11 +35,11 @@ globalThis.fetch=async path=>{
 await import("../scripts/main.mjs");
 const E=await import("../scripts/engine.mjs"),R=await import("../scripts/rules.mjs"),S=await import("../scripts/sheets.mjs");
 await hooks.get("init")();
-assert.equal(manifest.version,"0.4.13");assert.equal(manifest.compatibility.verified,"14.371");
+assert.equal(manifest.version,"0.4.14");assert.equal(manifest.compatibility.verified,"14.371");
 assert.deepEqual(Object.keys(CONFIG.Actor.dataModels),Object.keys(manifest.documentTypes.Actor));
 assert.deepEqual(Object.keys(CONFIG.Item.dataModels),Object.keys(manifest.documentTypes.Item));
 assert.deepEqual(CONFIG.Actor.trackableAttributes.character.bar,["ph","mh"]);
-assert.equal(register.length,3);assert.equal(settings.length,17);assert.equal(menus.length,4);assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus[0][2].restricted,true);
+assert.equal(register.length,3);assert.equal(settings.length,18);assert.equal(menus.length,5);assert.ok(menus.some(x=>x[1]==="openCalendar"&&!x[2].restricted));assert.equal(typeof game.deedforged.openCalendar,"function");assert.ok(menus.some(x=>x[1]==="encounterBuilder"&&x[2].restricted));assert.equal(typeof hooks.get("canvasReady"),"function");assert.equal(typeof game.deedforged.createOrOpenLanding,"function");assert.equal(menus.find(x=>x[1]==='importContent')[2].restricted,true);
 assert.equal(typeof CONFIG.Combat.documentClass.prototype.rollInitiative,"function");
 for(const type of Object.values(CONFIG.Actor.dataModels))assert.ok(type.defineSchema().ph);
 const origins=["ancestry","background","originTrait"];
@@ -281,14 +281,34 @@ assert.equal(oneShot.system.startingTier,"Novice");
  assert.equal(actor.items.find(x=>x.name==="Athletics").system.marks,30);
  assert.equal(actor.items.find(x=>x.name==="Wind Step").system.props.R,1);
  await assert.rejects(attempt({}),/already recorded/);
- const veteran=newHero("Veteran");
- campaign.startingTier="Veteran";
- await E.chooseStarter(veteran,{...build,hero:{...hero,tier:3,one:false,stat:"",cart:{}}});
- assert.equal(veteran.system.coins,40);
- console.log("PASS starter shopping, budget limits, inventory, unspent coins and interrupted delivery.");
- assert.equal(veteran.system.ph.max,10);
- assert.equal(veteran.items.find(x=>x.name==="Mobility").system.props.P,4);
- assert.equal(veteran.items.find(x=>x.name==="Athletics").system.marks,100);
+ for(const [index,tier,marks,health] of [[1,"Beginner",30,8],[2,"Seasoned",60,9],[3,"Veteran",100,10]]){
+  const advanced=newHero(tier);campaign.startingTier=tier;
+  await E.chooseStarter(advanced,{...build,hero:{...hero,tier:index,one:false,stat:"",cart:{}}});
+  assert.equal(advanced.system.coins,40);
+  assert.equal(advanced.system.ph.max,health);assert.equal(advanced.system.mh.max,health);
+  assert.equal(advanced.items.find(x=>x.name==="Mobility").system.props.P,index+1);
+  assert.equal(advanced.items.find(x=>x.name==="Athletics").system.marks,marks);
+  assert.equal(advanced.items.filter(x=>x.type==="skill").length,5);
+  assert.equal(advanced.items.filter(x=>x.type==="ability").length,3);
+ }
+ // A write failure after skill and first-power saves must preserve those items.
+ const partial=newHero("Interrupted wizard");campaign.startingTier="Novice";campaign.allowOneShotMarks=false;
+ const create=partial.createEmbeddedDocuments;
+ let savedPowers=0;
+ partial.createEmbeddedDocuments=async function(type,items){
+  if(items.some(x=>x.type==="ability")&&savedPowers++===1)throw Error("Simulated connection loss");
+  return create.call(this,type,items);
+ };
+ await assert.rejects(E.chooseStarter(partial,{...build,hero:{...hero,one:false}}),/Simulated connection loss/);
+ const savedSkillIds=partial.items.filter(x=>x.type==="skill").map(x=>x.id);
+ const firstPower=partial.items.find(x=>x.type==="ability");
+ assert.equal(savedSkillIds.length,5);assert.ok(firstPower);assert.equal(partial.system.starterDraft.skillsSaved,true);
+ partial.createEmbeddedDocuments=create;
+ replies.push(makePower("Resumed Power A"),makePower("Resumed Power B"));
+ await E.openStarter(partial);
+ assert.equal(partial.system.starterChosen,true);assert.equal(partial.items.filter(x=>x.type==="ability").length,3);
+ assert.deepEqual(partial.items.filter(x=>x.type==="skill").map(x=>x.id),savedSkillIds);
+ assert.equal(partial.items.find(x=>x.id===firstPower.id).system.marks,10);
 }
 game.settings.get=previousGet;
 for(const hero of E.actorCatalog.filter(a=>a.type==="character")){

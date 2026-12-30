@@ -21,9 +21,9 @@ export function identityFor(hero, origins) {
   if (hero.traits.length > 2) throw Error("Choose up to two traits.");
   for (let i = 1; i <= 2; i++) {
     const name = hero.traits[i - 1] || "";
-    const trait = origins.find(x => x.type === "originTrait" && x.name === name);
+    const traits = origins.filter(x => x.type === "originTrait" && I.identityKey(x.name) === I.identityKey(name));
     const custom = hero.custom.find(x => x.t === "originTrait" && x.n === name);
-    const source = ["ancestry", "background"].find(type => identity[type] && (trait ? origins.some(x => x.type === type && x.name === identity[type] && trait.system.originUuids.includes(x.uuid)) : custom?.links.includes(identity[type])));
+    const source = ["ancestry", "background"].find(type => identity[type] && (traits.length ? origins.some(x => x.type === type && I.identityKey(x.name) === I.identityKey(identity[type]) && traits.some(t=>t.system.originUuids?.includes(x.uuid))) : custom?.links?.some(n=>I.identityKey(n)===I.identityKey(identity[type]))));
     if (name && !source) throw Error("Review the origin for " + name + ".");
     identity["originTrait" + i] = name;
     identity["originSource" + i] = source || "ancestry";

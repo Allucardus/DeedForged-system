@@ -90,24 +90,43 @@ const cmp = new Intl.Collator('en', {
   cap = s => s ? s[0].toUpperCase() + s.slice(1) : '—',
   coins = x => x == null ? '—' : x + 'c';
 const originPacks = {ancestries:'ancestry', backgrounds:'background', 'origin-traits':'originTrait'};
+const originTypes = new Set(Object.values(originPacks));
 
-// Origin references stay outside the learnable catalog and its acquisition rules.
-export async function loadBrowserOrigins(packs) {
-  const groups = await Promise.all(Object.entries(originPacks).map(async ([name,type])=>{
+// Origin references stay outside the learnable catalog. Keep native UUIDs,
+// artwork and permissions; look in visible world Items and other Item packs too.
+export async function loadBrowserOrigins(packs, worldItems=globalThis.game?.items??[]) {
+  const result=new Map(),known=new Set();
+  const add=(doc,location)=>{
+    if (!doc?.uuid||!originTypes.has(doc.type)||doc.visible===false)return;
+    const system=doc.toObject?.().system??doc.system;
+    if (!system)return;
+    result.set(doc.uuid,{name:doc.name,type:doc.type,system,img:doc.img??doc.toObject?.().img??"",uuid:doc.uuid,document:doc,location});
+  };
+  for(const doc of worldItems)add(doc,"World Items");
+  await Promise.all(Object.entries(originPacks).map(async ([name,type])=>{
+    const pack=packs.get('deedforged.'+name);
+    if (!pack||pack.visible===false)return;
+    known.add(pack);
     try {
-      const pack = packs.get('deedforged.'+name);
-      if (!pack || pack.visible === false) return [];
-      const docs = await pack.getDocuments();
-      return docs.filter(doc=>doc.type===type).map(doc=>({
-        name:doc.name, type, system:doc.toObject().system, uuid:doc.uuid, document:doc
-      }));
-    } catch (error) {
+      for(const doc of await pack.getDocuments())if(doc.type===type)add(doc,pack.metadata?.label??types[type]);
+    } catch(error) {
       console.warn('Deedforged | Could not load '+name,error);
-      ui.notifications.warn('Unable to load '+types[type]+'. Other categories are still available.');
-      return [];
+      globalThis.ui?.notifications?.warn('Unable to load '+types[type]+'. Other categories are still available.');
     }
   }));
-  return groups.flat();
+  for(const pack of packs.values?.()??[]){
+    if(known.has(pack)||pack.visible===false||(pack.documentName??pack.metadata?.type)!=="Item")continue;
+    try{
+      // Index only the desired item types. Never fetch all unrelated gear.
+      const index=pack.getIndex?await pack.getIndex({fields:["type"]}):pack.index;
+      if(!index)continue;
+      for(const row of index.values?.()??index){
+        if(!originTypes.has(row.type))continue;
+        if(typeof pack.getDocument==="function")add(await pack.getDocument(row._id??row.id),pack.metadata?.label??"Compendium");
+      }
+    }catch(error){console.warn("Deedforged | Could not load custom origins",error);}
+  }
+  return [...result.values()].sort((a,b)=>a.type.localeCompare(b.type)||cmp(a.name,b.name)||a.uuid.localeCompare(b.uuid));
 }
 export function browserEntries(data) {
   const origins = new Map(data.filter(d=>d.uuid && ['ancestry','background'].includes(d.type)).map(d=>[d.uuid,d]));
@@ -123,7 +142,7 @@ export function browserEntries(data) {
       const related=(isTrait ? (s.originUuids||[]).map(u=>origins.get(u)).filter(Boolean)
         : traits.filter(d=>d.system.originUuids?.includes(uuid))).sort((a,b)=>cmp(a.name,b.name));
       const names=related.map(d=>d.name);
-      const source=s.sourceBook || 'Unspecified';
+      const source=s.sourceBook || data[id].location || 'Unspecified';
       const v={Category:types[t], Source:source.replace(/, p{1,2}\. .*$/,''), Requires:isTrait?'GM approval':'—',
         Ancestry:related.filter(d=>d.type==='ancestry').map(d=>d.name),
         Background:related.filter(d=>d.type==='background').map(d=>d.name),
@@ -281,8 +300,10 @@ export function mountBrowser(root, actor, data, initial) {
     if (x.reference) {
       const related=x.related.map(d=>'<button class="link" data-reference="'+e(d.uuid)+'">'+e(d.name)+'</button>').join(' · ');
       const status=has?'Selected in Identity':why || (x.t==='originTrait'?'Matching origin · GM approval required':'Reference only');
-      return '<div class="line"><h3 class="gold">'+e(x.n)+'</h3><small>'+e(s.sourceBook)+'</small></div>'+
-        '<p class="origin-copy">'+e(s.description)+'</p>'+
+      const img=data[x.id].img;
+      const route=img&&(/^(?:https?:|\/)/i.test(img)?img:foundry.utils.getRoute(img));
+      return '<div class="line"><h3 class="gold">'+e(x.n)+'</h3><small>'+e(s.sourceBook || data[x.id].location || "")+'</small></div>'+
+        '<div class="origin-summary">'+(route?'<img class="origin-icon" alt="" src="'+e(route)+'">':'')+'<p class="origin-copy">'+e(s.description)+'</p></div>'+
         (related?'<p>'+(x.t==='originTrait'?'Linked origins':'Linked traits')+' · '+related+'</p>':'')+
         '<div class="line"><span class="'+(has?'teal':'gold')+'">'+e(status)+'</span>'+
         '<button class="btn" data-reference="'+e(data[x.id].uuid)+'">Open Item</button></div>'+
