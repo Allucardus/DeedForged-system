@@ -40,9 +40,9 @@ test("public event on correct cell and invalid month edits cannot silently reloc
 test("calendar system writes only for GM; stale edits rejected; serialized changes and world persistence",async()=>{
  class App {async _prepareContext(){return {}}render(){this.rendered=true;return this;}}
  globalThis.foundry={applications:{api:{ApplicationV2:App,HandlebarsApplicationMixin:B=>class extends B{}}}};
- const {mutateCalendar,currentCalendar,calendarControl,registerCampaignCalendar,CampaignCalendar}=await import("../scripts/campaign-calendar.mjs");
- let stored=null,writes=0;const registrations=[],menus=[];
- const settings={get:()=>stored,set:async(ns,key,v)=>{stored=structuredClone(v);writes++;},register:(...args)=>registrations.push(args),registerMenu:(...args)=>menus.push(args)};
+ const {mutateCalendar,currentCalendar,calendarControl,registerCampaignCalendar,CampaignCalendar,currentAppearance,saveAppearance,openCalendar}=await import("../scripts/campaign-calendar.mjs");
+ let stored=null,appearance=null,writes=0;const registrations=[],menus=[];
+ const settings={get:(_ns,key)=>key==="calendarAppearance"?appearance:key==="genre"?"fantasy":stored,set:async(ns,key,v)=>{if(key==="calendarAppearance")appearance=structuredClone(v);else stored=structuredClone(v);writes++;},register:(...args)=>registrations.push(args),registerMenu:(...args)=>menus.push(args)};
  const gm={isGM:true},player={isGM:false};
  globalThis.game={settings,user:gm};
  registerCampaignCalendar();assert.equal(registrations[0][2].scope,"world");assert.equal(menus[0][2].restricted,false);
@@ -51,7 +51,13 @@ test("calendar system writes only for GM; stale edits rejected; serialized chang
  assert.equal(writes,3);assert.equal(currentCalendar(settings).date.day,4);assert.equal(stored.revision,3);
  await assert.rejects(mutateCalendar(c=>c,{settings,user:gm,expectedRevision:0}),/changed/);
  assert.equal(writes,3);
- const toolbar={tokens:{tools:{}}};calendarControl(toolbar);assert.equal(toolbar.tokens.tools.deedCalendar.visible,true);
- globalThis.game.user=player;const context=await new CampaignCalendar()._prepareContext({});assert.equal(context.gm,false);assert.match(context.dateLabel,/January 4/);
+ const toolbar={tokens:{tools:{},order:0},walls:{order:5}};calendarControl(toolbar);assert.equal(toolbar.deedCalendar.visible,true);assert.equal(toolbar.deedCalendar.order,6);assert.equal(toolbar.deedCalendar.tools.open.button,true);assert.equal(typeof toolbar.deedCalendar.onChange,"function");assert.equal(toolbar.tokens.tools.deedCalendar,undefined);
+ toolbar.deedCalendar.onChange({},false);toolbar.deedCalendar.onChange({},true);const calendarApp=openCalendar();assert.equal(calendarApp.rendered,true);assert.equal(openCalendar(),calendarApp);
+ await calendarApp._onClose({});assert.notEqual(openCalendar(),calendarApp);
+ assert.equal(registrations.find(r=>r[1]==="calendarAppearance")[2].scope,"world");
+ await assert.rejects(saveAppearance({mode:"horror"},{settings,user:player}),/Only the GM/);
+ assert.equal(writes,3);await saveAppearance({mode:"horror"},{settings,user:gm});assert.equal(currentAppearance(settings).mode,"horror");assert.equal(stored.revision,3);
+ await assert.rejects(saveAppearance({mode:"modern"},{settings,user:gm,expectedRevision:0}),/changed/);
+ globalThis.game.user=player;const context=await new CampaignCalendar()._prepareContext({});assert.equal(context.gm,false);assert.match(context.dateLabel,/January 4/);assert.equal(context.appearance.key,"horror");
  globalThis.game.user=gm;assert.equal((await new CampaignCalendar()._prepareContext({})).gm,true);
 });

@@ -1,7 +1,9 @@
+import {CATEGORIES} from "./calendar-appearance.mjs";
 // A campaign date is separate from combat, the Foundry clock, and crafting days.
 // Month numbers are one-based. Year 1, month 1, day 1 is the calendar epoch.
 export const CALENDAR_LIMITS=Object.freeze({year:999999,months:24,week:14,days:120,events:200});
 const L=CALENDAR_LIMITS;
+const eventCategory=v=>Object.hasOwn(CATEGORIES,v)?v:"general";
 const text=(value,max)=>String(value??"").trim().slice(0,max);
 const integer=(v,min,max,label)=>{
  const n=Number(v);
@@ -78,7 +80,7 @@ export function readCalendar(value){
  if(!value||typeof value!=="object"||!Array.isArray(value.months))return defaultCalendar();
  const c=calendarConfig(value),date=validateDate(c,value.date);
  const events=(Array.isArray(value.events)?value.events:[]).slice(0,L.events).map(e=>({
-  id:text(e.id,80),title:text(e.title,100),date:validateDate(c,e.date)
+  id:text(e.id,80),title:text(e.title,100),date:validateDate(c,e.date),category:eventCategory(e.category)
  })).filter(e=>e.id&&e.title);
  if(new Set(events.map(e=>e.id)).size!==events.length)throw Error("Calendar events contain duplicate IDs.");
  return {...c,date,events,revision:Number.isSafeInteger(value.revision)&&value.revision>=0?value.revision:0};
@@ -97,13 +99,13 @@ export function addCalendarEvent(state,event){
  if(state.events.length>=L.events)throw Error("Calendar is full (200 events).");
  const title=text(event.title,100),id=text(event.id,80);if(!title||!id)throw Error("Enter an event name.");
  if(state.events.some(e=>e.id===id))throw Error("Event ID already exists.");
- return {...state,events:[...state.events,{id,title,date:validateDate(state,event.date)}]};
+ return {...state,events:[...state.events,{id,title,date:validateDate(state,event.date),category:eventCategory(event.category)}]};
 }
 export function updateCalendarEvent(state,id,event){
  const title=text(event.title,100);if(!title)throw Error("Enter an event name.");
  if(!state.events.some(e=>e.id===id))throw Error("That event no longer exists.");
  const date=validateDate(state,event.date);
- return {...state,events:state.events.map(e=>e.id===id?{id,title,date}:e)};
+ return {...state,events:state.events.map(e=>e.id===id?{id,title,date,category:eventCategory(event.category??e.category)}:e)};
 }
 export function calendarGrid(c,view){
  const first={year:view.year,month:view.month,day:1},n=daysInMonth(c,first.year,first.month),offset=weekdayIndex(c,first);
