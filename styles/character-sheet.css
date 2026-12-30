@@ -154,3 +154,134 @@
   .df-banner .df-banner-actions {grid-column:1/-1;display:flex;justify-content:flex-end;flex-wrap:wrap}
   .df-actor .df-banner .df-banner-actions button {width:auto}
 }
+
+/* The sheet supplies the surfaces. Health, actions and reactions keep their rule colors. */
+.df-actor .df-fixed {
+  --status-bg:var(--df-theme-primary,#172831);
+  --status-fg:var(--df-theme-text,#f6f2e7);
+  --status-muted:var(--df-theme-muted,#acc0c6);
+  --status-line:var(--df-theme-border,#374a52);
+  --status-gold:var(--df-theme-accent,#efc788);
+  background:var(--df-theme-background,#101e25);
+  border-color:var(--status-line);
+  /* Make room for the tab body even when Edit details or a defeat notice is open. */
+  max-height:75%;
+  overflow-y:auto;
+}
+.df-actor .df-fixed > * {flex-shrink:0}
+.df-actor .df-fixed :is(.df-vital-strip,.df-turn-strip,.df-defense-strip) {
+  color:var(--status-fg);
+  font:12px/1.35 var(--df-theme-body,system-ui,sans-serif);
+  border:1px solid var(--status-line);
+  background:var(--status-bg);
+  border-radius:6px;
+  padding:7px 0;
+}
+.df-actor .df-fixed :is(.df-vital-strip,.df-turn-strip) {
+  display:grid;
+  grid-template-columns:1.12fr 1.12fr 1fr 1fr;
+  gap:0;
+  font-variant-numeric:tabular-nums;
+}
+.df-actor .df-fixed .df-vital-strip {
+  background:var(--df-theme-secondary,#223640);
+  margin-top:-6px;
+  border-top:0;
+  border-radius:0 0 7px 7px;
+}
+.df-actor .df-fixed .df-banner {border-radius:10px 10px 0 0}
+.df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell) {
+  min-width:0;
+  padding:0 11px;
+  border-left:1px solid var(--status-line);
+  color:var(--status-fg);
+}
+.df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell):first-child {border-left:0}
+.df-vital-head,.df-vital-line,.df-armor-edit label,.df-counter-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+}
+.df-vital-head {min-height:23px}
+.df-vital-head strong {display:flex;align-items:center;gap:6px}
+.df-vital-head i {color:var(--df-rule,var(--status-gold));font-size:14px}
+.df-vital-head > span,.df-vital-line,.df-armor-edit small,.df-counter-title small {
+  color:var(--status-muted);
+  font-size:11px;
+}
+.df-hp-number {white-space:nowrap}
+.df-hp-number b {
+  color:var(--df-rule);
+  font:600 19px/1 var(--df-theme-heading,Georgia,serif);
+}
+.df-vital-strip .df-gauge {height:6px;margin:6px 0 8px}
+.df-vital-line {flex-wrap:wrap;min-height:18px;overflow-wrap:anywhere}
+.df-vital-line .df-injury {color:var(--df-rule);font-weight:600}
+.df-vital-strip .df-vital-line b {color:var(--df-rule,var(--df-theme-highlight,#82decb));font-size:12px}
+.df-armor-kind {text-transform:capitalize;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.df-vital-edit,.df-armor-edit {margin-top:6px;border-top:1px solid var(--status-line);padding-top:6px}
+.df-vital-edit {display:flex;gap:5px;align-items:center}
+.df-vital-strip .df-progressrow {display:grid;gap:3px}
+.df-vital-strip .df-progressrow .df-marks {width:100%;max-width:none}
+.df-armor-edit small {display:block;margin:2px 0 5px}
+.df-actor .df-fixed .df-turn-strip {padding:5px 0}
+.df-turn-strip .df-counter-title strong {color:var(--df-rule)}
+.df-actor .df-fixed .df-turn-strip .df-resource-dots {
+  margin-top:3px;
+  gap:6px;
+  flex-wrap:wrap;
+  min-height:23px;
+}
+.df-turn-strip .df-resource-cell .df-resource-dots b {font-size:12px}
+.df-action-pips {display:flex;flex-wrap:wrap;gap:3px;min-width:0}
+.df-turn-strip .df-resource-dots :is([data-df-action-pip],[data-df-reaction-pip],[data-df-heal-pip]) {
+  width:12px;
+  height:12px;
+  border:1px solid var(--df-rule);
+  border-radius:50%;
+  background:var(--df-theme-background,#101e25);
+}
+.df-turn-strip .df-resource-dots :is([data-df-action-pip],[data-df-reaction-pip],[data-df-heal-pip]).on {
+  background:var(--df-rule);
+  box-shadow:inset 0 0 0 1px #19242e55;
+}
+.df-actor .df-turn-strip .df-resource-cell button.df-step {
+  width:23px;
+  height:23px;
+  background:var(--df-theme-secondary,#223640);
+  border:1px solid var(--status-line);
+  border-radius:5px;
+}
+.df-actor .df-turn-strip button.df-step:enabled:is(:hover,:focus-visible) {border-color:var(--df-rule)}
+.df-actor .df-fixed .df-defense-strip {padding:3px 10px;gap:5px 8px;min-height:29px}
+.df-defense-strip i {color:var(--status-gold);margin-right:3px}
+.df-defense-strip small {flex:1 1 205px;color:var(--status-muted);font-size:11px}
+.df-defense-strip .df-heal-controls {margin-left:auto}
+.df-actor .df-defense-strip .df-heal-controls button {
+  min-height:22px;
+  background:var(--df-theme-secondary,#223640);
+  color:var(--status-fg);
+  border-color:var(--status-line);
+}
+.df-actor .df-defense-strip .df-heal-controls button:hover {border-color:var(--status-gold)}
+
+/* Break on the width of the actor window, independently of the game canvas. */
+@container df-sheet (max-width: 760px) {
+  .df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell) {padding:0 7px}
+  .df-vital-head strong {gap:4px;font-size:11px}
+  .df-vital-head i {display:none}
+  .df-hp-number b {font-size:16px}
+}
+@container df-sheet (max-width: 665px) {
+  .df-actor .df-fixed :is(.df-vital-strip,.df-turn-strip) {grid-template-columns:1fr 1fr;row-gap:9px}
+  .df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell):nth-child(odd) {border-left:0}
+  .df-actor .df-fixed {max-height:69%}
+}
+@container df-sheet (max-width: 365px) {
+  .df-actor .df-fixed :is(.df-vital-strip,.df-turn-strip) {grid-template-columns:1fr}
+  .df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell) {border-left:0}
+}
+/* Match each armor value to the track it protects. */
+.df-vital-strip .df-armor-ph b {color:#ca7568}
+.df-vital-strip .df-armor-mh b {color:#7ebbb8}
