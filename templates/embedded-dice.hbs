@@ -1,0 +1,34 @@
+<section class="df-chat-dice df-detached-dice-panel" data-df-tray aria-label="Free dice">
+  <div class="df-tray-line">
+    <button type="button" data-fold title="Collapse or expand free dice" aria-expanded="true"><span aria-hidden="true">▾</span> Dice</button>
+    <select data-mode aria-label="Free roll visibility" title="Chat mode follows Foundry's visibility setting">
+      {{#each modes}}<option value="{{id}}">{{label}}</option>{{/each}}
+    </select>
+    <button type="button" data-calculator title="Calculator · arithmetic totals">Calc</button>
+    <button type="button" data-pop aria-label="Pop out dice tray" title="Pop out dice tray. Close the window to dock again."><span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="df-chat-dice-faces">
+    {{#each faces}}
+    <button type="button" data-face="{{this}}" title="Add d{{this}}. Right-click or Shift-click to remove.">
+      <span class="df-die-shape df-shape-{{this}}" aria-hidden="true">d{{this}}</span><output>0</output>
+    </button>
+    {{/each}}
+  </div>
+  <div class="df-tray-line">
+    <label for="df-embedded-modifier" title="Modifier per die">Mod</label>
+    <button type="button" data-mod-step="-1" aria-label="Subtract one">−</button>
+    <input id="df-embedded-modifier" type="number" min="-100" max="100" step="1" inputmode="numeric" aria-label="Modifier per die" data-mod>
+    <button type="button" data-mod-step="1" aria-label="Add one">+</button>
+    <select data-keep aria-label="Keep dice" title="Keep the highest or lowest die of each size">
+      <option value="all">Keep all</option><option value="high">Highest</option><option value="low">Lowest</option>
+    </select>
+    <button type="button" data-clear>Clear</button>
+  </div>
+  <div class="df-tray-line">
+    <output data-formula aria-live="polite">Choose dice</output>
+    <label for="df-embedded-cr" title="Challenge Rating">CR</label>
+    <input id="df-embedded-cr" data-cr type="number" min="1" max="99" step="1" value="3" aria-label="Challenge Rating">
+    <button type="button" data-roll title="Compare each retained die to CR. No actions or Marks.">Roll</button>
+  </div>
+  <div class="df-chat-dice-error" role="status" hidden></div>
+</section>

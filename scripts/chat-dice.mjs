@@ -1,5 +1,6 @@
 // Independent free-dice window. No chat DOM, sidebar hooks, document listeners,
 // module dependency, character check or advancement.
+import {evaluate, DICE} from "./rules.mjs";
 import * as E from "./engine.mjs";
 import {validatedDialog,issue,validation} from "./validated-dialog.mjs";
 
@@ -81,14 +82,80 @@ export async function rollGeneric(formula,mode="default"){
  if(typeof RollClass.validate==="function"&&!RollClass.validate(safe))throw Error("Foundry cannot parse that dice formula.");
  const roll=await new RollClass(safe).evaluate();
  if(!Number.isFinite(roll.total))throw Error("This formula has no finite result.");
- // No user-supplied markup, no action/Mark/critical/healing hooks. Visibility
- // is applied by ChatMessage.applyMode through the existing engine helper.
+ // Keep the selected token as speaker, just as for an ordinary chat roll.
  const actor=globalThis.canvas?.tokens?.controlled?.map(t=>t.actor).find(a=>a&&(a.isOwner||game.user.isGM))??game.user.character??null;
- await E.chat(actor,"Free roll","<p>"+E.esc(safe)+"</p>",{},[roll],visibility);
+ const speaker=foundry.documents.ChatMessage.getSpeaker({actor,token:actor?.isToken?actor.token:undefined});
+ // Supplying our own message body hid the result. Let Foundry render the
+ // evaluated dice, total and breakdown, and honor the user's chat mode.
+ const options=visibility==="default"?{}:{messageMode:visibility};
+ await roll.toMessage({speaker,flavor:"Free roll"},options);
  return roll;
 }
+// Keep the natural faces intact. Deedforged checks each retained die, then
+// adds match bonuses. Adding the modifier to a pooled total would change both.
+export function scoreTray(roll,cr,modifier=0,d4="trained"){
+ const pool=[];
+ for(const term of roll.dice){
+  const sides=term.faces;
+  if(!FACES.includes(sides))throw Error("Unexpected die size.");
+  // Dice larger than d10 have no training rank. They can meet CR but
+  // cannot supply a trained match. Rank zero is reserved for RP.
+  const rp=sides===4 && d4==="rp",gear=sides===4 && d4==="gear";
+  const rank=rp?0:DICE.indexOf("d"+sides);
+  const label=gear?"Equipment d4":rp?"RP":"d"+sides;
+  for(const result of term.results){
+   if(result.active===false || result.discarded)continue;
+   const value=result.result;
+   if(!Number.isInteger(value)||value<1||value>sides)throw Error("Invalid die result.");
+   pool.push({sides,value,rank,label});
+  }
+ }
+ if(!pool.length)throw Error("No retained dice to compare.");
+ return evaluate(pool,cr,modifier);
+}
+
+function checkCard(result){
+ const dice=result.faces.map(d=>{
+  const change=d.adjusted===d.value?d.value:d.value+" → "+d.adjusted;
+  const mark=d.success?"✓":d.near?"≈":"×";
+  return `<span class="df-die ${d.success?"yes":d.near?"near":""}">${d.label} ${mark}<b>${change}</b></span>`;
+ }).join("");
+ const matches=result.matches.map(m=>m.count+" × "+m.face).join(", ");
+ const bonus=result.critical?`<p>Critical · ${result.normalSuccesses} normal + ${result.criticalBonus} bonus (matched ${matches})</p>`:"";
+ const count=result.successes===1?"1 full success":result.successes+" full successes";
+ return `<div class="df-dice">${dice}</div><p><b>${result.outcome}</b> · ${count}</p>${bonus}`;
+}
+
+export async function rollCheck(formula,mode,{cr,modifier,d4}){
+ if(!Number.isInteger(cr)||cr<1||cr>99)throw Error("Enter a CR from 1 to 99.");
+ const visibility=normalizeMode(mode);
+ const actor=globalThis.canvas?.tokens?.controlled?.map(t=>t.actor).find(a=>a&&(a.isOwner||game.user.isGM))??game.user.character??null;
+ const RollClass=foundry.dice?.Roll??globalThis.Roll;
+ const roll=await new RollClass(validateFormula(formula)).evaluate();
+ const result=scoreTray(roll,cr,modifier,d4);
+ // The shared chat helper preserves whispers, blind rolls and the speaker.
+ // This is a free check. It never spends an action or grants advancement.
+ const posted=await E.chat(actor,"Free check · CR "+cr,checkCard(result),{},[roll],visibility);
+ if(!posted)throw Error("Check was not posted.");
+ return result;
+}
+
 const modeOptions=mode=>Object.entries(MODES).map(([k,v])=>'<option value="'+k+'"'+(k===mode?" selected":"")+'>'+v+'</option>').join("");
-const clientState={counts:{},modifier:0,mode:"default",remove:false,keep:"all"};
+const clientState={counts:{},modifier:0,mode:"default",keep:"all"};
+// A fresh roll starts empty. Keep visibility so a private roll stays private.
+function clearPool(state){
+ state.counts={};
+ state.modifier=0;
+ state.keep="all";
+}
+
+async function submitPool(state,submit,formula,mode){
+ // Don't erase a new selection made while Foundry was posting the result.
+ const {counts,modifier,keep}=state;
+ await submit(formula,mode);
+ if(state.counts===counts && state.modifier===modifier && state.keep===keep)clearPool(state);
+}
+
 let calculatorBusy=false;
 export async function openCalculator(state=clientState,{openDialog=validatedDialog,submit=rollGeneric}={}){
  if(calculatorBusy)return;calculatorBusy=true;
@@ -96,32 +163,35 @@ export async function openCalculator(state=clientState,{openDialog=validatedDial
   const initial={formula:countDice(state.counts)?diceFormula(state.counts,state.modifier,state.keep):"",mode:state.mode};
   const result=await openDialog({
    title:"Free dice calculator",label:"Roll to chat",width:365,initial,
-   content:raw=>'<div class="df-dice-calc"><label>Formula<input name="formula" maxlength="160" autocomplete="off" spellcheck="false" placeholder="2d6 + 1" value="'+E.esc(raw.formula??"")+'"></label><div class="df-calc-dice">'+FACES.map(f=>'<button type="button" data-key="d'+f+'">d'+f+'</button>').join("")+'</div><div class="df-calc-keys">'+["7","8","9","/","4","5","6","*","1","2","3","-","0","(",")","+"].map(k=>'<button type="button" data-key="'+E.esc(k)+'">'+({"*":"×","/":"÷","-":"−"}[k]??k)+'</button>').join("")+'<button type="button" data-key="back" title="Delete previous character">⌫</button><button type="button" data-key="clear">Clear</button></div><label>Visibility<select name="mode">'+modeOptions(raw.mode??"default")+'</select></label><small>Free dice and arithmetic only. Example: 2d20kh1 keeps the highest. Use a character sheet for Deedforged checks.</small></div>',
+   content:raw=>'<div class="df-dice-calc"><label>Formula<input name="formula" maxlength="160" autocomplete="off" spellcheck="false" placeholder="2d6 + 1" value="'+E.esc(raw.formula??"")+'"></label><div class="df-calc-dice">'+FACES.map(f=>'<button type="button" data-key="d'+f+'">d'+f+'</button>').join("")+'</div><div class="df-calc-keys">'+["7","8","9","/","4","5","6","*","1","2","3","-","0","(",")","+"].map(k=>'<button type="button" data-key="'+E.esc(k)+'">'+({"*":"×","/":"÷","-":"−"}[k]??k)+'</button>').join("")+'<button type="button" data-key="back" title="Delete previous character">⌫</button><button type="button" data-key="clear">Clear</button></div><label>Visibility<select name="mode">'+modeOptions(raw.mode??"default")+'</select></label><small>Calculator rolls show totals. Use the tray for CR checks. Example: 2d20kh1 keeps the highest. Use a character sheet for Deedforged checks.</small></div>',
    validate:raw=>{try{return validation([], {formula:validateFormula(raw.formula),mode:normalizeMode(raw.mode)});}catch(e){return validation([issue("formula",e.message)]);}},
    wire:(root,form)=>{const field=form.elements.namedItem("formula");for(const b of root.querySelectorAll(".df-dice-calc [data-key]"))b.addEventListener("click",()=>{
     const r=keypadEdit(field.value,field.selectionStart,field.selectionEnd,b.dataset.key);field.value=r.value;field.focus();field.setSelectionRange(r.cursor,r.cursor);field.dispatchEvent(new Event("input",{bubbles:true}));
    });}
   });
-  if(result){await submit(result.formula,result.mode);state.mode=result.mode;}
+  if(result){await submitPool(state,submit,result.formula,result.mode);state.mode=result.mode;}
  }finally{calculatorBusy=false;}
 }
 // Wire only the tray's own rendered template. This function accepts a panel,
  // not a chat root or composer. Nothing is inserted into Foundry's sidebar.
 const wiredPanels=new WeakSet();
-export function wireDicePanel(panel,{state=clientState,submit=rollGeneric,calculator=openCalculator}={}){
+export function wireDicePanel(panel,{state=clientState,submit=rollCheck,calculator=openCalculator}={}){
  if(!panel?.matches?.(".df-detached-dice-panel")||wiredPanels.has(panel))return;
  wiredPanels.add(panel);
  let busy=false;
  const error=panel.querySelector(".df-chat-dice-error"),rollButton=panel.querySelector("[data-roll]"),mod=panel.querySelector("[data-mod]"),mode=panel.querySelector("[data-mode]"),keep=panel.querySelector("[data-keep]");
+ const cr=panel.querySelector("[data-cr]");
+ cr.value=state.cr??3;
+ cr.addEventListener("change",()=>{state.cr=Number(cr.value);clearError();});
  const showError=e=>{error.textContent=e?.message??String(e);error.hidden=false;};
  const clearError=()=>{error.textContent="";error.hidden=true;};
  function refresh({keepMod=false}={}){
   for(const b of panel.querySelectorAll("[data-face]")){
    const f=Number(b.dataset.face),qty=clampInt(state.counts[f],0,30);b.dataset.selected=qty>0?"true":"false";b.querySelector("output").textContent=qty;
-   b.setAttribute("aria-label",(state.remove?"Remove":"Add")+" d"+f+" ("+qty+" selected)");
+   b.setAttribute("aria-label","Add d"+f+" ("+qty+" selected)");
   }
-  panel.querySelector("[data-remove]").setAttribute("aria-pressed",String(state.remove));
-  panel.querySelector("[data-formula]").textContent=countDice(state.counts)?diceFormula(state.counts,state.modifier,state.keep):"Choose dice";
+  const perDie=state.modifier?(state.modifier>0?" +":" ")+state.modifier+" each":"";
+  panel.querySelector("[data-formula]").textContent=countDice(state.counts)?diceFormula(state.counts,0,state.keep)+perDie:"Choose dice";
   if(!keepMod)mod.value=state.modifier;mode.value=state.mode;if(keep)keep.value=state.keep??"all";rollButton.disabled=busy||!countDice(state.counts);
  }
  const alter=(face,delta)=>{state.counts=changeCount(state.counts,face,delta);clearError();refresh();};
@@ -131,18 +201,22 @@ export function wireDicePanel(panel,{state=clientState,submit=rollGeneric,calcul
  keep?.addEventListener("change",()=>{state.keep=["high","low"].includes(keep.value)?keep.value:"all";clearError();refresh();});
  // Enter in this window only commits the modifier.
  // All buttons explicitly have type="button".
- mod.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();mod.blur();}});
+ for(const field of [mod,cr])field.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();e.stopPropagation();field.blur();}
+ });
  panel.addEventListener("contextmenu",e=>{const b=e.target.closest("[data-face]");if(b&&panel.contains(b)){e.preventDefault();alter(Number(b.dataset.face),-1);}});
  panel.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b||!panel.contains(b))return;
-  if(b.hasAttribute("data-face"))return alter(Number(b.dataset.face),state.remove||e.shiftKey?-1:1);
-  if(b.hasAttribute("data-remove")){state.remove=!state.remove;return refresh();}
+  if(b.hasAttribute("data-face"))return alter(Number(b.dataset.face),e.shiftKey?-1:1);
   if(b.hasAttribute("data-mod-step")){state.modifier=clampInt(state.modifier+Number(b.dataset.modStep),-100,100);clearError();return refresh();}
-  if(b.hasAttribute("data-clear")){state.counts={};state.modifier=0;state.remove=false;state.keep="all";clearError();return refresh();}
+  if(b.hasAttribute("data-clear")){clearPool(state);clearError();return refresh();}
   if(b.hasAttribute("data-calculator")){try{clearError();await calculator(state);refresh();}catch(err){showError(err);}return;}
   if(!b.hasAttribute("data-roll")||busy)return;
   busy=true;clearError();refresh();
-  try{await submit(diceFormula(state.counts,state.modifier,state.keep),state.mode);}
+  try{
+   const check={cr:Number(cr.value),modifier:state.modifier,d4:"trained"};
+   await submitPool(state,(formula,mode)=>submit(formula,mode,check),diceFormula(state.counts,0,state.keep),state.mode);
+  }
   catch(err){showError(err);}
   finally{busy=false;refresh();}
  });

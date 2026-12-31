@@ -5,10 +5,10 @@
         <button type="button" class="df-primary" data-action="starter">{{#if starterProgress.resuming}}Resume Character Creation Wizard{{else}}Start Character Creation Wizard{{/if}}</button>
       </div>
     {{/if}}
-    {{#if pending}}
+    {{#if growthCount}}
       <div class="df-play-notice">
         <strong>Breakthrough ready!</strong>
-        <button type="button" data-df-nav="advancement">Choose upgrades ({{pending.length}})</button>
+        <button type="button" data-df-nav="advancement">Choose upgrades ({{growthCount}})</button>
       </div>
     {{/if}}
     <div class="df-play-grid">
@@ -28,7 +28,7 @@
               </button>
             {{/if}}
             <img src="{{img}}" alt="">
-            <div class="df-itembody"><b>{{name}}</b><div><small>{{cost}} {{#if weaponRange}}· equipped weapon range{{else}}· {{range}} ft.{{/if}} {{#if damage}}· Harm {{harm}} · {{damageType}}{{/if}} {{#if reason}}· {{reason}}{{/if}}</small></div>{{#if originTrait}}<span class="df-trait {{#if originLocked}}df-origin-locked{{/if}}" title="Origin trait prerequisite">Requires {{originTrait}}{{#if originLocked}} · Locked{{/if}}</span>{{/if}}{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}<small class="df-target-hint" data-df-range-hint hidden></small></div>
+            <div class="df-itembody"><b>{{name}}</b><div><small>{{#if charged}}<b>Charging · {{#if chargePending}}concentration check pending{{else}}roll to continue or release{{/if}}</b> · {{/if}}{{cost}} {{#if weaponRange}}· equipped weapon range{{else}}· {{range}} ft.{{/if}} {{#if damage}}· Harm {{harm}} · {{damageType}}{{/if}} {{#if reason}}· {{reason}}{{/if}}</small></div>{{#if originTrait}}<span class="df-trait {{#if originLocked}}df-origin-locked{{/if}}" title="Origin trait prerequisite">Requires {{originTrait}}{{#if originLocked}} · Locked{{/if}}</span>{{/if}}{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}<small class="df-target-hint" data-df-range-hint hidden></small></div>
             <div class="df-row-actions">
               <button data-action="itemInfo" type="button" class="df-info-button" title="Read description and rules for {{name}}" aria-label="Details for {{name}}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button>
               {{#if ../owner}}

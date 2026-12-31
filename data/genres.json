@@ -71,6 +71,24 @@
     "playerSymbol": "⬡",
     "gmSymbol": "ϟ"
   },
+  "modern": {
+    "name": "Modern",
+    "defaultTheme": "stargate",
+    "calendarTheme": "modern",
+    "playerPoints": "Fortune Points",
+    "gmPoints": "Threat Points",
+    "playerSymbol": "✦",
+    "gmSymbol": "◆"
+  },
+  "eastern": {
+    "name": "Eastern",
+    "defaultTheme": "stargate",
+    "calendarTheme": "eastern",
+    "playerPoints": "Fortune Points",
+    "gmPoints": "Threat Points",
+    "playerSymbol": "✦",
+    "gmSymbol": "◆"
+  },
   "mixed": {
     "name": "Mixed",
     "defaultTheme": "stargate",

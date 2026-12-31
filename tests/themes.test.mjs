@@ -26,7 +26,7 @@ globalThis.Hooks = {callAll(hook,a){
 installThemes(api);
 
 test("Built-in labels, calendar palettes and world setting survive registration",()=>{
-  assert.equal(Object.keys(genreChoices()).length,10);
+  assert.equal(Object.keys(genreChoices()).length,12);
   assert.deepEqual(POINT_THEMES.fantasy,["Destiny Points","Doom Points","✦","◆"]);
   assert.equal(GENRE_THEME.western,"fantasy");
   assert.equal(GENRE_THEME.eastern,"eastern");
@@ -80,7 +80,7 @@ test("Automatic selects the matching banner for each built-in genre", async () =
   const defaults = {
     fantasy:"cartographers-study", scifi:"space-opera", horror:"horror-haunted_mansion",
     superhero:"superhero", western:"western", postapocalyptic:"postapocalyptic",
-    steampunk:"steampunk", cyberpunk:"cyberpunk", mixed:"stargate"
+    steampunk:"steampunk", cyberpunk:"cyberpunk", modern:"stargate", eastern:"stargate", mixed:"stargate"
   };
   const saved = {...prefs};
   try {

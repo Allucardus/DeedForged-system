@@ -27,7 +27,7 @@
         </summary>
         <div class="df-expanded">
           {{#if ability}}
-            {{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}}{{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}
+            {{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}}{{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}
           {{else}}
             {{attributes}}{{#if parentLabel}} · {{parentLabel}}{{/if}}
           {{/if}}
@@ -40,7 +40,7 @@
             {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}
             {{#if ability}}
               <button type="button" data-action="variant">New variant</button>
-              {{#if pending}}<button type="button" class="df-primary" data-action="upgrade">Purchase permanent property</button>{{/if}}
+              {{#if pending}}<button type="button" class="df-primary" data-action="upgrade">Choose permanent upgrade</button>{{/if}}
             {{/if}}
           {{/if}}
         </div>
@@ -48,8 +48,8 @@
       {{else}}
       <div class="df-itemrow" data-item-id="{{id}}" data-df-search-row>
         <img src="{{img}}" alt=""><div class="df-itembody"><div class="df-itemname">{{name}} {{#if pending}}<span class="df-badge">{{pending}} upgrade!</span>{{/if}}</div>
-        {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
-        {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · Harm {{harm}} · {{damageType}} · {{mastery}}{{#if reload}} · {{#if loaded}}loaded{{else}}unloaded{{/if}}{{/if}}</small>
+        {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
+        {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · up to {{harm}} Harm · {{damageType}} · {{mastery}} · {{properties}}{{#if reload}} · {{#if loaded}}loaded{{else}}unloaded{{/if}}{{/if}}</small>
         {{else if mode}}<small>{{modeSpeed}} ft. · rank {{modeRank}}</small>
         {{else if armor}}<small>Armor reduction {{guard}} · {{#if equipped}}Equipped{{else}}Unequipped{{/if}} · {{tags}}</small>
         {{else if companion}}<small>{{#if activeCompanion}}ACTIVE · {{/if}}Vit {{vit}}/{{vitMax}} · {{die}} · {{companionSpeed}} ft. · {{modeText}} · Command: {{commandSkill}}</small>{{#if learnedTricks}}<div><small>Tricks: {{learnedTricks}}</small></div>{{/if}}
@@ -61,7 +61,7 @@
         {{#if ../../owner}}<div class="df-itemactions">
           {{#if bond}}<button type="button" data-action="companionSheet">Open companion</button>{{else if companion}}{{#if legacyBondId}}<small>Archived (converted)</small>{{else}}<button type="button" data-action="companionAdopt">Convert to Companion Bond</button>{{/if}}{{else if project}}{{#unless projectClaimed}}<button type="button" data-action="projectWork">Work</button><button type="button" data-action="projectClaim">Claim</button>{{/unless}}{{else if mode}}{{else if armor}}<button type="button" data-action="equip" title="Equip / toggle"><i class="fa-solid fa-shield"></i></button>{{else if gear}}<button type="button" data-action="equip">{{#if equipped}}Unequip{{else}}Equip{{/if}}</button>{{#if itemUse}}<button type="button" data-action="gearUse">Use / details</button>{{/if}}{{#if consumable}}<button type="button" data-action="consume" title="Use one dose"><i class="fa-solid fa-flask"></i> Use</button>{{/if}}{{else}}<button type="button" data-action="roll" title="Roll now"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
           {{#if weapon}}{{#if reload}}<button type="button" data-action="reload" title="Reload"><i class="fa-solid fa-rotate"></i></button>{{/if}}{{/if}}
-          {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}{{#if ability}}{{#unless bond}}<button type="button" data-action="variant" title="New independent variant"><i class="fa-solid fa-copy"></i></button>{{#if pending}}<button type="button" class="df-primary" data-action="upgrade" title="Purchase permanent property"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}{{/unless}}{{/if}}
+          {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}{{#if ability}}{{#unless bond}}<button type="button" data-action="variant" title="New independent variant"><i class="fa-solid fa-copy"></i></button>{{#if pending}}<button type="button" class="df-primary" data-action="upgrade" title="Choose permanent upgrade"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}{{/unless}}{{/if}}
           <button type="button" data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="deleteItem" title="Remove"><i class="fa-solid fa-trash"></i></button>
         </div>{{/if}}
       </div>
