@@ -1,3 +1,4 @@
+import {actorTemplate} from "./actor-template-fixture.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as R from "../scripts/rules.mjs";
@@ -40,7 +41,7 @@ test("Ordinary check critical banner and notification report natural matches, no
  try{globalThis.ui={notifications:{info:x=>notes.push(x)}};E.announceCritical(crit,"Athletics");E.announceCritical(noCrit,"Athletics");assert.equal(notes.length,1);assert.match(notes[0],/Athletics — Critical success/);}finally{globalThis.ui=saved;}
 });
 test("Sheet contains all five resource controls and owned adjustment buttons",()=>{
- const h=readFileSync(new URL("../templates/actor.hbs",import.meta.url),"utf8");
+ const h=actorTemplate();
  assert.match(h,/data-df-reaction-pip/);
  assert.match(h,/data-action="adjustActionTracker"/);
  assert.match(h,/data-action="resetHealingSlot"/);

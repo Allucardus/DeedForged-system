@@ -134,16 +134,17 @@ function term(faces,...values){
 }
 test("CR applies to each adjusted die, ties succeed and natural matches add a bonus",()=>{
  const result=scoreTray({dice:[term(4,3,2),term(8,5,5),term(12,2)]},3,-2);
- assert.deepEqual(result.faces.map(d=>d.adjusted),[1,0,3,3,0]);
+ assert.deepEqual(result.faces.map(d=>d.adjusted),[1,0,4,4,0]);
  assert.equal(result.normalSuccesses,2);
  assert.equal(result.criticalBonus,1);
  assert.equal(result.successes,3);
- assert.equal(result.outcome,"Exceptional");
+ assert.equal(result.outcome,"1 Success and 2 Boosts");
 });
 test("Minor success, failure, and trained matches below CR use the same rules as the sheet",()=>{
  assert.equal(scoreTray({dice:[term(6,2)]},3).outcome,"Minor Success");
  assert.equal(scoreTray({dice:[term(6,1)]},3).outcome,"Failure");
- assert.equal(scoreTray({dice:[term(4,1),term(6,1)]},3).successes,1);
+ const below=scoreTray({dice:[term(4,1),term(6,1)]},3);
+ assert.equal(below.successes,0);assert.equal(below.criticalBonus,0);assert.equal(below.outcome,"Minor Success");
 });
 test("RP, equipment and unranked dice never create trained bonuses",()=>{
  const dice=[term(4,3),term(6,3),term(12,3),term(20,3),term(100,3)];

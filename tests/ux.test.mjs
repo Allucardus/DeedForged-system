@@ -1,3 +1,4 @@
+import {actorTemplate} from "./actor-template-fixture.mjs";
 import assert from "node:assert/strict";
 import * as U from "../scripts/ux-policy.mjs";
 import * as Undo from "../scripts/undo.mjs";
@@ -21,7 +22,7 @@ await Undo.undoResolution("first");assert.equal(actor.state.system.ph.value,10);
 const two=Undo.capture([actor],"second");actor.state.system.ph.value=8;Undo.finish(two);actor.state.system.action.value=1;
 await assert.rejects(Undo.undoResolution("second"),/changed/);assert.equal(actor.state.system.ph.value,8);
 actor.state.system.action.value=2;game.combat.turn=1;await assert.rejects(Undo.undoResolution("second"),/turn changed/);
-const tpl=await fs.readFile(new URL("../templates/actor.hbs",import.meta.url),"utf8");
+const tpl=actorTemplate();
 for(const tab of ["combat","skills","powers","inventory","companions","craft","advancement","notes"])assert.ok(tpl.includes('data-df-nav="'+tab+'"'));
 assert.ok(tpl.includes("data-action=\"favorite\""));assert.ok(tpl.includes("data-action=\"movementPreview\""));
 console.log("PASS recommended damage matches core mathematics; affordable effects, movement budget, properties, guarded undo, and tab controls.");

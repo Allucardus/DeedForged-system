@@ -16,4 +16,4 @@ macOS/Linux: `cat deedforged-system-v0.3.8.zip.part* > deedforged-system-v0.3.8.
 
 Combined SHA-256: `5c194e03567e0055364e593faa2c4577208a6ae61b1ce36515607cb47470e09d`.
 
-See [release notes](../../RELEASE_0.3.8.md) for installation, new adventures, testing and limitations. The PDFs are separate at [Deedforge-PDF-s](https://github.com/Allucardus/Deedforge-PDF-s).
+See [release notes](../../CHANGELOG.md#038--compendium-browser-and-scaling-adventures) for installation, new adventures, testing and limitations. The PDFs are separate at [Deedforge-PDF-s](https://github.com/Allucardus/Deedforge-PDF-s).

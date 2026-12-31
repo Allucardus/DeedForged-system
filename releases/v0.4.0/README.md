@@ -11,4 +11,4 @@ Windows Command Prompt: copy /b deedforged-system-v0.4.0.zip.part00+deedforged-s
 
 macOS/Linux: cat deedforged-system-v0.4.0.zip.part* > deedforged-system-v0.4.0.zip.
 
-Combined SHA-256: cf67c506a2b5d80d0777096dae7d63929a4174ffc0b4e3f58c7c3a38d47a2c08. See [release notes](../../RELEASE_0.4.0.md) and the [PDF library](https://github.com/Allucardus/Deedforge-PDF-s). Back up worlds and replace the complete old system folder. Foundry may prompt for Sequencer and JB2A installation.
+Combined SHA-256: cf67c506a2b5d80d0777096dae7d63929a4174ffc0b4e3f58c7c3a38d47a2c08. See [release notes](../../CHANGELOG.md#040--criticals-shared-points-and-enemy-roles) and the [PDF library](https://github.com/Allucardus/Deedforge-PDF-s). Back up worlds and replace the complete old system folder. Foundry may prompt for Sequencer and JB2A installation.
