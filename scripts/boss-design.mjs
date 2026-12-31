@@ -41,12 +41,18 @@ export const BOSS_POWERS=[
  {key:"radiant",name:"Radiant beam",kind:"physical",stat:"REA",damageType:"radiant",range:40,cost:2,description:"A concentrated ray; use normal resistance, weakness and range."},
  {key:"repair",name:"Emergency restoration",kind:"heal-ph",stat:"MIG",range:5,self:true,cost:2,description:"Restore the boss's PH using the normal healing check and healing slot."},
  {key:"resolve",name:"Rallying resolve",kind:"heal-mh",stat:"PRE",range:5,self:true,cost:2,description:"Restore the boss's MH using the normal healing check and healing slot."},
- {key:"gravity-crush",name:"Gravity crush",kind:"physical",stat:"REA",damageType:"force",range:20,cost:2,description:"Crush a selected target with force; any forced movement is GM-run."}
+ {key:"gravity-crush",name:"Gravity crush",kind:"physical",stat:"REA",damageType:"force",range:20,cost:2,description:"Crush a selected target with force; any forced movement is GM-run."},
+ {key:"shard-storm",name:"Shard storm",kind:"physical",stat:"REA",damageType:"piercing",range:25,area:true,cost:2,description:"A spray of fragments. Use standard area allocation and armor reduction."},
+ {key:"dread-command",name:"Dread command",kind:"mental",stat:"PRE",damageType:"psychic",range:20,cost:2,description:"A coercive mental threat; resolve one Mental Harm packet normally."},
+ {key:"searing-aura",name:"Searing aura",kind:"physical",stat:"REA",damageType:"fire",range:5,area:true,cost:2,description:"A brief pulse of heat against nearby targets; no ongoing automatic damage."},
+ {key:"acid-arc",name:"Acid arc",kind:"physical",stat:"MIG",damageType:"acid",range:15,cost:1,description:"A corrosive splash; use normal resistance, armor and Harm."},
+ {key:"resonant-break",name:"Resonant break",kind:"mental",stat:"PRE",damageType:"psychic",range:15,area:true,cost:2,description:"A disorienting resonance; use normal area defense and Mental Harm."},
+ {key:"renewed-form",name:"Renewed form",kind:"heal-ph",stat:"END",range:5,self:true,cost:2,description:"A recovery effect within the normal PH recovery limits; no additional healing slots."}
 ];
 export function bossPower(key,rank){
  const p=BOSS_POWERS.find(x=>x.key===key);if(!p)throw Error("Choose a valid boss power.");
- const item=buildAbility({...p,ranged:p.range>5},{gm:true}),r=R.clamp(rank,0,4);
- item.system.marks=R.THRESHOLDS.skill[r];item.system.props.P=r;
+ const governing=p.kind==="heal-ph"?"Medicine":p.kind==="heal-mh"?"Resolve":p.kind==="mental"?"Intimidation":p.stat==="MIG"?"Athletics":"Arcana";const item=buildAbility({...p,parent:governing,ranged:p.range>5},{gm:true,skills:[governing]}),r=R.clamp(rank,0,4);
+ item.system.marks=R.THRESHOLDS.skill[r];item.system.npcTraining={version:1,size:r,quantity:0};
  if(p.damageType)item.system.damageType=p.damageType;
  return item;
 }
@@ -55,7 +61,7 @@ function integer(v,min,max,label){const n=Number(v);if(v===""||!Number.isInteger
 const pick=(value,keys,label)=>{if(!keys.includes(value))throw Error("Choose a valid "+label+".");return value;};
 export function bossDefaults(tier="Novice",mechanic="blast"){
  const t=BOSS_TIERS.find(x=>x.name===tier)??BOSS_TIERS[0],m=BOSS_MECHANICS.find(x=>x.key===mechanic)??BOSS_MECHANICS[0];
- return {...t,tier:t.name,name:"The Warden",art:"hill-giant",stat:"MIG",defense:"brace",attack:"Crushing strike",kind:"physical",damageType:"bludgeoning",cost:1,range:5,ranged:false,secondary:true,attack2:"Dread command",kind2:"mental",damageType2:"psychic",stat2:"PRE",cost2:2,harm2:Math.max(0,t.harm-1),range2:20,ranged2:true,mechanic:m.key,telegraph:m.telegraph,effect:m.effect,counter:m.counter,objective:m.objective,phase:50,phaseText:"The boss changes position or tactic; repeat the warning before using a new attack.",retreat:"When defeated or the objective is solved, the boss flees, yields or is disabled.",power:"none",power2:"none",partySize:4,partyMode:"sample",heroTax:1,bossTax:1,trials:500,seed:71247};
+ return {...t,tier:t.name,name:"The Warden",art:"hill-giant",stat:"MIG",defense:"brace",attack:"Crushing strike",kind:"physical",damageType:"bludgeoning",cost:1,range:5,ranged:false,secondary:true,attack2:"Dreadful challenge",kind2:"mental",damageType2:"psychic",stat2:"PRE",cost2:2,harm2:Math.max(0,t.harm-1),range2:20,ranged2:true,mechanic:m.key,telegraph:m.telegraph,effect:m.effect,counter:m.counter,objective:m.objective,phase:50,phaseText:"The boss changes position or tactic; repeat the warning before using a new attack.",retreat:"When defeated or the objective is solved, the boss flees, yields or is disabled.",power:"none",power2:"none",partySize:4,partyMode:"sample",heroTax:1,bossTax:1,trials:500,seed:71247};
 }
 export function bossSource(f){
  const name=tx(f.name,80);if(!name)throw Error("Enter a boss name.");

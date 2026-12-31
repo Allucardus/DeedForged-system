@@ -1,4 +1,6 @@
 import {installThemes} from "./themes.mjs";
+import * as NR from "./next-rules.mjs";
+import * as UR from "./unified-runtime.mjs";
 import {DEFAULT_COINS} from "./starter-shop.mjs";
 import {registerCampaignCalendar,openCalendar} from "./campaign-calendar.mjs";
 import {OriginSheet,originModels} from "./origin-items.mjs";
@@ -92,7 +94,7 @@ function changedCombat(c,change){
 }
 const {ApplicationV2,HandlebarsApplicationMixin}=foundry.applications.api;
 class ContentMenu extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)){
- static DEFAULT_OPTIONS={classes:["deedforged","df-content-menu"],window:{title:"Deedforged Content"},position:{width:440,height:"auto"},actions:{refreshStockNames:async function(){try{await refreshStockNames()}catch(e){E.warn(e)}},previewBalance047:async function(){try{await previewBalance047()}catch(e){E.warn(e)}},refreshBookLinks:async function(){try{await refreshWorldBookLinks()}catch(e){E.warn(e)}},previewMigration:async function(){try{await previewMigration()}catch(e){E.warn(e)}},refreshCombat:async function(){try{await refreshCombatContent()}catch(e){E.warn(e)}},importHeroes:async function(){try{await E.importPregeneratedHeroes()}catch(e){E.warn(e)}},refreshArtwork:async function(){try{await refreshStockArtwork()}catch(e){E.warn(e)}},importContent:async function(){try{await E.importContent()}catch(e){E.warn(e)}},refreshReedwater:async function(){try{await refreshReedwaterJournals()}catch(e){E.warn(e)}},refreshReedwaterWalls:async function(){try{await refreshReedwaterSceneBoundaries()}catch(e){E.warn(e)}},refreshHealing:async function(){try{await E.refreshHealingContent()}catch(e){E.warn(e)}},openLanding:async function(){try{await createOrOpenLanding()}catch(e){E.warn(e)}}}};
+ static DEFAULT_OPTIONS={classes:["deedforged","df-content-menu"],window:{title:"Deedforged Content"},position:{width:440,height:"auto"},actions:{governingSkill:async function(){try{await E.assignGoverningSkill()}catch(e){E.warn(e)}},unifiedMigration:async function(){try{await E.openUnifiedMigration()}catch(e){E.warn(e)}},talentTraining:async function(){try{await E.openAttributeTalents()}catch(e){E.warn(e)}},traitManagement:async function(){try{await E.openTraitManagement()}catch(e){E.warn(e)}},partySEP:async function(){try{await E.openPartySEP()}catch(e){E.warn(e)}},refreshStockNames:async function(){try{await refreshStockNames()}catch(e){E.warn(e)}},previewBalance047:async function(){try{await previewBalance047()}catch(e){E.warn(e)}},refreshBookLinks:async function(){try{await refreshWorldBookLinks()}catch(e){E.warn(e)}},previewMigration:async function(){try{await previewMigration()}catch(e){E.warn(e)}},refreshCombat:async function(){try{await refreshCombatContent()}catch(e){E.warn(e)}},importHeroes:async function(){try{await E.importPregeneratedHeroes()}catch(e){E.warn(e)}},refreshArtwork:async function(){try{await refreshStockArtwork()}catch(e){E.warn(e)}},importContent:async function(){try{await E.importContent()}catch(e){E.warn(e)}},refreshReedwater:async function(){try{await refreshReedwaterJournals()}catch(e){E.warn(e)}},refreshReedwaterWalls:async function(){try{await refreshReedwaterSceneBoundaries()}catch(e){E.warn(e)}},refreshHealing:async function(){try{await E.refreshHealingContent()}catch(e){E.warn(e)}},openLanding:async function(){try{await createOrOpenLanding()}catch(e){E.warn(e)}}}};
  static PARTS={main:{template:"systems/deedforged/templates/content.hbs",scrollable:[".df-scroll"]}};
 }
 Hooks.once("init",()=>{
@@ -111,11 +113,14 @@ Hooks.once("init",()=>{
    choices: Object.fromEntries(SK.START_TIERS.map(t => [t.name, t.name])),
    default: "Novice"
  });
+ game.settings.register(ID,"resourceLevel",{name:"Starting resources (SEP)",scope:"world",config:true,type:String,default:"standard",choices:Object.fromEntries(Object.entries(NR.RESOURCE_LEVELS).map(([k,v])=>[k,k+" ("+v+" SEP)"]))});
+ game.settings.register(ID,"sepParty",{name:"Party resource allocation",scope:"world",config:false,type:Object,default:{}});
+ game.settings.register(ID,"sepRate",{name:"Coins per unused SEP",scope:"world",config:true,type:Number,default:5,choices:{4:"4 coins",5:"5 coins"}});
  game.settings.register(ID, "startingCoins", {
-   name: "Starting Coins",
+   name: "Legacy Starting Coins (old drafts only)",
    hint: "Equipment budget for new characters in the starter wizard. Enter a whole number from 0 to 999999. Heroes keep unspent coins.",
    scope: "world",
-   config: true,
+   config: false,
    restricted: true,
    type: Number,
    default: DEFAULT_COINS,
@@ -134,6 +139,7 @@ Hooks.once("init",()=>{
  CONFIG.Actor.dataModels.character=DeedActorData;CONFIG.Actor.dataModels.creature=DeedCreatureData;
  CONFIG.Actor.trackableAttributes=Object.fromEntries(["character","creature"].map(type=>[type,{bar:["ph","mh"],value:["action.value","action.reaction"]}]));
  for(const t of ["skill","specialization","ability","weapon","armor","mode","gear","companion","project"])CONFIG.Item.dataModels[t]=DeedItemData;
+ CONFIG.Item.dataModels.attributeTalent=DeedItemData;
  Object.assign(CONFIG.Item.dataModels,originModels);
  CONFIG.Combat.documentClass=DeedCombat;
  CN.registerConditions(CONFIG);
@@ -143,7 +149,7 @@ Hooks.once("init",()=>{
  sheetConfig.registerSheet(foundry.documents.Item,ID,DeedItemSheet,{types:["skill","specialization","ability","weapon","armor","mode","gear","companion","project"],makeDefault:true,label:"Deedforged Item"});
  sheetConfig.registerSheet(foundry.documents.Item,ID,OriginSheet,{types:Object.keys(originModels),makeDefault:true,label:"Deedforged Origin"});
  registerLanding();
- game.deedforged={rules:R,openCalendar,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
+ game.deedforged={rules:R,unified:{...NR,growthFor:E.growthFor,talentGrowth:E.talentGrowth,chooseAttributeTalent:E.chooseAttributeTalent,openPartySEP:E.openPartySEP,migrateActor:async(a,commit=false)=>{await E.loadCatalog();return UR.migrateActor(a,E.abilitySkillMap,{commit});},equipment:async()=>{await E.loadCatalog();return E.themedEquipment;},talents:async()=>{await E.loadCatalog();return E.attributeTalents;}},openCalendar,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
  // Collect module contributions before Foundry builds the two dropdowns.
  installThemes(game.deedforged);
  P.registerPlayTools();
@@ -201,6 +207,13 @@ Hooks.on("updateActorDelta",()=>{if(statusEnabled())TS.refreshStatuses()});
 Hooks.on("updateChatMessage",()=>P.refreshGMDesk());
 Hooks.on("renderChatMessageHTML",(message,html)=>{
  const request=message.getFlag(ID,"request");
+ const concentration=message.getFlag(ID,"concentrationRequest");
+ if(concentration){
+  const b=document.createElement("button");b.type="button";b.hidden=true;b.textContent="Roll concentration";
+  (html.querySelector(".message-content")??html).append(b);
+  E.canRespondConcentration(message).then(ok=>b.hidden=!ok).catch(E.warn);
+  b.onclick=async()=>{b.disabled=true;try{await E.promptConcentration(message);}catch(e){E.warn(e)}finally{b.disabled=false;}};
+ }
  if(request){
   const status=message.getFlag(ID,"status");
   // Add our controls in the actual rendered DOM, even if the native roll
@@ -314,3 +327,9 @@ for(const hook of ["targetToken","controlToken","updateToken","moveToken","updat
 Hooks.on("deedforgedActionsChanged",a=>{const sheet=a.sheet;if(sheet instanceof DeedActorSheet&&sheet.rendered){sheet.refreshActionTracker();sheet.refreshTargetingHints();}});
 
 E.registerAcquisitionHooks();
+
+// Primary GM owns concentration when PH/MH or conditions change; the actor-side
+// health checkpoint deduplicates linked and synthetic token notifications.
+Hooks.on("updateActor",a=>{if(E.isPrimaryGM()&&a.system?.chargedAbility?.id)E.checkChargeConcentration(a).catch(E.warn)});
+Hooks.on("updateActorDelta",d=>{const a=d.syntheticActor??d.parent?.actor;if(E.isPrimaryGM()&&a?.system?.chargedAbility?.id)E.checkChargeConcentration(a).catch(E.warn)});
+Hooks.on("deleteItem",i=>{const a=i.parent;if(E.isPrimaryGM()&&a?.system?.chargedAbility?.itemId===i.id&&a.system.chargedAbility.id)E.checkChargeConcentration(a).catch(E.warn)});

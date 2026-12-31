@@ -79,7 +79,12 @@
             "description": "Guide a vehicle, shuttle or ship through a risky situation.",
             "sourceBook": "scifi",
             "attributes": "AGI/REA",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "2d91da4eaa639510"
         },
@@ -93,7 +98,12 @@
             "attributes": "AWA",
             "description": "Notice concealed threats, details or ambushes.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "115cb981d9f25279"
         },
@@ -107,7 +117,12 @@
             "attributes": "AGI",
             "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "3b33ff7e057e557f"
         },
@@ -121,7 +136,12 @@
             "attributes": "AGI",
             "description": "Shoot or throw; Aimed Shot, Pinning Shot.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "769827e6b9226e17"
         },
@@ -135,7 +155,12 @@
             "attributes": "AWA/END",
             "description": "Resist mental strain and recover composure.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "bc14deb97bbfdefa"
         },
@@ -152,7 +177,7 @@
             "cost": 1,
             "kind": "utility",
             "baseRange": 5,
-            "allowed": "PQ",
+            "allowed": "",
             "prerequisite": "Piloting",
             "prereqRank": 0,
             "parent": "Piloting",
@@ -162,13 +187,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Piloting",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "b43ef697c7763dbf"
@@ -184,7 +224,7 @@
             "reaction": false,
             "attributes": "AWA/REA",
             "description": "Detect relevant sign or hidden signal per success. P,Q,R,A.",
-            "allowed": "PQRA",
+            "allowed": "RA",
             "prerequisite": "",
             "prereqRank": 0,
             "parent": "",
@@ -195,13 +235,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Perception",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRA",
+              "refunded": 1
             }
           },
           "_id": "78c176b621077274"
@@ -219,7 +274,7 @@
             "cost": 2,
             "kind": "heal-mh",
             "baseRange": 5,
-            "allowed": "PQV",
+            "allowed": "V",
             "prerequisite": "Resolve",
             "prereqRank": 0,
             "parent": "Resolve",
@@ -229,13 +284,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Resolve",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQV",
+              "refunded": 1
             }
           },
           "_id": "efa81fed625c7fbe"
@@ -397,7 +467,12 @@
             "attributes": "REA/AGI",
             "description": "Understand, operate and repair complex devices, machines, software and networks. Engineering and Computing are later specializations.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "4abbfb873cdbbf5a"
         },
@@ -411,7 +486,12 @@
             "attributes": "REA/AGI",
             "description": "Make and repair gear, remedies and medical tools.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "9c54cdb58a5d36d1"
         },
@@ -425,7 +505,12 @@
             "attributes": "REA/AWA",
             "description": "Search clues, reconstruct events, uncover patterns.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "936c49cea677a7ba"
         },
@@ -439,7 +524,12 @@
             "attributes": "MIG/END",
             "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "27a2d970a5016e57"
         },
@@ -453,7 +543,12 @@
             "attributes": "AWA/END",
             "description": "Resist mental strain and recover composure.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "67bbcf40229631ba"
         },
@@ -470,7 +565,7 @@
             "cost": 2,
             "kind": "utility",
             "baseRange": 5,
-            "allowed": "PQ",
+            "allowed": "",
             "prerequisite": "Technology",
             "prereqRank": 0,
             "parent": "Technology",
@@ -480,13 +575,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Technology",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "5571fa7fb391d06c"
@@ -504,7 +614,7 @@
             "cost": 2,
             "kind": "control",
             "baseRange": 10,
-            "allowed": "PQRD",
+            "allowed": "RD",
             "prerequisite": "Technology",
             "prereqRank": 0,
             "parent": "Technology",
@@ -514,13 +624,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Technology",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRD",
+              "refunded": 1
             }
           },
           "_id": "0fd7723f7cbecd91"
@@ -538,7 +663,7 @@
             "cost": 2,
             "kind": "utility",
             "baseRange": 5,
-            "allowed": "PQ",
+            "allowed": "",
             "prerequisite": "Technology",
             "prereqRank": 0,
             "parent": "Technology",
@@ -548,13 +673,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Technology",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "a90a29d1fe12a954"
@@ -716,7 +856,12 @@
             "attributes": "REA/AWA",
             "description": "Diagnose injuries, give basic care, prepare remedies and treat physical harm.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "3ed0513dd3e694e9"
         },
@@ -730,7 +875,12 @@
             "attributes": "AWA",
             "description": "Read emotions and offer nonmagical mental support.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "7772a37de78ccf24"
         },
@@ -744,7 +894,12 @@
             "attributes": "AWA/END",
             "description": "Resist mental strain and recover composure.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "6af64f47da574764"
         },
@@ -758,7 +913,12 @@
             "attributes": "AWA",
             "description": "Notice concealed threats, details or ambushes.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "863c4924c2dd93c4"
         },
@@ -772,7 +932,12 @@
             "attributes": "END",
             "description": "Resist fatigue, poison and hardship; Rally Breath.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "7ff8ab5a0f5464be"
         },
@@ -789,7 +954,7 @@
             "cost": 2,
             "kind": "heal-ph",
             "baseRange": 5,
-            "allowed": "PQV",
+            "allowed": "V",
             "prerequisite": "Medicine",
             "prereqRank": 0,
             "parent": "Medicine",
@@ -799,13 +964,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Medicine",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQV",
+              "refunded": 1
             }
           },
           "_id": "5931bd9b8fb1daf6"
@@ -823,7 +1003,7 @@
             "attributes": "AWA",
             "kind": "heal-mh",
             "cost": 2,
-            "allowed": "PQV",
+            "allowed": "V",
             "description": "Restore MH equal to full successes + V once; touch.",
             "baseRange": 5,
             "area": false,
@@ -832,13 +1012,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Insight",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQV",
+              "refunded": 1
             }
           },
           "_id": "b066367200dc3b70"
@@ -854,7 +1049,7 @@
             "reaction": false,
             "attributes": "REA/AWA",
             "description": "Rescue or protect an incapacitated ally using the normal movement and help rules. This does not restore health, grant extra actions, or require a stabilization roll.",
-            "allowed": "PR",
+            "allowed": "R",
             "prerequisite": "Medicine",
             "prereqRank": 0,
             "parent": "Medicine",
@@ -865,13 +1060,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Medicine",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PR",
+              "refunded": 1
             }
           },
           "_id": "ff0002c9065d8c47"
@@ -1055,7 +1265,12 @@
             "attributes": "REA/AWA",
             "description": "Search clues, reconstruct events, uncover patterns.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "780aacb33e86ebed"
         },
@@ -1069,7 +1284,12 @@
             "attributes": "REA/AGI",
             "description": "Understand, operate and repair complex devices, machines, software and networks. Engineering and Computing are later specializations.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "9d08a9e1e25e0f44"
         },
@@ -1083,7 +1303,12 @@
             "attributes": "AWA",
             "description": "Notice concealed threats, details or ambushes.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "855c85265ed17e30"
         },
@@ -1097,7 +1322,12 @@
             "attributes": "AGI",
             "description": "Hide, move quietly, follow unseen; Silent Movement.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "fba1d44bc8f7a2c8"
         },
@@ -1111,7 +1341,12 @@
             "attributes": "PRE/AWA",
             "description": "Seek cooperation, broker a truce, negotiate terms.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "225147f6bd717cbf"
         },
@@ -1126,7 +1361,7 @@
             "reaction": false,
             "attributes": "AWA/REA",
             "description": "Detect relevant sign or hidden signal per success. P,Q,R,A.",
-            "allowed": "PQRA",
+            "allowed": "RA",
             "prerequisite": "",
             "prereqRank": 0,
             "parent": "",
@@ -1137,13 +1372,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Perception",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRA",
+              "refunded": 1
             }
           },
           "_id": "8b2a0b066641e9ea"
@@ -1161,7 +1411,7 @@
             "cost": 1,
             "kind": "utility",
             "baseRange": 10,
-            "allowed": "PQR",
+            "allowed": "R",
             "prerequisite": "Technology",
             "prereqRank": 0,
             "parent": "Technology",
@@ -1171,13 +1421,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Technology",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQR",
+              "refunded": 1
             }
           },
           "_id": "339c016a5ebd6e09"
@@ -1195,7 +1460,7 @@
             "cost": 2,
             "kind": "utility",
             "baseRange": 5,
-            "allowed": "PQ",
+            "allowed": "",
             "prerequisite": "Technology",
             "prereqRank": 0,
             "parent": "Technology",
@@ -1205,13 +1470,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Technology",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "ecff65baabfcdad7"
@@ -1373,7 +1653,12 @@
             "attributes": "REA/AGI",
             "description": "Understand, operate and repair complex devices, machines, software and networks. Engineering and Computing are later specializations.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "0d82c589dd4fd65d"
         },
@@ -1387,7 +1672,12 @@
             "attributes": "AGI",
             "description": "Hide, move quietly, follow unseen; Silent Movement.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "1f14d8a6deca677e"
         },
@@ -1401,7 +1691,12 @@
             "attributes": "AWA",
             "description": "Notice concealed threats, details or ambushes.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "41f0caab2d96c22c"
         },
@@ -1415,7 +1710,12 @@
             "attributes": "AGI",
             "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "b5a7f9d00da0e9b4"
         },
@@ -1429,7 +1729,12 @@
             "attributes": "AGI",
             "description": "Shoot or throw; Aimed Shot, Pinning Shot.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "cca25711505e00e4"
         },
@@ -1446,7 +1751,7 @@
             "cost": 1,
             "kind": "utility",
             "baseRange": 10,
-            "allowed": "PQR",
+            "allowed": "R",
             "prerequisite": "Technology",
             "prereqRank": 0,
             "parent": "Technology",
@@ -1456,13 +1761,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Technology",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQR",
+              "refunded": 1
             }
           },
           "_id": "0e33d73425ac8671"
@@ -1480,7 +1800,7 @@
             "cost": 2,
             "kind": "control",
             "baseRange": 10,
-            "allowed": "PQRD",
+            "allowed": "RD",
             "prerequisite": "Technology",
             "prereqRank": 0,
             "parent": "Technology",
@@ -1490,13 +1810,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Technology",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRD",
+              "refunded": 1
             }
           },
           "_id": "28c1827836899705"
@@ -1514,7 +1849,7 @@
             "cost": 1,
             "kind": "defense",
             "baseRange": 5,
-            "allowed": "PQ",
+            "allowed": "",
             "prerequisite": "Technology",
             "prereqRank": 0,
             "parent": "Technology",
@@ -1524,13 +1859,28 @@
             "reaction": true,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Technology",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQ",
+              "refunded": 1
             }
           },
           "_id": "241f24cfc1650c5b"
@@ -1692,7 +2042,12 @@
             "attributes": "PRE/AWA",
             "description": "Seek cooperation, broker a truce, negotiate terms.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "3559ed8954f8ff30"
         },
@@ -1706,7 +2061,12 @@
             "attributes": "PRE/AWA",
             "description": "Guide allies, inspire courage and restore morale.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "8894c56802895fd3"
         },
@@ -1720,7 +2080,12 @@
             "attributes": "AWA",
             "description": "Read emotions and offer nonmagical mental support.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "3b552287db96479c"
         },
@@ -1734,7 +2099,12 @@
             "attributes": "REA",
             "description": "Recall facts, identify creatures or customs.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "47a113407ac504de"
         },
@@ -1748,7 +2118,12 @@
             "attributes": "AWA/END",
             "description": "Resist mental strain and recover composure.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "c897925ac8254480"
         },
@@ -1765,7 +2140,7 @@
             "attributes": "PRE",
             "kind": "heal-mh",
             "cost": 2,
-            "allowed": "PQRV",
+            "allowed": "RV",
             "description": "Restore MH equal to full successes + V once; normal range 10 ft.",
             "baseRange": 10,
             "area": false,
@@ -1774,13 +2149,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Leadership",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQRV",
+              "refunded": 1
             }
           },
           "_id": "36fd12e6708eb619"
@@ -1796,7 +2186,7 @@
             "reaction": false,
             "attributes": "PRE/AWA/REA",
             "description": "Change willingness or information condition; no automatic mind control. P,Q,R.",
-            "allowed": "PQR",
+            "allowed": "R",
             "prerequisite": "",
             "prereqRank": 0,
             "parent": "",
@@ -1807,13 +2197,28 @@
             "tags": "",
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Persuasion",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQR",
+              "refunded": 1
             }
           },
           "_id": "047b2999e3b228b7"
@@ -1831,7 +2236,7 @@
             "cost": 1,
             "kind": "utility",
             "baseRange": 10,
-            "allowed": "PQR",
+            "allowed": "R",
             "prerequisite": "Lore",
             "prereqRank": 0,
             "parent": "Lore",
@@ -1841,13 +2246,28 @@
             "reaction": false,
             "marks": 10,
             "props": {
-              "P": 1,
+              "P": 0,
               "Q": 0,
               "R": 0,
               "A": 0,
               "D": 0,
               "H": 0,
               "V": 0
+            },
+            "rollSkill": "Lore",
+            "legacyUpgrade": {
+              "version": 1,
+              "props": {
+                "P": 1,
+                "Q": 0,
+                "R": 0,
+                "A": 0,
+                "D": 0,
+                "H": 0,
+                "V": 0
+              },
+              "allowed": "PQR",
+              "refunded": 1
             }
           },
           "_id": "0850ae6d93c2d2cd"
@@ -2018,7 +2438,12 @@
             "attributes": "AGI",
             "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "cc5e53550ba4b8f4"
         },
@@ -2182,7 +2607,12 @@
             "attributes": "END",
             "description": "Resist fatigue, poison and hardship; Rally Breath.",
             "tags": "",
-            "marks": 10
+            "marks": 10,
+            "training": {
+              "version": 1,
+              "size": 1,
+              "quantity": 0
+            }
           },
           "_id": "760536da4bfbeb6a"
         },

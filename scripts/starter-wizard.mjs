@@ -1,4 +1,5 @@
 import {applyTheme} from "./themes.mjs";
+import {quoteCart,settings as sepSettings} from "./sep-wizard-adapter.mjs";
 import {GOALS, GOAL_SOURCES, makeGoal} from "./character-goals.mjs";
 import {startingCoins, quote, priced} from "./starter-shop.mjs";
 import * as E from "./engine.mjs";
@@ -8,7 +9,7 @@ import * as I from "./identity.mjs";
 import { loadBrowserOrigins } from "./compendium-browser.mjs";
 import { designPower } from "./starter-plan.mjs";
 const route = path => E.esc(/^(?:https?:|\/)/i.test(path) ? path : foundry.utils.getRoute(path));
-function wizardRows(origins) {
+function wizardRows(origins,genre) {
   const names = new Map(origins.map(x => [x.uuid, x.name]));
   // Character identity is free text. Same-name reference copies share their links, but remain independent documents in the browser.
   const originRows=new Map();
@@ -17,7 +18,7 @@ function wizardRows(origins) {
     if(!old)originRows.set(key,{...origin,system:{...origin.system,originUuids:[...(origin.system.originUuids??[])]}});
     else old.system.originUuids=[...new Set([...old.system.originUuids,...(origin.system.originUuids??[])])];
   }
-  const stock = E.catalog.filter(x => ['weapon', 'armor', 'gear', 'ability'].includes(x.type) && !(x.type === 'ability' && (SK.isGeneralCheck(x.name) || SK.isBasicDefenseName(x.name))));
+  const stock = [...E.catalog.filter(x=>x.type==='ability'),...E.themedEquipment.filter(x=>x.system.gearGenre===genre)].filter(x => ['weapon', 'armor', 'gear', 'ability'].includes(x.type) && !(x.type === 'ability' && (SK.isGeneralCheck(x.name) || SK.isBasicDefenseName(x.name))));
   return [...originRows.values(), ...E.broadSkills(), ...stock].map(({
     name,
     type,
@@ -34,7 +35,7 @@ function wizardRows(origins) {
     img: img ? route(img) : '',
     attr: s.attributes,
     key: type + ':' + s.key,
-    price: s.price,
+    price: s.price, sep: s.sepCost, starter: s.starterEligible, limit: s.starterLimit, gearCategory:s.gearCategory, gearKey:s.key, tags:s.tags,
     category: s.category, goalIds: s.goalIds || [], links: (s.originUuids || []).map(id => names.get(id)).filter(Boolean)
   })).sort((a, b) => a.n.localeCompare(b.n));
 }
@@ -54,8 +55,8 @@ function mount(root, actor, art, origins, app) {
   const $ = s => root.querySelector(s),
     esc = x => String(x ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'),
     steps = ['Identity', 'Ancestry', 'Appearance', 'Background', 'Goals & traits', 'Skills', 'Powers', 'Equipment', 'Review'],
-    titles = ['Who is your hero?', 'Choose an ancestry', 'Choose a portrait', 'What did you do before?', 'Choose a personal goal and four traits', 'Choose five skills', 'Choose three powers', 'Buy starting equipment', 'Review your hero'],
-    tips = ['Start with a name and a short idea. You can change both later.', 'Your ancestry sets your starting language. Human is the default.', 'Choose a portrait or browse your files. Appearance has no effect on your abilities.', 'Pick a former occupation or leave it open. You can still learn any skill.', 'Set a long-term campaign goal, then choose four traits from any combination of the four sources.', 'Pick the broad skills you want your hero to be good at.', 'Browse the library or design a custom power.', 'Buy gear or sell it back at full price. Keep every coin you don’t spend.', 'Select Edit to revisit any choice. Your draft stays on this device.'],
+    titles = ['Who is your hero?', 'Choose an ancestry', 'Choose a portrait', 'What did you do before?', 'Choose a personal goal and four traits', 'Choose five skills', 'Choose three powers', 'Choose starting equipment', 'Review your hero'],
+    tips = ['Start with a name and a short idea. You can change both later.', 'Your ancestry sets your starting language. Human is the default.', 'Choose a portrait or browse your files. Appearance has no effect on your abilities.', 'Pick a former occupation or leave it open. You can still learn any skill.', 'Set a long-term campaign goal, then choose four traits from any combination of the four sources.', 'Pick the broad skills you want your hero to be good at.', 'Browse the library or design a custom power.', 'Spend Starting Equipment Points on practical gear. Unused SEP convert to coins; use coins for other items.', 'Select Edit to revisit any choice. Your draft stays on this device.'],
     stats = ['Might', 'Agility', 'Endurance', 'Reason', 'Awareness', 'Presence'],
     attrs = ['Physical strength', 'Speed and coordination', 'Stamina and toughness', 'Analysis and invention', 'Noticing your surroundings', 'Influence and expression'],
     types = ['', 'ancestry', '', 'background', 'originTrait', 'skill', 'ability'],
@@ -64,7 +65,7 @@ function mount(root, actor, art, origins, app) {
   const rules = SB.starterRules({});
   const portraits = art.map(x => [x.name, route(x.img)]);
   const artLabels = art.map(x => x.ancestry);
-  const rows = wizardRows(origins);
+  const sepConfig=sepSettings(actor),rows=wizardRows(origins,sepConfig.genre);
   function fresh() {
     const old = actor.img && !actor.img.includes('mystery-man') ? actor.img : '';
     const ancestry = I.ancestryName(actor.system);
@@ -90,7 +91,7 @@ function mount(root, actor, art, origins, app) {
       skills: [],
       powers: [],
       cart: {},
-      budget: startingCoins(),
+      budget: sepConfig.budget,
       custom,
       bonus: {},
       step: 0,
@@ -113,13 +114,13 @@ function mount(root, actor, art, origins, app) {
   } catch {}
   // An old wishlist was never permission to spend coins. Keep it visible
   // as a reminder while the player decides which items to buy.
-  h.budget = startingCoins();
+  h.budget = sepConfig.budget;
   h.requireIdentity = true; h.traitSources ??= {}; h.goal ??= null; if(h.step>4&&(!h.goal||h.traits.length!==4))h.step=4;
-  h.cart ??= {};
+  h.cart ??= {}; if(Object.keys(h.cart).some(k=>!/^(sep|coins):sep-/.test(k))){h.cart={};h.step=Math.min(h.step,7);}
   if (h.gear?.length && h.step === 8) h.step = 7;
   function bill() {
     try {
-      const result = quote(h.cart, E.catalog, h.budget);
+      const result = quoteCart(h.cart,E.themedEquipment,sepConfig);
       return {...result, error: result.remaining < 0 ? "Sell items to get back within budget." : ""};
     } catch (error) {
       return {lines:[], spent:0, remaining:h.budget, error:error.message};
@@ -127,8 +128,8 @@ function mount(root, actor, art, origins, app) {
   }
   function receipt() {
     const {lines, spent, remaining} = bill();
-    return [...lines.map(x => x.quantity + " × " + x.item.name + " · " + x.cost + "c"),
-      spent + "c spent · " + remaining + "c left"].join("\n");
+    return [...lines.map(x => x.quantity + " × " + x.item.name + " · " + x.cost + (x.mode==="sep"?" SEP":" coins")),
+      spent + " SEP spent · " + remaining + " SEP unspent · "+bill().coins+" coins after conversion/purchases"].join("\n");
   }
   // An allocation made at a different rank has a different point budget.
   if (!tiers[h.tier] || tiers[h.tier].name !== rules.lockedTier) h.allocations = [];
@@ -263,19 +264,9 @@ function mount(root, actor, art, origins, app) {
 
   // Opening a description never buys anything. Only Buy and Sell change the cart.
   function shopRow(r, remaining) {
-    const qty = h.cart[r.key] || 0;
-    const open = expandedName === r.key;
-    const disabled = !priced(r.price) || remaining < r.price || qty >= 9999;
-    const price = priced(r.price) ? r.price + 'c' : 'Ask GM';
-    const label = esc(r.n);
-    const key = esc(r.key);
-    return '<div class="shop-row option-row ' + (qty ? 'picked' : '') + '">' +
-      '<button class="row-toggle" data-a="expand" data-v="' + key + '" aria-expanded="' + open + '" aria-label="Details for ' + label + '">' + (open ? '▾' : '▸') + '</button>' +
-      '<button class="row-name" data-a="expand" data-v="' + key + '">' + cardImg(r) + '<b>' + label + '</b></button>' +
-      '<span class="gold">' + price + '</span>' +
-      '<div class="trade"><button data-a="sell" data-v="' + key + '" aria-label="Sell one ' + label + '" ' + (qty ? '' : 'disabled') + '>Sell</button>' +
-      '<b>' + qty + '</b><button data-a="buy" data-v="' + key + '" aria-label="Buy one ' + label + '" ' + (disabled ? 'disabled' : '') + '>Buy</button></div>' +
-      (open ? '<div class="row-body">' + esc(r.d || 'No description supplied.') + (qty ? '<p>Subtotal · ' + (qty*r.price) + 'c</p>' : '') + '</div>' : '') + '</div>';
+    const open = expandedName === r.key, label=esc(r.n), key=esc(r.key);
+    const trade=(mode,price,limit)=>{const id=mode+':'+r.gearKey,qty=h.cart[id]||0,available=mode==='sep'?remaining:bill().coins,disabled=available<price||qty>=limit;return '<div class="trade"><small>'+price+(mode==='sep'?' SEP':' coins')+'</small><button data-a="sell" data-v="'+esc(id)+'" '+(qty?'':'disabled')+'>−</button><b>'+qty+'</b><button data-a="buy" data-v="'+esc(id)+'" '+(disabled?'disabled':'')+'>+</button></div>';};
+    return '<div class="shop-row option-row"><button class="row-toggle" data-a="expand" data-v="'+key+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button><button class="row-name" data-a="expand" data-v="'+key+'">'+cardImg(r)+'<b>'+label+'</b></button><span class="gold">'+esc(r.gearCategory||r.t)+'</span>'+ (r.starter?trade('sep',r.sep,r.limit):'')+ (r.price>0?trade('coins',r.price,99):'')+(open?'<div class="row-body">'+esc(r.d)+(r.tags?'<p>'+esc(r.tags)+'</p>':'')+'</div>':'')+'</div>';
   }
   function choiceRow(r, pick, why, tag) {
     const open = expandedName === r.n;
@@ -283,9 +274,9 @@ function mount(root, actor, art, origins, app) {
     if (open && pick && r.t === 'ability' && !r.custom && r.k !== 'bond') {
       const allocation = h.allocations.find(x => x.name === r.n);
       const props = allocation ? allocation.props : {
-        P: tier().rank
+        
       };
-      const points = Object.entries(props).filter(([, n]) => n).map(([key, n]) => key + ' +' + n).join(', ');
+      const points = Object.entries(props).filter(([key,n])=>n&&!['P','Q'].includes(key)).map(([key,n])=>key+' +'+n).join(', ')||'Unspent effect points';
       upgrade = '<div class="bar">' + esc(points) + btn('upgrade', 'Adjust upgrades', r.n, 'text') + '</div>';
     }
     const status = why && !pick ? 'Locked' : pick ? '✓' : '+';
@@ -330,21 +321,16 @@ function mount(root, actor, art, origins, app) {
       out += '</section><div class="note">Choose exactly four traits in any combination. They unlock powers, specialties, and mastery options; each still uses its normal slot or advancement.</div><div class="tags">'+['',...Object.keys(GOAL_SOURCES)].map(k=>btn('filter',GOAL_SOURCES[k]||'All',k,'chip'+(filter===k?' pick':''))).join('')+'</div>';
     }
     if (i === 5 && suggest.length === 5) out += '<div class="note">Suggested for ' + esc(h.background) + ' · ' + esc(suggest.join(', ')) + '<br>' + btn('suggest', 'Use these five skills', '', 'text') + '</div>';
-    if (i === 6) out += '<div class="note">Stock powers start with points in Power. Expand a selected power to adjust its upgrades. Use Custom to design your own.</div>';
+    if (i === 6) out += '<div class="note">Abilities use Attribute + governing Skill. Expand a selected ability to assign optional effect upgrades.</div>';
     if (adding) out += '<div class="pane">' + field('customName', 'Custom ' + ['', 'ancestry', '', 'background', 'trait', '', 'power'][i], '', 'Name') + (i === 4 ? '<label class="field">Comes from<select id="from">' + Object.entries(GOAL_SOURCES).filter(([k])=>k==='universal'||k==='goal'&&h.goal||h[k]).map(([k,n]) => '<option value="'+k+'">' + esc(n) + '</option>').join('') + '</select></label>' : '') + '<div class="flex">' + btn('create', 'Use custom entry', '', 'primary') + btn('custom', 'Cancel') + '</div></div>';
     out += '<div class="sticky"><div class="bar"><input type="search" id="search" aria-label="Search" placeholder="Search ' + steps[i].toLowerCase() + '…" value="' + esc(query) + '">' + ([4, 6].includes(i) ? '<label><input id="eligible" type="checkbox" ' + (eligible ? 'checked' : '') + '> Eligible only</label>' : '') + ([1, 3, 4, 6].includes(i) ? btn('custom', adding ? 'Close' : '+ Custom', '', 'text') : '') + '</div>';
     if (i === 7) {
       const {spent, remaining, error} = bill();
       if (h.gear?.length) out += '<small>Previous wishlist · ' + esc(h.gear.join(', ')) + ' (buy separately)</small>';
-      out += '<div class="wallet" role="status"><span>Budget <b>' + h.budget + 'c</b></span><span>Spent <b>' + spent + 'c</b></span><strong class="mint">' + remaining + 'c left</strong>' +
+      out += '<div class="wallet" role="status"><span>Budget <b>' + h.budget + ' SEP</b></span><span>Spent <b>' + spent + ' SEP</b></span><strong class="mint">' + remaining + ' SEP left · '+(bill().coins??0)+' coins after conversion</strong>' +
         btn('empty','Clear cart','','text',!Object.keys(h.cart).length) + '</div>';
       if (error) out += '<small class="error">' + esc(error) + '</small>';
-      out += '<div class="tags">' + ['', 'weapon', 'armor', 'gear', 'cart'].map(k => btn('filter', k ? {
-      cart: 'In cart (' + Object.values(h.cart).reduce((n,q)=>n+q,0) + ')',
-      gear: 'Gear',
-      weapon: 'Weapons',
-      armor: 'Armor'
-    }[k] : 'All', k, 'chip' + (filter === k ? ' pick' : ''))).join('') + '</div>';
+      out += '<div class="tags">' + ['', 'Weapons', 'Armor', 'Gear', 'Misc', 'Magic', 'Technology', 'cart'].map(k => btn('filter', k === 'cart' ? 'In cart ('+Object.values(h.cart).reduce((n,q)=>n+q,0)+')' : k || 'All', k, 'chip' + (filter === k ? ' pick' : ''))).join('') + '</div>';
       return out + '</div><div id="results" class="choice-list"></div>';
     }
     out += '<div class="tags">' + (limit ? '<small>' + chosen.length + ' / ' + limit + ' chosen</small>' : '') + chosen.filter(Boolean).map(n => {
@@ -363,7 +349,7 @@ function mount(root, actor, art, origins, app) {
       suggest = suggested();
     const remaining = i === 7 ? bill().remaining : 0;
     let pool = i === 7 ? rows.filter(r => ['weapon','armor','gear'].includes(r.t) && r.n !== 'Unarmed'
-      && (!filter || (filter === 'cart' ? h.cart[r.key] : r.t === filter))) :
+      && (!filter || (filter === 'cart' ? (h.cart['sep:'+r.gearKey]||h.cart['coins:'+r.gearKey]) : r.gearCategory === filter))) :
       [...h.custom, ...rows].filter(r => r.t === t);
     if (i === 7 && filter === 'cart' && !pool.length) {
       $('#results').innerHTML = '<div class="pane">Your cart is empty. Choose All to browse equipment.</div>';
@@ -447,7 +433,7 @@ function mount(root, actor, art, origins, app) {
       t = types[i];
     if (i === 7 && ['buy','sell','empty'].includes(a)) {
       if (a === 'empty') {
-        if (!confirm('Return all purchases for a full refund?')) return;
+        if (!confirm('Clear all starting equipment selections?')) return;
         h.cart = {};
         filter = query = '';
       } else {
@@ -456,7 +442,7 @@ function mount(root, actor, art, origins, app) {
         const next = {...h.cart, [v]:qty};
         if (!qty) delete next[v];
         try {
-          if (a === 'buy' && quote(next, E.catalog, h.budget).remaining < 0) return tell('Not enough coins.');
+          if (a === 'buy' && quoteCart(next,E.themedEquipment,sepConfig).remaining < 0) return tell('Not enough starting resources.');
         } catch (error) { return tell(error.message); }
         h.cart = next;
       }

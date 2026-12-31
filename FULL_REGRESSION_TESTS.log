@@ -1,0 +1,302 @@
+Deedforged | Loaded 591 items from system compendiums.
+PASS free-form abilities, approved traits, legal upgrade paths, search and category ordering.
+✔ tests/abilities.test.mjs (490.18692ms)
+✔ reusable allocations are independent per activation, validated and capped (4.887822ms)
+✔ custom separated squares and discounted templates (0.964638ms)
+✔ late Effort cannot buy Duration or modify first-round sustained plan (0.769181ms)
+✔ concentration wards and pressure bounded, no stacking; domains match (1.940595ms)
+PASS failures spend one action, two-action abilities spend two, zero blocks rolls and canceled forms cost nothing.
+PASS skill and attribute boosts, three-action payment and temporary ranks.
+PASS native movement: path costs, direct drag, keyboard fragments, prepaid Stride, next action expiration, modes, armor, terrain, checkpoints, duplicates, GM override, and outside combat.
+PASS visible defense CR badge, switch, pending roll preview/cancel, hidden token privacy, and round/combat cleanup.
+PASS 4,000 independent digital Roll evaluations, all legal faces observed; no manual/min/max options.
+✔ tests/actions.test.mjs (324.978884ms)
+✔ Animation assets reject remote paths, traversal and executable files (2.14072ms)
+✔ Only public resolved messages may play effects (0.593954ms)
+PASS 136 art paths (including werewolf placeholder), native adventure references, stock-only actor and placed token refresh, provenance, custom artwork preservation and repeat safety.
+✔ tests/artwork.test.mjs (294.119562ms)
+✔ Unified RP faces in checks and defense; trained faces stay natural (3.228428ms)
+✔ Health starts at seven, advances independently; trained attribute chosen once (1.031174ms)
+✔ Existing actor conversion preserves injury, custom maximum, earned marks and life (1.183128ms)
+✔ Mob round reset retains zero reaction; ordinary foes keep one (0.322013ms)
+✔ retired defeat PDF references migrate to universal core without touching unrelated links (4.107996ms)
+✔ zero health is incapacitation, not automatic death (1.465074ms)
+✔ boss presets generate legal new solo sources and existing portraits (93.430217ms)
+✔ invalid boss controls cannot create illegal source (1.343285ms)
+✔ boss estimate is reproducible and action tax is supported (273.64072ms)
+✔ six presets and world campaign genre mapping; manual selection overrides genre (2.196444ms)
+✔ art, season, moon, colors and custom presets round-trip without dates or events (3.63726ms)
+✔ old calendars and events migrate without date movement, event categories persist (1.046934ms)
+✔ no URL/CSS injection or invalid month/season data in appearance editor (0.910879ms)
+✔ custom week, calendar names, month lengths, epoch and simple leap interval (2.312628ms)
+✔ round-trip large dates and weekly jumps, no invalid day or epoch (0.996926ms)
+✔ public event on correct cell and invalid month edits cannot silently relocate date or events (1.316237ms)
+✔ calendar system writes only for GM; stale edits rejected; serialized changes and world persistence (10.965922ms)
+✔ Portal catch-up is capped and never removes earned marks (8.323375ms)
+✔ four sources, four slots, no quotas and no free goal traits (10.053368ms)
+Deedforged | Loaded 591 items from system compendiums.
+✔ all default goal and universal traits have a stock unlock; universal options stay accessible (177.633475ms)
+✔ persistent goals allow repeated meaningful milestones without automatic rewards (0.458395ms)
+✔ one charge, exact escalating payments, third-round expiry and no increased range tax (5.201223ms)
+✔ only actual decreased health triggers concentration and usual caps persist (2.502027ms)
+✔ GM quick recipient choice excludes sender, selects only GMs and keeps the explicit selection (24.136383ms)
+✔ v14 author field and user alias resolve with correct IDs (0.460554ms)
+✔ chat portrait prioritization, visibility and missing/deleted token tolerance (1.441704ms)
+✔ private message eligibility rejects outsiders and supports Foundry User documents (0.675775ms)
+✔ native registration uses only per-message and chat input hooks, settings registered on init (1.42476ms)
+✔ message-local renderer creates one portrait, retries broken image and preserves surrounding chat markup (5.757778ms)
+✔ compact tray increments, decrements and caps the retained pool (1.39286ms)
+✔ calculator allows only simple bounded dice and arithmetic (3.349787ms)
+✔ keypad builds valid sums and replaces the selected text (0.395785ms)
+✔ free rolls use native visibility and no character advancement or attack flags (5.130052ms)
+✔ calculator converts validated form to a native submission and preserves selected visibility (0.685599ms)
+✔ standalone dice controls remain functional without accessing native chat DOM (3.909944ms)
+✔ dice registration has exactly one hook, left-toolbar only; no native chat or sidebar inspections (1.029323ms)
+Deedforged | Loaded 591 items from system compendiums.
+PASS native delete/reset combat hooks: all PCs refresh, synthetic participants, queued turns, no duplicate linked actors, recovery settlement, no changes to Marks or other active combat.
+✔ tests/combat-end.test.mjs (636.476447ms)
+✔ bond occupies one ability slot without independent actions or properties (7.31811ms)
+✔ independent growth, parent skill, stat and movement caps (3.185112ms)
+Deedforged | Loaded 591 items from system compendiums.
+✔ stock corrections and preservation of custom weapon damage types (143.166959ms)
+Deedforged | Loaded 591 items from system compendiums.
+✔ browser indexes all three packs and leaves creation data intact (4.532797ms)
+✔ actor rank and ownership drive availability (23.921547ms)
+✔ cancel, back, obsolete entries and denied access cannot create an Item (3.451864ms)
+✔ movement and recipes still need the system's approval confirmation (3.950103ms)
+✔ origin trait requirements agree in search, eligibility and final review (32.500787ms)
+✔ player cannot self-approve gated library entry; primary GM verifies and serializes training (2.529581ms)
+✔ HUD offers exactly alphabetic Deedforged conditions and keeps core IDs hidden (22.896559ms)
+✔ Panel describes duration and derived defeat without claiming death (0.952048ms)
+✔ Optional condition animations are safe registry entries only (1.916901ms)
+✔ Stock name migration preserves marks and custom labels, skips unrelated records (1.939396ms)
+✔ Simple recipes need no specialty; complex recipes require actual training (3.017976ms)
+✔ Master recipes require actual master specialty (0.155905ms)
+✔ Natural trained matching dice adjust the group and grant extra Boosts only once it reaches CR (2.144061ms)
+✔ Matching groups cannot cascade, borrow RP/gear dice, or exceed challenges without sufficient modifier (1.059421ms)
+✔ Novice one-shot allocation limits (3.750438ms)
+✔ world and custom compendium origins use native UUIDs and images without loading hidden or unrelated items (9.012653ms)
+✔ same-name origin copies remain distinct references and legitimate linked origin is accepted (0.924593ms)
+PASS six stat defenses, fixed base, matchup-specific +1/−1, no natural-score creation, no stacking.
+✔ tests/defense-matchups.test.mjs (249.195017ms)
+✔ exact natural trained matches, RP and matchup probabilities (28.525693ms)
+✔ exact large-pool hit model counts only groups that qualify, including CR 11 and RP/gear (375.737023ms)
+✔ every stock creature has a modelable attack, without mutating content (165.919837ms)
+✔ actual health, health assumptions, current tier and actions (31.197579ms)
+✔ seeded simulation reproducible even with different batch sizes (712.433398ms)
+✔ packet H only once per attacker and target each round, armor floor and typed resistance (5.090733ms)
+✔ healing uses one successful slot, failed attempts remain available (7.307968ms)
+✔ GM risk categories include attrition and timeout, not victory alone (7.654207ms)
+✔ GM-only application, existing GM Desk, native catalog and scoped CSS (23.145879ms)
+PASS active Dodge, CR 5, defense advancement and five forged/stale request rejections.
+PASS player ordinary check and per-challenge movement/mode pacing.
+PASS mock document integration: opposed strike, shared H cap, Guard, breakthrough, turn reset, condition expiry, independent variant.
+PASS independent health Marks, 1/challenge cap, breakthroughs, zero remains zero, failure qualifies, NPC advancement disabled.
+PASS real exchange: range CR applied, 2 actions and 2 direct Marks, engaged and underpaid attacks rejected.
+PASS failed healing retry, boosted V on success, independent PH/MH limits.
+✔ tests/engine.test.mjs (703.397841ms)
+Deedforged | Loaded 591 items from system compendiums.
+PASS all stock rules cards and catalog entries, six creature defenses, actual attack-mode matchup, typed Harm and safe legacy migration.
+✔ tests/entry-reference.test.mjs (533.921691ms)
+PASS GM immediately rolls; remote owner receives prompt and rolls; opposed CR uses same two attack dice; no duplicate roll or damage.
+PASS offline owner / GM-only defense dialog, automatic resolution, one fixed packet.
+PASS exhausted reaction skips defender prompt; failure auto-commits.
+PASS dismissed dialog can resume with identical attacker dice.
+PASS unauthorized response ignored, native roll serialization checked, altered faces rejected.
+PASS actual player attack configuration -> native attack roll -> GM document hook -> NPC defense.
+PASS area attack shares the actual rolled pool and resolves two independent targets.
+PASS immediate recovery roll does not trigger a defense or spend recipient reaction.
+PASS explicit Assist reroll is recorded and reused when the effect chooser is reopened.
+PASS first free defense, temporary reinforcement, weaker permanent switch, reuse without extra Marks, first-attack reinforcement and spent-reaction first defense.
+PASS 3-action attack consumes all actions immediately and never charges twice.
+PASS assisted choice waits for actual attacking owner, rejects outsider, GM confirms, one packet and no double action cost.
+PASS automatic standard hit applies exactly one packet without an additional GM decision.
+PASS weapon Skill and Harm boosts, one fixed damage packet and three actions paid once.
+PASS round defense badge from validated native response before GM resolution, then clears next round.
+PASS player consumable payment reduces Actions immediately, GM consumes receipt without double charging.
+PASS three-round charge: 3+2+3 actions, physical concentration, zero-cost release, one roll and one capped advancement award.
+PASS failed mental concentration cancels without refunds or advancement.
+PASS owner concentration dialog, independently validated native response, pressure and loss without additional penalty.
+PASS weapon sweep: reusable allocation, broad dice, single payment, independent targets and one award to each progression track.
+✔ tests/exchange.test.mjs (510.502835ms)
+Deedforged | Loaded 591 items from system compendiums.
+✔ companion penalty does not stack injury; movement and marks share core ranks (1.556115ms)
+✔ craft progress only full successes; two periods per day; construction uses full day (0.277189ms)
+✔ seven native book packages agree with shared catalog and asset paths (8.581299ms)
+✔ all new powers at Raw Potential with eligible property codes and named parent (12.618152ms)
+✔ a meaningful breakthrough exposes only monotonic final Skill pool choices; selection persists and clears (3.289759ms)
+✔ Ability ranks supply reusable points instead of pending permanent selections (0.378367ms)
+✔ Attribute rank 2/4/6 slots, rank 8 mastery, active prerequisites and automatic slot clearing (9.228455ms)
+✔ Five trained d4s cannot automatically overcome CR 11; RP never matches (12.175581ms)
+Deedforged | Loaded 8 items from system compendiums.
+✔ returns independent Item creation data from all system packs (30.233439ms)
+✔ missing pack rejects without mixing or falling back (2.102299ms)
+✔ denied pack rejects without mixing or falling back (0.329121ms)
+✔ empty pack rejects without mixing or falling back (0.876759ms)
+✔ partial pack rejects without mixing or falling back (0.176943ms)
+✔ duplicate pack rejects without mixing or falling back (0.335066ms)
+✔ invalid pack rejects without mixing or falling back (1.403179ms)
+✔ unavailable collection fails with an actionable message (0.231387ms)
+PASS independent body artwork, native control order, embedded JPEG fallback, custom file fallback, hide/cleanup, ORC license access.
+✔ tests/landing-artwork-fallback.test.mjs (243.746813ms)
+PASS v14 Level artwork creation, existing blank scene repair, custom artwork preservation, GM-only restore, public journal and player access.
+✔ tests/landing.test.mjs (224.075026ms)
+PASS mastery, parent die floor, rank-based quick range, damage types, resistance and weakness, material traits, form visibility and passive gear.
+✔ tests/mastery-equipment.test.mjs (121.568364ms)
+Deedforged | Loaded 591 items from system compendiums.
+PASS complete paginated catalog, category/subcategory search, source names, safe choice markup, preserved defaults and values.
+PASS long-list filter preserves current selection, then removes nonmatching formerly selected item.
+✔ tests/menus.test.mjs (212.18973ms)
+✔ all rank 8 thresholds and all full Skill pools (7.694324ms)
+✔ ability uses full linked Skill pool, not saved P/Q; wrong specialization blocked (2.685256ms)
+✔ NPC legacy printed accuracy retained, P/Q retired and refunded (5.793326ms)
+✔ hybrid party SEP protected, shared pool budget and explicit allocations (1.30672ms)
+✔ checkout uses canonical prices, genre, caps and no free coin award (0.902554ms)
+✔ 90 talents, minimum universal counts, active/legacy and slot restrictions (2.419109ms)
+✔ curated gear categories, unique keys, kit per theme and native folder integrity (43.51031ms)
+✔ all stock nonbond powers have a governing Skill; no P/Q in migrated native data (15.188597ms)
+✔ Default Common/Human, ancestry changes, additional custom languages deduplicated (4.775834ms)
+✔ Two origin slots require real origin, not extra benefits; trait checks preserve owned powers (4.112684ms)
+✔ Power design links origin trait without an extra rank or property (2.148533ms)
+✔ GM controlled token uses token name; explicit OOC, roll and whisper are untouched (0.492861ms)
+✔ Portrait uses visible token art; hidden token, private outsider, remote paths and blind messages cannot leak (4.040146ms)
+✔ Map counters are native movable Drawings with independent persistent labels and manual bounds (0.756958ms)
+✔ Defense preserves RP rank and applies the same d4−1 rule (2.207454ms)
+✔ External book references migrate only old local PDF links and preserve page ownership (2.742406ms)
+Deedforged | Loaded 591 items from system compendiums.
+✔ Native origin packs have valid Items and resolve all trait references (253.937601ms)
+✔ downtime resets both pools exactly once, keeps claims and Defy limits (4.341546ms)
+✔ fixed costs, one effect per action, no Helping Hand, no duplicate spending (0.404956ms)
+✔ Dramatic Recovery after failure uses the successful healing slot (1.661419ms)
+✔ actor-specific acquisition queue rechecks duplicates and survives a rejection (0.559328ms)
+✔ point totals start per player; cap twice party; duplicate events prevented (1.695067ms)
+✔ auto animation chooses installed category and avoids missing/remote/loop entries (3.593085ms)
+✔ five calibrated boss arenas, exact diagonals, existing scenes untouched (1.16066ms)
+✔ power checklist requires missing details and distinguishes each named variant (22.355036ms)
+✔ validating new starter choices and optional Marks (1.064249ms)
+✔ scroll and expanded rows restore after content replacement (0.686424ms)
+✔ real subclass submission guard does not invoke Foundry close until valid or canceled (13.741846ms)
+PASS six ready-to-play heroes, five skills and three independent powers each, Rank 1 starter skills and powers, preserved gear and starting health/Guard, linked tokens, art references, and native Actor pack.
+✔ tests/pregens.test.mjs (258.648436ms)
+✔ Healing slots: failed PH attempt permits retries; actual success closes PH only (2.901512ms)
+✔ Repeated failures leave the matching track available; full targets cannot consume a slot (0.857298ms)
+✔ Language audience includes selected users and GMs; encrypted plaintext not exposed to unknown or nonrecipient (263.513267ms)
+✔ URL policy rejects executable paths, traversal, unencrypted addresses and credentials (3.107999ms)
+✔ Image hover falls back to token image without observer rights; hidden tokens never show to player (7.207946ms)
+✔ Dice tray supports arbitrary adjustable generic dice and bounds (2.280132ms)
+✔ Duplicate preview preserves actor copies, differing Marks/properties/quantity, and keeps link IDs (1.553169ms)
+Deedforged | Loaded 591 items from system compendiums.
+✔ Every canonical stock icon exists and identity is unique; character token index is complete (613.923574ms)
+PASS 26 journal pages, native UUID links, GM privacy, embedded art, safe refresh, preserved edits, and repeat refresh.
+PASS 0.1.6 journal migration, custom-page protection, map geometry, 11 perimeter walls, repeat-safe refresh.
+PASS 0.1.7 map-text migration; custom ferry schedule preserved.
+✔ tests/reedwater.test.mjs (717.646044ms)
+✔ Action and reaction corrections are bounded and independent (4.102979ms)
+✔ Separate healing pips track successful heal and failed attempts; situational reset is explicit (0.499751ms)
+✔ Ordinary check critical banner and notification report natural matches, not raw potential (7.507395ms)
+✔ Sheet contains all five resource controls and owned adjustment buttons (1.644384ms)
+✔ qualifying natural match adds to each die plus one Critical Boost per extra die (9.638827ms)
+✔ both types of armor and resistances always leave one Harm on damaging hits (39.541174ms)
+✔ any failed heal remains available, basic and greater dose have minimum 1; success closes track (0.494494ms)
+✔ language uses ten meaningful distinct scenes, only completed language is known (6.801846ms)
+✔ perfect defense is a one-use charge; no RP or equipment matches (5.88374ms)
+✔ area harm is legal independently and cannot be reused (3.645073ms)
+✔ movement, radius and recovery (2.707858ms)
+✔ Shield Block uses the broad Melee Combat rank even with a stronger specialty (37.070863ms)
+✔ recovery property cap only increases for its linked trained specialty (1.060175ms)
+PASS Raw Potential natural face minus one; same CR for all checks
+PASS 2 RP at CR3: 7 full, 5 minor, 4 fail out of 16
+PASS defender wins ties; adjusted defense faces set CR; modifiers are attack-only
+PASS each die independent; minor never accompanies full
+PASS injuries by exact fractions, floor one die, incapacity
+PASS advancement thresholds and movement
+PASS P/Q/H advancement and amplification budgets
+PASS fixed H and flat armor reduction: minimum one, mental ignores armor
+PASS one H budget across area and attacker-target per round
+Validated embedded abilities: 78
+PASS all actor catalog powers valid; 48 core creatures, 12 expansion creatures, Guardian and six pregens
+10 rules tests passed
+PASS range normal, overreach rounding, long action, and opposed CR
+PASS close quarters and point blank exception
+PASS range action cannot buy boost; temporary Range reduces CR
+PASS Recovery V: cap 2 even with boosts; one bonus on success only
+PASS Shared recipient limit: failed retries remain available, success locks
+PASS every Harm/armor combination, at least 1 PH, no depletion.
+✔ tests/rules.test.mjs (274.660845ms)
+Deedforged | Loaded 591 items from system compendiums.
+✔ Five scaling adventures are separate actual native LevelDB Adventure records, not Item catalog JSON (356.145679ms)
+PASS actual sheet section switch handler, all tabs, shared sections, owner Marks, rank crossings, ability correction confirmation and bounds.
+PASS immediate sheet action/reaction numbers and action dots refresh from the same actor document.
+✔ tests/sheet-interaction.test.mjs (155.621742ms)
+✔ sidebar diagnostic is read-only and exposes no activation or recovery functions (3.478771ms)
+✔ independent tray template and entrypoint have no sidebar DOM injection or tab hook (18.515629ms)
+PASS player-readable starter journal with four text pages and PDF, world import source, landing shortcut and bundled pack.
+✔ tests/starter-rules.test.mjs (269.86058ms)
+✔ Native starter adventures include private GM secrets, public openings and all four keyed room descriptions (84.41812ms)
+PASS native-grid adapter, gridless/units, reach, throws, long range, automatic costs, hidden/adjacent enemies, manual override and range CR.
+PASS ranged boost covers 5 ft., range tax is not a boost, melee cannot buy reach, d10 cap.
+✔ tests/targeting.test.mjs (468.998322ms)
+✔ fixed Attribute thresholds and cap (6.323843ms)
+✔ ability rolls Attribute and entire linked Skill pool, never P/Q (4.442936ms)
+✔ specialization replaces, not adds to parent pool (0.617751ms)
+✔ missing linked skill uses RP; missing assignment rejects (2.623646ms)
+✔ explicit Skill selection cannot use unrelated training (3.065934ms)
+✔ actual outcomes use one Success and subsequent Boosts (2.23732ms)
+✔ migration retains old allocation without mutation, refunds P/Q (6.011643ms)
+✔ NPC preview preserves representable old pool but requires GM approval (0.513691ms)
+✔ migration flags missing rollSkill instead of inferring parent (2.926834ms)
+✔ Attribute talents unavailable in combat, healing, ability, defense or opposition (2.814428ms)
+✔ Legacy permits existing use but refuses learning/advancement (3.646177ms)
+✔ Goal reward is shared, GM-confirmed and once per hero/adventure (0.232004ms)
+✔ Rank 0 is exactly one RP die; rank 1 automatically establishes one d4 (2.563012ms)
+✔ each Rank 2–4 allows one choice, and all ten fully invested rank/size/quantity pools are legal (1.449943ms)
+✔ choose size after buying quantity upgrades all dice in the pool (0.433167ms)
+✔ old Skills keep their current size; advance snapshot before Marks cross threshold (0.547992ms)
+✔ Mark thresholds are unchanged and cannot create rank 5 Skills (0.46996ms)
+✔ Fire Bolt and ordinary check use Reason plus Arcana only; old ability P/Q cannot enter the pool (1.22895ms)
+✔ attribute ranks 5–8 keep the fixed second die, not Skill allocations (0.30354ms)
+✔ Effort upgrades the Skill pool temporarily, respects total actions and never mutates training (0.452169ms)
+✔ ability migration refunds old die upgrades without losing legal effect purchases (0.421225ms)
+✔ unspendable or inconsistent migrated abilities require review, not silent changes (0.414905ms)
+✔ abilities may buy only effect properties; preserve spending caps and explicit eligibility (0.341652ms)
+✔ meaningful ability check earns Attribute, Skill and ability Marks once, plus parent once (0.338728ms)
+✔ Counter diameter, audience, movement and count are independent (2.213176ms)
+✔ All eighteen selectable boss special powers are legal and modeled (57.771469ms)
+✔ Point picker hides irrelevant context and validates affordability and real pending actions (0.978081ms)
+✔ Character sheet retains accessible counts and correction actions (1.128745ms)
+PASS recommended damage matches core mathematics; affordable effects, movement budget, properties, guarded undo, and tab controls.
+✔ tests/ux.test.mjs (337.662533ms)
+Deedforged | Loaded 591 items from system compendiums.
+✔ Exactly 25 nonoverlapping base skills; defense specs unlock from base (202.778659ms)
+✔ Four starter tiers and exact legal property points (5.69403ms)
+✔ Optional dice removal and compulsory minimum (1.043703ms)
+✔ Defense raw face, separate attack modifiers and shield availability (5.094156ms)
+✔ Initiative orders primary, second face then persistent random lot (0.483238ms)
+✔ All ten token HUD conditions and synchronized effects (4.10774ms)
+✔ All companion base skills accessible at RP; three native item packs (3.494523ms)
+PASS v14 registration, data models, sheet/menu parts and token defaults.
+Deedforged | Loaded 591 items from system compendiums.
+PASS prefix-aware catalog and all 656 documents imported exactly once.
+PASS actor/item sheet contexts, rank progress, v14 chat visibility.
+PASS chosen starter skills, duplicate named power variants, Rank 1, six matching pregens.
+PASS custom starting power, independent custom ability, section-filtered catalog and sheet buttons.
+PASS categorized catalog refine, pagination, back and safe cancellation.
+PASS encounter builder native GM menu, read-only party preview, canceled creation, confirmed unlinked actor copy and access gate.
+PASS origin links, permissions, renames, missing references and actor drop guard.
+✔ tests/v14.test.mjs (1547.019174ms)
+✔ Watch data remains a supported native Drawing with distinct labels and state (3.742402ms)
+✔ Watch mutations are GM only and require active scene; player hidden watch is not rendered (1.776454ms)
+✔ Fallback permits plain unhandled player wheel only on viewed ready scene (0.705406ms)
+✔ weapon points are reusable, ranked and limited to authored properties (8.275244ms)
+✔ ranged, thrown, reach, sweep and restraint eligibility are separate (0.991276ms)
+✔ martial powers cannot stack full ability and weapon rank budgets (1.947276ms)
+✔ combat always uses broad Skill, even when the specialization has a larger old die (3.899874ms)
+✔ migration credits only the highest previous weapon specialty to parent and preserves saved specialty data (1.685583ms)
+ℹ tests 203
+ℹ suites 0
+ℹ pass 203
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25988.57374

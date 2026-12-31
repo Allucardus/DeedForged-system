@@ -74,7 +74,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -87,7 +92,12 @@
           "attributes": "AGI",
           "marks": 0,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -125,7 +135,7 @@
           "rangeText": "Self",
           "area": false,
           "kind": "utility",
-          "allowed": "PR",
+          "allowed": "R",
           "marks": 0,
           "props": {
             "P": 0,
@@ -136,7 +146,13 @@
             "H": 0
           },
           "description": "It darts toward a gap or cover. CR 3: move 5 ft. through a narrow gap on success.",
-          "tags": ""
+          "tags": "",
+          "rollSkill": "Acrobatics",
+          "npcTraining": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -238,7 +254,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -251,7 +272,12 @@
           "attributes": "AGI",
           "marks": 0,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -289,7 +315,7 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 0,
           "props": {
             "P": 0,
@@ -301,7 +327,13 @@
           },
           "description": "It growls to unsettle the target. Psychic MH Harm (1 success) or distract for 1 success.",
           "tags": "",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Intimidation",
+          "npcTraining": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       }
     ],
@@ -391,7 +423,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -404,7 +441,12 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -442,10 +484,10 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -454,7 +496,26 @@
           },
           "description": "It charges and strikes with its weight. Before attack, move 5 ft.; spend 2 successes to knock prone or buy Bludgeoning PH Harm (1 success).",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Athletics",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         }
       }
     ],
@@ -546,7 +607,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -559,7 +625,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -597,10 +668,10 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "control",
-          "allowed": "PQRD",
+          "allowed": "RD",
           "marks": 30,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 1,
             "A": 0,
@@ -608,7 +679,26 @@
             "H": 0
           },
           "description": "It casts a strand of sticky silk. 2 successes restrict voluntary movement (0 ft.) until the end of the target’s next turn; 1 success distracts.",
-          "tags": "ranged"
+          "tags": "ranged",
+          "rollSkill": "Ranged Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRD"
+          }
         }
       },
       {
@@ -710,7 +800,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -723,7 +818,12 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -761,11 +861,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 60,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -773,7 +873,26 @@
           },
           "description": "It bears down with its weight. Bludgeoning PH Harm (1 success), or spend 2 successes to knock prone.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       },
       {
@@ -887,7 +1006,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -900,7 +1024,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -938,11 +1067,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -950,7 +1079,26 @@
           },
           "description": "It lunges low to bring a foe down. Bludgeoning PH Harm (1 success) or 2 successes to knock prone.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       }
     ],
@@ -1042,7 +1190,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1055,7 +1208,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1093,11 +1251,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -1105,7 +1263,26 @@
           },
           "description": "It strikes with a venomous tail. Poison PH Harm (1 success) or spend 2 successes for remove 1 physical die until the end of the target’s next turn. Poison is the damage type; impairment still costs 2 successes.",
           "tags": "",
-          "damageType": "poison"
+          "damageType": "poison",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQDH"
+          }
         }
       }
     ],
@@ -1195,7 +1372,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1208,7 +1390,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1246,11 +1433,11 @@
           "rangeText": "20 ft. natural throw",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -1258,7 +1445,26 @@
           },
           "description": "It hurls a loose stone. Bludgeoning PH Harm (1 success) or 2 successes to knock prone. Needs a loose stone.",
           "tags": "ranged",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Ranged Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       },
       {
@@ -1360,7 +1566,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1373,7 +1584,12 @@
           "attributes": "AGI",
           "marks": 0,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1411,10 +1627,10 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -1423,7 +1639,26 @@
           },
           "description": "It shouts to break focus. Psychic MH Harm (1 success) or distract for 1 success.",
           "tags": "",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Deception",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         }
       }
     ],
@@ -1513,7 +1748,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1526,7 +1766,12 @@
           "attributes": "AGI",
           "marks": 0,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1564,10 +1809,10 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "control",
-          "allowed": "PQRD",
+          "allowed": "RD",
           "marks": 30,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 1,
             "A": 0,
@@ -1575,7 +1820,26 @@
             "H": 0
           },
           "description": "It pulls a prepared snare tight. 2 successes restrain movement until the end of the target’s next turn; needs a prepared line.",
-          "tags": "ranged"
+          "tags": "ranged",
+          "rollSkill": "Survival",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRD"
+          }
         }
       }
     ],
@@ -1665,7 +1929,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1678,7 +1947,12 @@
           "attributes": "AGI",
           "marks": 0,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1812,7 +2086,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1825,7 +2104,12 @@
           "attributes": "MIG",
           "marks": 10,
           "tags": "",
-          "description": "Attack in melee; see Swordsmanship (p. 8)."
+          "description": "Attack in melee; see Swordsmanship (p. 8).",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1863,10 +2147,10 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 30,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -1875,7 +2159,26 @@
           },
           "description": "It challenges the target to shake their resolve. Psychic MH Harm (1 success) or distract; a display of resolve.",
           "tags": "",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Intimidation",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         }
       }
     ],
@@ -1965,7 +2268,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1978,7 +2286,12 @@
           "attributes": "MIG",
           "marks": 10,
           "tags": "",
-          "description": "Use Shield Combat for relevant risky tasks. Roll a fitting attribute and this skill die."
+          "description": "Use Shield Combat for relevant risky tasks. Roll a fitting attribute and this skill die.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -1992,7 +2305,12 @@
           "attributes": "MIG",
           "marks": 10,
           "tags": "",
-          "description": "Attack in melee; see Swordsmanship (p. 8)."
+          "description": "Attack in melee; see Swordsmanship (p. 8).",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2030,11 +2348,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -2042,7 +2360,26 @@
           },
           "description": "It steps into the foe with a firm strike. Bludgeoning PH Harm (1 success) or knock prone for 2 successes.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Resolve",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       }
     ],
@@ -2132,7 +2469,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2145,7 +2487,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2183,11 +2530,11 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "physical",
-          "allowed": "PQAH",
+          "allowed": "AH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 1,
             "D": 0,
@@ -2195,7 +2542,26 @@
           },
           "description": "It sweeps a wide arc through nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQAH"
+          }
         }
       }
     ],
@@ -2287,7 +2653,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2300,7 +2671,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2338,11 +2714,11 @@
           "rangeText": "Self",
           "area": false,
           "kind": "heal-ph",
-          "allowed": "PQV",
+          "allowed": "V",
           "marks": 30,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -2351,7 +2727,27 @@
           },
           "description": "It focuses on knitting its wounds. CR 3; heal PH successes + V; shared limit; cannot use after taking fire damage this round.",
           "self": true,
-          "tags": ""
+          "tags": "",
+          "rollSkill": "Medicine",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 2,
+            "allowed": "PQV"
+          }
         }
       }
     ],
@@ -2441,7 +2837,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2454,7 +2855,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2492,11 +2898,11 @@
           "rangeText": "20 ft. throw; 5 ft. radius",
           "area": true,
           "kind": "physical",
-          "allowed": "PQAH",
+          "allowed": "AH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 1,
             "D": 0,
@@ -2504,7 +2910,26 @@
           },
           "description": "It hurls stones into an area. Make one attack roll and compare it to each target separately before defense; Bludgeoning PH Harm (1 success) or prone for 2 per target. Needs loose stones.",
           "tags": "ranged",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Ranged Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQAH"
+          }
         }
       }
     ],
@@ -2598,7 +3023,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2611,7 +3041,12 @@
           "attributes": "AGI",
           "marks": 0,
           "tags": "",
-          "description": "Attack in melee; see Swordsmanship (p. 8)."
+          "description": "Attack in melee; see Swordsmanship (p. 8).",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2649,7 +3084,7 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 0,
           "props": {
             "P": 0,
@@ -2661,7 +3096,13 @@
           },
           "description": "Its bones clatter to unsettle the foe. Psychic MH Harm (1 success) or distract for 1 success.",
           "tags": "",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Intimidation",
+          "npcTraining": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       }
     ],
@@ -2755,7 +3196,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2768,7 +3214,12 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2806,10 +3257,10 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -2818,7 +3269,26 @@
           },
           "description": "It clamps onto the target. 2 successes restrain movement until the end of the target’s next turn; or buy Bludgeoning PH Harm (1 success).",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQDH"
+          }
         }
       }
     ],
@@ -2912,7 +3382,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2925,7 +3400,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -2963,11 +3443,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 60,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -2975,7 +3455,26 @@
           },
           "description": "It draws heat from the target. Cold PH Harm (1 success) or 2 successes for physical impairment (remove 1 die) until the end of the target’s next turn.",
           "tags": "",
-          "damageType": "cold"
+          "damageType": "cold",
+          "rollSkill": "Religion",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQDH"
+          }
         }
       }
     ],
@@ -3071,7 +3570,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3084,7 +3588,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Use Dodge for relevant risky tasks. Roll a fitting attribute and this skill die."
+          "description": "Use Dodge for relevant risky tasks. Roll a fitting attribute and this skill die.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3098,7 +3607,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3114,10 +3628,10 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 30,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -3126,7 +3640,26 @@
           },
           "description": "A cold hand reaches out. Cold PH Harm (1 success).",
           "tags": "",
-          "damageType": "cold"
+          "damageType": "cold",
+          "rollSkill": "Arcana",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -3142,10 +3675,10 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 60,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 1,
             "A": 0,
@@ -3154,7 +3687,26 @@
           },
           "description": "It wails in anguish. Psychic MH Harm (1 success) or distract for 1.",
           "tags": "ranged",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Performance",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -3260,7 +3812,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3273,7 +3830,12 @@
           "attributes": "MIG",
           "marks": 10,
           "tags": "",
-          "description": "Attack in melee; see Swordsmanship (p. 8)."
+          "description": "Attack in melee; see Swordsmanship (p. 8).",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3311,11 +3873,11 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRDH",
+          "allowed": "RDH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 1,
             "A": 0,
             "D": 0,
@@ -3323,7 +3885,26 @@
           },
           "description": "It speaks a hollow command. Psychic MH Harm (1 success) or spend 2 successes to impair target mental checks and defense until the end of its next turn.",
           "tags": "ranged",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Leadership",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQRDH"
+          }
         }
       }
     ],
@@ -3418,7 +3999,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3431,7 +4017,12 @@
           "attributes": "AGI",
           "marks": 30,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3469,10 +4060,10 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRDH",
+          "allowed": "RDH",
           "marks": 100,
           "props": {
-            "P": 2,
+            "P": 0,
             "Q": 0,
             "R": 1,
             "A": 0,
@@ -3481,7 +4072,26 @@
           },
           "description": "It fixes the target with an unnerving gaze. Psychic MH Harm (1 success) or 2 successes for mental impairment until the end of the target’s next turn (not mind control).",
           "tags": "ranged",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Resolve",
+          "npcTraining": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 2,
+              "Q": 0,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQRDH"
+          }
         }
       },
       {
@@ -3497,11 +4107,11 @@
           "rangeText": "Self",
           "area": false,
           "kind": "heal-ph",
-          "allowed": "PQV",
+          "allowed": "V",
           "marks": 30,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -3510,7 +4120,27 @@
           },
           "description": "It uses energy gained from feeding. CR 3; restore PH successes + V; shared limit; only after bite damage this encounter.",
           "self": true,
-          "tags": ""
+          "tags": "",
+          "rollSkill": "Stamina",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 2,
+            "allowed": "PQV"
+          }
         }
       }
     ],
@@ -3604,7 +4234,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3617,7 +4252,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3655,11 +4295,11 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRDH",
+          "allowed": "RDH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 1,
             "A": 0,
             "D": 0,
@@ -3667,7 +4307,26 @@
           },
           "description": "It speaks a curse. Psychic MH Harm (1 success) or 2 successes impair mental checks and defense until the end of the target’s next turn.",
           "tags": "ranged",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Religion",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQRDH"
+          }
         }
       }
     ],
@@ -3761,7 +4420,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3774,7 +4438,12 @@
           "attributes": "REA",
           "marks": 30,
           "tags": "",
-          "description": "Use Warding for relevant risky tasks. Roll a fitting attribute and this skill die."
+          "description": "Use Warding for relevant risky tasks. Roll a fitting attribute and this skill die.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3788,7 +4457,12 @@
           "attributes": "REA",
           "marks": 30,
           "tags": "",
-          "description": "Search clues, reconstruct events, uncover patterns."
+          "description": "Search clues, reconstruct events, uncover patterns.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3804,10 +4478,10 @@
           "rangeText": "15 ft.",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 100,
           "props": {
-            "P": 2,
+            "P": 0,
             "Q": 0,
             "R": 2,
             "A": 0,
@@ -3816,7 +4490,26 @@
           },
           "description": "It projects a beam of withering energy. Necrotic PH Harm (1 success); warded energy, not an instant death effect.",
           "tags": "ranged",
-          "damageType": "necrotic"
+          "damageType": "necrotic",
+          "rollSkill": "Religion",
+          "npcTraining": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 2,
+              "Q": 0,
+              "R": 2,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 2,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -3832,11 +4525,11 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "mental",
-          "allowed": "PQAH",
+          "allowed": "AH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 1,
             "D": 0,
@@ -3844,7 +4537,26 @@
           },
           "description": "It sends dread through an area. Roll once; compare to each target; Psychic MH Harm (1 success) or 2 successes for mental impairment per target.",
           "tags": "",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Intimidation",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQAH"
+          }
         }
       },
       {
@@ -3860,11 +4572,11 @@
           "rangeText": "Self",
           "area": false,
           "kind": "heal-mh",
-          "allowed": "PQV",
+          "allowed": "V",
           "marks": 30,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -3873,7 +4585,27 @@
           },
           "description": "It draws strength from its anchor. CR 3; restore MH successes + V; shared limit; active anchor required.",
           "self": true,
-          "tags": ""
+          "tags": "",
+          "rollSkill": "Religion",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 2,
+            "allowed": "PQV"
+          }
         }
       }
     ],
@@ -3967,7 +4699,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -3980,7 +4717,12 @@
           "attributes": "AGI",
           "marks": 0,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4018,7 +4760,7 @@
           "rangeText": "Self",
           "area": false,
           "kind": "utility",
-          "allowed": "PR",
+          "allowed": "R",
           "marks": 0,
           "props": {
             "P": 0,
@@ -4029,7 +4771,13 @@
             "H": 0
           },
           "description": "It clicks to alert linked constructs. CR 3; one success alerts nearby linked constructs, not an attack.",
-          "tags": ""
+          "tags": "",
+          "rollSkill": "Perception",
+          "npcTraining": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       }
     ],
@@ -4123,7 +4871,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4136,7 +4889,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4174,11 +4932,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 60,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -4186,7 +4944,26 @@
           },
           "description": "It drives a shield into the foe. Bludgeoning PH Harm (1 success) or push 5 ft. for 1 success.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       }
     ],
@@ -4280,7 +5057,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4293,7 +5075,12 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4331,10 +5118,10 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -4343,7 +5130,26 @@
           },
           "description": "A vine wraps around the target. Spend 2 successes to restrict movement until the end of the target’s next turn or buy Bludgeoning PH Harm (1 success).",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQDH"
+          }
         }
       },
       {
@@ -4449,7 +5255,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4462,7 +5273,12 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4500,11 +5316,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 60,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -4512,7 +5328,26 @@
           },
           "description": "Clay or mud sticks to the target. 2 successes restrain movement until the end of the target’s next turn; or Bludgeoning PH Harm (1 success).",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Athletics",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQDH"
+          }
         }
       }
     ],
@@ -4606,7 +5441,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4619,7 +5459,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4657,11 +5502,11 @@
           "rangeText": "Adjacent targets, innate slam",
           "area": true,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -4669,7 +5514,26 @@
           },
           "description": "It slams the ground around it. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Athletics",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       }
     ],
@@ -4763,7 +5627,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4776,7 +5645,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4792,10 +5666,10 @@
           "rangeText": "15 ft.",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 100,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 2,
             "A": 0,
@@ -4804,7 +5678,26 @@
           },
           "description": "It lashes out with fire. Fire PH Harm (1 success).",
           "tags": "ranged",
-          "damageType": "fire"
+          "damageType": "fire",
+          "rollSkill": "Arcana",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 2,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -4820,11 +5713,11 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "physical",
-          "allowed": "PQAH",
+          "allowed": "AH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 1,
             "D": 0,
@@ -4832,7 +5725,26 @@
           },
           "description": "It sends flames around it. Roll once; compare to each target; Fire PH Harm (1 success).",
           "tags": "",
-          "damageType": "fire"
+          "damageType": "fire",
+          "rollSkill": "Arcana",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQAH"
+          }
         }
       }
     ],
@@ -4927,7 +5839,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4940,7 +5857,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Use Dodge for relevant risky tasks. Roll a fitting attribute and this skill die."
+          "description": "Use Dodge for relevant risky tasks. Roll a fitting attribute and this skill die.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4954,7 +5876,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -4992,11 +5919,11 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRDH",
+          "allowed": "RDH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 1,
             "A": 0,
             "D": 0,
@@ -5004,7 +5931,26 @@
           },
           "description": "Water reaches out to grab a foe. Bludgeoning PH Harm (1 success) or 2 successes restrain movement until the end of the target’s next turn.",
           "tags": "ranged",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Arcana",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQRDH"
+          }
         }
       },
       {
@@ -5112,7 +6058,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5125,7 +6076,12 @@
           "attributes": "END",
           "marks": 30,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5163,11 +6119,11 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "physical",
-          "allowed": "PQAH",
+          "allowed": "AH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 1,
             "D": 0,
@@ -5175,7 +6131,26 @@
           },
           "description": "It sweeps a heavy arm across nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQAH"
+          }
         }
       }
     ],
@@ -5265,7 +6240,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5278,7 +6258,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5316,10 +6301,10 @@
           "rangeText": "15 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRDH",
+          "allowed": "RDH",
           "marks": 100,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 2,
             "A": 0,
@@ -5328,7 +6313,26 @@
           },
           "description": "It sings a jarring note. Sonic MH Harm (1 success) or spend 2 successes for mental impairment until the end of the target’s next turn.",
           "tags": "ranged",
-          "damageType": "sonic"
+          "damageType": "sonic",
+          "rollSkill": "Performance",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 2,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 1,
+            "allowed": "PQRDH"
+          }
         }
       },
       {
@@ -5430,7 +6434,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5443,7 +6452,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5481,11 +6495,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 60,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -5493,7 +6507,26 @@
           },
           "description": "It dives at its target. May first descend 5 ft.; Bludgeoning PH Harm (1 success) or 2 successes to knock prone.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -5595,7 +6628,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5608,7 +6646,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5646,11 +6689,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -5658,7 +6701,26 @@
           },
           "description": "It beats its wings into the foe. Bludgeoning PH Harm (1 success) or push 5 ft. per success.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Athletics",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       },
       {
@@ -5760,7 +6822,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5773,7 +6840,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5811,10 +6883,10 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "utility",
-          "allowed": "PQR",
+          "allowed": "R",
           "marks": 30,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 1,
             "A": 0,
@@ -5822,7 +6894,26 @@
             "H": 0
           },
           "description": "It calls to steady allies. CR 3; spend each success to grant one ally +1 to its next eligible defense score (max +1 per ally, next defense only).",
-          "tags": ""
+          "tags": "",
+          "rollSkill": "Leadership",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQR"
+          }
         }
       },
       {
@@ -5924,7 +7015,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5937,7 +7033,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -5997,11 +7098,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -6009,7 +7110,26 @@
           },
           "description": "It leaps onto a foe. Move 5 ft. before attack; Bludgeoning PH Harm (1 success) or prone for 2.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Athletics",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -6113,7 +7233,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6126,7 +7251,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6164,11 +7294,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -6176,7 +7306,26 @@
           },
           "description": "It strikes with a venomous tail. Poison PH Harm (1 success) or spend 2 successes for physical impairment (remove 1 die) until the end of the target’s next turn. Poison is the damage type; impairment still costs 2 successes.",
           "tags": "",
-          "damageType": "poison"
+          "damageType": "poison",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQDH"
+          }
         }
       },
       {
@@ -6280,7 +7429,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6293,7 +7447,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6331,11 +7490,11 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 1,
             "A": 0,
             "D": 0,
@@ -6343,7 +7502,26 @@
           },
           "description": "It breathes a short blast of flame. Fire PH Harm (1 success).",
           "tags": "ranged",
-          "damageType": "fire"
+          "damageType": "fire",
+          "rollSkill": "Stamina",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -6359,11 +7537,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -6371,7 +7549,26 @@
           },
           "description": "Its heads snap at a single foe. Piercing PH Harm (1 success); or 2 successes to knock prone.",
           "tags": "",
-          "damageType": "piercing"
+          "damageType": "piercing",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       }
     ],
@@ -6465,7 +7662,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6478,7 +7680,12 @@
           "attributes": "END",
           "marks": 30,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6516,11 +7723,11 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "physical",
-          "allowed": "PQAH",
+          "allowed": "AH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 1,
             "D": 0,
@@ -6528,7 +7735,26 @@
           },
           "description": "It sends fire across nearby targets. Roll once; compare to each area target; Fire PH Harm (1 success).",
           "tags": "",
-          "damageType": "fire"
+          "damageType": "fire",
+          "rollSkill": "Stamina",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQAH"
+          }
         }
       },
       {
@@ -6544,10 +7770,10 @@
           "rangeText": "15 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRDH",
+          "allowed": "RDH",
           "marks": 100,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 2,
             "A": 0,
@@ -6556,7 +7782,26 @@
           },
           "description": "It roars to shake courage. Psychic MH Harm (1 success) or spend 2 successes for mental impairment until the end of the target’s next turn.",
           "tags": "ranged",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Intimidation",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 2,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 1,
+            "allowed": "PQRDH"
+          }
         }
       },
       {
@@ -6658,7 +7903,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6671,7 +7921,12 @@
           "attributes": "AGI",
           "marks": 0,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6709,10 +7964,10 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "physical",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 30,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 1,
             "A": 0,
@@ -6721,7 +7976,26 @@
           },
           "description": "Its tongue lashes out and pulls. Pull target 5 ft. per success toward toad, or Bludgeoning PH Harm (1 success).",
           "tags": "reach",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -6827,7 +8101,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6840,7 +8119,12 @@
           "attributes": "END",
           "marks": 0,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6878,10 +8162,10 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
@@ -6890,7 +8174,26 @@
           },
           "description": "Its mass spreads around the target. 2 successes restrain movement until the end of the target’s next turn or buy Bludgeoning PH Harm (1 success).",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQDH"
+          }
         }
       }
     ],
@@ -6980,7 +8283,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -6993,7 +8301,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7031,11 +8344,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 60,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -7043,7 +8356,26 @@
           },
           "description": "It loops its body around the foe. Bludgeoning PH Harm (1 success) or 2 successes restrain movement until the end of the target’s next turn.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQDH"
+          }
         }
       },
       {
@@ -7145,7 +8477,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7158,7 +8495,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7196,11 +8538,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQDH",
+          "allowed": "DH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -7208,7 +8550,26 @@
           },
           "description": "It reaches out to seize the target. 2 successes restrain movement until the end of the target’s next turn; or Bludgeoning PH Harm (1 success).",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQDH"
+          }
         }
       },
       {
@@ -7224,10 +8585,10 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "utility",
-          "allowed": "PAD",
+          "allowed": "AD",
           "marks": 30,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 1,
@@ -7235,7 +8596,26 @@
             "H": 0
           },
           "description": "It releases a dark cloud of ink. CR 3 while submerged; on success, area obscured through next turn (+1 CR to visually aimed checks).",
-          "tags": ""
+          "tags": "",
+          "rollSkill": "Stamina",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PAD"
+          }
         }
       },
       {
@@ -7339,7 +8719,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7352,7 +8737,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7390,10 +8780,10 @@
           "rangeText": "15 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "marks": 100,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 2,
             "A": 0,
@@ -7402,7 +8792,26 @@
           },
           "description": "It calls to draw the target closer. Psychic MH Harm (1 success) or distract for 1; does not force suicidal action.",
           "tags": "ranged",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Deception",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 2,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
+          }
         }
       },
       {
@@ -7418,11 +8827,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -7430,7 +8839,26 @@
           },
           "description": "It pulls the target toward itself. Pull 5 ft. per success toward self, or Bludgeoning PH Harm (1 success).",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Athletics",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       },
       {
@@ -7536,7 +8964,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7549,7 +8982,12 @@
           "attributes": "REA",
           "marks": 10,
           "tags": "",
-          "description": "Use Warding for relevant risky tasks. Roll a fitting attribute and this skill die."
+          "description": "Use Warding for relevant risky tasks. Roll a fitting attribute and this skill die.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7563,7 +9001,12 @@
           "attributes": "REA",
           "marks": 10,
           "tags": "",
-          "description": "Search clues, reconstruct events, uncover patterns."
+          "description": "Search clues, reconstruct events, uncover patterns.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7579,10 +9022,10 @@
           "rangeText": "15 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRDH",
+          "allowed": "RDH",
           "marks": 100,
           "props": {
-            "P": 2,
+            "P": 0,
             "Q": 0,
             "R": 2,
             "A": 0,
@@ -7591,7 +9034,26 @@
           },
           "description": "It sends a curse at the target. Psychic MH Harm (1 success) or 2 successes for mental impairment until the end of the target’s next turn.",
           "tags": "ranged",
-          "damageType": "psychic"
+          "damageType": "psychic",
+          "rollSkill": "Arcana",
+          "npcTraining": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 2,
+              "Q": 0,
+              "R": 2,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 2,
+            "allowed": "PQRDH"
+          }
         }
       },
       {
@@ -7629,10 +9091,10 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "utility",
-          "allowed": "PAD",
+          "allowed": "AD",
           "marks": 30,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 1,
@@ -7640,7 +9102,26 @@
             "H": 0
           },
           "description": "It raises fog from the bog. CR 3; one success obscures area through next turn (+1 CR to visually aimed checks).",
-          "tags": ""
+          "tags": "",
+          "rollSkill": "Arcana",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PAD"
+          }
         }
       },
       {
@@ -7744,7 +9225,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7757,7 +9243,12 @@
           "attributes": "END",
           "marks": 10,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7795,11 +9286,11 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "physical",
-          "allowed": "PQAH",
+          "allowed": "AH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 1,
             "D": 0,
@@ -7807,7 +9298,26 @@
           },
           "description": "It sweeps its tail through nearby foes. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or prone for 2 per target.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQAH"
+          }
         }
       },
       {
@@ -7911,7 +9421,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7924,7 +9439,12 @@
           "attributes": "END",
           "marks": 30,
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -7962,11 +9482,11 @@
           "rangeText": "5 ft. radius self",
           "area": true,
           "kind": "physical",
-          "allowed": "PQAH",
+          "allowed": "AH",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 1,
             "D": 0,
@@ -7974,7 +9494,26 @@
           },
           "description": "It surges through an area. Roll once; compare to each target; Bludgeoning PH Harm (1 success) or push 5 ft. per success.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Athletics",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 1,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQAH"
+          }
         }
       },
       {
@@ -7990,10 +9529,10 @@
           "rangeText": "10 ft.",
           "area": false,
           "kind": "mental",
-          "allowed": "PQRDH",
+          "allowed": "RDH",
           "marks": 100,
           "props": {
-            "P": 2,
+            "P": 0,
             "Q": 0,
             "R": 1,
             "A": 0,
@@ -8002,7 +9541,26 @@
           },
           "description": "A deep pulse shakes the mind. Sonic MH Harm (1 success); spend 2 successes to impair mental checks and defense until the end of the target’s next turn.",
           "tags": "ranged",
-          "damageType": "sonic"
+          "damageType": "sonic",
+          "rollSkill": "Resolve",
+          "npcTraining": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 2,
+              "Q": 0,
+              "R": 1,
+              "A": 0,
+              "D": 0,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQRDH"
+          }
         }
       },
       {
@@ -8084,7 +9642,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8096,7 +9659,12 @@
           "catalog": "Stamina",
           "attributes": "END",
           "tags": "",
-          "description": "Resist fatigue, poison and hardship; Rally Breath."
+          "description": "Resist fatigue, poison and hardship; Rally Breath.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8127,17 +9695,33 @@
           "attributes": "MIG",
           "cost": 2,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "H": 1
           },
           "marks": 60,
           "area": true,
           "description": "It sweeps a lantern-lit arc around itself. Roll once; compare to each target; H1 per eligible target; 2 successes buy prone.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "H": 1
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       }
     ],
@@ -8185,7 +9769,12 @@
           "attributes": "MIG/END",
           "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8198,7 +9787,12 @@
           "attributes": "AGI",
           "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8211,7 +9805,12 @@
           "attributes": "END",
           "description": "Withstand poison, fatigue, harsh conditions; Rally Breath.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8224,7 +9823,12 @@
           "attributes": "MIG/AGI",
           "description": "Attack in melee; see Swordsmanship (p. 8).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8237,7 +9841,12 @@
           "attributes": "REA/AGI",
           "description": "Make, maintain and repair items; Repair Gear, Forge Weapon.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8283,7 +9892,7 @@
           "reaction": false,
           "attributes": "MIG",
           "description": "Touch physical harm; compatible with heavy weapon.",
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Melee Combat",
           "prereqRank": 0,
           "parent": "Melee Combat",
@@ -8296,13 +9905,28 @@
           "masterySkill": "weapon",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Melee Combat",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQ"
           }
         }
       },
@@ -8318,18 +9942,33 @@
           "parent": "Acrobatics",
           "kind": "utility",
           "cost": 1,
-          "allowed": "PQ",
+          "allowed": "",
           "baseRange": 5,
           "self": true,
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Acrobatics",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQ"
           }
         }
       },
@@ -8344,7 +9983,7 @@
           "reaction": false,
           "attributes": "END",
           "description": "Self: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Stamina",
           "prereqRank": 0,
           "parent": "Stamina",
@@ -8355,14 +9994,29 @@
           "tags": "",
           "props": {
             "V": 0,
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Stamina",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQV"
+          }
         }
       },
       {
@@ -8430,7 +10084,12 @@
           "attributes": "MIG/END",
           "description": "Resolve risky climbs, swims and leaps; speed is a separate MOV specialization (p. 10).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8443,7 +10102,12 @@
           "attributes": "AGI",
           "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8456,7 +10120,12 @@
           "attributes": "MIG/AGI",
           "description": "Attack in melee; see Swordsmanship (p. 8).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8469,7 +10138,12 @@
           "attributes": "END",
           "description": "Resist fatigue, poison and hardship; Rally Breath.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8482,7 +10156,12 @@
           "attributes": "AWA/END",
           "description": "Resist fear or influence; Focus, Center Mind.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8528,7 +10207,7 @@
           "reaction": false,
           "attributes": "MIG",
           "description": "Touch; physical damage or spend 2 successes for prone.",
-          "allowed": "PQ",
+          "allowed": "",
           "prerequisite": "Unarmed Combat",
           "prereqRank": 0,
           "parent": "Unarmed Combat",
@@ -8541,13 +10220,28 @@
           "masterySkill": "Unarmed Combat",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Melee Combat",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQ"
           }
         }
       },
@@ -8562,7 +10256,7 @@
           "reaction": false,
           "attributes": "AGI",
           "description": "On success move up to MOV through ordinary difficult terrain; no attack.",
-          "allowed": "PR",
+          "allowed": "R",
           "prerequisite": "Acrobatics",
           "prereqRank": 0,
           "parent": "Acrobatics",
@@ -8573,13 +10267,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Acrobatics",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PR"
           }
         }
       },
@@ -8594,7 +10303,7 @@
           "reaction": false,
           "attributes": "AWA",
           "description": "Self: restore 1 MH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
@@ -8605,14 +10314,29 @@
           "tags": "",
           "props": {
             "V": 0,
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Resolve",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQV"
+          }
         }
       },
       {
@@ -8680,7 +10404,12 @@
           "attributes": "AGI",
           "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8693,7 +10422,12 @@
           "attributes": "REA/AGI",
           "description": "Make, maintain and repair items; Repair Gear, Forge Weapon.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8706,7 +10440,12 @@
           "attributes": "REA/AWA",
           "description": "Search clues, reconstruct events, uncover patterns.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8719,7 +10458,12 @@
           "attributes": "AWA",
           "description": "Notice concealed threats, details or ambushes.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8732,7 +10476,12 @@
           "attributes": "REA",
           "description": "Identify or shape magic; learn offensive and utility spells.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8778,7 +10527,7 @@
           "reaction": false,
           "attributes": "REA",
           "description": "Flame Bolt: base 10 ft.; H0 packet 1; intends range.",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -8790,13 +10539,28 @@
           "damageType": "fire",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
           }
         }
       },
@@ -8811,7 +10575,7 @@
           "reaction": false,
           "attributes": "REA",
           "description": "Flame Bolt: base 10 ft.; H0 packet 1; intends Harm.",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -8823,13 +10587,28 @@
           "damageType": "fire",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
           }
         }
       },
@@ -8844,7 +10623,7 @@
           "reaction": true,
           "attributes": "REA",
           "description": "Set opposed CR from highest eligible score +1.",
-          "allowed": "PQR",
+          "allowed": "R",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -8855,13 +10634,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQR"
           }
         }
       },
@@ -8930,7 +10724,12 @@
           "attributes": "REA/AWA",
           "description": "Stabilize, treat injuries, prepare antidotes.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8943,7 +10742,12 @@
           "attributes": "AWA/REA",
           "description": "Rituals, spiritual guidance, healing and protection.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8956,7 +10760,12 @@
           "attributes": "AWA",
           "description": "Read intent, recognize manipulation, assess emotion.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8969,7 +10778,12 @@
           "attributes": "AWA/END",
           "description": "Resist fear or influence; Focus, Center Mind.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -8982,7 +10796,12 @@
           "attributes": "AWA/PRE",
           "description": "Soothe, guide or command animals.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9028,7 +10847,7 @@
           "reaction": false,
           "attributes": "AWA",
           "description": "Touch: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-          "allowed": "PQRV",
+          "allowed": "RV",
           "prerequisite": "Religion",
           "prereqRank": 0,
           "parent": "Religion",
@@ -9039,14 +10858,29 @@
           "tags": "",
           "props": {
             "V": 0,
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Religion",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRV"
+          }
         }
       },
       {
@@ -9060,7 +10894,7 @@
           "reaction": false,
           "attributes": "REA",
           "description": "Touch: restore 1 PH per full success plus V once. Shared limit; retry failed checks; stop on success. Medical kit required.",
-          "allowed": "PQV",
+          "allowed": "V",
           "prerequisite": "Medicine",
           "prereqRank": 0,
           "parent": "Medicine",
@@ -9071,14 +10905,29 @@
           "tags": "medical-kit",
           "props": {
             "V": 0,
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Medicine",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQV"
+          }
         }
       },
       {
@@ -9092,7 +10941,7 @@
           "reaction": false,
           "attributes": "AWA",
           "description": "Touch: restore 1 MH per full success plus V once. Shared limit; retry failed checks; stop on success.",
-          "allowed": "PQRV",
+          "allowed": "RV",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
@@ -9103,14 +10952,29 @@
           "tags": "",
           "props": {
             "V": 0,
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0
           },
-          "marks": 10
+          "marks": 10,
+          "rollSkill": "Resolve",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "V": 0,
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRV"
+          }
         }
       },
       {
@@ -9206,7 +11070,12 @@
           "attributes": "AGI",
           "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9219,7 +11088,12 @@
           "attributes": "MIG/AGI",
           "description": "Attack in melee; see Swordsmanship (p. 8).",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9232,7 +11106,12 @@
           "attributes": "AGI",
           "description": "Shoot or throw; Aimed Shot, Pinning Shot.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9245,7 +11124,12 @@
           "attributes": "AWA/END",
           "description": "Track creatures; find shelter, predict weather.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9258,7 +11142,12 @@
           "attributes": "REA",
           "description": "Identify or shape magic; learn offensive and utility spells.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9325,18 +11214,33 @@
           "parent": "Acrobatics",
           "kind": "utility",
           "cost": 1,
-          "allowed": "PQ",
+          "allowed": "",
           "baseRange": 5,
           "self": true,
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Acrobatics",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQ"
           }
         }
       },
@@ -9351,7 +11255,7 @@
           "reaction": false,
           "attributes": "AGI",
           "description": "On success move up to MOV through ordinary difficult terrain; no attack.",
-          "allowed": "PR",
+          "allowed": "R",
           "prerequisite": "Acrobatics",
           "prereqRank": 0,
           "parent": "Acrobatics",
@@ -9362,13 +11266,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Acrobatics",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PR"
           }
         }
       },
@@ -9383,7 +11302,7 @@
           "reaction": false,
           "attributes": "REA",
           "description": "Touch; move target 5 ft. per success or buy PH damage.",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -9395,13 +11314,28 @@
           "damageType": "force",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
           }
         }
       },
@@ -9470,7 +11404,12 @@
           "attributes": "REA",
           "description": "Identify or shape magic; learn offensive and utility spells.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9483,7 +11422,12 @@
           "attributes": "AWA/END",
           "description": "Resist fear or influence; Focus, Center Mind.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9496,7 +11440,12 @@
           "attributes": "PRE/AWA",
           "description": "Seek cooperation, broker a truce, negotiate terms.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9509,7 +11458,12 @@
           "attributes": "PRE/AGI",
           "description": "Entertain, distract, rally or convey emotion.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9522,7 +11476,12 @@
           "attributes": "PRE/AWA",
           "description": "Coordinate allies, direct groups, inspire morale.",
           "tags": "",
-          "marks": 10
+          "marks": 10,
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9568,7 +11527,7 @@
           "reaction": false,
           "attributes": "PRE",
           "description": "Touch ally; each success grants +1 to its next highest eligible defense score (max +1 per ally).",
-          "allowed": "PQRA",
+          "allowed": "RA",
           "prerequisite": "Leadership",
           "prereqRank": 0,
           "parent": "Leadership",
@@ -9579,13 +11538,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Leadership",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRA"
           }
         }
       },
@@ -9600,7 +11574,7 @@
           "reaction": false,
           "attributes": "REA/AWA",
           "description": "Touch source; create light in 5-ft. radius on success.",
-          "allowed": "PRAD",
+          "allowed": "RAD",
           "prerequisite": "Arcana",
           "prereqRank": 0,
           "parent": "Arcana",
@@ -9611,13 +11585,28 @@
           "tags": "",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Arcana",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PRAD"
           }
         }
       },
@@ -9632,7 +11621,7 @@
           "reaction": false,
           "attributes": "PRE",
           "description": "Tutorial-approved Mental Harm archetype: touch; H0: 1 MH damage packet. May disrupt a magical construct.",
-          "allowed": "PQRH",
+          "allowed": "RH",
           "prerequisite": "Resolve",
           "prereqRank": 0,
           "parent": "Resolve",
@@ -9644,13 +11633,28 @@
           "damageType": "psychic",
           "marks": 10,
           "props": {
-            "P": 1,
+            "P": 0,
             "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
             "H": 0,
             "V": 0
+          },
+          "rollSkill": "Resolve",
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 0,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 0,
+              "V": 0
+            },
+            "refunded": 1,
+            "allowed": "PQRH"
           }
         }
       },
@@ -9760,7 +11764,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9772,7 +11781,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9885,7 +11899,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -9897,7 +11916,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10010,7 +12034,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10022,7 +12051,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10135,7 +12169,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10147,7 +12186,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10260,7 +12304,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10272,7 +12321,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10385,7 +12439,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10397,7 +12456,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10510,7 +12574,12 @@
           "catalog": "Resolve",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Resist mental strain and recover composure."
+          "description": "Resist mental strain and recover composure.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10522,7 +12591,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10536,7 +12610,12 @@
           "attributes": "AWA",
           "marks": 0,
           "tags": "",
-          "description": "Read emotions and offer nonmagical mental support."
+          "description": "Read emotions and offer nonmagical mental support.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10649,7 +12728,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10661,7 +12745,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10770,7 +12859,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10782,7 +12876,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10895,7 +12994,12 @@
           "catalog": "Resolve",
           "attributes": "AWA",
           "marks": 10,
-          "description": "Resist mental strain and recover composure."
+          "description": "Resist mental strain and recover composure.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10907,7 +13011,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -10921,7 +13030,12 @@
           "attributes": "AWA",
           "marks": 10,
           "tags": "",
-          "description": "Read emotions and offer nonmagical mental support."
+          "description": "Read emotions and offer nonmagical mental support.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -11034,7 +13148,12 @@
           "catalog": "Acrobatics",
           "attributes": "AGI",
           "marks": 10,
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -11046,7 +13165,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -11159,7 +13283,12 @@
           "catalog": "Resolve",
           "attributes": "AWA",
           "marks": 30,
-          "description": "Resist mental strain and recover composure."
+          "description": "Resist mental strain and recover composure.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -11171,7 +13300,12 @@
           "catalog": "Perception",
           "attributes": "AWA",
           "marks": 0,
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 0,
+            "quantity": 0
+          }
         }
       },
       {
@@ -11185,7 +13319,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Read emotions and offer nonmagical mental support."
+          "description": "Read emotions and offer nonmagical mental support.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -11301,7 +13440,12 @@
           "attributes": "AWA",
           "marks": 30,
           "tags": "",
-          "description": "Notice concealed threats, details or ambushes."
+          "description": "Notice concealed threats, details or ambushes.",
+          "training": {
+            "version": 1,
+            "size": 2,
+            "quantity": 0
+          }
         }
       },
       {
@@ -11314,7 +13458,12 @@
           "attributes": "AGI",
           "marks": 10,
           "tags": "",
-          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling."
+          "description": "Balance, fall safely, evade; example focus: Dodge or Tumbling.",
+          "training": {
+            "version": 1,
+            "size": 1,
+            "quantity": 0
+          }
         }
       },
       {
@@ -11352,11 +13501,11 @@
           "rangeText": "Touch",
           "area": false,
           "kind": "physical",
-          "allowed": "PQH",
+          "allowed": "H",
           "marks": 100,
           "props": {
-            "P": 1,
-            "Q": 1,
+            "P": 0,
+            "Q": 0,
             "R": 0,
             "A": 0,
             "D": 0,
@@ -11364,7 +13513,26 @@
           },
           "description": "It lunges low to bring a foe down. Bludgeoning PH Harm (1 success) or 2 successes to knock prone.",
           "tags": "",
-          "damageType": "bludgeoning"
+          "damageType": "bludgeoning",
+          "rollSkill": "Melee Combat",
+          "npcTraining": {
+            "version": 1,
+            "size": 1,
+            "quantity": 1
+          },
+          "legacyUpgrade": {
+            "version": 1,
+            "props": {
+              "P": 1,
+              "Q": 1,
+              "R": 0,
+              "A": 0,
+              "D": 0,
+              "H": 2
+            },
+            "refunded": 2,
+            "allowed": "PQH"
+          }
         }
       }
     ],

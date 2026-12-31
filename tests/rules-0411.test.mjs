@@ -5,9 +5,9 @@ import * as I from "../scripts/identity.mjs";
 import * as G from "../scripts/equipment.mjs";
 import * as U from "../scripts/ux-policy.mjs";
 const d=(r,value,label="")=>({...R.die(r,label),value});
-test("critical bonus is one additional success per extra match; no face alteration",()=>{
- for(const [faces,cr,result] of [[[3,3],6,1],[[4,4],3,3],[[5,5,5],5,5],[[2,2,4,4],5,2]]){
-  const r=R.evaluate(faces.map(v=>d(3,v)),cr);assert.equal(r.successes,result);assert.deepEqual(r.faces.map(x=>x.adjusted),faces);
+test("qualifying natural match adds to each die plus one Critical Boost per extra die",()=>{
+ for(const [faces,cr,result,adjusted] of [[[3,3],6,0,[4,4]],[[4,4],3,3,[5,5]],[[5,5,5],5,5,[7,7,7]],[[2,2,4,4],5,3,[3,3,5,5]]]){
+  const r=R.evaluate(faces.map(v=>d(3,v)),cr);assert.equal(r.successes,result);assert.deepEqual(r.faces.map(x=>x.adjusted),adjusted);assert.deepEqual(r.faces.map(x=>x.value),faces);
  }
  assert.equal(R.evaluate([d(0,4),d(1,4),d(1,4,"Equipment d4")],6).critical,false);
  assert.equal(R.evaluate([d(1,4),d(1,4)],5,1,{allowCritical:false}).successes,2);

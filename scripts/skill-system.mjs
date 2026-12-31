@@ -12,7 +12,7 @@ export const cleanText=v=>typeof v==="string"&&!/\[object Object\]|^object\/obje
 export const isGeneralCheck=v=>String(v??"").trim().toLowerCase()==="general check";
 export const isBasicDefenseName=v=>Object.keys(DEFENSE_SPECIALIZATIONS).some(n=>n.toLowerCase()===String(v??"").trim().toLowerCase());
 export function startTier(name){return START_TIERS.find(t=>t.name.toLowerCase()===String(name??"novice").toLowerCase())??START_TIERS[0]}
-export function validStartProps(p,system,rank){return R.legalProps(p,{budget:rank,allowed:system.allowed,damaging:["physical","mental"].includes(system.kind)})&&Object.values(p).reduce((a,b)=>a+b,0)===rank}
+export function validStartProps(p,system,rank){return R.legalProps(p,{budget:rank,allowed:system.allowed,damaging:["physical","mental"].includes(system.kind)})&&(p.P??0)===0&&(p.Q??0)===0&&Object.values(p).reduce((a,b)=>a+b,0)<=rank}
 export function companionSkillList(learned=[]){
  const all=BASE_SKILLS.map(name=>({name,marks:0}));for(const s of learned){if(!s?.name||isGeneralCheck(s.name))continue;const i=all.findIndex(x=>x.name.toLowerCase()===s.name.toLowerCase());if(i>=0)all[i]={...s};else all.push({...s});}
  return all.sort((a,b)=>a.name.localeCompare(b.name));

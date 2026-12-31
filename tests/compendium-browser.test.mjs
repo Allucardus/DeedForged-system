@@ -1,4 +1,5 @@
 import test from "node:test";
+import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {readPackFixtures} from "./pack-fixtures.mjs";
 import * as E from "../scripts/engine.mjs";
@@ -11,8 +12,8 @@ globalThis.foundry={
   applications:{api:{DialogV2:{wait:async()=>reply}}}
 };
 globalThis.fetch=async path=>{
-  assert.match(path,/data\/(actors|journals)\.json$/);
-  return {ok:true,json:async()=>[{}]};
+  assert.match(path,/data\/(actors|journals|ability-skill-map|themed-equipment|attribute-talents)\.json$/);
+  return {ok:true,json:async()=>JSON.parse(await readFile(new URL("../data/"+path.split("/").at(-1),import.meta.url),"utf8"))};
 };
 await E.loadCatalog();
 const entries=browserEntries(E.catalog);

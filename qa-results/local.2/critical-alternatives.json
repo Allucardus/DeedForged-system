@@ -1,0 +1,2450 @@
+[
+  {
+    "ar": 1,
+    "skill": "d10",
+    "penalty": 0,
+    "pool": "d4+d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 40,
+        "current": 0.95,
+        "normal": 0.9,
+        "bonusIfNormal": 0.9,
+        "matchCR": 0.9,
+        "crit": 0.1,
+        "boostCurrent": 0.45,
+        "boostIfNormal": 0.45,
+        "boostMatchCR": 0.45
+      },
+      {
+        "cr": 5,
+        "n": 40,
+        "current": 0.7,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 40,
+        "current": 0.5,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 40,
+        "current": 0.3,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 40,
+        "current": 0.1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "d10",
+    "penalty": 1,
+    "pool": "d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 10,
+        "current": 0.8,
+        "normal": 0.8,
+        "bonusIfNormal": 0.8,
+        "matchCR": 0.8,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 5,
+        "n": 10,
+        "current": 0.6,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 10,
+        "current": 0.4,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 10,
+        "current": 0.2,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 10,
+        "current": 0,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "d10",
+    "penalty": 2,
+    "pool": "d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 10,
+        "current": 0.8,
+        "normal": 0.8,
+        "bonusIfNormal": 0.8,
+        "matchCR": 0.8,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 5,
+        "n": 10,
+        "current": 0.6,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 10,
+        "current": 0.4,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 10,
+        "current": 0.2,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 10,
+        "current": 0,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "2×d8",
+    "penalty": 0,
+    "pool": "d4+d8+d8",
+    "result": [
+      {
+        "cr": 3,
+        "n": 256,
+        "current": 1,
+        "normal": 0.96875,
+        "bonusIfNormal": 0.96875,
+        "matchCR": 0.96875,
+        "crit": 0.34375,
+        "boostCurrent": 1.359375,
+        "boostIfNormal": 1.3515625,
+        "boostMatchCR": 1.2421875
+      },
+      {
+        "cr": 5,
+        "n": 256,
+        "current": 0.90625,
+        "normal": 0.75,
+        "bonusIfNormal": 0.75,
+        "matchCR": 0.75,
+        "crit": 0.34375,
+        "boostCurrent": 0.453125,
+        "boostIfNormal": 0.4375,
+        "boostMatchCR": 0.3125
+      },
+      {
+        "cr": 7,
+        "n": 256,
+        "current": 0.6875,
+        "normal": 0.4375,
+        "bonusIfNormal": 0.4375,
+        "matchCR": 0.4375,
+        "crit": 0.34375,
+        "boostCurrent": 0.171875,
+        "boostIfNormal": 0.15625,
+        "boostMatchCR": 0.09375
+      },
+      {
+        "cr": 9,
+        "n": 256,
+        "current": 0.34375,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.34375,
+        "boostCurrent": 0.015625,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 256,
+        "current": 0.34375,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.34375,
+        "boostCurrent": 0.015625,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "2×d8",
+    "penalty": 1,
+    "pool": "d8+d8",
+    "result": [
+      {
+        "cr": 3,
+        "n": 64,
+        "current": 0.96875,
+        "normal": 0.9375,
+        "bonusIfNormal": 0.9375,
+        "matchCR": 0.9375,
+        "crit": 0.125,
+        "boostCurrent": 0.65625,
+        "boostIfNormal": 0.65625,
+        "boostMatchCR": 0.65625
+      },
+      {
+        "cr": 5,
+        "n": 64,
+        "current": 0.8125,
+        "normal": 0.75,
+        "bonusIfNormal": 0.75,
+        "matchCR": 0.75,
+        "crit": 0.125,
+        "boostCurrent": 0.3125,
+        "boostIfNormal": 0.3125,
+        "boostMatchCR": 0.3125
+      },
+      {
+        "cr": 7,
+        "n": 64,
+        "current": 0.53125,
+        "normal": 0.4375,
+        "bonusIfNormal": 0.4375,
+        "matchCR": 0.4375,
+        "crit": 0.125,
+        "boostCurrent": 0.09375,
+        "boostIfNormal": 0.09375,
+        "boostMatchCR": 0.09375
+      },
+      {
+        "cr": 9,
+        "n": 64,
+        "current": 0.125,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.125,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 64,
+        "current": 0.125,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.125,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "2×d8",
+    "penalty": 2,
+    "pool": "d8",
+    "result": [
+      {
+        "cr": 3,
+        "n": 8,
+        "current": 0.75,
+        "normal": 0.75,
+        "bonusIfNormal": 0.75,
+        "matchCR": 0.75,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 5,
+        "n": 8,
+        "current": 0.5,
+        "normal": 0.5,
+        "bonusIfNormal": 0.5,
+        "matchCR": 0.5,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 8,
+        "current": 0.25,
+        "normal": 0.25,
+        "bonusIfNormal": 0.25,
+        "matchCR": 0.25,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 8,
+        "current": 0,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 8,
+        "current": 0,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "3×d6",
+    "penalty": 0,
+    "pool": "d4+d6+d6+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 864,
+        "current": 1,
+        "normal": 0.9814814814814815,
+        "bonusIfNormal": 0.9814814814814815,
+        "matchCR": 0.9814814814814815,
+        "crit": 0.7222222222222222,
+        "boostCurrent": 2.3935185185185186,
+        "boostIfNormal": 2.372685185185185,
+        "boostMatchCR": 2.0439814814814814
+      },
+      {
+        "cr": 5,
+        "n": 864,
+        "current": 0.9722222222222222,
+        "normal": 0.7037037037037037,
+        "bonusIfNormal": 0.7037037037037037,
+        "matchCR": 0.7037037037037037,
+        "crit": 0.7222222222222222,
+        "boostCurrent": 0.9212962962962963,
+        "boostIfNormal": 0.8148148148148148,
+        "boostMatchCR": 0.4537037037037037
+      },
+      {
+        "cr": 7,
+        "n": 864,
+        "current": 0.7222222222222222,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.7222222222222222,
+        "boostCurrent": 0.1712962962962963,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 864,
+        "current": 0.7222222222222222,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.7222222222222222,
+        "boostCurrent": 0.1712962962962963,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 864,
+        "current": 0.7222222222222222,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.7222222222222222,
+        "boostCurrent": 0.1712962962962963,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "3×d6",
+    "penalty": 1,
+    "pool": "d6+d6+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 216,
+        "current": 1,
+        "normal": 0.9629629629629629,
+        "bonusIfNormal": 0.9629629629629629,
+        "matchCR": 0.9629629629629629,
+        "crit": 0.4444444444444444,
+        "boostCurrent": 1.4722222222222223,
+        "boostIfNormal": 1.462962962962963,
+        "boostMatchCR": 1.3518518518518519
+      },
+      {
+        "cr": 5,
+        "n": 216,
+        "current": 0.8888888888888888,
+        "normal": 0.7037037037037037,
+        "bonusIfNormal": 0.7037037037037037,
+        "matchCR": 0.7037037037037037,
+        "crit": 0.4444444444444444,
+        "boostCurrent": 0.5833333333333334,
+        "boostIfNormal": 0.5648148148148148,
+        "boostMatchCR": 0.4537037037037037
+      },
+      {
+        "cr": 7,
+        "n": 216,
+        "current": 0.4444444444444444,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.4444444444444444,
+        "boostCurrent": 0.027777777777777776,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 216,
+        "current": 0.4444444444444444,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.4444444444444444,
+        "boostCurrent": 0.027777777777777776,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 216,
+        "current": 0.4444444444444444,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.4444444444444444,
+        "boostCurrent": 0.027777777777777776,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "3×d6",
+    "penalty": 2,
+    "pool": "d6+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 36,
+        "current": 0.9444444444444444,
+        "normal": 0.8888888888888888,
+        "bonusIfNormal": 0.8888888888888888,
+        "matchCR": 0.8888888888888888,
+        "crit": 0.16666666666666666,
+        "boostCurrent": 0.5555555555555556,
+        "boostIfNormal": 0.5555555555555556,
+        "boostMatchCR": 0.5555555555555556
+      },
+      {
+        "cr": 5,
+        "n": 36,
+        "current": 0.6666666666666666,
+        "normal": 0.5555555555555556,
+        "bonusIfNormal": 0.5555555555555556,
+        "matchCR": 0.5555555555555556,
+        "crit": 0.16666666666666666,
+        "boostCurrent": 0.16666666666666666,
+        "boostIfNormal": 0.16666666666666666,
+        "boostMatchCR": 0.16666666666666666
+      },
+      {
+        "cr": 7,
+        "n": 36,
+        "current": 0.16666666666666666,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.16666666666666666,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 36,
+        "current": 0.16666666666666666,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.16666666666666666,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 36,
+        "current": 0.16666666666666666,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.16666666666666666,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "4×d4",
+    "penalty": 0,
+    "pool": "d4+d4+d4+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 1024,
+        "current": 1,
+        "normal": 0.96875,
+        "bonusIfNormal": 0.96875,
+        "matchCR": 0.96875,
+        "crit": 1,
+        "boostCurrent": 3.44921875,
+        "boostIfNormal": 3.384765625,
+        "boostMatchCR": 2.505859375
+      },
+      {
+        "cr": 5,
+        "n": 1024,
+        "current": 1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 1,
+        "boostCurrent": 0.94921875,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 1024,
+        "current": 1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 1,
+        "boostCurrent": 0.94921875,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 1024,
+        "current": 1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 1,
+        "boostCurrent": 0.94921875,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 1024,
+        "current": 1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 1,
+        "boostCurrent": 0.94921875,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "4×d4",
+    "penalty": 1,
+    "pool": "d4+d4+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 256,
+        "current": 1,
+        "normal": 0.9375,
+        "bonusIfNormal": 0.9375,
+        "matchCR": 0.9375,
+        "crit": 0.90625,
+        "boostCurrent": 2.265625,
+        "boostIfNormal": 2.1953125,
+        "boostMatchCR": 1.6953125
+      },
+      {
+        "cr": 5,
+        "n": 256,
+        "current": 0.90625,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.90625,
+        "boostCurrent": 0.359375,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 256,
+        "current": 0.90625,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.90625,
+        "boostCurrent": 0.359375,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 256,
+        "current": 0.90625,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.90625,
+        "boostCurrent": 0.359375,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 256,
+        "current": 0.90625,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.90625,
+        "boostCurrent": 0.359375,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 1,
+    "skill": "4×d4",
+    "penalty": 2,
+    "pool": "d4+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 64,
+        "current": 1,
+        "normal": 0.875,
+        "bonusIfNormal": 0.875,
+        "matchCR": 0.875,
+        "crit": 0.625,
+        "boostCurrent": 1.1875,
+        "boostIfNormal": 1.15625,
+        "boostMatchCR": 0.96875
+      },
+      {
+        "cr": 5,
+        "n": 64,
+        "current": 0.625,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.625,
+        "boostCurrent": 0.0625,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 64,
+        "current": 0.625,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.625,
+        "boostCurrent": 0.0625,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 64,
+        "current": 0.625,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.625,
+        "boostCurrent": 0.0625,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 64,
+        "current": 0.625,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.625,
+        "boostCurrent": 0.0625,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "d10",
+    "penalty": 0,
+    "pool": "d10+d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 100,
+        "current": 0.98,
+        "normal": 0.96,
+        "bonusIfNormal": 0.96,
+        "matchCR": 0.96,
+        "crit": 0.1,
+        "boostCurrent": 0.72,
+        "boostIfNormal": 0.72,
+        "boostMatchCR": 0.72
+      },
+      {
+        "cr": 5,
+        "n": 100,
+        "current": 0.88,
+        "normal": 0.84,
+        "bonusIfNormal": 0.84,
+        "matchCR": 0.84,
+        "crit": 0.1,
+        "boostCurrent": 0.42,
+        "boostIfNormal": 0.42,
+        "boostMatchCR": 0.42
+      },
+      {
+        "cr": 7,
+        "n": 100,
+        "current": 0.7,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.1,
+        "boostCurrent": 0.2,
+        "boostIfNormal": 0.2,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 100,
+        "current": 0.44,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.1,
+        "boostCurrent": 0.06,
+        "boostIfNormal": 0.06,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 100,
+        "current": 0.1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "d10",
+    "penalty": 1,
+    "pool": "d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 10,
+        "current": 0.8,
+        "normal": 0.8,
+        "bonusIfNormal": 0.8,
+        "matchCR": 0.8,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 5,
+        "n": 10,
+        "current": 0.6,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 10,
+        "current": 0.4,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 10,
+        "current": 0.2,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 10,
+        "current": 0,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "d10",
+    "penalty": 2,
+    "pool": "d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 10,
+        "current": 0.8,
+        "normal": 0.8,
+        "bonusIfNormal": 0.8,
+        "matchCR": 0.8,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 5,
+        "n": 10,
+        "current": 0.6,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 10,
+        "current": 0.4,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 10,
+        "current": 0.2,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 10,
+        "current": 0,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "2×d8",
+    "penalty": 0,
+    "pool": "d10+d8+d8",
+    "result": [
+      {
+        "cr": 3,
+        "n": 640,
+        "current": 1,
+        "normal": 0.9875,
+        "bonusIfNormal": 0.9875,
+        "matchCR": 0.9875,
+        "crit": 0.3,
+        "boostCurrent": 1.6125,
+        "boostIfNormal": 1.609375,
+        "boostMatchCR": 1.546875
+      },
+      {
+        "cr": 5,
+        "n": 640,
+        "current": 0.9625,
+        "normal": 0.9,
+        "bonusIfNormal": 0.9,
+        "matchCR": 0.9,
+        "crit": 0.3,
+        "boostCurrent": 0.95,
+        "boostIfNormal": 0.94375,
+        "boostMatchCR": 0.85625
+      },
+      {
+        "cr": 7,
+        "n": 640,
+        "current": 0.8125,
+        "normal": 0.6625,
+        "bonusIfNormal": 0.6625,
+        "matchCR": 0.6625,
+        "crit": 0.3,
+        "boostCurrent": 0.4,
+        "boostIfNormal": 0.390625,
+        "boostMatchCR": 0.315625
+      },
+      {
+        "cr": 9,
+        "n": 640,
+        "current": 0.475,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.3,
+        "boostCurrent": 0.0375,
+        "boostIfNormal": 0.025,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 640,
+        "current": 0.3,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.3,
+        "boostCurrent": 0.0125,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "2×d8",
+    "penalty": 1,
+    "pool": "d10+d8",
+    "result": [
+      {
+        "cr": 3,
+        "n": 80,
+        "current": 0.975,
+        "normal": 0.95,
+        "bonusIfNormal": 0.95,
+        "matchCR": 0.95,
+        "crit": 0.1,
+        "boostCurrent": 0.675,
+        "boostIfNormal": 0.675,
+        "boostMatchCR": 0.675
+      },
+      {
+        "cr": 5,
+        "n": 80,
+        "current": 0.85,
+        "normal": 0.8,
+        "bonusIfNormal": 0.8,
+        "matchCR": 0.8,
+        "crit": 0.1,
+        "boostCurrent": 0.35,
+        "boostIfNormal": 0.35,
+        "boostMatchCR": 0.35
+      },
+      {
+        "cr": 7,
+        "n": 80,
+        "current": 0.625,
+        "normal": 0.55,
+        "bonusIfNormal": 0.55,
+        "matchCR": 0.55,
+        "crit": 0.1,
+        "boostCurrent": 0.125,
+        "boostIfNormal": 0.125,
+        "boostMatchCR": 0.125
+      },
+      {
+        "cr": 9,
+        "n": 80,
+        "current": 0.3,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 80,
+        "current": 0.1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "2×d8",
+    "penalty": 2,
+    "pool": "d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 10,
+        "current": 0.8,
+        "normal": 0.8,
+        "bonusIfNormal": 0.8,
+        "matchCR": 0.8,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 5,
+        "n": 10,
+        "current": 0.6,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 10,
+        "current": 0.4,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 10,
+        "current": 0.2,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 10,
+        "current": 0,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "3×d6",
+    "penalty": 0,
+    "pool": "d10+d6+d6+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 2160,
+        "current": 1,
+        "normal": 0.9925925925925926,
+        "bonusIfNormal": 0.9925925925925926,
+        "matchCR": 0.9925925925925926,
+        "crit": 0.6111111111111112,
+        "boostCurrent": 2.525,
+        "boostIfNormal": 2.5166666666666666,
+        "boostMatchCR": 2.2907407407407407
+      },
+      {
+        "cr": 5,
+        "n": 2160,
+        "current": 0.9888888888888889,
+        "normal": 0.8814814814814815,
+        "bonusIfNormal": 0.8814814814814815,
+        "matchCR": 0.8814814814814815,
+        "crit": 0.6111111111111112,
+        "boostCurrent": 1.336111111111111,
+        "boostIfNormal": 1.2935185185185185,
+        "boostMatchCR": 0.9601851851851851
+      },
+      {
+        "cr": 7,
+        "n": 2160,
+        "current": 0.8333333333333334,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0.6111111111111112,
+        "boostCurrent": 0.2916666666666667,
+        "boostIfNormal": 0.18888888888888888,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 2160,
+        "current": 0.7222222222222222,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.6111111111111112,
+        "boostCurrent": 0.20277777777777778,
+        "boostIfNormal": 0.09444444444444444,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 2160,
+        "current": 0.6111111111111112,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.6111111111111112,
+        "boostCurrent": 0.11388888888888889,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "3×d6",
+    "penalty": 1,
+    "pool": "d10+d6+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 360,
+        "current": 1,
+        "normal": 0.9777777777777777,
+        "bonusIfNormal": 0.9777777777777777,
+        "matchCR": 0.9777777777777777,
+        "crit": 0.3333333333333333,
+        "boostCurrent": 1.4833333333333334,
+        "boostIfNormal": 1.4777777777777779,
+        "boostMatchCR": 1.3888888888888888
+      },
+      {
+        "cr": 5,
+        "n": 360,
+        "current": 0.9333333333333333,
+        "normal": 0.8222222222222222,
+        "bonusIfNormal": 0.8222222222222222,
+        "matchCR": 0.8222222222222222,
+        "crit": 0.3333333333333333,
+        "boostCurrent": 0.6833333333333333,
+        "boostIfNormal": 0.6722222222222223,
+        "boostMatchCR": 0.5611111111111111
+      },
+      {
+        "cr": 7,
+        "n": 360,
+        "current": 0.6666666666666666,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0.3333333333333333,
+        "boostCurrent": 0.08333333333333333,
+        "boostIfNormal": 0.06666666666666667,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 360,
+        "current": 0.5,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.3333333333333333,
+        "boostCurrent": 0.05,
+        "boostIfNormal": 0.03333333333333333,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 360,
+        "current": 0.3333333333333333,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.3333333333333333,
+        "boostCurrent": 0.016666666666666666,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "3×d6",
+    "penalty": 2,
+    "pool": "d10+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 60,
+        "current": 0.9666666666666667,
+        "normal": 0.9333333333333333,
+        "bonusIfNormal": 0.9333333333333333,
+        "matchCR": 0.9333333333333333,
+        "crit": 0.1,
+        "boostCurrent": 0.6,
+        "boostIfNormal": 0.6,
+        "boostMatchCR": 0.6
+      },
+      {
+        "cr": 5,
+        "n": 60,
+        "current": 0.8,
+        "normal": 0.7333333333333333,
+        "bonusIfNormal": 0.7333333333333333,
+        "matchCR": 0.7333333333333333,
+        "crit": 0.1,
+        "boostCurrent": 0.23333333333333334,
+        "boostIfNormal": 0.23333333333333334,
+        "boostMatchCR": 0.23333333333333334
+      },
+      {
+        "cr": 7,
+        "n": 60,
+        "current": 0.5,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 60,
+        "current": 0.3,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 60,
+        "current": 0.1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "4×d4",
+    "penalty": 0,
+    "pool": "d10+d4+d4+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 2560,
+        "current": 1,
+        "normal": 0.9875,
+        "bonusIfNormal": 0.9875,
+        "matchCR": 0.9875,
+        "crit": 0.94375,
+        "boostCurrent": 3.3390625,
+        "boostIfNormal": 3.31328125,
+        "boostMatchCR": 2.58203125
+      },
+      {
+        "cr": 5,
+        "n": 2560,
+        "current": 1,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0.94375,
+        "boostCurrent": 1.1390625,
+        "boostIfNormal": 0.759375,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 2560,
+        "current": 0.98125,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0.94375,
+        "boostCurrent": 0.9578125,
+        "boostIfNormal": 0.50625,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 2560,
+        "current": 0.9625,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.94375,
+        "boostCurrent": 0.7765625,
+        "boostIfNormal": 0.253125,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 2560,
+        "current": 0.94375,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.94375,
+        "boostCurrent": 0.5953125,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "4×d4",
+    "penalty": 1,
+    "pool": "d10+d4+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 640,
+        "current": 1,
+        "normal": 0.975,
+        "bonusIfNormal": 0.975,
+        "matchCR": 0.975,
+        "crit": 0.7375,
+        "boostCurrent": 2.21875,
+        "boostIfNormal": 2.190625,
+        "boostMatchCR": 1.784375
+      },
+      {
+        "cr": 5,
+        "n": 640,
+        "current": 0.9625,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0.7375,
+        "boostCurrent": 0.55625,
+        "boostIfNormal": 0.4125,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 640,
+        "current": 0.8875,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0.7375,
+        "boostCurrent": 0.43125,
+        "boostIfNormal": 0.275,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 640,
+        "current": 0.8125,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.7375,
+        "boostCurrent": 0.30625,
+        "boostIfNormal": 0.1375,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 640,
+        "current": 0.7375,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.7375,
+        "boostCurrent": 0.18125,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 4,
+    "skill": "4×d4",
+    "penalty": 2,
+    "pool": "d10+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 160,
+        "current": 1,
+        "normal": 0.95,
+        "bonusIfNormal": 0.95,
+        "matchCR": 0.95,
+        "crit": 0.4,
+        "boostCurrent": 1.225,
+        "boostIfNormal": 1.2125,
+        "boostMatchCR": 1.0625
+      },
+      {
+        "cr": 5,
+        "n": 160,
+        "current": 0.85,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0.4,
+        "boostCurrent": 0.175,
+        "boostIfNormal": 0.15,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 160,
+        "current": 0.7,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0.4,
+        "boostCurrent": 0.125,
+        "boostIfNormal": 0.1,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 160,
+        "current": 0.55,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0.4,
+        "boostCurrent": 0.075,
+        "boostIfNormal": 0.05,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 160,
+        "current": 0.4,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.4,
+        "boostCurrent": 0.025,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "d10",
+    "penalty": 0,
+    "pool": "d10+d10+d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 1000,
+        "current": 1,
+        "normal": 0.992,
+        "bonusIfNormal": 0.992,
+        "matchCR": 0.992,
+        "crit": 0.28,
+        "boostCurrent": 1.69,
+        "boostIfNormal": 1.688,
+        "boostMatchCR": 1.64
+      },
+      {
+        "cr": 5,
+        "n": 1000,
+        "current": 0.976,
+        "normal": 0.936,
+        "bonusIfNormal": 0.936,
+        "matchCR": 0.936,
+        "crit": 0.28,
+        "boostCurrent": 1.114,
+        "boostIfNormal": 1.11,
+        "boostMatchCR": 1.038
+      },
+      {
+        "cr": 7,
+        "n": 1000,
+        "current": 0.88,
+        "normal": 0.784,
+        "bonusIfNormal": 0.784,
+        "matchCR": 0.784,
+        "crit": 0.28,
+        "boostCurrent": 0.61,
+        "boostIfNormal": 0.604,
+        "boostMatchCR": 0.532
+      },
+      {
+        "cr": 9,
+        "n": 1000,
+        "current": 0.664,
+        "normal": 0.488,
+        "bonusIfNormal": 0.488,
+        "matchCR": 0.488,
+        "crit": 0.28,
+        "boostCurrent": 0.226,
+        "boostIfNormal": 0.218,
+        "boostMatchCR": 0.17
+      },
+      {
+        "cr": 11,
+        "n": 1000,
+        "current": 0.28,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.28,
+        "boostCurrent": 0.01,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "d10",
+    "penalty": 1,
+    "pool": "d10+d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 100,
+        "current": 0.98,
+        "normal": 0.96,
+        "bonusIfNormal": 0.96,
+        "matchCR": 0.96,
+        "crit": 0.1,
+        "boostCurrent": 0.72,
+        "boostIfNormal": 0.72,
+        "boostMatchCR": 0.72
+      },
+      {
+        "cr": 5,
+        "n": 100,
+        "current": 0.88,
+        "normal": 0.84,
+        "bonusIfNormal": 0.84,
+        "matchCR": 0.84,
+        "crit": 0.1,
+        "boostCurrent": 0.42,
+        "boostIfNormal": 0.42,
+        "boostMatchCR": 0.42
+      },
+      {
+        "cr": 7,
+        "n": 100,
+        "current": 0.7,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.1,
+        "boostCurrent": 0.2,
+        "boostIfNormal": 0.2,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 100,
+        "current": 0.44,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.1,
+        "boostCurrent": 0.06,
+        "boostIfNormal": 0.06,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 100,
+        "current": 0.1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "d10",
+    "penalty": 2,
+    "pool": "d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 10,
+        "current": 0.8,
+        "normal": 0.8,
+        "bonusIfNormal": 0.8,
+        "matchCR": 0.8,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 5,
+        "n": 10,
+        "current": 0.6,
+        "normal": 0.6,
+        "bonusIfNormal": 0.6,
+        "matchCR": 0.6,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 7,
+        "n": 10,
+        "current": 0.4,
+        "normal": 0.4,
+        "bonusIfNormal": 0.4,
+        "matchCR": 0.4,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 9,
+        "n": 10,
+        "current": 0.2,
+        "normal": 0.2,
+        "bonusIfNormal": 0.2,
+        "matchCR": 0.2,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      },
+      {
+        "cr": 11,
+        "n": 10,
+        "current": 0,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "2×d8",
+    "penalty": 0,
+    "pool": "d10+d10+d8+d8",
+    "result": [
+      {
+        "cr": 3,
+        "n": 6400,
+        "current": 1,
+        "normal": 0.9975,
+        "bonusIfNormal": 0.9975,
+        "matchCR": 0.9975,
+        "crit": 0.51,
+        "boostCurrent": 2.68125,
+        "boostIfNormal": 2.6784375,
+        "boostMatchCR": 2.5434375
+      },
+      {
+        "cr": 5,
+        "n": 6400,
+        "current": 0.99625,
+        "normal": 0.96,
+        "bonusIfNormal": 0.96,
+        "matchCR": 0.96,
+        "crit": 0.51,
+        "boostCurrent": 1.785,
+        "boostIfNormal": 1.770625,
+        "boostMatchCR": 1.540625
+      },
+      {
+        "cr": 7,
+        "n": 6400,
+        "current": 0.94375,
+        "normal": 0.7975,
+        "bonusIfNormal": 0.7975,
+        "matchCR": 0.7975,
+        "crit": 0.51,
+        "boostCurrent": 0.9375,
+        "boostIfNormal": 0.9028125,
+        "boostMatchCR": 0.6628125
+      },
+      {
+        "cr": 9,
+        "n": 6400,
+        "current": 0.7375,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.51,
+        "boostCurrent": 0.24375,
+        "boostIfNormal": 0.18,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 6400,
+        "current": 0.51,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.51,
+        "boostCurrent": 0.07125,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "2×d8",
+    "penalty": 1,
+    "pool": "d10+d10+d8",
+    "result": [
+      {
+        "cr": 3,
+        "n": 800,
+        "current": 1,
+        "normal": 0.99,
+        "bonusIfNormal": 0.99,
+        "matchCR": 0.99,
+        "crit": 0.28,
+        "boostCurrent": 1.64,
+        "boostIfNormal": 1.6375,
+        "boostMatchCR": 1.5825
+      },
+      {
+        "cr": 5,
+        "n": 800,
+        "current": 0.97,
+        "normal": 0.92,
+        "bonusIfNormal": 0.92,
+        "matchCR": 0.92,
+        "crit": 0.28,
+        "boostCurrent": 1.02,
+        "boostIfNormal": 1.015,
+        "boostMatchCR": 0.935
+      },
+      {
+        "cr": 7,
+        "n": 800,
+        "current": 0.85,
+        "normal": 0.73,
+        "bonusIfNormal": 0.73,
+        "matchCR": 0.73,
+        "crit": 0.28,
+        "boostCurrent": 0.49,
+        "boostIfNormal": 0.4825,
+        "boostMatchCR": 0.4075
+      },
+      {
+        "cr": 9,
+        "n": 800,
+        "current": 0.58,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.28,
+        "boostCurrent": 0.11,
+        "boostIfNormal": 0.1,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 800,
+        "current": 0.28,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.28,
+        "boostCurrent": 0.01,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "2×d8",
+    "penalty": 2,
+    "pool": "d10+d10",
+    "result": [
+      {
+        "cr": 3,
+        "n": 100,
+        "current": 0.98,
+        "normal": 0.96,
+        "bonusIfNormal": 0.96,
+        "matchCR": 0.96,
+        "crit": 0.1,
+        "boostCurrent": 0.72,
+        "boostIfNormal": 0.72,
+        "boostMatchCR": 0.72
+      },
+      {
+        "cr": 5,
+        "n": 100,
+        "current": 0.88,
+        "normal": 0.84,
+        "bonusIfNormal": 0.84,
+        "matchCR": 0.84,
+        "crit": 0.1,
+        "boostCurrent": 0.42,
+        "boostIfNormal": 0.42,
+        "boostMatchCR": 0.42
+      },
+      {
+        "cr": 7,
+        "n": 100,
+        "current": 0.7,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.1,
+        "boostCurrent": 0.2,
+        "boostIfNormal": 0.2,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 100,
+        "current": 0.44,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.1,
+        "boostCurrent": 0.06,
+        "boostIfNormal": 0.06,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 100,
+        "current": 0.1,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.1,
+        "boostCurrent": 0,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "3×d6",
+    "penalty": 0,
+    "pool": "d10+d10+d6+d6+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 21600,
+        "current": 1,
+        "normal": 0.9985185185185185,
+        "bonusIfNormal": 0.9985185185185185,
+        "matchCR": 0.9985185185185185,
+        "crit": 0.7666666666666667,
+        "boostCurrent": 3.6525,
+        "boostIfNormal": 3.6494444444444443,
+        "boostMatchCR": 3.3164814814814814
+      },
+      {
+        "cr": 5,
+        "n": 21600,
+        "current": 1,
+        "normal": 0.9525925925925925,
+        "bonusIfNormal": 0.9525925925925925,
+        "matchCR": 0.9525925925925925,
+        "crit": 0.7666666666666667,
+        "boostCurrent": 2.2525,
+        "boostIfNormal": 2.2075,
+        "boostMatchCR": 1.6249074074074075
+      },
+      {
+        "cr": 7,
+        "n": 21600,
+        "current": 0.9666666666666667,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.7666666666666667,
+        "boostCurrent": 0.8858333333333334,
+        "boostIfNormal": 0.7044444444444444,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 21600,
+        "current": 0.8888888888888888,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.7666666666666667,
+        "boostCurrent": 0.5636111111111111,
+        "boostIfNormal": 0.33111111111111113,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 21600,
+        "current": 0.7666666666666667,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.7666666666666667,
+        "boostCurrent": 0.28583333333333333,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "3×d6",
+    "penalty": 1,
+    "pool": "d10+d10+d6+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 3600,
+        "current": 1,
+        "normal": 0.9955555555555555,
+        "bonusIfNormal": 0.9955555555555555,
+        "matchCR": 0.9955555555555555,
+        "crit": 0.5333333333333333,
+        "boostCurrent": 2.5483333333333333,
+        "boostIfNormal": 2.5433333333333334,
+        "boostMatchCR": 2.361111111111111
+      },
+      {
+        "cr": 5,
+        "n": 3600,
+        "current": 0.9933333333333333,
+        "normal": 0.9288888888888889,
+        "bonusIfNormal": 0.9288888888888889,
+        "matchCR": 0.9288888888888889,
+        "crit": 0.5333333333333333,
+        "boostCurrent": 1.4883333333333333,
+        "boostIfNormal": 1.4627777777777777,
+        "boostMatchCR": 1.1694444444444445
+      },
+      {
+        "cr": 7,
+        "n": 3600,
+        "current": 0.9,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.5333333333333333,
+        "boostCurrent": 0.515,
+        "boostIfNormal": 0.4533333333333333,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 3600,
+        "current": 0.75,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.5333333333333333,
+        "boostCurrent": 0.265,
+        "boostIfNormal": 0.19333333333333333,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 3600,
+        "current": 0.5333333333333333,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.5333333333333333,
+        "boostCurrent": 0.08166666666666667,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "3×d6",
+    "penalty": 2,
+    "pool": "d10+d10+d6",
+    "result": [
+      {
+        "cr": 3,
+        "n": 600,
+        "current": 1,
+        "normal": 0.9866666666666667,
+        "bonusIfNormal": 0.9866666666666667,
+        "matchCR": 0.9866666666666667,
+        "crit": 0.28,
+        "boostCurrent": 1.5566666666666666,
+        "boostIfNormal": 1.5533333333333332,
+        "boostMatchCR": 1.4866666666666666
+      },
+      {
+        "cr": 5,
+        "n": 600,
+        "current": 0.96,
+        "normal": 0.8933333333333333,
+        "bonusIfNormal": 0.8933333333333333,
+        "matchCR": 0.8933333333333333,
+        "crit": 0.28,
+        "boostCurrent": 0.8633333333333333,
+        "boostIfNormal": 0.8566666666666667,
+        "boostMatchCR": 0.7633333333333333
+      },
+      {
+        "cr": 7,
+        "n": 600,
+        "current": 0.8,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.28,
+        "boostCurrent": 0.29,
+        "boostIfNormal": 0.28,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 600,
+        "current": 0.58,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.28,
+        "boostCurrent": 0.11,
+        "boostIfNormal": 0.1,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 600,
+        "current": 0.28,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.28,
+        "boostCurrent": 0.01,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "4×d4",
+    "penalty": 0,
+    "pool": "d10+d10+d4+d4+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 25600,
+        "current": 1,
+        "normal": 0.9975,
+        "bonusIfNormal": 0.9975,
+        "matchCR": 0.9975,
+        "crit": 0.971875,
+        "boostCurrent": 4.48515625,
+        "boostIfNormal": 4.477578125,
+        "boostMatchCR": 3.575078125
+      },
+      {
+        "cr": 5,
+        "n": 25600,
+        "current": 1,
+        "normal": 0.84,
+        "bonusIfNormal": 0.84,
+        "matchCR": 0.84,
+        "crit": 0.971875,
+        "boostCurrent": 2.08515625,
+        "boostIfNormal": 1.81125,
+        "boostMatchCR": 0.42
+      },
+      {
+        "cr": 7,
+        "n": 25600,
+        "current": 0.998125,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.971875,
+        "boostCurrent": 1.68703125,
+        "boostIfNormal": 1.22875,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 25600,
+        "current": 0.98875,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.971875,
+        "boostCurrent": 1.29640625,
+        "boostIfNormal": 0.625,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 25600,
+        "current": 0.971875,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.971875,
+        "boostCurrent": 0.91328125,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "4×d4",
+    "penalty": 1,
+    "pool": "d10+d10+d4+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 6400,
+        "current": 1,
+        "normal": 0.995,
+        "bonusIfNormal": 0.995,
+        "matchCR": 0.995,
+        "crit": 0.8425,
+        "boostCurrent": 3.326875,
+        "boostIfNormal": 3.3165625,
+        "boostMatchCR": 2.7484375
+      },
+      {
+        "cr": 5,
+        "n": 6400,
+        "current": 1,
+        "normal": 0.84,
+        "bonusIfNormal": 0.84,
+        "matchCR": 0.84,
+        "crit": 0.8425,
+        "boostCurrent": 1.426875,
+        "boostIfNormal": 1.275,
+        "boostMatchCR": 0.42
+      },
+      {
+        "cr": 7,
+        "n": 6400,
+        "current": 0.9775,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.8425,
+        "boostCurrent": 1.049375,
+        "boostIfNormal": 0.825,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 6400,
+        "current": 0.925,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.8425,
+        "boostCurrent": 0.701875,
+        "boostIfNormal": 0.4,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 6400,
+        "current": 0.8425,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.8425,
+        "boostCurrent": 0.384375,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  },
+  {
+    "ar": 8,
+    "skill": "4×d4",
+    "penalty": 2,
+    "pool": "d10+d10+d4+d4",
+    "result": [
+      {
+        "cr": 3,
+        "n": 1600,
+        "current": 1,
+        "normal": 0.99,
+        "bonusIfNormal": 0.99,
+        "matchCR": 0.99,
+        "crit": 0.58,
+        "boostCurrent": 2.2825,
+        "boostIfNormal": 2.27125,
+        "boostMatchCR": 1.98125
+      },
+      {
+        "cr": 5,
+        "n": 1600,
+        "current": 0.985,
+        "normal": 0.84,
+        "bonusIfNormal": 0.84,
+        "matchCR": 0.84,
+        "crit": 0.58,
+        "boostCurrent": 0.8975,
+        "boostIfNormal": 0.84,
+        "boostMatchCR": 0.42
+      },
+      {
+        "cr": 7,
+        "n": 1600,
+        "current": 0.91,
+        "normal": 0.64,
+        "bonusIfNormal": 0.64,
+        "matchCR": 0.64,
+        "crit": 0.58,
+        "boostCurrent": 0.5725,
+        "boostIfNormal": 0.5,
+        "boostMatchCR": 0.2
+      },
+      {
+        "cr": 9,
+        "n": 1600,
+        "current": 0.775,
+        "normal": 0.36,
+        "bonusIfNormal": 0.36,
+        "matchCR": 0.36,
+        "crit": 0.58,
+        "boostCurrent": 0.3075,
+        "boostIfNormal": 0.22,
+        "boostMatchCR": 0.06
+      },
+      {
+        "cr": 11,
+        "n": 1600,
+        "current": 0.58,
+        "normal": 0,
+        "bonusIfNormal": 0,
+        "matchCR": 0,
+        "crit": 0.58,
+        "boostCurrent": 0.1025,
+        "boostIfNormal": 0,
+        "boostMatchCR": 0
+      }
+    ]
+  }
+]
