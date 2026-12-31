@@ -570,3 +570,63 @@
 .df-actor-layout .df-group[data-df-group="skill,specialization"] .df-compact > summary:hover {
   background: var(--df-theme-primary, #172831);
 }
+
+/* Keep the GM controls in the same row until the trait needs the space. */
+.df-actor-layout .df-identity-tab {
+  --origin-edge:var(--df-theme-border,#46585e);
+  --origin-accent:var(--df-theme-accent,#efc788);
+  --origin-active:var(--df-theme-highlight,#82decb);
+  --origin-muted:var(--df-theme-muted,#bcd0d6);
+  --origin-bg:var(--df-theme-primary,#172831);
+  --origin-row:var(--df-theme-secondary,#283941);
+  --origin-text:var(--df-theme-text,#f6f2e7);
+  container: identity / inline-size;
+}
+.df-identity-tab .df-identity-panel {
+  color:var(--origin-text);
+  background:var(--origin-bg);
+  border:1px solid var(--origin-edge);
+  font:13px/1.45 var(--df-theme-body,system-ui,sans-serif);
+  overflow-wrap:anywhere;
+}
+.df-identity-tab .df-identity-panel :is(h2,h3) {
+  color:var(--origin-accent);
+  font:600 16px/1.35 var(--df-theme-heading,Georgia,serif);
+  margin:10px 0 5px;
+}
+.df-identity-tab .df-identity-panel h2 { margin-top:0; border-color:var(--origin-edge); }
+.df-identity-tab .df-identity-panel :is(input,select,textarea,button) {
+  background:var(--origin-row);
+  color:var(--origin-text);
+  border-color:var(--origin-edge);
+}
+.df-identity-tab .df-identity-panel :is(button:hover,button:focus-visible) { border-color:var(--origin-active); }
+.df-identity-tab button.df-primary { background:var(--origin-accent);color:#18232a; }
+.df-identity-tab .df-trait-line button { background:var(--origin-bg); }
+.df-identity-tab .df-identity-panel :is(p,small,.df-field>span) { color:var(--origin-muted); }
+.df-identity-tab .df-identity-panel p { margin:5px 0; }
+.df-identity-tab .df-trait-heading,.df-identity-tab .df-trait-line {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+}
+.df-identity-tab .df-trait-heading {
+  justify-content:space-between; padding-top:10px; margin-top:12px; border-top:1px solid var(--origin-edge);
+}
+.df-identity-tab .df-trait-heading h3 { margin:0; }
+.df-identity-tab .df-trait-heading span,.df-identity-tab .df-trait-line small {
+  color:var(--origin-muted); font:12px var(--df-theme-body,system-ui,sans-serif); margin-left:9px;
+}
+.df-identity-tab .df-trait-board button { flex:none;width:auto;min-height:28px; }
+.df-identity-tab .df-trait-line {
+  margin:5px 0; padding:7px 10px; background:var(--origin-row); border-radius:5px;
+  border-left:3px solid var(--origin-active);
+}
+.df-identity-tab .df-trait-line>div { min-width:0;flex:1 1 200px; }
+.df-identity-tab .df-trait-line.df-legacy { border-color:var(--origin-accent); }
+.df-identity-tab .df-trait-links { color:var(--origin-active);font-size:12px; }
+.df-identity-tab .df-legacy .df-trait-links,.df-identity-tab .df-trait-board .df-trait-alert { color:var(--origin-accent); }
+.df-identity-tab summary { cursor:pointer;color:var(--origin-accent);font-weight:600; }
+.df-identity-tab details { margin-top:10px; }
+@container identity (max-width:490px) {
+  .df-identity-tab .df-trait-line>div { flex-basis:100%; }
+  .df-identity-tab .df-identity-panel :is(.df-grid2,.df-origin-trait) { grid-template-columns:minmax(0,1fr); }
+}
