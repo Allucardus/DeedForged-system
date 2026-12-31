@@ -3,7 +3,20 @@
   {{#if sourceBook}}<p><small>{{sourceBook}}</small></p>{{/if}}
   {{#if companion}}<div class="df-panel"><b>{{rank}} · {{die}} · {{sys.marks}} Marks</b><p>One active companion shares the hero’s action and reaction pool. GM approves tricks and command tradition.</p><div class="df-grid2"><label>Marks<input type="number" min="0" max="100" name="system.marks" value="{{sys.marks}}"></label><label>Vitality<input type="number" min="0" max="{{sys.vitMax}}" name="system.vit" value="{{sys.vit}}"></label><label>Max Vit<input type="number" min="4" max="6" name="system.vitMax" value="{{sys.vitMax}}"></label><label>Command skill<input name="system.commandSkill" value="{{sys.commandSkill}}"></label><label>Kind<input name="system.companionKind" value="{{sys.companionKind}}"></label><label>Modes<input name="system.modeText" value="{{sys.modeText}}"></label><label><input type="checkbox" name="system.canStrike" {{checked sys.canStrike}}> Can Strike</label><label>Learned tricks (GM)<input name="system.learnedTricks" value="{{sys.learnedTricks}}" {{#unless gm}}disabled{{/unless}}></label></div></div>{{/if}}
   {{#if project}}<div class="df-panel"><b>Craft progress</b><div class="df-grid2"><label>Product name<input name="system.projectProduct" value="{{sys.projectProduct}}"></label><label>Product type<input name="system.projectType" value="{{sys.projectType}}"></label><label>Recipe rank<input type="number" min="0" max="4" name="system.recipeRank" value="{{sys.recipeRank}}"></label><label>Recipe CR<input type="number" min="1" max="20" name="system.recipeCR" value="{{sys.recipeCR}}"></label><label>Goal<input type="number" min="1" max="6" name="system.recipeGoal" value="{{sys.recipeGoal}}"></label><label>Points<input type="number" min="0" max="6" name="system.projectPoints" value="{{sys.projectPoints}}"></label><label>Materials (coins)<input type="number" min="0" name="system.materialCost" value="{{sys.materialCost}}"></label><label>Period (1/4/8h)<input type="number" min="1" max="8" name="system.workHours" value="{{sys.workHours}}"></label><label><input type="checkbox" name="system.projectPaid" {{checked sys.projectPaid}}> Materials paid</label><label><input type="checkbox" name="system.projectClaimed" {{checked sys.projectClaimed}}> Product claimed</label></div></div>{{/if}}
-  {{#if skill}}<div class="df-panel"><b>{{rank}} · {{die}}</b><label>Cumulative Marks <input type="number" name="system.marks" value="{{sys.marks}}" min="0" max="100"></label></div>{{/if}}
+  {{#if skill}}
+    <div class="df-panel">
+      <b>{{rank}} · {{die}}</b>
+      {{#if actorSkill}}
+        <span>{{sys.marks}} cumulative Marks</span>
+        {{#if owner}}
+          <button type="button" data-action="editMarks">Edit Marks</button>
+          {{#if pending}}<button type="button" class="df-primary" data-action="upgrade">Choose dice pool</button>{{/if}}
+        {{/if}}
+      {{else}}
+        <label>Cumulative Marks <input type="number" name="system.marks" value="{{sys.marks}}" min="0" max="100"></label>
+      {{/if}}
+    </div>
+  {{/if}}
   {{#if ability}}<div class="df-panel"><b>{{rank}} · {{sys.marks}} cumulative Marks</b>{{#if pending}}<button class="df-primary" type="button" data-action="upgrade">Spend {{pending}} unspent rank(s)</button>{{/if}}<div class="df-grid3">{{#each properties}}<label>{{label}} ({{key}})<input type="number" name="system.props.{{key}}" min="0" max="{{max}}" value="{{value}}" {{#unless ../gm}}disabled{{/unless}}></label>{{/each}}</div><small>P/Q/R/A/D/H/V; Q cannot exceed P. V max 2; total ≤ earned rank, max 4.</small></div>{{/if}}
   {{#if mode}}<label>Mode Marks<input type="number" name="system.modeMarks" min="0" max="55" value="{{sys.modeMarks}}"></label>{{/if}}
   <div class="df-grid2">

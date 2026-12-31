@@ -491,3 +491,82 @@
   .df-play-search {padding:8px}
   .df-play-heading {padding:8px}
 }
+
+/* Growth shares the active sheet theme, including themes supplied by modules. */
+.df-actor-layout .df-growth {
+  --growth-line: var(--df-theme-border, #46585e);
+  --growth-muted: var(--df-theme-muted, #bcd0d6);
+  color: var(--df-theme-text, #f6f2e7);
+  font: 13px/1.45 var(--df-theme-body, system-ui, sans-serif);
+  min-width: 0;
+}
+.df-actor-layout .df-growth h2, .df-learned-talents > details > summary {
+  color: var(--df-theme-accent, #efc788);
+  font: 600 16px/1.35 var(--df-theme-heading, Georgia, serif);
+}
+.df-growth .df-growth-help, .df-growth .df-growth-title small {
+  color: var(--growth-muted);
+  font-size: 12px;
+}
+.df-growth .df-growth-help { margin: 6px 0 10px; }
+.df-growth .df-growth-row:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  background: var(--df-theme-secondary, #283941);
+  border: 1px solid var(--growth-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 5px 0;
+}
+.df-growth .df-growth-title { flex: 1 1 182px; min-width: 0; overflow-wrap: anywhere; }
+.df-growth .df-growth-title small { display: block; }
+.df-growth .df-growth-title p { margin: 5px 0; }
+.df-growth summary { cursor: pointer; }
+.df-growth .df-growth-row :is(select, button) { width: auto; flex: none; margin: 0; min-height: 29px; }
+.df-growth .df-growth-row select {
+  background-color: var(--df-theme-primary, #172831);
+  color: var(--df-theme-text, #f6f2e7);
+  border: 1px solid var(--growth-line);
+  padding-inline: 6px;
+}
+.df-actor-layout .df-pool-value, .df-actor-layout .df-pool-next {
+  color: var(--df-theme-highlight, #82decb);
+  font-variant-numeric: tabular-nums;
+}
+.df-pool-next button { margin-left: 8px; }
+.df-actor-layout .df-attr > b { font-size: clamp(15px, 2.2cqi, 21px); }
+.df-actor-layout .df-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 101px), 1fr)); }
+.df-actor-layout .df-sheet-stats h2 { color: var(--df-theme-accent, #efc788); }
+.df-actor-layout .df-attr,
+.df-actor-layout .df-group[data-df-group="skill,specialization"] {
+  background: var(--df-theme-secondary, #283941);
+  color: var(--df-theme-text, #f6f2e7);
+  border-color: var(--df-theme-border, #46585e);
+}
+.df-actor-layout .df-attr > b { color: var(--df-theme-highlight, #82decb); }
+.df-actor-layout .df-attr :is(small,label) { color: var(--df-theme-muted, #bcd0d6); }
+.df-actor-layout :is(.df-attr,.df-growth) :is(button,input) {
+  background: var(--df-theme-primary, #172831);
+  border-color: var(--df-theme-border, #46585e);
+  color: var(--df-theme-text, #f6f2e7);
+}
+.df-actor-layout .df-growth .df-primary {
+  background: var(--df-theme-accent, #efc788);
+  color: #18232a;
+}
+.df-actor-layout :is(.df-attr,.df-growth) button:hover {
+  border-color: var(--df-theme-highlight, #82decb);
+  filter: brightness(1.15);
+}
+.df-actor-layout .df-group[data-df-group="skill,specialization"] > :is(summary,.df-columns) {
+  background: var(--df-theme-primary, #172831);
+  color: var(--df-theme-accent, #efc788);
+}
+.df-actor-layout .df-group[data-df-group="skill,specialization"] .df-compact > summary {
+  color: var(--df-theme-text, #f6f2e7);
+}
+.df-actor-layout .df-group[data-df-group="skill,specialization"] .df-compact > summary:hover {
+  background: var(--df-theme-primary, #172831);
+}

@@ -1,3 +1,4 @@
+import {syncSkillMarks} from "./sheet-growth.mjs";
 import {installThemes} from "./themes.mjs";
 import * as NR from "./next-rules.mjs";
 import * as UR from "./unified-runtime.mjs";
@@ -293,6 +294,12 @@ Hooks.on("preCreateItem",(i)=>{
  if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability property allocation.");return false;}
 });
 Hooks.on("preUpdateItem",(i,change)=>{
+ try {
+  syncSkillMarks(i,change);
+ } catch (error) {
+  ui.notifications.warn(error.message);
+  return false;
+ }
  if(i.type==="companion"){const m=foundry.utils.mergeObject(i.toObject(),foundry.utils.expandObject(change),{inplace:false}).system;if(m.vit>m.vitMax)foundry.utils.setProperty(change,"system.vit",m.vitMax);}
  if(!["ability","specialization"].includes(i.type))return;
  const proposed=foundry.utils.mergeObject(i.toObject(),foundry.utils.expandObject(change),{inplace:false});

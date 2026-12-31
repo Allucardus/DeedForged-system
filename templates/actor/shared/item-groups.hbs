@@ -1,13 +1,13 @@
   {{#each groups}}
     <details data-df-tab="{{tab}}" data-df-group="{{types}}" class="df-group" hidden {{#if items}}open{{/if}}><summary>{{title}} <span>{{items.length}}</span></summary>
     {{#if ../owner}}<div class="df-section-actions">{{#each addTypes}}<button type="button" data-action="newitem" data-type="{{type}}"><i class="fa-solid fa-plus"></i> Add {{label}}</button>{{/each}}{{#unless companionGroup}}<button type="button" data-action="learn" data-types="{{types}}"><i class="fa-solid fa-book-open"></i> Browse library</button>{{/unless}}</div>{{/if}}
-    {{#if compactGroup}}<div class="df-columns"><strong>Name</strong><span>Rank</span><span>Marks</span><span>Actions</span></div>{{/if}}
+    {{#if compactGroup}}<div class="df-columns"><strong>Name</strong><span>{{#if skillGroup}}Rank / pool{{else}}Rank{{/if}}</span><span>Marks</span><span>Actions</span></div>{{/if}}
     {{#each items}}
       {{#if compact}}
       <details class="df-itemrow df-compact" data-item-id="{{id}}" data-df-search-row>
         <summary title="Show or hide details">
-          <strong>{{name}}{{#if pending}} <em class="df-badge">{{pending}} upgrade!</em>{{/if}}</strong>
-          <span class="df-rank" title="Rank {{rank}}">{{rankName}} · {{die}}</span>
+          <strong>{{name}}{{#if pending}} <em class="df-badge" title="Unspent ranks · {{pending}}">↑ {{pending}}</em>{{/if}}</strong>
+          <span class="df-rank" title="Rank {{rank}}">{{#if ../skillGroup}}{{rank}} {{rankName}} · <b class="df-pool-value">{{die}}</b>{{else}}{{rankName}} · {{die}}{{/if}}</span>
           <span class="df-mark-cell">
             {{#if ../../owner}}
               <button type="button" class="df-count" data-action="editMarks" title="Edit marks for {{name}}">{{marks}} / {{#if progress.maxed}}Max{{else}}{{progress.next}}{{/if}}</button>
@@ -29,9 +29,16 @@
           {{#if ability}}
             {{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}}{{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}
           {{else}}
-            {{attributes}}{{#if parentLabel}} · {{parentLabel}}{{/if}}
+            {{#if weaponPoints}}<b>{{properties}}</b> · Use the governing combat skill for the roll. {{/if}}
+            {{#if skillPool}}<b>Skill pool {{die}}</b> · {{/if}}{{attributes}}{{#if parentLabel}} · {{parentLabel}}{{/if}}
           {{/if}}
           {{#if originTrait}}<span class="df-trait {{#if originLocked}}df-origin-locked{{/if}}" title="Origin trait prerequisite">Requires {{originTrait}}{{#if originLocked}} · Locked{{/if}}</span>{{/if}}{{#each traitBadges}}<span class="df-trait" tabindex="0" data-tooltip="{{description}}" title="{{description}}">{{label}}</span>{{/each}}
+          {{#if locked}}<small> · Advancement requires an active prerequisite trait.</small>{{/if}}
+          {{#if skillPool}}{{#if pending}}
+            <div class="df-pool-next">Available pools · {{#each choices}}{{label}}{{#unless @last}}, {{/unless}}{{/each}}
+              {{#if ../../owner}}<button type="button" data-action="upgrade">Choose pool</button>{{/if}}
+            </div>
+          {{/if}}{{/if}}
           {{#if formOnly}} · Form: {{formOnly}}{{/if}}
           {{#if exceptional}} · {{#if majorActive}}Active exceptional{{else}}Exceptional{{/if}}{{/if}}
           {{#if sourceBook}} · {{sourceBook}}{{/if}}{{#if price}} · {{price}}c{{/if}}
@@ -47,7 +54,7 @@
       </details>
       {{else}}
       <div class="df-itemrow" data-item-id="{{id}}" data-df-search-row>
-        <img src="{{img}}" alt=""><div class="df-itembody"><div class="df-itemname">{{name}} {{#if pending}}<span class="df-badge">{{pending}} upgrade!</span>{{/if}}</div>
+        <img src="{{img}}" alt=""><div class="df-itembody"><div class="df-itemname">{{name}} {{#if pending}}<span class="df-badge" title="Unspent ranks · {{pending}}">↑ {{pending}}</span>{{/if}}</div>
         {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
         {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · up to {{harm}} Harm · {{damageType}} · {{mastery}} · {{properties}}{{#if reload}} · {{#if loaded}}loaded{{else}}unloaded{{/if}}{{/if}}</small>
         {{else if mode}}<small>{{modeSpeed}} ft. · rank {{modeRank}}</small>
