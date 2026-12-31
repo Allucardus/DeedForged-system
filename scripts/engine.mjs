@@ -1,3 +1,4 @@
+import {checkPools, savedPool} from "./starter-pools.mjs";
 import * as AP from "./ability-points.mjs";
 import * as WP from "./weapon-points.mjs";
 import * as CO from "./concentration-rules.mjs";
@@ -1705,6 +1706,11 @@ export async function chooseStarter(a, wizard = null){
      throw Error("Starting choices changed. Close this window and reopen the build to resume.");
    const {prepareBuild} = await import("./starter-plan.mjs");
    build = prepareBuild(a, wizard);
+   if (wizard.skillPools !== undefined) {
+    const {picked, tier, oneShot} = build.selection;
+    build.skillPools = checkPools(wizard.skillPools, picked.map(i => i.name), tier,
+      oneShot ? wizard.hero.bonus : null);
+   }
    for (const power of build.powers) validateAcquisition(a, power);
   }
   if(!draft.originSaved){
@@ -1715,6 +1721,9 @@ export async function chooseStarter(a, wizard = null){
    if(!identity)return;
    draft={...draft,originSaved:true};
    if (build) draft.order = build.order;
+   // Save these with the order so a disconnect during power creation
+   // doesn't make the player choose the same pools again.
+   if (build?.skillPools) draft.skillPools = build.skillPools;
    await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),...(identity.personalGoal?{"system.personalGoal":identity.personalGoal}:{}),"system.traitState":NR.validateStartingTraits(identity),"system.starterDraft":draft});
   }
   if(!draft.tier||!draft.skillsSaved||existing.length!==5||SK.startTier(draft.tier).rank===1&&!Object.hasOwn(R.STATS,draft.startingStat??"")){
@@ -1793,10 +1802,26 @@ export async function chooseStarter(a, wizard = null){
   }
   await seedSkills(a);
   if(!draft.finalPoolsSaved){
-   const skills=SB.starterSkills(a),ranked=skills.filter(i=>itemRank(i)>1);
-   const picks=ranked.length?await form("Final starting Skill pools",'<p>Choose the final pool for each Skill. One choice per Skill, regardless of tier.</p>'+ranked.map(i=>field(i.name,select("pool_"+i.id,NR.skillPools(itemRank(i)).map(p=>option(p.size+":"+p.count,p.label)) ))).join(""),"Save pools"):{};
-   if(!picks)return;
-   await a.updateEmbeddedDocuments("Item",skills.map(i=>{const rank=itemRank(i),pool=rank<=1?{size:rank,count:1}:((v)=>({size:Number(v[0]),count:Number(v[1])}))(String(picks["pool_"+i.id]??"").split(":"));return {_id:i.id,"system.training":NR.trainingForPool(rank,pool.size,pool.count)};}));
+   const skills = SB.starterSkills(a);
+   const choices = new Map(skills.map(i => [i.id, savedPool(i, draft.skillPools)]));
+   const missing = skills.filter(i => !choices.get(i.id));
+   // Older drafts and the standalone builder may still need a prompt.
+   if (missing.length) {
+    const fields = missing.map(i => field(i.name, select("pool_" + i.id,
+      NR.skillPools(itemRank(i)).map(p => option(p.size + ":" + p.count, p.label)))));
+    const picks = await form("Final starting Skill pools",
+      "<p>Choose the final pool for each remaining Skill.</p>" + fields.join(""), "Save pools");
+    if (!picks) return;
+    for (const i of missing) {
+     const [size, count] = String(picks["pool_" + i.id] ?? "").split(":").map(Number);
+     choices.set(i.id, {size, count});
+    }
+   }
+   const updates = skills.map(i => {
+    const {size, count} = choices.get(i.id);
+    return {_id:i.id, "system.training":NR.trainingForPool(itemRank(i), size, count)};
+   });
+   await a.updateEmbeddedDocuments("Item", updates);
    draft={...draft,finalPoolsSaved:true};await a.update({"system.starterDraft":draft});
   }
   // Award the change and mark the build complete in the same update.

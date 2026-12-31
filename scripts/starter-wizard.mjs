@@ -1,3 +1,4 @@
+import {poolRows} from "./starter-pools.mjs";
 import {applyTheme} from "./themes.mjs";
 import {quoteCart, reviewKey, settings as sepSettings} from "./sep-wizard-adapter.mjs";
 import {GOALS, GOAL_SOURCES, makeGoal} from "./character-goals.mjs";
@@ -400,11 +401,33 @@ function mount(root, actor, art, origins, app) {
       return card('choose', r.n, r.d, r.n, pick, '<small class="' + (why ? 'error' : 'mint') + '">' + esc(why || tag) + '</small>', r, !!why && !pick);
     }).join('') || '<div class="pane"><p>' + (i === 4 && eligible ? 'No matching traits. Choose another category or create a custom trait with GM approval.' : 'No matches. Try clearing the search or changing the filters.') + '</p></div>';
   }
+  function renderSkillPools() {
+    const rows = poolRows(h.skills, tier(), h.one ? h.bonus : null, h.skillPools);
+    h.skillPools = rows.map(({name, selected}) => ({name, size:selected.size, count:selected.count}));
+    const editable = rows.some(row => row.choices.length > 1);
+    if (!editable) return '<div class="pane"><b class="gold">Skill dice</b><p>All five skills start at d4.</p></div>';
+
+    const controls = rows.map(({name, earned, marks, choices, selected}, i) => {
+      const label = esc(name) + ' · Rank ' + earned + ' · ' + marks + ' Marks';
+      if (choices.length === 1) return '<div class="bar"><span>' + label + '</span><b>d4</b></div>';
+      const options = choices.map(p => '<option value="' + p.size + ':' + p.count + '"' +
+        (p === selected ? ' selected' : '') + '>' + esc(p.label) + '</option>').join('');
+      return '<div class="bar"><label for="pool-' + i + '">' + label + '</label>' +
+        '<select id="pool-' + i + '" data-pool="' + i + '">' + options + '</select></div>';
+    });
+    return '<div class="pane"><h3>Skill dice</h3><p>Choose the dice for each skill. The largest single die is selected by default. Attribute dice are added when you roll.</p>' + controls.join('') + '</div>';
+  }
+
   // Keep the tier with the skills in Review so its Edit button returns to Skills.
   function review() {
     let lines = [h.name + ' · ' + (h.concept || 'No concept entered'), h.ancestry + ' · Languages: ' + [...new Set(['Common', h.ancestry])].join(', '), h.pic < 0 ? 'Chosen portrait' : portraits[h.pic][0], h.background || 'None', (h.goal?.title||'No goal')+' — '+(h.goal?.description||'')+'\n'+h.traits.map(n => n + ' (' + traitLabel(findTrait(n)) + ')').join(', '), tier().name + ' · Rank ' + tier().rank + ' · ' + tier().marks + ' Marks per skill and power · ' + tier().health + ' PH / ' + tier().health + ' MH' + (!h.tier ? ' · ' + h.stat + ' trained' : ' · ' + tier().statMarks + ' Marks per attribute') + '\n' + h.skills.join(', '), h.powers.map(n => n + (findPower(n).custom ? ' — ' + findPower(n).d : '')).join('\n'), receipt()];
     let marks = h.one ? '<div class="pane"><div class="bar"><h3>One-shot Marks</h3><b id="used">' + total() + ' / 40</b></div><p>Spend up to 20 per skill or power and 25 per attribute. Unspent Marks are lost at the table.</p><div class="marks">' + [...stats, ...h.skills, ...h.powers].map((n, i) => '<label>' + esc(n) + '<input type="number" min="0" max="' + (i < 6 ? 25 : 20) + '" data-mark="' + esc(n) + '" value="' + (Number(h.bonus[n]) || 0) + '"></label>').join('') + '</div></div>' : '';
-    return '<div class="note">Apply this build to your sheet when ready. Purchases go into your inventory unequipped. Any coins left go to your sheet.</div>' + lines.map((l, i) => '<div class="pane"><div class="flex spread"><b class="gold">' + steps[i] + '</b>' + btn('go', 'Edit', i, 'text') + '</div><p>' + esc(l) + '</p></div>').join('') + marks;
+    const dice = '<div id="skill-pools">' + renderSkillPools() + '</div>';
+    const summaryRows = lines.map((l, i) => '<div class="pane"><div class="flex spread"><b class="gold">' +
+      steps[i] + '</b>' + btn('go', 'Edit', i, 'text') + '</div><p>' + esc(l) + '</p></div>').join('');
+    // Keep the choices above the long equipment receipt and beside bonus Marks.
+    return '<div class="note">Apply this build to your sheet when ready. Purchases go into your inventory unequipped. Any coins left go to your sheet.</div>' +
+      marks + dice + summaryRows;
   }
   function paint(keep = false) {
     let i = h.step,
@@ -562,6 +585,7 @@ function mount(root, actor, art, origins, app) {
         const image = h.pic === -1 ? h.upload : art[h.pic].img;
         await E.chooseStarter(actor, {
           hero: {...h, sepReview},
+          skillPools: h.skillPools,
           origins: await loadBrowserOrigins(game.packs),
           image
         });
@@ -686,6 +710,13 @@ function mount(root, actor, art, origins, app) {
   });
   root.addEventListener('change', ev => {
     const el = ev.target;
+    if (el.matches('select[data-pool]')) {
+      const pick = h.skillPools[Number(el.dataset.pool)];
+      const [size, count] = el.value.split(':').map(Number);
+      Object.assign(pick, {size, count});
+      save();
+      return;
+    }
     if(el.id==='goal'){h.goal=el.value==='custom'?{id:'custom',title:'',description:''}:makeGoal(el.value);paint(true);return;}
     if (el.id === 'eligible') {
       eligible = el.checked;
@@ -702,6 +733,8 @@ function mount(root, actor, art, origins, app) {
         return;
       }
       h.bonus[n] = v;
+      // Leave the Marks inputs in place so keyboard focus stays put.
+      if (h.skills.includes(n)) $('#skill-pools').innerHTML = renderSkillPools();
       $('#used').textContent = total() + ' / 40';
       save();
     }
