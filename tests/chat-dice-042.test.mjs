@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {diceFormula,changeCount,countDice,validateFormula,keypadEdit,normalizeMode,rollGeneric,openCalculator,wireDicePanel,registerChatDice,openDiceTray} from "../scripts/chat-dice.mjs";
+import {scoreTray,rollCheck,diceFormula,changeCount,countDice,validateFormula,keypadEdit,normalizeMode,rollGeneric,openCalculator,wireDicePanel,registerChatDice,openDiceTray} from "../scripts/chat-dice.mjs";
 
 test("compact tray increments, decrements and caps the retained pool",()=>{
  let c={};c=changeCount(c,4,1);c=changeCount(c,4,1);c=changeCount(c,6,1);
@@ -83,7 +83,7 @@ test("standalone dice controls remain functional without accessing native chat D
   setAttribute(k,v){this.attrs[k]=v},hasAttribute(k){return Object.hasOwn(this.attrs,k)},addEventListener(k,v){this.listeners[k]=v},
   closest(q){return q==="button"&&this.button?this:q==="[data-face]"&&this.dataset.face?this:null;},
   querySelector(q){return q==="output"?this.children[0]:null;}});
- const controls={};for(const key of ["calculator","formula","mod","mode","keep","clear","roll"]){const b=make(key,{["data-"+key]:""});b.button=["calculator","clear","roll"].includes(key);controls["[data-"+key+"]"]=b;}
+ const controls={};for(const key of ["cr","calculator","formula","mod","mode","keep","clear","roll"]){const b=make(key,{["data-"+key]:""});b.button=["calculator","clear","roll"].includes(key);controls["[data-"+key+"]"]=b;}
  controls[".df-chat-dice-error"]=make("error");
  const faces=[4,6,8,10,12,20,100].map(n=>{const b=make("d"+n,{"data-face":String(n)});b.button=true;b.dataset.face=String(n);b.children=[make("qty")];return b;});
  const mods=[-1,1].map(n=>{const b=make("mod"+n,{"data-mod-step":String(n)});b.dataset.modStep=String(n);b.button=true;return b;});
@@ -93,7 +93,7 @@ test("standalone dice controls remain functional without accessing native chat D
  p.contains=b=>Object.values(controls).includes(b)||faces.includes(b)||mods.includes(b);
  const guard=new Proxy({}, {get(){throw Error("Native chat or sidebar was accessed");}});
  globalThis.ui={chat:guard,sidebar:guard};globalThis.document=guard;
- const opts={state,submit:async(f,m)=>sent.push([f,m]),calculator:async()=>sent.push("calc")};
+ const opts={state,submit:async(f,m,check)=>sent.push([f,m,check]),calculator:async()=>sent.push("calc")};
  assert.equal(wireDicePanel(p,opts),p);assert.equal(wireDicePanel(p,opts),undefined);
  assert.equal(wireDicePanel({matches:()=>false,querySelector(){throw Error("Unrelated panel queried")}},opts),undefined);
  const click=async(target,shiftKey=false)=>p.listeners.click({target,shiftKey});
@@ -101,7 +101,7 @@ test("standalone dice controls remain functional without accessing native chat D
  p.listeners.contextmenu({target:faces[1],preventDefault(){}});
  await click(faces[3]);await click(mods[0]);controls["[data-mode]"].value="blind";controls["[data-mode]"].listeners.change();
  controls["[data-keep]"].value="high";controls["[data-keep]"].listeners.change();
- await click(controls["[data-roll]"]);assert.deepEqual(sent,[["1d6 + 1d10 - 1","blind"]]);
+ await click(controls["[data-roll]"]);assert.deepEqual(sent,[["1d6 + 1d10","blind",{cr:3,modifier:-1,d4:"trained"}]]);
  assert.deepEqual(state,{counts:{},modifier:0,mode:"blind",keep:"all"});
  assert.equal(controls["[data-mod]"].value,0);
  assert.equal(controls["[data-roll]"].disabled,true);
@@ -127,4 +127,71 @@ test("dice registration has exactly one hook, left-toolbar only; no native chat 
  assert.equal(window.renderCount,2);assert.equal(window.front,true);
  assert.deepEqual((await window._prepareContext({})).faces,[4,6,8,10,12,20,100]);
  delete globalThis.ui;delete globalThis.document;
+});
+
+function term(faces,...values){
+ return {faces,results:values.map(result=>({result,active:true}))};
+}
+test("CR applies to each adjusted die, ties succeed and natural matches add a bonus",()=>{
+ const result=scoreTray({dice:[term(4,3,2),term(8,5,5),term(12,2)]},3,-2);
+ assert.deepEqual(result.faces.map(d=>d.adjusted),[1,0,3,3,0]);
+ assert.equal(result.normalSuccesses,2);
+ assert.equal(result.criticalBonus,1);
+ assert.equal(result.successes,3);
+ assert.equal(result.outcome,"Exceptional");
+});
+test("Minor success, failure, and trained matches below CR use the same rules as the sheet",()=>{
+ assert.equal(scoreTray({dice:[term(6,2)]},3).outcome,"Minor Success");
+ assert.equal(scoreTray({dice:[term(6,1)]},3).outcome,"Failure");
+ assert.equal(scoreTray({dice:[term(4,1),term(6,1)]},3).successes,1);
+});
+test("RP, equipment and unranked dice never create trained bonuses",()=>{
+ const dice=[term(4,3),term(6,3),term(12,3),term(20,3),term(100,3)];
+ assert.equal(scoreTray({dice},3,0,"rp").successes,4);
+ assert.equal(scoreTray({dice},3,0,"gear").successes,5);
+ assert.equal(scoreTray({dice},3).successes,6);
+});
+test("Discarded dice cannot meet CR or contribute to matches",()=>{
+ const d=term(8,6,6,6);
+ d.results[0].active=false;
+ d.results[1].discarded=true;
+ assert.equal(scoreTray({dice:[d]},3).successes,1);
+});
+test("Tray posts one scored card with no sum, retaining Foundry visibility",async t=>{
+ const old={game:globalThis.game,foundry:globalThis.foundry};
+ t.after(()=>Object.assign(globalThis,old));
+ const messages=[];
+ globalThis.game={user:{id:"u"}};
+ globalThis.foundry={dice:{Roll:class {
+  async evaluate(){return {dice:[term(4,3),term(6,5)],total:8}}
+ }},documents:{ChatMessage:{
+  getSpeaker:()=>({alias:"Test"}),applyMode:(data,mode)=>({...data,mode}),
+  create:async data=>{messages.push(data);return data;}
+ }}};
+ for(const mode of ["default","public","gm","blind","self"]){
+  await rollCheck("1d4 + 1d6",mode,{cr:4,modifier:-1});
+ }
+ assert.deepEqual(messages.map(m=>m.mode),[undefined,"public","gm","blind","self"]);
+ for(const m of messages){
+  assert.equal(m.rolls.length,1);
+  assert.deepEqual(m.flags.deedforged,{});
+  assert.match(m.content,/CR 4/);
+  assert.match(m.content,/3 → 2/);
+  assert.match(m.content,/5 → 4/);
+  assert.match(m.content,/1 full success/);
+  assert.doesNotMatch(m.content,/\b8\b/);
+ }
+ for(const cr of [0,2.5,100])await assert.rejects(rollCheck("1d6","public",{cr,modifier:0}),/CR/);
+ assert.equal(messages.length,5);
+});
+
+test("Both trays keep CR and the modifier without a global d4 selector",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ for(const name of ["free","embedded"]){
+  const html=await readFile(new URL("../templates/"+name+"-dice.hbs",import.meta.url),"utf8");
+  assert.doesNotMatch(html,/data-d4-role/);
+  assert.match(html,/data-cr /);
+  assert.match(html,/data-mod[ >]/);
+ }
+ assert.equal(scoreTray({dice:[term(4,3),term(6,3)]},3).criticalBonus,1);
 });

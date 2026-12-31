@@ -9,15 +9,17 @@
   <div class="df-chat-dice-formula">
     <output data-formula aria-live="polite">Choose dice</output>
     <div class="df-chat-dice-mod">
-      <label for="df-free-modifier" title="Roll modifier">Mod</label>
+      <label for="df-free-modifier" title="Modifier per die">Mod</label>
       <button type="button" data-mod-step="-1" aria-label="Subtract 1 from modifier">−</button>
-      <input id="df-free-modifier" type="number" inputmode="numeric" min="-100" max="100" step="1" data-mod aria-label="Roll modifier">
+      <input id="df-free-modifier" type="number" inputmode="numeric" min="-100" max="100" step="1" data-mod aria-label="Modifier per die">
       <button type="button" data-mod-step="1" aria-label="Add 1 to modifier">+</button>
     </div>
   </div>
   <div class="df-chat-dice-options">
+    <label for="df-free-cr" title="Challenge Rating">CR</label>
+    <input id="df-free-cr" data-cr type="number" min="1" max="99" step="1" value="3" aria-label="Challenge Rating">
     <select data-keep aria-label="Keep dice" title="Keep highest or lowest die of each size"><option value="all">Keep all</option><option value="high">Keep high</option><option value="low">Keep low</option></select>
-    <button type="button" data-calculator title="Open dice calculator"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Calc</button>
+    <button type="button" data-calculator title="Calculator · arithmetic totals"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Calc</button>
   </div>
   <div class="df-chat-dice-bottom">
     <select data-mode aria-label="Free dice visibility" title="Default follows Foundry chat mode">{{#each modes}}<option value="{{id}}">{{label}}</option>{{/each}}</select>

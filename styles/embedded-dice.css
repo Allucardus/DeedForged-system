@@ -82,7 +82,7 @@
   font:bold 10px/13px system-ui;
   pointer-events:none;
 }
-.df-chat-dice[data-df-tray] button[data-roll] { flex-basis:72px; height:27px; font-size:13px; }
+.df-chat-dice[data-df-tray] button[data-roll] { flex-basis:54px; height:27px; font-size:13px; }
 .df-chat-dice[data-df-theme] button:disabled { opacity:.48; cursor:not-allowed; }
 .df-chat-dice[data-df-theme] button:not(:disabled):hover,
 .df-chat-dice[data-df-theme] :focus-visible { border-color:var(--tray-mint); outline:1px solid var(--tray-mint); outline-offset:-2px; }
@@ -188,4 +188,14 @@
   height:13px;
   background:currentColor;
   clip-path:polygon(15% 0,100% 0,100% 85%,85% 85%,85% 26%,11% 100%,0 89%,74% 15%,15% 15%);
+}
+
+/* Keep CR beside the roll controls without spending a whole row on it. */
+.df-chat-dice label[for$="-cr"] { font-weight:700; color:var(--tray-gold); }
+.df-chat-dice[data-df-theme] input[data-cr] {
+  flex:0 0 44px;
+  width:44px;
+  text-align:center;
+  padding:0 1px;
+  background:var(--tray-ink);
 }

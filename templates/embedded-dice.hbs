@@ -4,7 +4,7 @@
     <select data-mode aria-label="Free roll visibility" title="Chat mode follows Foundry's visibility setting">
       {{#each modes}}<option value="{{id}}">{{label}}</option>{{/each}}
     </select>
-    <button type="button" data-calculator title="Dice calculator">Calc</button>
+    <button type="button" data-calculator title="Calculator · arithmetic totals">Calc</button>
     <button type="button" data-pop aria-label="Pop out dice tray" title="Pop out dice tray. Close the window to dock again."><span aria-hidden="true">↗</span></button>
   </div>
   <div class="df-chat-dice-faces">
@@ -15,9 +15,9 @@
     {{/each}}
   </div>
   <div class="df-tray-line">
-    <label for="df-embedded-modifier" title="Roll modifier">Mod</label>
+    <label for="df-embedded-modifier" title="Modifier per die">Mod</label>
     <button type="button" data-mod-step="-1" aria-label="Subtract one">−</button>
-    <input id="df-embedded-modifier" type="number" min="-100" max="100" step="1" inputmode="numeric" aria-label="Roll modifier" data-mod>
+    <input id="df-embedded-modifier" type="number" min="-100" max="100" step="1" inputmode="numeric" aria-label="Modifier per die" data-mod>
     <button type="button" data-mod-step="1" aria-label="Add one">+</button>
     <select data-keep aria-label="Keep dice" title="Keep the highest or lowest die of each size">
       <option value="all">Keep all</option><option value="high">Highest</option><option value="low">Lowest</option>
@@ -26,7 +26,9 @@
   </div>
   <div class="df-tray-line">
     <output data-formula aria-live="polite">Choose dice</output>
-    <button type="button" data-roll title="Free roll. Use the character sheet for actions and Marks.">Roll</button>
+    <label for="df-embedded-cr" title="Challenge Rating">CR</label>
+    <input id="df-embedded-cr" data-cr type="number" min="1" max="99" step="1" value="3" aria-label="Challenge Rating">
+    <button type="button" data-roll title="Compare each retained die to CR. No actions or Marks.">Roll</button>
   </div>
   <div class="df-chat-dice-error" role="status" hidden></div>
 </section>
