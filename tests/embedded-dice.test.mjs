@@ -83,7 +83,13 @@ test("Manifest loads the tray and its template contains only non-submit buttons"
   assert.ok(manifest.esmodules.includes("scripts/embedded-dice.mjs"));
   assert.ok(manifest.styles.includes("styles/embedded-dice.css"));
   const html=await read("templates/embedded-dice.hbs");
-  for(const key of ["fold","face","pop","clear","mode","roll","calculator","remove","formula","keep","mod","mod-step"])
+  for(const key of ["fold","face","pop","clear","mode","roll","calculator","formula","keep","mod","mod-step"])
     assert.ok(html.includes("data-"+key),key);
+  for(const view of ["embedded","free"]){
+    const source=await read("templates/"+view+"-dice.hbs");
+    assert.doesNotMatch(source,/data-remove/);
+    assert.ok(source.includes('for="df-'+view+'-modifier"'));
+    assert.ok(source.includes('id="df-'+view+'-modifier"'));
+  }
   assert.doesNotMatch(html,/<button(?! type="button")|data-action=|data-tab=|<form/);
 });

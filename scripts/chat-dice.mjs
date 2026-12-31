@@ -91,7 +91,21 @@ export async function rollGeneric(formula,mode="default"){
  return roll;
 }
 const modeOptions=mode=>Object.entries(MODES).map(([k,v])=>'<option value="'+k+'"'+(k===mode?" selected":"")+'>'+v+'</option>').join("");
-const clientState={counts:{},modifier:0,mode:"default",remove:false,keep:"all"};
+const clientState={counts:{},modifier:0,mode:"default",keep:"all"};
+// A fresh roll starts empty. Keep visibility so a private roll stays private.
+function clearPool(state){
+ state.counts={};
+ state.modifier=0;
+ state.keep="all";
+}
+
+async function submitPool(state,submit,formula,mode){
+ // Don't erase a new selection made while Foundry was posting the result.
+ const {counts,modifier,keep}=state;
+ await submit(formula,mode);
+ if(state.counts===counts && state.modifier===modifier && state.keep===keep)clearPool(state);
+}
+
 let calculatorBusy=false;
 export async function openCalculator(state=clientState,{openDialog=validatedDialog,submit=rollGeneric}={}){
  if(calculatorBusy)return;calculatorBusy=true;
@@ -105,7 +119,7 @@ export async function openCalculator(state=clientState,{openDialog=validatedDial
     const r=keypadEdit(field.value,field.selectionStart,field.selectionEnd,b.dataset.key);field.value=r.value;field.focus();field.setSelectionRange(r.cursor,r.cursor);field.dispatchEvent(new Event("input",{bubbles:true}));
    });}
   });
-  if(result){await submit(result.formula,result.mode);state.mode=result.mode;}
+  if(result){await submitPool(state,submit,result.formula,result.mode);state.mode=result.mode;}
  }finally{calculatorBusy=false;}
 }
 // Wire only the tray's own rendered template. This function accepts a panel,
@@ -121,9 +135,8 @@ export function wireDicePanel(panel,{state=clientState,submit=rollGeneric,calcul
  function refresh({keepMod=false}={}){
   for(const b of panel.querySelectorAll("[data-face]")){
    const f=Number(b.dataset.face),qty=clampInt(state.counts[f],0,30);b.dataset.selected=qty>0?"true":"false";b.querySelector("output").textContent=qty;
-   b.setAttribute("aria-label",(state.remove?"Remove":"Add")+" d"+f+" ("+qty+" selected)");
+   b.setAttribute("aria-label","Add d"+f+" ("+qty+" selected)");
   }
-  panel.querySelector("[data-remove]").setAttribute("aria-pressed",String(state.remove));
   panel.querySelector("[data-formula]").textContent=countDice(state.counts)?diceFormula(state.counts,state.modifier,state.keep):"Choose dice";
   if(!keepMod)mod.value=state.modifier;mode.value=state.mode;if(keep)keep.value=state.keep??"all";rollButton.disabled=busy||!countDice(state.counts);
  }
@@ -138,14 +151,13 @@ export function wireDicePanel(panel,{state=clientState,submit=rollGeneric,calcul
  panel.addEventListener("contextmenu",e=>{const b=e.target.closest("[data-face]");if(b&&panel.contains(b)){e.preventDefault();alter(Number(b.dataset.face),-1);}});
  panel.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b||!panel.contains(b))return;
-  if(b.hasAttribute("data-face"))return alter(Number(b.dataset.face),state.remove||e.shiftKey?-1:1);
-  if(b.hasAttribute("data-remove")){state.remove=!state.remove;return refresh();}
+  if(b.hasAttribute("data-face"))return alter(Number(b.dataset.face),e.shiftKey?-1:1);
   if(b.hasAttribute("data-mod-step")){state.modifier=clampInt(state.modifier+Number(b.dataset.modStep),-100,100);clearError();return refresh();}
-  if(b.hasAttribute("data-clear")){state.counts={};state.modifier=0;state.remove=false;state.keep="all";clearError();return refresh();}
+  if(b.hasAttribute("data-clear")){clearPool(state);clearError();return refresh();}
   if(b.hasAttribute("data-calculator")){try{clearError();await calculator(state);refresh();}catch(err){showError(err);}return;}
   if(!b.hasAttribute("data-roll")||busy)return;
   busy=true;clearError();refresh();
-  try{await submit(diceFormula(state.counts,state.modifier,state.keep),state.mode);}
+  try{await submitPool(state,submit,diceFormula(state.counts,state.modifier,state.keep),state.mode);}
   catch(err){showError(err);}
   finally{busy=false;refresh();}
  });

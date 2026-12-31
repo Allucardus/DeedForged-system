@@ -64,18 +64,26 @@ test("free rolls send the evaluated roll to Foundry without overriding the resul
 test("calculator converts validated form to a native submission and preserves selected visibility",async()=>{
  const state={counts:{6:2},modifier:3,mode:"gm"},used=[];
  await openCalculator(state,{openDialog:async cfg=>{assert.equal(cfg.initial.formula,"2d6 + 3");assert.ok(cfg.validate({formula:"1d100 + 2",mode:"blind"}).errors.length===0);assert.ok(cfg.validate({formula:"bad",mode:"blind"}).errors.length>0);return cfg.validate({formula:"d100 + 2",mode:"blind"}).value;},submit:async(f,m)=>used.push([f,m])});
- assert.deepEqual(used,[["1d100 + 2","blind"]]);assert.equal(state.mode,"blind");
+ assert.deepEqual(used,[["1d100 + 2","blind"]]);assert.deepEqual(state,{counts:{},modifier:0,mode:"blind",keep:"all"});
+});
+test("canceling or failing a calculator roll preserves the pending pool",async()=>{
+ const state={counts:{8:2},modifier:-1,mode:"gm",keep:"high"};
+ const before=structuredClone(state);
+ await openCalculator(state,{openDialog:async()=>null});
+ assert.deepEqual(state,before);
+ await assert.rejects(openCalculator(state,{openDialog:async()=>({formula:"2d8",mode:"public"}),submit:async()=>{throw Error("offline")}}),/offline/);
+ assert.deepEqual(state,before);
 });
 
 // Exercise the same panel handlers used by the independent window. No
 // Foundry runtime or browser is simulated as real; native contracts are mocks.
 test("standalone dice controls remain functional without accessing native chat DOM",async()=>{
- const state={counts:{},modifier:0,mode:"default",remove:false,keep:"all"},sent=[];
+ const state={counts:{},modifier:0,mode:"default",keep:"all"},sent=[];
  const make=(key,attrs={})=>({key,dataset:{},attrs,children:[],listeners:{},value:"",textContent:"",hidden:false,disabled:false,
   setAttribute(k,v){this.attrs[k]=v},hasAttribute(k){return Object.hasOwn(this.attrs,k)},addEventListener(k,v){this.listeners[k]=v},
   closest(q){return q==="button"&&this.button?this:q==="[data-face]"&&this.dataset.face?this:null;},
   querySelector(q){return q==="output"?this.children[0]:null;}});
- const controls={};for(const key of ["remove","calculator","formula","mod","mode","keep","clear","roll"]){const b=make(key,{["data-"+key]:""});b.button=["remove","calculator","clear","roll"].includes(key);controls["[data-"+key+"]"]=b;}
+ const controls={};for(const key of ["calculator","formula","mod","mode","keep","clear","roll"]){const b=make(key,{["data-"+key]:""});b.button=["calculator","clear","roll"].includes(key);controls["[data-"+key+"]"]=b;}
  controls[".df-chat-dice-error"]=make("error");
  const faces=[4,6,8,10,12,20,100].map(n=>{const b=make("d"+n,{"data-face":String(n)});b.button=true;b.dataset.face=String(n);b.children=[make("qty")];return b;});
  const mods=[-1,1].map(n=>{const b=make("mod"+n,{"data-mod-step":String(n)});b.dataset.modStep=String(n);b.button=true;return b;});
@@ -90,9 +98,14 @@ test("standalone dice controls remain functional without accessing native chat D
  assert.equal(wireDicePanel({matches:()=>false,querySelector(){throw Error("Unrelated panel queried")}},opts),undefined);
  const click=async(target,shiftKey=false)=>p.listeners.click({target,shiftKey});
  await click(faces[1]);await click(faces[1]);await click(faces[0]);await click(faces[0],true);
- await click(controls["[data-remove]"]);await click(faces[1]);await click(controls["[data-remove]"]);
+ p.listeners.contextmenu({target:faces[1],preventDefault(){}});
  await click(faces[3]);await click(mods[0]);controls["[data-mode]"].value="blind";controls["[data-mode]"].listeners.change();
+ controls["[data-keep]"].value="high";controls["[data-keep]"].listeners.change();
  await click(controls["[data-roll]"]);assert.deepEqual(sent,[["1d6 + 1d10 - 1","blind"]]);
+ assert.deepEqual(state,{counts:{},modifier:0,mode:"blind",keep:"all"});
+ assert.equal(controls["[data-mod]"].value,0);
+ assert.equal(controls["[data-roll]"].disabled,true);
+ assert.equal(controls["[data-formula]"].textContent,"Choose dice");
  await click(controls["[data-calculator]"]);assert.equal(sent[1],"calc");
  await click(controls["[data-clear]"]);assert.equal(controls["[data-roll]"].disabled,true);
  delete globalThis.ui;delete globalThis.document;

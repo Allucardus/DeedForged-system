@@ -66,16 +66,10 @@
   background:var(--tray-ink);
   width:100%;
   padding:0;
-  height:36px;
-  min-height:36px;
-}
-.df-chat-dice[data-df-theme] .df-chat-dice-faces button .df-die-shape {
-  background:var(--df-theme-muted,#d1c2a8);
-  color:var(--tray-ink);
-  pointer-events:none;
+  height:45px;
+  min-height:45px;
 }
 .df-chat-dice[data-df-theme] .df-chat-dice-faces button[data-selected=true] { border-color:var(--tray-gold); }
-.df-chat-dice[data-df-theme] .df-chat-dice-faces button[data-selected=true] .df-die-shape,
 .df-chat-dice[data-df-theme] button[data-roll],
 .df-chat-dice[data-df-theme] button[aria-pressed=true] {
   background:var(--tray-gold);
@@ -132,12 +126,66 @@
   line-height:15px;
   box-shadow:0 0 0 1px var(--df-theme-primary);
 }
-.df-chat-dice[data-df-tray] .df-chat-dice-faces button .df-die-shape {
-  font:750 11px/1 system-ui,sans-serif;
-  width:30px;
-  max-width:100%;
-  height:29px;
-}
-.df-chat-dice[data-df-tray] .df-chat-dice-faces button .df-shape-100 { font-size:10px; }
 .df-chat-dice[data-df-tray] [data-mod-step] { flex-basis:23px; font-size:15px; }
 .df-chat-dice[data-df-tray] [data-mod] { background:var(--tray-ink); font-variant-numeric:tabular-nums; }
+
+
+/* Place the labels below the dice so the face edges remain easy to see. */
+.df-chat-dice .df-chat-dice-faces button[data-face] .df-die-shape {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  width:100%;
+  height:100%;
+  padding:0;
+  clip-path:none;
+  background:transparent;
+  color:var(--df-theme-muted,#d1c2a8);
+  font:700 11px/1 system-ui,sans-serif;
+  pointer-events:none;
+}
+.df-chat-dice .df-chat-dice-faces button[data-selected=true] .df-die-shape {
+  color:var(--tray-gold,#ffc472);
+}
+.df-chat-dice .df-chat-dice-faces button[data-face]:hover .df-die-shape {
+  color:var(--tray-mint,#91d8c9);
+}
+.df-chat-dice .df-die-shape::before {
+  content:"";
+  width:26px;
+  height:25px;
+  background:currentColor;
+  mask:var(--die) center / contain no-repeat;
+}
+.df-chat-dice .df-chat-dice-faces button output { z-index:1; }
+.df-chat-dice .df-shape-4 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M47 2 0 50 47 98Z M53 2 100 50 53 98Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-6 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M50 1 92 25 50 48 8 25Z M6 30 47 53V99L6 76Z M94 30 53 53V99L94 76Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-8 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M45 4 8 28V65Z M55 4 92 28V65Z M50 5 11 72H89Z M14 77H86L50 99Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-10 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M45 3 3 36V63L18 66Z M55 3 97 36V63L82 66Z M50 5 23 67 50 81 77 67Z M6 69 19 71 47 86V98Z M94 69 81 71 53 86V98Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-12 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M50 2 24 12 33 29H67L76 12Z M20 16 4 36V65L20 64 29 32Z M80 16 96 36V65L80 64 71 32Z M34 34H66L76 65 50 83 24 65Z M6 70 21 69 47 88V99L22 90Z M94 70 79 69 53 88V99L78 90Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-20 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M50 3 27 35H73Z M43 3 8 23 21 34Z M57 3 92 23 79 34Z M6 28 18 38 6 69Z M94 28 82 38 94 69Z M22 43 7 76 45 84Z M78 43 93 76 55 84Z M27 40H73L50 82Z M14 82 47 90V98Z M86 82 53 90V98Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-100 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath transform='translate(40 0) scale(.6)' d='M45 3 3 36V63L18 66Z M55 3 97 36V63L82 66Z M50 5 23 67 50 81 77 67Z M6 69 19 71 47 86V98Z M94 69 81 71 53 86V98Z'/%3E%3Cpath transform='translate(0 40) scale(.6)' d='M45 3 3 36V63L18 66Z M55 3 97 36V63L82 66Z M50 5 23 67 50 81 77 67Z M6 69 19 71 47 86V98Z M94 69 81 71 53 86V98Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Keep the pop-out arrow legible in fonts missing the diagonal arrow glyph. */
+.df-chat-dice[data-df-tray] [data-pop] span {
+  font-size:0;
+  width:13px;
+  height:13px;
+  background:currentColor;
+  clip-path:polygon(15% 0,100% 0,100% 85%,85% 85%,85% 26%,11% 100%,0 89%,74% 15%,15% 15%);
+}

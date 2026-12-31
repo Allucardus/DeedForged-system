@@ -10,18 +10,18 @@
   <div class="df-chat-dice-faces">
     {{#each faces}}
     <button type="button" data-face="{{this}}" title="Add d{{this}}. Right-click or Shift-click to remove.">
-      <span class="df-die-shape df-shape-{{this}}">d{{this}}</span><output>0</output>
+      <span class="df-die-shape df-shape-{{this}}" aria-hidden="true">d{{this}}</span><output>0</output>
     </button>
     {{/each}}
   </div>
   <div class="df-tray-line">
+    <label for="df-embedded-modifier" title="Roll modifier">Mod</label>
     <button type="button" data-mod-step="-1" aria-label="Subtract one">−</button>
-    <input type="number" min="-100" max="100" step="1" inputmode="numeric" aria-label="Roll modifier" data-mod>
+    <input id="df-embedded-modifier" type="number" min="-100" max="100" step="1" inputmode="numeric" aria-label="Roll modifier" data-mod>
     <button type="button" data-mod-step="1" aria-label="Add one">+</button>
     <select data-keep aria-label="Keep dice" title="Keep the highest or lowest die of each size">
       <option value="all">Keep all</option><option value="high">Highest</option><option value="low">Lowest</option>
     </select>
-    <button type="button" data-remove aria-pressed="false" title="Click dice to remove them">− die</button>
     <button type="button" data-clear>Clear</button>
   </div>
   <div class="df-tray-line">
