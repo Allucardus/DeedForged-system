@@ -12,6 +12,51 @@ export function settings(actor){
  // before shared checkout in a multiplayer world.
  return {level,rate,genre,override:null,budget:N.resourceBudget(level),protectedSEP:Math.ceil(N.resourceBudget(level)/2),sharedSEP:Math.floor(N.resourceBudget(level)/2),party:false};
 }
-export function quoteCart(cart,stock,config){const selections={},cashCart={};for(const [key,quantity] of Object.entries(cart??{})){const match=key.match(/^(sep|coins):(.+)$/);if(!match)throw Error('Previous coin cart needs review. Clear it and choose starting equipment.');(match[1]==='sep'?selections:cashCart)[match[2]]=quantity;}const q=N.quoteSEP({...config,selections,cashCart,catalog:stock});return {...q,remaining:q.budget-q.spent,lines:q.lines.map(l=>({...l,quantity:l.qty,cost:l.qty*(l.mode==='sep'?l.item.system.sepCost:l.item.system.price)})),selections,cashCart};}
-export function makeOrder(actor,hero,stock){const config=settings(actor),q=quoteCart(hero.cart,stock,config);return {version:2,orderId:'starter-'+actor.id,config,selections:q.selections,cashCart:q.cashCart,coins:q.coins};}
-export async function deliverSEP(actor,order,stock){if(!actor.isOwner&&!game.user.isGM)throw Error('Actor ownership required.');const current=settings(actor);if(JSON.stringify(current)!==JSON.stringify(order.config))throw Error('Starting resource settings changed; GM review required.');return N.finalizeSEP(actor,{...current,orderId:order.orderId,selections:order.selections,cashCart:order.cashCart},stock,{validatedOwner:true});}
+// The same item may be bought with both currencies. Keep the two lines
+// separate so selling one always refunds the correct currency.
+export function quoteCart(cart, stock, config) {
+  const selections = {}, cashCart = {};
+  for (const [key, quantity] of Object.entries(cart ?? {})) {
+    const match = key.match(/^(sep|coins):(.+)$/);
+    if (!match || match[2] === "__proto__") throw Error("Clear the old cart and choose starting equipment again.");
+    const target = match[1] === "sep" ? selections : cashCart;
+    target[match[2]] = quantity;
+  }
+
+  const quote = N.quoteSEP({...config, selections, cashCart, catalog: stock});
+  const remaining = quote.budget - quote.spent;
+  const lines = quote.lines.map(line => ({
+    ...line,
+    quantity: line.qty,
+    cost: line.qty * (line.mode === "sep" ? line.item.system.sepCost : line.item.system.price)
+  }));
+  // Coin purchases have already claimed some of the unspent SEP. Only
+  // whole points can go back toward a new SEP purchase.
+  return {...quote, remaining, spendable: Math.floor(quote.coins / quote.rate),
+    cashSpent: remaining * quote.rate - quote.coins, lines, selections, cashCart};
+}
+
+// Keep this snapshot in the open window only. It never sets prices or budgets.
+export function reviewKey(quote) {
+  const lines = quote.lines.map(l => [l.mode, l.key, l.quantity, l.cost]);
+  return JSON.stringify([quote.genre, quote.budget, quote.rate, quote.coins, lines]);
+}
+
+export function makeOrder(actor, hero, stock) {
+  const config = settings(actor);
+  const q = quoteCart(hero.cart, stock, config);
+  if (hero.sepReview != null && hero.sepReview !== reviewKey(q)) {
+    throw Error("Starting resources changed. Reopen the wizard and review Equipment before applying.");
+  }
+  return {version:2, orderId:"starter-"+actor.id, config, selections:q.selections, cashCart:q.cashCart, coins:q.coins};
+}
+
+export async function deliverSEP(actor, order, stock) {
+  if (!actor.isOwner && !game.user.isGM) throw Error("Actor ownership required.");
+  const current = settings(actor);
+  if (Object.keys(current).some(key => current[key] !== order.config?.[key])) {
+    throw Error("Starting resource settings changed. Ask the GM to review this order.");
+  }
+  return N.finalizeSEP(actor, {...current, orderId:order.orderId,
+    selections:order.selections, cashCart:order.cashCart}, stock, {validatedOwner:true});
+}

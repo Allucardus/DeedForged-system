@@ -1,7 +1,6 @@
 import {applyTheme} from "./themes.mjs";
-import {quoteCart,settings as sepSettings} from "./sep-wizard-adapter.mjs";
+import {quoteCart, reviewKey, settings as sepSettings} from "./sep-wizard-adapter.mjs";
 import {GOALS, GOAL_SOURCES, makeGoal} from "./character-goals.mjs";
-import {startingCoins, quote, priced} from "./starter-shop.mjs";
 import * as E from "./engine.mjs";
 import * as SK from "./skill-system.mjs";
 import * as SB from "./starter-builder.mjs";
@@ -116,20 +115,30 @@ function mount(root, actor, art, origins, app) {
   // as a reminder while the player decides which items to buy.
   h.budget = sepConfig.budget;
   h.requireIdentity = true; h.traitSources ??= {}; h.goal ??= null; if(h.step>4&&(!h.goal||h.traits.length!==4))h.step=4;
-  h.cart ??= {}; if(Object.keys(h.cart).some(k=>!/^(sep|coins):sep-/.test(k))){h.cart={};h.step=Math.min(h.step,7);}
+  h.cart ??= {};
   if (h.gear?.length && h.step === 8) h.step = 7;
   function bill() {
     try {
-      const result = quoteCart(h.cart,E.themedEquipment,sepConfig);
-      return {...result, error: result.remaining < 0 ? "Sell items to get back within budget." : ""};
+      return {...quoteCart(h.cart, E.themedEquipment, sepConfig), error: ""};
     } catch (error) {
-      return {lines:[], spent:0, remaining:h.budget, error:error.message};
+      // A reduced budget can invalidate a saved cart. Keep the sell buttons
+      // working so the player can repair it without starting over.
+      return {error: error.message};
     }
   }
+  function balance(q) {
+    return q.error ? "Review equipment" : q.spendable + " SEP available or " + q.coins + " coins after conversion";
+  }
+  // Compare checkout to what the player actually saw on Review.
+  let sepReview;
   function receipt() {
-    const {lines, spent, remaining} = bill();
-    return [...lines.map(x => x.quantity + " × " + x.item.name + " · " + x.cost + (x.mode==="sep"?" SEP":" coins")),
-      spent + " SEP spent · " + remaining + " SEP unspent · "+bill().coins+" coins after conversion/purchases"].join("\n");
+    const q = bill();
+    sepReview = q.error ? null : reviewKey(q);
+    if (q.error) return q.error;
+    return [...q.lines.map(x => x.quantity + " × " + x.item.name + " · " + x.cost + (x.mode === "sep" ? " SEP" : " coins")),
+      q.spent + " of " + q.budget + " SEP spent on gear",
+      q.remaining + " SEP × " + q.rate + " coins − " + q.cashSpent + " coins spent = " + q.coins + " coins left"
+    ].join("\n");
   }
   // An allocation made at a different rank has a different point budget.
   if (!tiers[h.tier] || tiers[h.tier].name !== rules.lockedTier) h.allocations = [];
@@ -212,12 +221,12 @@ function mount(root, actor, art, origins, app) {
   }
   function nav() {
     $('nav').innerHTML = '<div class="eyebrow">Your journey</div>' + meter(h.step + 1, steps.length) + steps.map((s, i) => btn('go', '<span>' + (i !== h.step && i < h.seen && !issue(i) ? '✓' : i + 1) + '</span>' + s, i, i === h.step ? 'current' : i < h.seen && !issue(i) ? 'done' : '', i > h.seen)).join('');
-    $('footer').innerHTML = btn('go', '← &nbsp; Back', h.step - 1, 'btn', !h.step) + '<small class="' + (issue(h.step) && h.step !== 0 ? 'error' : '') + '">' + (h.step !== 0 && issue(h.step) || 'Step ' + (h.step + 1) + ' of ' + steps.length) + '</small>' + (h.step === 8 ? btn('finish', 'Apply build ✓', '', 'primary') : btn('next', 'Continue to ' + steps[h.step + 1] + ' &nbsp; →', '', 'primary'));
+    $('footer').innerHTML = btn('go', '← &nbsp; Back', h.step - 1, 'btn', !h.step) + '<small class="' + (issue(h.step) && h.step !== 0 ? 'error' : '') + '">' + (h.step !== 0 && esc(issue(h.step)) || 'Step ' + (h.step + 1) + ' of ' + steps.length) + '</small>' + (h.step === 8 ? btn('finish', 'Apply build ✓', '', 'primary') : btn('next', 'Continue to ' + steps[h.step + 1] + ' &nbsp; →', '', 'primary'));
   }
   function summary() {
     let s = '<div class="hero"><div class="eyebrow">Your hero</div><div class="face"><img alt="" src="' + portrait() + '"></div><h2>' + esc(h.name.trim() || 'Unnamed hero') + '</h2><p>' + esc([h.ancestry, h.background].filter(Boolean).join(' · ')) + '</p>' + (h.step !== 2 && h.name.trim() ? btn('appearance', 'Change portrait', '', 'text') : '') + '</div><div class="stats">';
     const stat = (i, key, value, num, max) => btn('go', '<div class="flex"><small>' + key + '</small>' + (max ? '<b class="mint">' + num + ' / ' + max + '</b>' : '') + '</div>' + esc(value) + (max ? meter(num, max) : ''), i, 'stat', i > h.seen);
-    s += tierSummary() + stat(4, 'Goals & traits', (h.goal?.title ? h.goal.title+' · ' : '')+h.traits.join(', '), h.traits.length, 4) + stat(5, 'Skills', h.skills.join(', '), h.skills.length, 5) + stat(6, 'Powers', h.powers.join(', '), h.powers.length, 3) + stat(7, 'Equipment', bill().spent + 'c spent · ' + bill().remaining + 'c left') + stat(1, 'Languages', [...new Set(['Common', h.ancestry])].join(', '));
+    s += tierSummary() + stat(4, 'Goals & traits', (h.goal?.title ? h.goal.title+' · ' : '')+h.traits.join(', '), h.traits.length, 4) + stat(5, 'Skills', h.skills.join(', '), h.skills.length, 5) + stat(6, 'Powers', h.powers.join(', '), h.powers.length, 3) + stat(7, 'Equipment', balance(bill())) + stat(1, 'Languages', [...new Set(['Common', h.ancestry])].join(', '));
     $('aside').innerHTML = s + '</div>';
     nav();
     save();
@@ -263,9 +272,19 @@ function mount(root, actor, art, origins, app) {
   }
 
   // Opening a description never buys anything. Only Buy and Sell change the cart.
-  function shopRow(r, remaining) {
+  function shopRow(r, quote) {
     const open = expandedName === r.key, label=esc(r.n), key=esc(r.key);
-    const trade=(mode,price,limit)=>{const id=mode+':'+r.gearKey,qty=h.cart[id]||0,available=mode==='sep'?remaining:bill().coins,disabled=available<price||qty>=limit;return '<div class="trade"><small>'+price+(mode==='sep'?' SEP':' coins')+'</small><button data-a="sell" data-v="'+esc(id)+'" '+(qty?'':'disabled')+'>−</button><b>'+qty+'</b><button data-a="buy" data-v="'+esc(id)+'" '+(disabled?'disabled':'')+'>+</button></div>';};
+    function trade(mode, price, limit = 1) {
+      const id = mode + ':' + r.gearKey;
+      const qty = h.cart[id] || 0;
+      const available = mode === 'sep' ? quote.spendable : quote.coins;
+      const disabled = quote.error || available < price || qty >= limit;
+      const unit = mode === 'sep' ? ' SEP' : ' coins';
+      const title = label + ' · ' + price + unit;
+      return '<div class="trade"><small>' + price + unit + '</small>' +
+        '<button aria-label="Sell ' + title + '" data-a="sell" data-v="' + esc(id) + '" ' + (qty ? '' : 'disabled') + '>−</button>' +
+        '<b>' + esc(qty) + '</b><button aria-label="Buy ' + title + '" data-a="buy" data-v="' + esc(id) + '" ' + (disabled ? 'disabled' : '') + '>+</button></div>';
+    }
     return '<div class="shop-row option-row"><button class="row-toggle" data-a="expand" data-v="'+key+'" aria-expanded="'+open+'">'+(open?'▾':'▸')+'</button><button class="row-name" data-a="expand" data-v="'+key+'">'+cardImg(r)+'<b>'+label+'</b></button><span class="gold">'+esc(r.gearCategory||r.t)+'</span>'+ (r.starter?trade('sep',r.sep,r.limit):'')+ (r.price>0?trade('coins',r.price,99):'')+(open?'<div class="row-body">'+esc(r.d)+(r.tags?'<p>'+esc(r.tags)+'</p>':'')+'</div>':'')+'</div>';
   }
   function choiceRow(r, pick, why, tag) {
@@ -325,12 +344,13 @@ function mount(root, actor, art, origins, app) {
     if (adding) out += '<div class="pane">' + field('customName', 'Custom ' + ['', 'ancestry', '', 'background', 'trait', '', 'power'][i], '', 'Name') + (i === 4 ? '<label class="field">Comes from<select id="from">' + Object.entries(GOAL_SOURCES).filter(([k])=>k==='universal'||k==='goal'&&h.goal||h[k]).map(([k,n]) => '<option value="'+k+'">' + esc(n) + '</option>').join('') + '</select></label>' : '') + '<div class="flex">' + btn('create', 'Use custom entry', '', 'primary') + btn('custom', 'Cancel') + '</div></div>';
     out += '<div class="sticky"><div class="bar"><input type="search" id="search" aria-label="Search" placeholder="Search ' + steps[i].toLowerCase() + '…" value="' + esc(query) + '">' + ([4, 6].includes(i) ? '<label><input id="eligible" type="checkbox" ' + (eligible ? 'checked' : '') + '> Eligible only</label>' : '') + ([1, 3, 4, 6].includes(i) ? btn('custom', adding ? 'Close' : '+ Custom', '', 'text') : '') + '</div>';
     if (i === 7) {
-      const {spent, remaining, error} = bill();
+      const q = bill();
       if (h.gear?.length) out += '<small>Previous wishlist · ' + esc(h.gear.join(', ')) + ' (buy separately)</small>';
-      out += '<div class="wallet" role="status"><span>Budget <b>' + h.budget + ' SEP</b></span><span>Spent <b>' + spent + ' SEP</b></span><strong class="mint">' + remaining + ' SEP left · '+(bill().coins??0)+' coins after conversion</strong>' +
+      out += '<div class="wallet" role="status"><span>Budget <b>' + h.budget + ' SEP</b></span>' +
+        (q.error ? '<small class="error">' + esc(q.error) + ' Sell items or clear the cart.</small>' :
+          '<span>Spent <b>' + q.spent + ' SEP · ' + q.cashSpent + ' coins</b></span><strong class="mint">' + balance(q) + '</strong>') +
         btn('empty','Clear cart','','text',!Object.keys(h.cart).length) + '</div>';
-      if (error) out += '<small class="error">' + esc(error) + '</small>';
-      out += '<div class="tags">' + ['', 'Weapons', 'Armor', 'Gear', 'Misc', 'Magic', 'Technology', 'cart'].map(k => btn('filter', k === 'cart' ? 'In cart ('+Object.values(h.cart).reduce((n,q)=>n+q,0)+')' : k || 'All', k, 'chip' + (filter === k ? ' pick' : ''))).join('') + '</div>';
+      out += '<div class="tags">' + ['', ...new Set(rows.filter(r => ['weapon','armor','gear'].includes(r.t)).map(r => r.gearCategory).filter(Boolean).sort()), 'cart'].map(k => btn('filter', k === 'cart' ? 'In cart ('+Object.values(h.cart).reduce((n,q)=>Number.isSafeInteger(q)?n+q:n,0)+')' : k || 'All', k, 'chip' + (filter === k ? ' pick' : ''))).join('') + '</div>';
       return out + '</div><div id="results" class="choice-list"></div>';
     }
     out += '<div class="tags">' + (limit ? '<small>' + chosen.length + ' / ' + limit + ' chosen</small>' : '') + chosen.filter(Boolean).map(n => {
@@ -347,7 +367,7 @@ function mount(root, actor, art, origins, app) {
       g = group(),
       words = query.toLowerCase().trim().split(/\s+/),
       suggest = suggested();
-    const remaining = i === 7 ? bill().remaining : 0;
+    const quote = i === 7 ? bill() : null;
     let pool = i === 7 ? rows.filter(r => ['weapon','armor','gear'].includes(r.t) && r.n !== 'Unarmed'
       && (!filter || (filter === 'cart' ? (h.cart['sep:'+r.gearKey]||h.cart['coins:'+r.gearKey]) : r.gearCategory === filter))) :
       [...h.custom, ...rows].filter(r => r.t === t);
@@ -359,7 +379,7 @@ function mount(root, actor, art, origins, app) {
     $('#results').innerHTML = pool.map(r => {
       if (i === 7) {
         const label = [r.n,r.d,r.t,r.price].join(' ').toLowerCase();
-        return words.every(w=>label.includes(w)) ? shopRow(r,remaining) : '';
+        return words.every(w=>label.includes(w)) ? shopRow(r,quote) : '';
       }
       let pick = g ? h[g].includes(r.n) : h[t] === r.n,
         why = reason(r),
@@ -442,7 +462,7 @@ function mount(root, actor, art, origins, app) {
         const next = {...h.cart, [v]:qty};
         if (!qty) delete next[v];
         try {
-          if (a === 'buy' && quoteCart(next,E.themedEquipment,sepConfig).remaining < 0) return tell('Not enough starting resources.');
+          if (a === 'buy') quoteCart(next, E.themedEquipment, sepConfig);
         } catch (error) { return tell(error.message); }
         h.cart = next;
       }
@@ -534,10 +554,14 @@ function mount(root, actor, art, origins, app) {
           go(j);
           return tell(issue(j));
         }
+        if (!sepReview || sepReview !== reviewKey(bill())) {
+          go(7);
+          return tell("Equipment changed. Review your purchases again.");
+        }
         if (!confirm("Are you sure you want to apply this build? It can't be undone.")) return;
         const image = h.pic === -1 ? h.upload : art[h.pic].img;
         await E.chooseStarter(actor, {
-          hero: h,
+          hero: {...h, sepReview},
           origins: await loadBrowserOrigins(game.packs),
           image
         });
