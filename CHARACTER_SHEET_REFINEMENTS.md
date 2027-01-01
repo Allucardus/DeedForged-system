@@ -8,6 +8,29 @@ Roadmap for Character Sheet Refinements
 * **Minimal scrolling**
 * **Preserve Existing Mechanics**: Coordinate any necessary rules changes with Allucardus.
 * **Incremental Testing**: Run relevant tests after every phase and complete suite during regression testing.
+* **Redundant Visual Cues**: Never rely on color alone to communicate mechanically relevant information. Use a combination of distinct iconography, color, labels, and shapes to improve accessibility for players with diverse visual and cognitive needs, including those with color vision deficiencies or dyslexia.
+* **Consistent Iconography**: Use the same icons to represent the same mechanics throughout the system, regardless of theme or setting. Players should be able to recognize familiar mechanics without having to relearn visual conventions.
+
+## Iconography and Style Guide (Subject to Revision)
+
+| Mechanic        | Icon | Font Awesome            | Color    | Hex       |
+|:----------------|:----:|:------------------------|:---------|:---------:|
+| Action          | ◆    | fa-diamond              | Gold     | `#E3BD75` |
+| Reaction        | ↶    | fa-reply                | Purple   | `#B49AE8` |
+| Free Action     | ⚡   | fa-bolt                 | Silver   | `#C0C0C0` |
+| Physical Health | ♥    | fa-heart-pulse          | Coral    | `#CA7568` |
+| Mental Health   | 👁   | fa-eye                  | Teal     | `#7EBBB8` |
+| Armor           | 🛡   | fa-shield-halved        | Gold     | `#EFC788` |
+| Movement        | 👣   | fa-shoe-prints          | Blue     | `#79A7E2` |
+| Healing         | ✚    | fa-plus                 | Green    | `#92D5A6` |
+| Conditions      | ⚠    | fa-triangle-exclamation | Amber    | `#F0AD4E` |
+| Recovery        | ☾    | fa-moon                 | Lavender | `#C7B6EA` |
+
+> **Theme Compatibility:** The colors listed above represent the
+> recommended default palette. Themes may override these colors to
+> maintain aesthetic consistency and sufficient contrast. Mechanical
+> iconography and visual distinctions must remain consistent across
+> all themes.
 
 # Deferred Enhancements
 * Companion Ownership and Management

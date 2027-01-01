@@ -329,7 +329,7 @@ function queueRangeHints(){
   if(app instanceof DeedActorSheet&&app.rendered){app.refreshActionTracker();app.refreshTargetingHints();}
  }},60);
 }
-for(const hook of ["targetToken","controlToken","updateToken","moveToken","updateCombat","canvasReady","updateActor","updateActorDelta","deedforgedActionsChanged"])Hooks.on(hook,queueRangeHints);
+for(const hook of ["targetToken","controlToken","updateToken","moveToken","updateCombat","deleteCombat","createCombatant","deleteCombatant","updateCombatant","canvasReady","updateActor","updateActorDelta","deedforgedActionsChanged"])Hooks.on(hook,queueRangeHints);
 
 Hooks.on("deedforgedActionsChanged",a=>{const sheet=a.sheet;if(sheet instanceof DeedActorSheet&&sheet.rendered){sheet.refreshActionTracker();sheet.refreshTargetingHints();}});
 

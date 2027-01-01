@@ -121,7 +121,7 @@ const actorActions={
  projectWork:safe(async function(e,t){await X.work(this.document,getItem(this,t))}),
  projectClaim:safe(async function(e,t){await X.claim(this.document,getItem(this,t))}),
  craftDay:safe(async function(){await X.nextDay()}),
- roll:safe(async function(e,t){const i=getItem(this,t);if(i?.type==="ability"&&i.system.kind==="defense")throw Error("Choose this power for the free first defense, or spend your reaction to reinforce or switch.");if(i?.type==="weapon"||i?.type==="ability"&&(["physical","mental","control"].includes(i.system.kind)||R.supportKind(i.system.kind)))await E.declareAttack(this.document,i);else await E.ordinary(this.document,i);}),
+ roll:safe(async function(e,t){const i=getItem(this,t);if(!i)throw Error("Choose an item.");if(i?.type==="ability"&&i.system.kind==="defense")throw Error("Choose this power for the free first defense, or spend your reaction to reinforce or switch.");if(i?.type==="weapon"||i?.type==="ability"&&(["physical","mental","control"].includes(i.system.kind)||R.supportKind(i.system.kind)))await E.declareAttack(this.document,i);else await E.ordinary(this.document,i);}),
  ideas:safe(async function(){await E.showStarterIdeas()}),
  recovery:safe(async function(){await E.manualRecovery(this.document)}),
  consume:safe(async function(e,t){await E.declareConsumable(this.document,getItem(this,t))}),
@@ -294,6 +294,29 @@ function summarizeItem(a,i){
   parentLabel:typeof s.parent==="string"?s.parent:"",
   progress,bond:CP.isBond(i),legacyBondId:s.legacyBondId,companion:i.type==="companion",project:i.type==="project",sourceBook:X.bookName(s.sourceBook),price:s.price,activeCompanion:a.system.activeCompanion===i.id,vit:s.vit,vitMax:s.vitMax,commandSkill:s.commandSkill,modeText:s.modeText,learnedTricks:s.learnedTricks,companionSpeed:R.speed(r),recipeRank:s.recipeRank,recipeRequirements:i.type==="project"?recipeSummary(s):"",recipeCR:s.recipeCR,recipeGoal:s.recipeGoal,projectPoints:s.projectPoints,projectPaid:s.projectPaid,projectClaimed:s.projectClaimed,workHours:s.workHours,materialCost:s.materialCost,traitBadges:G.traitBadges(i),damageType:G.DAMAGE_TYPES[G.damageType(i)],mastery:G.specializationName(i),formOnly:s.formOnly,formAvailable:G.formAvailable(a,i),exceptional:s.exceptional,majorActive:a.system.activeExceptional===i.id,itemUse:s.itemUse,itemUses:s.itemUses,trackMarks:["skill","specialization","ability","mode","companion"].includes(i.type),id:i.id,name:i.name,img:i.img,sort:i.sort??0,type:i.type,desc:s.description,rank:r,rankName:R.RANKS[r],marks:s.marks,next:R.THRESHOLDS.skill[Math.min(4,r+1)],attributes:s.attributes,parent:s.parent,prereq:s.prerequisite,kind:s.kind,ability:i.type==="ability",traitGated:["ability","specialization"].includes(i.type),weapon:i.type==="weapon",armor:i.type==="armor",mode:i.type==="mode",gear:i.type==="gear",consumable:E.isConsumable(i),quantity:s.quantity,equipped:s.equipped,loaded:s.loaded,reload:s.tags.includes("reload"),cost:i.type==="ability"&&s.kind==="defense"?"Defense":s.reaction?"Reaction":s.cost+" action(s)",properties:E.isWeaponSpecialization(i)?r+" reusable Weapon Points":i.type==="weapon"?E.weaponPoints(a,i)+" Weapon Points • "+E.weaponEffectProperties(i):i.type==="ability"?E.passiveConcentration(i)?"Passive concentration protection":E.abilityPoints(a,i)+" Ability Points • "+U.propertySummary(p):"",charged:i.type==="ability"&&a.system.chargedAbility?.id&&a.system.chargedAbility?.itemId===i.id,chargePending:i.type==="ability"&&a.system.chargedAbility?.itemId===i.id&&(a.system.chargedAbility?.pending??[]).length>0,abilityDice:i.type==="ability"?(UR.linkedName(i,E.abilitySkillMap)||"Assign Skill"):"",pending:growth.pending,range:E.abilityRange(i)+(p?.R??0)*5,weaponRange:E.usesWeaponRange(i),harm:["ability","weapon"].includes(i.type)?1+E.savedH(a,i):0,damage:["physical","mental"].includes(s.kind),tags:s.tags,guard:s.guard,modeSpeed:R.speed(mode),modeMarks:s.modeMarks,modeRank:mode,creatureBasic:s.creatureBasic};
 }
+// These stock powers predate the transformForm field. Match their catalog
+// identifiers so renaming a learned power does not hide its controls.
+const formPowers = new Set(["Beast Shape", "Shapechanging", "Tiny Shape", "Transformation"]);
+
+// An existing form must stay reachable even after the power that granted it
+// is removed. A custom power can opt in with the transformation tag.
+export function playFeatures(system, items, bonds) {
+ const showForms = Boolean(system.activeForm || Object.keys(system.forms ?? {}).length ||
+  items.some(item => item.type === "ability" &&
+   (formPowers.has(item.system.catalog) || item.system.transformForm?.trim() ||
+    G.tags(item).includes("transformation"))));
+ const playCompanion = bonds.find(bond => bond.active && bond.profile);
+ return {showForms, playCompanion, playExtras:showForms || bonds.length > 0};
+}
+
+// Range and choices in the roll dialog can increase the base cost.
+// A consumable always uses one action, regardless of its gear defaults.
+export function playCost(item) {
+ if (!E.isConsumable(item) && item.system.reaction) return {reaction:true, label:"1 reaction"};
+ const count = E.isConsumable(item) ? 1 : item.system.cost ?? 1;
+ return {actions:Array.from({length:count}, () => true), label:count === 1 ? "1 action" : count+" actions"};
+}
+
 export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2){
  static DEFAULT_OPTIONS={classes:["deedforged","df-actor"],position:{width:1040,height:820},window:{resizable:true},form:{submitOnChange:true,closeOnSubmit:false},actions:actorActions};
  // Keep the whole sheet in one render so switching tabs keeps the same form and scroll area.
@@ -374,11 +397,57 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
    if(el&&el.textContent!==text)el.textContent=text;
   };
   setText("[data-df-turn-label]",turnLabel(combat,active));
+  // Initiative can be rolled before the encounter starts. Keep zero visible.
+  const initiative=root.querySelector('[data-action="initiative"]');
+  if(initiative){
+   const participant=game.combat?.combatants?.find(c=>c.actor?.uuid===a.uuid);
+   const rolled=participant?.initiative!=null;
+   setText("[data-df-initiative]",rolled?"Initiative "+participant.initiative:"Initiative");
+   initiative.title=rolled?"Reroll initiative":"Roll initiative";
+   initiative.setAttribute("aria-label",rolled?"Initiative "+participant.initiative+", reroll":"Roll initiative");
+  }
+  const defense=root.querySelector("[data-df-defense]");
+  if(defense)defense.hidden=!combat;
+  const free=root.querySelector('[data-action="freeMove"]');
+  if(free)free.hidden=!combat;
+  const rest=root.querySelector('[data-action="rest"]');
+  if(rest){
+   rest.disabled=!!combat;
+   rest.title=combat?"Rest outside combat":"Choose a rest duration";
+  }
+  // Default to closed when combat starts, but leave the player's choice
+  // alone during ordinary token movement and turn updates.
+  const recovery=root.querySelector(".df-recovery");
+  if(recovery){
+   const state=String(!!combat);
+   if(this.dfRecoveryCombat!==undefined && this.dfRecoveryCombat!==state)recovery.open=!combat;
+   this.dfRecoveryCombat=state;
+  }
   const view=defenseView(E.currentDefense(a),!!combat,s.reaction);
   for(const [key,value] of Object.entries(view))setText("[data-df-defense-"+key+"]",value);
   const reason=actionReason(a);
   for(const button of root.querySelectorAll(".df-turn-tools :is([data-action=stride],[data-action=ridePilot],[data-action=simple])")){
-   button.disabled=!!reason;button.title=reason;
+   button.disabled=!!reason;button.title=reason || button.dataset.dfHint || "";
+  }
+  // A new turn can unlock an attack without changing the Item itself.
+  for(const row of root.querySelectorAll("[data-df-quick]")){
+   const button=row.querySelector(".df-use");
+   const item=a.items.get(row.dataset.itemId);
+   if(!button || !item)continue;
+   const blocked=actionReason(a,item);
+   button.disabled=!!blocked;
+   const hint=blocked || button.dataset.dfCost || "";
+   button.title=hint;
+   button.parentElement.title=hint;
+   row.classList.toggle("df-unavailable",!!blocked);
+   const summary=row.querySelector("summary");
+   if(summary){
+    summary.title=blocked || summary.dataset.dfName;
+    if(blocked)summary.setAttribute("aria-label",button.dataset.dfCost+", "+blocked);
+    else summary.removeAttribute("aria-label");
+   }
+   const note=row.querySelector("[data-df-blocked]");
+   if(note && note.textContent!==blocked)note.textContent=blocked;
   }
   const count=root.querySelector("[data-df-actions-count]");if(count)count.textContent=s.value+" / "+s.max;
   const reaction=root.querySelector("[data-df-reactions-count]");if(reaction)reaction.textContent=s.reaction+" / 1";
@@ -423,7 +492,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
    turnLabel:turnLabel(combat,active)
   });
   const favorites=a.getFlag?.(E.ID,"favorites")??[];
-  const quick=items.filter(i=>i.formAvailable&&(i.weapon||i.ability&&i.kind!=="defense"&&!i.bond||i.consumable)).map(i=>({...i,favorite:favorites.includes(i.id),reason:actionReason(a,a.items.get(i.id)),canReload:i.reload&&!i.loaded,quickAction:i.consumable?"consume":"roll"}));
+  const quick=items.filter(i=>i.formAvailable&&(i.weapon||i.ability&&i.kind!=="defense"&&!i.bond||i.consumable)).map(i=>({...i,playCost:playCost(a.items.get(i.id)),self:a.items.get(i.id).system.self,favorite:favorites.includes(i.id),reason:actionReason(a,a.items.get(i.id)),canReload:i.reload&&!i.loaded,quickAction:i.consumable?"consume":"roll"}));
   const pending = items.filter(i => i.pending > 0);
   const talentGrowth = E.talentGrowth(a).map(t => ({
    ...t, eligible:t.choices.length, mastery:t.kind === "mastery",
@@ -431,7 +500,8 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
   }));
   // Count actionable rows. A single pool can spend several earned ranks.
   const growthCount = pending.length + talentGrowth.filter(t => t.eligible).length;
-  return {...ctx,traitsPanel:traitPanel(a),learnedTalents:learnedTalents(a.items),mentalArmorTotal:G.mentalArmorRating(a),defeat:defeatState(s),ancestryDisplay:I.ancestryName(s),startingLanguages:I.startingLanguages(s).join(", "),languageDisplay:I.knownLanguages(s).join(", "),languageStudy:Object.values(s.languageStudy??{}).filter(l=>l.marks<10).sort(byName),originTraits:I.originTraits(s),originSlots:[1,2,3,4].map(n=>({n,name:s["originTrait"+n],sources:Object.entries(GOAL_SOURCES).map(([key,label])=>({key,label,selected:s["originSource"+n]===key}))})),quick,pending,talentGrowth,growthCount,bonds:a.items.filter(CP.isBond).sort(byName).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:[...(p?.skills??[])].sort(byName),abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})).sort(byName),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};}),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})).sort(byName),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:active,doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!combat,showStarter:a.isOwner&&a.type==="character"&&!s.starterChosen,starterProgress:SB.starterProgress(a),stats:statRows,hp,groups,actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:movement.rank,movementSpeed:speed,conditions:CN.conditionRows(a),rankNames:R.RANKS,movementProgress:movement};
+  const bonds = a.items.filter(CP.isBond).sort(byName).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:[...(p?.skills??[])].sort(byName),abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})).sort(byName),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};});
+  return {...ctx,traitsPanel:traitPanel(a),learnedTalents:learnedTalents(a.items),mentalArmorTotal:G.mentalArmorRating(a),defeat:defeatState(s),ancestryDisplay:I.ancestryName(s),startingLanguages:I.startingLanguages(s).join(", "),languageDisplay:I.knownLanguages(s).join(", "),languageStudy:Object.values(s.languageStudy??{}).filter(l=>l.marks<10).sort(byName),originTraits:I.originTraits(s),originSlots:[1,2,3,4].map(n=>({n,name:s["originTrait"+n],sources:Object.entries(GOAL_SOURCES).map(([key,label])=>({key,label,selected:s["originSource"+n]===key}))})),quick,pending,talentGrowth,growthCount,bonds,...playFeatures(s,a.items,bonds),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})).sort(byName),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:active,doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!combat,showStarter:a.isOwner&&a.type==="character"&&!s.starterChosen,starterProgress:SB.starterProgress(a),stats:statRows,hp,groups,actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:movement.rank,movementSpeed:speed,conditions:CN.conditionRows(a),rankNames:R.RANKS,movementProgress:movement};
  }
 }
 // Embedded Items have an Actor parent. Library Items should keep their
