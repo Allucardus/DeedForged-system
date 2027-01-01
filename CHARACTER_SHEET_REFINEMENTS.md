@@ -1,0 +1,98 @@
+Roadmap for Character Sheet Refinements
+
+# Design Principles
+* **Contextual Visibility**: Hide controls that have no relevance to the character.
+* **One function, one obvious location**: Eliminate Redundant Controls.
+* **Theme awareness**: Avoid hard-coded presentation colors.
+* **Progressive disclosure**: Keep more relevant/frequently-used information visible and secondary information expandable.
+* **Minimal scrolling**
+* **Preserve Existing Mechanics**: Coordinate any necessary rules changes with Allucardus.
+* **Incremental Testing**: Run relevant tests after every phase and complete suite during regression testing.
+
+# Deferred Enhancements
+* Companion Ownership and Management
+* Advancement Wizard
+* Journal-style Campaign Notes
+* Standalone Equipment Shop
+* Shared SEP Management Interface.
+
+# Phase 1: Header & Banner
+* "Correct Healing Slots" is not intuitive. Perhaps change to a small edit button next to the slots.
+* "Round defense" column isn't very intuitive, either. Needs rethinking.
+
+# Phase 2: Itentity Tab
+* Personal Goals should be linked to the compendium entry.
+* Languages section needs severe polishing.
+
+# Phase 3: Skills & Stats Tab
+* Attributes should be moved to the header, but will need to be more compact. ... MUCH more compact.
+* 'Ability Library' button is now obsolete (funcationality is replaced by Compendium Browser via 'Learn/Equip' button) this button can be removed, as well as any underlying code.
+* "Learn/Equip" button is redundant to "Browse Library" buttons and can be removed.
+* "Character Ideas" should be relocated to Character Creation Wizard.
+* "Movement Modes" needs to be theme-aware.
+* Could perhaps incorporate "movement modes" into the Movement section in attributes. Needs expirimentation.
+* "General Check" isn't needed. This can be removed from the sheet, as well as any underlying code. 
+
+# Phase 4: Powers Tab
+* "General Check" can be removed.
+* "Learn/Equip" is redundant to "Browse Library" and can be removed.
+* "Ability Library" is redundant to "Browse Library" and can be removed.
+* "Character Ideas" can be removed (will be relocated to Character Creation Wizard).
+
+# Phase 5: Gear Tab
+* Remove General Check, +Add Ability, Ability library, Learn/Equip and Character ideas buttons (see notes above).
+* Clean up interface for "coin purse".
+* Move Downtime functions to Craft Tab (see Craft Tab notes).
+
+# Phase 6: Companions Tab
+* Remove General Check, +Add Ability, Ability library, Learn/Equip and Character ideas buttons (see notes above).
+* Hide all companion options unless a "Bond" power is selected. Instead, display text showing that no companion is available without a bond power.
+* Add functionality and presentation to activate a single companion (only one companion can be active at a time.)
+* How companion tokens will be handled still needs consideration.
+
+# Phase 7: Craft Tab -> Downtime Tab
+* Rename "Craft" tab to "Downtime Tab"
+* Remove General Check, +Add Ability, Ability library, Learn/Equip and Character ideas buttons (see notes above).
+* Move Downtime functions from Gear Tab to Craft Tab.
+
+# Phase 8: Growth Tab
+* Remove Attributes column - these will moved to the header.
+* Later consideration: Incorporate Character Creation Wizard to handle growth/advancement for user friendliness.
+
+# Phase 9: Notes / GM Tab
+* The action buttons (Stride, assist, interact, etc.) should be moved to the Play Tab.
+* Conditions should be move to the Play Tab.
+* Forms should be moved to the Play Tab, and hidden unless the PC has a shapeshift-enabling ability.
+* GM functions (Add Hardship Mark, Grant Assist Reroll, etc) should be on the top, and only visible to those with Game Master role.
+* Below, expand player note fields:
+  * Appearance
+  * Pronouns
+  * Age
+  * Origin Story
+  * Personality
+
+* For Later Consideration: Allow journal-like entries for "Campaign Notes"
+
+# Phase 10: Regression Testing
+* Run the complete automated test suite.
+* Update tests affected by intentional interface changes.
+* Verify all existing character functionality remains accessible.
+* Verify compatibility with existing characters.
+* Test GM, Owner and Observer permissions.
+* Test all built-in themes and third-party theme registration.
+* Test character and creature sheets.
+* Test multiplayer synchronization.
+* Test sheet resizing and browser refreshes.
+* Verify sidebar navigation remains functional.
+* Verify no unexpected console errors.
+
+# Phase 11: Final Polish
+* Standardize typography, spacing and alignment.
+* Standardize button sizes and iconography.
+* Review tooltips and instructional text.
+* Review terminology for consistency with the rulebooks.
+* Review empty states and contextual visibility.
+* Eliminate unnecessary scrolling.
+* Remove obsolete CSS and unused code.
+* Update documentation and changelog.
+* Perform final visual inspection across themes.
