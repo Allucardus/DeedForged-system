@@ -6,15 +6,15 @@ import * as R from "../scripts/rules.mjs";
 import {captureView,restoreView} from "../scripts/view-state.mjs";
 import {validatedDialog} from "../scripts/validated-dialog.mjs";
 const ctx={gm:false,skills:["Arcana","Melee Combat"],catalog:[{name:"Arcana",type:"skill"}],names:()=>["Ember"],startingRank:1};
-const valid={name:"Ice dart",kind:"physical",stat:"REA",description:"A cold dart.",damageType:"cold",target:"ranged",range:"25",cost:"1",approved:"on"};
+const valid={name:"Ice dart",kind:"physical",stat:"REA",description:"A cold dart.",damageType:"cold",target:"ranged",range:"25",cost:"1",parent:"Arcana",approved:"on"};
 test("power checklist requires missing details and distinguishes each named variant",()=>{
  const empty=PB.validatePower({},ctx);assert.ok(empty.errors.some(x=>x.field==="name"));assert.ok(empty.errors.some(x=>x.field==="kind"));assert.ok(empty.errors.some(x=>x.field==="description"));
  for(const field of ["name","kind","description","stat","damageType","approved"]){const raw={...valid,[field]:""};assert.ok(PB.validatePower(raw,ctx).errors.some(x=>x.field===field),field);}
  assert.ok(PB.validatePower({...valid,name:"Ember"},ctx).errors.some(x=>x.field==="name"));
  assert.ok(PB.validatePower({...valid,name:"Arcana"},ctx).errors.some(x=>x.field==="name"));
- const saved=PB.validatePower(valid,ctx);assert.deepEqual(saved.errors,[]);assert.equal(saved.value.system.marks,10);assert.equal(saved.value.system.props.P,1);
+ const saved=PB.validatePower(valid,ctx);assert.deepEqual(saved.errors,[]);assert.equal(saved.value.system.marks,10);assert.equal(saved.value.system.props.P,0);
  const range=PB.validatePower({...valid,customUpgrades:"on",prop_P:"0",prop_R:"1"},ctx);assert.deepEqual(range.errors,[]);assert.equal(range.value.system.props.R,1);
- assert.ok(PB.validatePower({...valid,customUpgrades:"on",prop_P:"0",prop_Q:"1"},ctx).errors.some(x=>x.field==="prop_Q"));
+ assert.equal(PB.validatePower({...valid,customUpgrades:"on",prop_P:"0",prop_Q:"1"},ctx).value.system.props.Q,0);
  assert.ok(PB.validatePower({...valid,range:"23"},ctx).errors.some(x=>x.field==="range"));
  assert.ok(PB.validatePower({...valid,kind:"heal-ph"},ctx).errors.some(x=>x.field==="cost"));
  const healing=PB.validatePower({...valid,kind:"heal-ph",cost:"2",target:"self",damageType:""},ctx);assert.deepEqual(healing.errors,[]);assert.equal(healing.value.system.cost,2);assert.equal(healing.value.system.self,true);

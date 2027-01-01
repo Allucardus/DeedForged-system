@@ -1,0 +1,15 @@
+{
+  "name": "Superhero",
+  "inherits": "fantasy",
+  "bannerPosition": "right 0%",
+  "colors": {
+    "background": "#08152a",
+    "primary": "#102443",
+    "secondary": "#1b345b",
+    "accent": "#ffd34e",
+    "highlight": "#83d7ff",
+    "text": "#fff9e9",
+    "muted": "#c1d3eb",
+    "border": "#506da0"
+  }
+}

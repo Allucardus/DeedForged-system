@@ -24,7 +24,7 @@ test("four sources, four slots, no quotas and no free goal traits",()=>{
 test("all default goal and universal traits have a stock unlock; universal options stay accessible",async()=>{
  const items=await readStockItems(),locked=items.filter(x=>x.system.originTrait),system=identityFor(hero,origins);
  for(const name of [...GOALS.flatMap(g=>g.traits),...UNIVERSAL_TRAITS.map(x=>x[0])])assert.ok(locked.some(i=>i.system.originTrait===name),name);
- assert.equal(locked.length,62);
+ assert.equal(locked.length,73);
  const get=n=>items.find(i=>i.name===n);
  assert.equal(I.traitReason({system},get("Keen Senses")),"");
  assert.equal(I.traitReason({system},get("Commerce")),"");

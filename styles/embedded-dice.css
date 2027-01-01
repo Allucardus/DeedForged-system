@@ -1,0 +1,201 @@
+/* Keep the palette on our two trays. Chat, its editor and the sidebar tabs
+   should all keep the user's Foundry colors and layout. */
+.df-chat-dice[data-df-theme] {
+  --tray-line:var(--df-theme-border,#78664a);
+  --tray-gold:var(--df-theme-accent,#ffc472);
+  --tray-ink:var(--df-theme-background,#111918);
+  --tray-mint:var(--df-theme-highlight,#91d8c9);
+  background:var(--df-theme-primary,#192827);
+  color:var(--df-theme-text,#fff1d7);
+  border-color:var(--tray-line);
+  font:12px/1.2 var(--df-theme-body,system-ui);
+}
+.df-chat-dice[data-df-tray] {
+  display:flex;
+  flex:0 0 auto;
+  width:100%;
+  padding:6px;
+  margin:3px 0;
+  gap:6px;
+  pointer-events:auto;
+}
+.df-chat-dice[data-df-tray] .df-tray-line {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  gap:3px;
+}
+.df-chat-dice[data-df-theme] :is(button,select,input) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  width:auto;
+  padding:2px 5px;
+  margin:0;
+  height:25px;
+  min-width:0;
+  border:1px solid var(--tray-line);
+  background:var(--df-theme-secondary,#2c3530);
+  color:inherit;
+  box-shadow:none;
+  white-space:nowrap;
+}
+.df-chat-dice[data-df-tray] button { flex:0 0 auto; }
+.df-chat-dice[data-df-tray] select { display:block; flex:1 1 0; width:0; }
+.df-chat-dice[data-df-tray] option { color:var(--df-theme-text); background:var(--tray-ink); }
+.df-chat-dice[data-df-tray] [data-mod] {
+  display:block;
+  appearance:textfield;
+  flex:0 0 40px;
+  text-align:center;
+  padding:0;
+}
+.df-chat-dice[data-df-tray] [data-mod]::-webkit-inner-spin-button,
+.df-chat-dice[data-df-tray] [data-mod]::-webkit-outer-spin-button { appearance:none; margin:0; }
+.df-chat-dice[data-df-tray] [data-formula] {
+  flex:1 1 0;
+  min-width:0;
+  font:700 14px/1.3 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  padding-left:4px;
+  color:var(--tray-mint);
+  overflow-wrap:anywhere;
+}
+.df-chat-dice[data-df-theme] .df-chat-dice-faces button {
+  background:var(--tray-ink);
+  width:100%;
+  padding:0;
+  height:45px;
+  min-height:45px;
+}
+.df-chat-dice[data-df-theme] .df-chat-dice-faces button[data-selected=true] { border-color:var(--tray-gold); }
+.df-chat-dice[data-df-theme] button[data-roll],
+.df-chat-dice[data-df-theme] button[aria-pressed=true] {
+  background:var(--tray-gold);
+  color:var(--tray-ink);
+  font-weight:750;
+}
+.df-chat-dice[data-df-theme] .df-chat-dice-faces output {
+  background:var(--tray-mint);
+  color:var(--tray-ink);
+  font:bold 10px/13px system-ui;
+  pointer-events:none;
+}
+.df-chat-dice[data-df-tray] button[data-roll] { flex-basis:54px; height:27px; font-size:13px; }
+.df-chat-dice[data-df-theme] button:disabled { opacity:.48; cursor:not-allowed; }
+.df-chat-dice[data-df-theme] button:not(:disabled):hover,
+.df-chat-dice[data-df-theme] :focus-visible { border-color:var(--tray-mint); outline:1px solid var(--tray-mint); outline-offset:-2px; }
+.df-chat-dice[data-df-tray].df-folded > :not(:first-child) { display:none; }
+.df-chat-dice[data-df-tray].df-folded [data-fold] span { transform:rotate(-90deg); }
+.df-chat-dice[data-df-tray] button[data-pop] { flex-basis:26px; font-size:15px; }
+.df-chat-dice[data-df-theme] :is(input,select) { display:block; }
+.df-chat-dice[data-df-theme] .df-chat-dice-mod input { width:43px; }
+
+/* Compact chat layout. Keep the die labels clear even with two-digit counts. */
+.df-chat-dice[data-df-tray] .df-tray-line:first-child button {
+  background:transparent;
+  border-color:transparent;
+  color:var(--df-theme-muted);
+}
+.df-chat-dice[data-df-tray] .df-tray-line:first-child [data-fold] {
+  font-weight:700;
+  color:var(--tray-gold);
+}
+.df-chat-dice[data-df-tray] .df-chat-dice-faces {
+  gap:4px;
+  margin:3px 0 0;
+}
+.df-chat-dice[data-df-tray] .df-chat-dice-faces button {
+  overflow:visible;
+  border-color:transparent;
+  border-radius:5px;
+  background:color-mix(in srgb,var(--tray-ink) 63%,transparent);
+}
+.df-chat-dice[data-df-tray] .df-chat-dice-faces button[data-selected=true] {
+  border-color:var(--tray-gold);
+  background:color-mix(in srgb,var(--tray-gold) 10%,var(--tray-ink));
+}
+.df-chat-dice[data-df-tray] .df-chat-dice-faces button output {
+  top:-6px;
+  right:-1px;
+  min-width:15px;
+  padding:0 2px;
+  border-radius:9px;
+  text-align:center;
+  line-height:15px;
+  box-shadow:0 0 0 1px var(--df-theme-primary);
+}
+.df-chat-dice[data-df-tray] [data-mod-step] { flex-basis:23px; font-size:15px; }
+.df-chat-dice[data-df-tray] [data-mod] { background:var(--tray-ink); font-variant-numeric:tabular-nums; }
+
+
+/* Place the labels below the dice so the face edges remain easy to see. */
+.df-chat-dice .df-chat-dice-faces button[data-face] .df-die-shape {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  width:100%;
+  height:100%;
+  padding:0;
+  clip-path:none;
+  background:transparent;
+  color:var(--df-theme-muted,#d1c2a8);
+  font:700 11px/1 system-ui,sans-serif;
+  pointer-events:none;
+}
+.df-chat-dice .df-chat-dice-faces button[data-selected=true] .df-die-shape {
+  color:var(--tray-gold,#ffc472);
+}
+.df-chat-dice .df-chat-dice-faces button[data-face]:hover .df-die-shape {
+  color:var(--tray-mint,#91d8c9);
+}
+.df-chat-dice .df-die-shape::before {
+  content:"";
+  width:26px;
+  height:25px;
+  background:currentColor;
+  mask:var(--die) center / contain no-repeat;
+}
+.df-chat-dice .df-chat-dice-faces button output { z-index:1; }
+.df-chat-dice .df-shape-4 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M47 2 0 50 47 98Z M53 2 100 50 53 98Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-6 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M50 1 92 25 50 48 8 25Z M6 30 47 53V99L6 76Z M94 30 53 53V99L94 76Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-8 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M45 4 8 28V65Z M55 4 92 28V65Z M50 5 11 72H89Z M14 77H86L50 99Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-10 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M45 3 3 36V63L18 66Z M55 3 97 36V63L82 66Z M50 5 23 67 50 81 77 67Z M6 69 19 71 47 86V98Z M94 69 81 71 53 86V98Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-12 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M50 2 24 12 33 29H67L76 12Z M20 16 4 36V65L20 64 29 32Z M80 16 96 36V65L80 64 71 32Z M34 34H66L76 65 50 83 24 65Z M6 70 21 69 47 88V99L22 90Z M94 70 79 69 53 88V99L78 90Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-20 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M50 3 27 35H73Z M43 3 8 23 21 34Z M57 3 92 23 79 34Z M6 28 18 38 6 69Z M94 28 82 38 94 69Z M22 43 7 76 45 84Z M78 43 93 76 55 84Z M27 40H73L50 82Z M14 82 47 90V98Z M86 82 53 90V98Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.df-chat-dice .df-shape-100 {
+  --die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='white' stroke='white' stroke-width='1' stroke-linejoin='round'%3E%3Cpath transform='translate(40 0) scale(.6)' d='M45 3 3 36V63L18 66Z M55 3 97 36V63L82 66Z M50 5 23 67 50 81 77 67Z M6 69 19 71 47 86V98Z M94 69 81 71 53 86V98Z'/%3E%3Cpath transform='translate(0 40) scale(.6)' d='M45 3 3 36V63L18 66Z M55 3 97 36V63L82 66Z M50 5 23 67 50 81 77 67Z M6 69 19 71 47 86V98Z M94 69 81 71 53 86V98Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Keep the pop-out arrow legible in fonts missing the diagonal arrow glyph. */
+.df-chat-dice[data-df-tray] [data-pop] span {
+  font-size:0;
+  width:13px;
+  height:13px;
+  background:currentColor;
+  clip-path:polygon(15% 0,100% 0,100% 85%,85% 85%,85% 26%,11% 100%,0 89%,74% 15%,15% 15%);
+}
+
+/* Keep CR beside the roll controls without spending a whole row on it. */
+.df-chat-dice label[for$="-cr"] { font-weight:700; color:var(--tray-gold); }
+.df-chat-dice[data-df-theme] input[data-cr] {
+  flex:0 0 44px;
+  width:44px;
+  text-align:center;
+  padding:0 1px;
+  background:var(--tray-ink);
+}

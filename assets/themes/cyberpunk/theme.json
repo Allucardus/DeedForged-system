@@ -1,0 +1,15 @@
+{
+  "name": "Cyberpunk",
+  "inherits": "scifi",
+  "bannerPosition": "right 34%",
+  "colors": {
+    "background": "#0e091d",
+    "primary": "#1b1131",
+    "secondary": "#2a1b46",
+    "accent": "#ff86d8",
+    "highlight": "#55f6f6",
+    "text": "#f7efff",
+    "muted": "#cab7ee",
+    "border": "#704c99"
+  }
+}

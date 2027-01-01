@@ -6,9 +6,50 @@ Deedforged is a classless tabletop RPG by Kurt Palmer. Characters grow through w
 
 ## What's included
 
-- **For players** — Build a hero with the character creation wizard, browse skills, powers and equipment, and track advancement on your character sheet.
-- **For GMs** — Prepare encounters, create bosses, manage a campaign calendar and place countdowns on the map.
-- **For a first session** — Explore the built-in starter adventures, pregenerated heroes and rules journals in Foundry’s Compendium Packs.
+### Character Creation and Advancement
+
+- Guided Character Creation Wizard with GM-configurable starting tiers and resources.
+- Ancestries, Backgrounds and Traits.
+- Flexible Skill advancement through die size and quantity.
+- Attribute Specializations and Masteries.
+- Starting equipment purchases and party resource allocation.
+
+### Character Sheets
+
+- Modular character sheets with campaign-specific themes.
+- Integrated health, armor, movement and action tracking.
+- Searchable Skills, Powers and equipment.
+- Interactive advancement and Trait management.
+
+### Gameplay
+
+- Unified Attribute and Skill checks.
+- Reusable Ability Points and Weapon Points.
+- Integrated, detachable dice tray with Challenge Rating resolution and Critical Boosts.
+- Support for charged abilities, concentration and customizable effects.
+
+### Compendiums and Content
+
+- Searchable Compendium Browser with contextual filters and bookmarks.
+- Genre-specific equipment catalogs.
+- Native Foundry VTT compendiums.
+- Starter adventures, pregenerated heroes and rules references.
+
+### Game Master Tools
+
+- Encounter and boss creation tools.
+- Campaign calendars and map countdowns.
+- Configurable starting resources and equipment allocations.
+- Character migration and advancement management.
+
+### Themes and Customization
+
+Deedforged supports multiple genres through customizable visual themes.
+Campaign themes can change banners, color palettes and interface styling
+across supported applications.
+
+Third-party Foundry modules can register additional themes without
+modifying the underlying system.
 
 ## Install from GitHub
 

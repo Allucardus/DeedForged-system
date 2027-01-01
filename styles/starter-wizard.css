@@ -335,3 +335,24 @@ footer{flex:none}
  .shop-row{grid-template-columns:28px minmax(0,1fr) auto}
  .trade{grid-column:2/-1;justify-content:flex-end}
 }
+
+/* Variables cross the shadow boundary, so changing a theme leaves the draft alone. */
+:host([data-df-theme]) {
+  --g:var(--df-theme-accent); --m:var(--df-theme-muted);
+  --t:var(--df-theme-highlight); --b:var(--df-theme-border);
+  --art:var(--df-theme-banner);
+  background:var(--df-theme-background); color:var(--df-theme-text);
+  font-family:var(--df-theme-body);
+}
+h1,h2,h3,.serif,.heritage b {font-family:var(--df-theme-heading)}
+#shell,nav,aside {background:var(--df-theme-primary)}
+article {background:linear-gradient(110deg,var(--df-theme-secondary),var(--df-theme-primary))}
+.primary,nav button.current span {background:var(--g);border-color:var(--g)}
+nav button.current {background:var(--df-theme-secondary);border-color:var(--g)}
+.banner,.hero {
+  --shade:color-mix(in srgb,var(--df-theme-primary) var(--df-theme-overlay),transparent);
+  background:linear-gradient(90deg,var(--df-theme-primary),var(--shade)),
+    var(--art) var(--df-theme-position)/cover var(--df-theme-primary);
+  border-color:var(--b);
+}
+.hero {background-image:linear-gradient(var(--shade),var(--df-theme-primary)),var(--art)}

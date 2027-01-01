@@ -1,0 +1,3 @@
+  <section data-df-tab="inventory craft" hidden>
+  {{#unless creature}}<div class="df-panel"><div class="df-flex"><label>Optional coin purse <input type="number" name="system.coins" min="0" value="{{sys.coins}}" {{#unless owner}}disabled{{/unless}}></label><small>Downtime day {{artisanDay}} · projects: up to 2 periods/day; 8-hour construction uses the whole day.</small>{{#if gm}}<button type="button" data-action="craftDay">Next downtime day (GM)</button>{{/if}}</div></div>{{/unless}}
+  </section>

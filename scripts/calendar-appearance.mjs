@@ -7,7 +7,8 @@ export const THEMES=Object.freeze({
  steampunk:{label:"Steampunk",background:"#38291e",surface:"#4d3926",text:"#fff0cd",accent:"#daa95f",today:"#95622e",event:"#89632f",font:"serif",texture:"metal",radius:8},
  modern:{label:"Modern",background:"#e8edf4",surface:"#ffffff",text:"#202c40",accent:"#365e91",today:"#315e93",event:"#496887",font:"sans",texture:"none",radius:7}
 });
-export const GENRE_THEME=Object.freeze({fantasy:"fantasy",scifi:"scifi",horror:"horror",steampunk:"steampunk",superhero:"modern",western:"fantasy",postapocalyptic:"horror",cyberpunk:"scifi",mixed:"modern",eastern:"eastern",modern:"modern"});
+import {GENRE_THEME} from "./themes.mjs";
+export {GENRE_THEME};
 export const FONTS=Object.freeze({serif:"Georgia, 'Times New Roman', serif",sans:"Arial, sans-serif",mono:"Consolas, 'Courier New', monospace"});
 export const TEXTURES=["none","parchment","grid","grain","paper","metal"];
 export const CATEGORIES=Object.freeze({general:"General",festival:"Festival",downtime:"Downtime",quest:"Quest"});

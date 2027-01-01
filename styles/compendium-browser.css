@@ -164,3 +164,15 @@ nav button{font-size:12px}
 @media (max-width:750px){#tabs button{padding:7px 6px}}
 
 .origin-summary{display:flex;gap:10px;align-items:flex-start}.origin-icon{width:44px;height:44px;object-fit:cover;border:1px solid #66523b;border-radius:6px;flex:0 0 44px}.origin-copy{flex:1;min-width:0}
+
+:host([data-df-theme]) {
+  --bg:var(--df-theme-background); --panel:var(--df-theme-secondary);
+  --line:var(--df-theme-border); --text:var(--df-theme-text);
+  --mute:var(--df-theme-muted); --gold:var(--df-theme-accent);
+  --sea:var(--df-theme-highlight);
+  background:var(--bg); font-family:var(--df-theme-body);
+}
+#app {border-top-color:var(--gold)}
+header {background:linear-gradient(115deg,var(--panel),var(--df-theme-primary))}
+nav {background:var(--df-theme-primary)}
+h1,h2 {font-family:var(--df-theme-heading)}

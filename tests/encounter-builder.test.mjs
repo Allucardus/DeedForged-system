@@ -2,17 +2,23 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import * as R from "../scripts/rules.mjs";
-import {profile,profileSummary,sampleParty,tierHero,simulate,makeSimulation,exactChance,rate,fight,seededRandom,interval} from "../scripts/encounter-math.mjs";
+import {profile,profileSummary,sampleParty,tierHero,simulate,makeSimulation,exactChance,exactHitChance,rate,fight,seededRandom,interval} from "../scripts/encounter-math.mjs";
 const data=JSON.parse(await fs.readFile(new URL("../data/actors.json",import.meta.url),"utf8"));
 const raw=name=>structuredClone(data.find(a=>a.name===name));
 const g=profile(raw("Goblin Scout")),party=sampleParty("Novice",4).map(x=>profile(x));
 test("exact natural trained matches, RP and matchup probabilities",()=>{
  assert.equal(exactChance([R.die(0),R.die(1)],3).hit,10/16);
- assert.equal(exactChance([R.die(1),R.die(1)],5).hit,4/16);
- assert.equal(exactChance([R.die(2),R.die(2)],7).hit,6/36);
- assert.equal(exactChance([R.die(4),R.die(4),R.die(4)],11).critical,280/1000);
+ assert.equal(exactChance([R.die(1),R.die(1)],5).hit,1/16);
+ assert.equal(exactChance([R.die(2),R.die(2)],7).hit,1/36);
+ assert.equal(exactChance([R.die(4),R.die(4),R.die(4)],11).critical,29/1000);
  assert.equal(exactChance([R.die(1),R.die(1,"Equipment d4")],5).hit,0);
- assert.equal(exactChance([R.die(1),R.die(1)],4,1).hit,14/16);
+ assert.equal(exactChance([R.die(1),R.die(1)],4,1).hit,13/16);
+});
+test("exact large-pool hit model counts only groups that qualify, including CR 11 and RP/gear",()=>{
+ for(const pool of [[R.die(1),R.die(1),R.die(1),R.die(1),R.die(1)],[R.die(4),R.die(2),R.die(2),R.die(0)],[R.die(1),R.die(1),R.die(1,"Equipment d4"),R.die(0)]]){
+  for(const cr of [3,5,7,9,11])for(const mod of [-1,0,1])assert.ok(Math.abs(exactHitChance(pool,cr,mod)-exactChance(pool,cr,mod).hit)<1e-10);
+ }
+ assert.equal(exactHitChance(Array.from({length:8},()=>R.die(1)),12),0);
 });
 test("every stock creature has a modelable attack, without mutating content",()=>{
  for(const a of data.filter(x=>x.type==="creature")){
@@ -53,7 +59,7 @@ test("packet H only once per attacker and target each round, armor floor and typ
  assert.equal(fight([attacker],[weak],{maxRounds:1},()=>.99).final[1].ph,7);
 });
 test("healing uses one successful slot, failed attempts remain available",()=>{
- const healer=tierHero("Novice","mental");healer.system.ph={max:10,value:1};healer.items=[{name:"Test Heal",type:"ability",system:{attributes:"PRE",kind:"heal-ph",self:true,cost:1,allowed:"PQ",props:{P:1}}}];
+ const healer=tierHero("Novice","mental");healer.system.ph={max:10,value:1};healer.items=[{name:"Test Heal",type:"ability",system:{attributes:"PRE",kind:"heal-ph",self:true,cost:1,rollSkill:"Medicine",allowed:"V",props:{V:1}}}];
  let h=profile(healer,{boosts:false}),target=profile(raw("Giant Ape"));target.attacks=[];target.defenses=[];
  let r=fight([h],[target],{maxRounds:4,healing:true},()=>.99);
  assert.equal(r.healAttempts,1);assert.equal(r.healSuccesses,1);assert.equal(r.final[0].heals.ph.success,true);

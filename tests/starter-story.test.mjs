@@ -1,3 +1,4 @@
+import {assertNativeAdventure} from "./native-adventure-fixture.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -18,7 +19,7 @@ test("Native starter adventures include private GM secrets, public openings and 
   for(const [k,id] of [["silent","61a541cdb2ba334a"],["museum","f191bae12edd3c61"]]){
    const a=await db.get("!adventures!"+id);
    const src=JSON.parse(await fs.readFile(new URL("../data/"+k+"-starter-adventure.json",import.meta.url),"utf8"));
-   assert.deepEqual(a,src);
+   assertNativeAdventure(a,src);
    const [gm,pl]=a.journal;
    assert.equal(gm.ownership.default,0);assert.equal(pl.ownership.default,2);
    assert.ok(gm.pages.some(p=>p.name.includes("What really happened")));

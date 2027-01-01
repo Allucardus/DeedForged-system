@@ -1,0 +1,15 @@
+{
+  "name": "Stargate",
+  "inherits": "fantasy",
+  "bannerPosition": "right 28%",
+  "colors": {
+    "background": "#0c1022",
+    "primary": "#171d38",
+    "secondary": "#252e4d",
+    "accent": "#ffd28b",
+    "highlight": "#a4afff",
+    "text": "#f2f1ff",
+    "muted": "#c1c8eb",
+    "border": "#555f91"
+  }
+}

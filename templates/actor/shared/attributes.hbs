@@ -1,0 +1,23 @@
+  <section class="df-sheet-stats" data-df-tab="skills advancement" hidden><h2>Attributes <span>Raw Potential → 2d10</span></h2>
+  <div class="df-stats">{{#each stats}}<div class="df-attr"><span>{{name}}</span><b>{{die}}</b>{{#if ../owner}}<button type="button" data-action="stat" data-stat="{{key}}" title="Check with this attribute">Roll</button>{{/if}}<small>{{key}} · rank {{rank}}</small><label>Marks <input type="number" name="system.stats.{{key}}.marks" min="0" max="900" aria-label="{{name}} Marks" value="{{marks}}" {{#unless ../owner}}disabled{{/unless}}> / {{next}}</label><progress class="df-marks" value="{{stage}}" max="{{stageMax}}" aria-label="{{name}} advancement"></progress>{{#if maxed}}<small>Max rank</small>{{/if}}</div>{{/each}}
+    <div class="df-attr"><span>Movement</span><b>{{movementSpeed}}′</b><small>Rank {{movementRank}}</small><label>Marks <input name="system.movement.marks" type="number" min="0" max="55" aria-label="Movement Marks" value="{{sys.movement.marks}}" {{#unless owner}}disabled{{/unless}}> / {{movementProgress.next}}</label><progress class="df-marks" value="{{movementProgress.stage}}" max="{{movementProgress.stageMax}}" aria-label="Movement advancement"></progress>{{#if movementProgress.maxed}}<small>Max rank</small>{{/if}}</div>
+  </div>
+  </section>
+  {{#if learnedTalents}}
+    <section class="df-growth df-learned-talents" data-df-tab="skills advancement" hidden>
+      <details>
+        <summary>Learned attribute talents · {{learnedTalents.length}}</summary>
+        {{#each learnedTalents}}
+          <div class="df-growth-row" data-item-id="{{id}}" data-df-search-row>
+            <details class="df-growth-title">
+              <summary><strong>{{name}}</strong><small>{{attribute}} · {{kind}}</small></summary>
+              {{#if scope}}<p>{{scope}}</p>{{/if}}
+              {{#if trait}}<p>Required trait · {{trait}}</p>{{/if}}
+              {{#if description}}<p>{{description}}</p>{{/if}}
+            </details>
+            <button type="button" data-action="editItem" aria-label="Open {{name}}">Open</button>
+          </div>
+        {{/each}}
+      </details>
+    </section>
+  {{/if}}

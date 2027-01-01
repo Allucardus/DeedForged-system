@@ -1,0 +1,52 @@
+  {{#if defeat.down}}
+    <div class="df-defeat-notice"><b>{{defeat.label}}{{#if defeat.stable}} · Stabilized{{/if}}</b><small>{{defeat.help}}</small></div>
+  {{/if}}
+  <div class="df-health df-vital-strip">
+    {{#each hp}}
+      <div class="df-health-{{key}} df-rule-{{key}} df-vital-block">
+        <div class="df-vital-head">
+          <strong><i class="fa-solid {{#if @first}}fa-heart-pulse{{else}}fa-eye{{/if}}" aria-hidden="true"></i>{{label}}</strong>
+          <span class="df-hp-number"><b>{{value}}</b> / {{max}}</span>
+        </div>
+        <div class="df-gauge" aria-hidden="true"><div style="width:{{pct}}%" class="{{key}}"></div></div>
+        <div class="df-vital-line"><span class="df-injury">{{state}}</span><span>{{dice}}</span></div>
+        {{! The existing Edit details toggle reveals the adjustment fields and advancement. }}
+        <div class="df-vital-edit" data-df-edit-only hidden>
+          <input type="number" name="system.{{key}}.value" min="0" max="{{max}}" value="{{value}}" aria-label="{{label}} current" {{#unless ../owner}}disabled{{/unless}}>
+          <span>/</span>
+          <input type="number" name="system.{{key}}.max" min="1" value="{{max}}" aria-label="{{label}} maximum" {{#unless ../owner}}disabled{{/unless}}>
+        </div>
+        <div class="df-progressrow" data-df-edit-only hidden>
+          <progress class="df-marks" value="{{progress.stage}}" max="{{progress.stageMax}}" aria-label="{{label}} advancement"></progress>
+          <small>Rank {{progress.rank}} · {{progress.marks}} / {{progress.next}} Marks{{#if progress.maxed}} · Max{{/if}}</small>
+        </div>
+      </div>
+    {{/each}}
+    <div class="df-vital-block df-armor-block">
+      <div class="df-vital-head">
+        <strong><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Armor</strong>
+        <span class="df-armor-kind" title="{{sys.guard.armor}}">{{sys.guard.armor}}</span>
+      </div>
+      <div class="df-vital-line df-armor-ph" title="Every PH hit · minimum 1 Harm"><span>Physical</span><b>{{sys.guard.max}} Harm</b></div>
+      <div class="df-vital-line df-armor-mh" title="Every MH hit · temporary wards: set/clear with GM"><span>Mental</span><b>{{mentalArmorTotal}} Harm</b></div>
+      {{! Display total mental protection above, but only write back the editable base value. }}
+      <div class="df-armor-edit" data-df-edit-only hidden>
+        <label>Physical <input type="number" name="system.guard.max" value="{{sys.guard.max}}" min="0" max="3" aria-label="Armor damage reduction" {{#unless owner}}disabled{{/unless}}></label>
+        <small>Every PH hit · minimum 1 Harm</small>
+        <label>Mental <input name="system.mentalArmor" type="number" value="{{sys.mentalArmor}}" min="0" max="3" aria-label="Mental armor reduction" {{#unless owner}}disabled{{/unless}}></label>
+        <small>Every MH hit · temporary wards: set/clear with GM</small>
+      </div>
+    </div>
+    <div class="df-vital-block df-rule-movement">
+      <div class="df-vital-head">
+        <strong><i class="fa-solid fa-person-running" aria-hidden="true"></i>Movement</strong>
+        <span title="Movement rank">MOV {{movementRank}}</span>
+      </div>
+      <div class="df-vital-line"><span>Ground stride</span><b class="df-movement-number">{{movementSpeed}} ft.</b></div>
+      {{#if inCombat}}
+        <div class="df-vital-line"><span>Prepaid</span><b>{{paidStride}} ft.</b></div>
+      {{else}}
+        <div class="df-vital-line" title="Prepaid movement is tracked in combat"><span>Prepaid</span><span>—</span></div>
+      {{/if}}
+    </div>
+  </div>

@@ -1,0 +1,54 @@
+<section class="df-growth" data-df-tab="advancement" hidden>
+  <h2>Skill advancement <span>{{pending.length}} ready</span></h2>
+  {{#if pending}}
+    <p class="df-growth-help">Choose larger dice or more dice. Saving a pool spends all pending ranks for that skill and keeps earlier upgrades.</p>
+    {{#each pending}}
+      <div class="df-growth-row" data-item-id="{{id}}">
+        <div class="df-growth-title">
+          <strong>{{name}}</strong>
+          <small>Rank {{rank}} · {{marks}} Marks · {{pending}} pending</small>
+        </div>
+        <button type="button" data-action="itemInfo" aria-label="Details for {{name}}">Info</button>
+        <b class="df-pool-value">{{die}}</b>
+        <span aria-hidden="true">→</span>
+        {{#if ../owner}}
+          <select data-pool-choice aria-label="New dice pool for {{name}}">
+            <option value="">Choose pool</option>
+            {{#each choices}}<option value="{{value}}">{{label}}</option>{{/each}}
+          </select>
+          <button type="button" class="df-primary" data-action="saveSkillPool" aria-label="Save dice pool for {{name}}">Save pool</button>
+        {{else}}
+          <span>{{#each choices}}{{label}}{{#unless @last}} / {{/unless}}{{/each}}</span>
+        {{/if}}
+      </div>
+    {{/each}}
+  {{else}}
+    <p class="df-growth-help">No skill upgrades are waiting. Earn Marks through meaningful deeds to advance.</p>
+  {{/if}}
+  {{#unless creature}}
+    <h2>Attribute talents</h2>
+    <p class="df-growth-help">Specialization slots unlock at attribute ranks 2, 4 and 6. Mastery unlocks at rank 8. {{#unless gm}}Requests go to the GM for approval.{{/unless}}</p>
+    {{#each talentGrowth}}
+      <div class="df-growth-row">
+        <details class="df-growth-title">
+          <summary><strong>{{label}} · {{#if mastery}}Mastery{{else}}Specialization{{/if}}</strong>
+            <small>{{open}} open · {{eligible}} eligible</small>
+          </summary>
+          {{#each options}}<p><b>{{name}}</b> · {{scope}}</p>
+          {{else}}<p>No eligible talents for this slot. Check active traits and previously learned talents.</p>{{/each}}
+        </details>
+        {{#if eligible}}{{#if ../owner}}
+          <button type="button" data-action="talentGrowth" data-attribute="{{attribute}}" data-kind="{{kind}}">
+            {{#if ../gm}}Choose talent{{else}}Request talent{{/if}}
+          </button>
+        {{/if}}{{/if}}
+      </div>
+    {{else}}
+      <p class="df-growth-help">No open attribute talent slots.</p>
+    {{/each}}
+  {{/unless}}
+  <details class="df-growth-help">
+    <summary>How other upgrades work</summary>
+    <p>Rank 1 grants a trained d4. Weapon specializations grant reusable Weapon Points. Ability ranks grant points for effects. Legacy traits keep learned abilities usable but can block further advancement.</p>
+  </details>
+</section>

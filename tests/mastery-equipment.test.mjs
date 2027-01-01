@@ -8,8 +8,8 @@ const broad=skill("Melee Combat",60),spec=skill("Swordsmanship",10,"specializati
 const actor={type:"character",system:{stats:{MIG:{marks:25}},weaponMarks:{longsword:100},resistances:{fire:2},weaknesses:{silver:2},activeForm:"Wolf",activeExceptional:"mantle"},items:[broad,spec,weapon]};
 actor.items.get=id=>actor.items.find(x=>x.id===id);
 assert.equal(E.weaponH(actor,weapon),1,"mastery not legacy weapon Marks");
-assert.equal(E.weaponSkill(actor,weapon),spec);
-assert.equal(E.checkSkillRank(weapon,spec,actor),3,"higher parent die");
+assert.equal(E.weaponSkill(actor,weapon),broad);assert.equal(E.weaponSkill(actor,weapon,false,spec),broad);
+assert.equal(E.checkSkillRank(weapon,spec,actor),3,"broad combat pool");
 assert.equal(E.quickRangeFor(actor,weapon,spec),35);
 assert.equal(E.minimumFor(actor,weapon,spec,[35]),1);
 assert.equal(E.minimumFor(actor,weapon,spec,[35.1]),2);

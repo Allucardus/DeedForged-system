@@ -27,11 +27,11 @@ test("Separate healing pips track successful heal and failed attempts; situation
 });
 test("Ordinary check critical banner and notification report natural matches, not raw potential",()=>{
  const dice=(r,value,label)=>({...R.die(r,label),value});
- const crit=R.evaluate([dice(1,2),dice(2,2),dice(1,2)],10);
+ const crit=R.evaluate([dice(1,2),dice(2,2),dice(1,2)],4);
  assert.equal(crit.criticalBoost,2);
- assert.equal(crit.successes,2);
+ assert.equal(crit.successes,5);
  assert.match(E.criticalMessage(crit),/Critical success! \+2/);
- assert.match(E.showDice(crit),/df-critical-result/);
+ assert.match(E.showDice(crit),/df-critical-result/);assert.match(E.showDice(crit),/2 → 4/);
  const noCrit=R.evaluate([dice(0,4),dice(1,4),dice(1,4,"Equipment d4")],3);
  assert.equal(noCrit.critical,false);
  assert.match(E.showDice(noCrit),/did not qualify/);
@@ -40,10 +40,11 @@ test("Ordinary check critical banner and notification report natural matches, no
  try{globalThis.ui={notifications:{info:x=>notes.push(x)}};E.announceCritical(crit,"Athletics");E.announceCritical(noCrit,"Athletics");assert.equal(notes.length,1);assert.match(notes[0],/Athletics — Critical success/);}finally{globalThis.ui=saved;}
 });
 test("Sheet contains all five resource controls and owned adjustment buttons",()=>{
- const h=readFileSync(new URL("../templates/actor.hbs",import.meta.url),"utf8");
+ const h=readFileSync(new URL("../templates/actor/trackers.hbs",import.meta.url),"utf8");
  assert.match(h,/data-df-reaction-pip/);
  assert.match(h,/data-action="adjustActionTracker"/);
  assert.match(h,/data-action="resetHealingSlot"/);
  assert.match(h,/healPips/);
- assert.match(h,/df-rule-movement/);
+ const health=readFileSync(new URL("../templates/actor/health.hbs",import.meta.url),"utf8");
+ assert.match(health,/df-rule-movement/);
 });

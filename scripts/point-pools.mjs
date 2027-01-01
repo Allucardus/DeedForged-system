@@ -1,8 +1,9 @@
 import {GOALS,makeGoal,appendMilestone} from "./character-goals.mjs";
 import * as E from "./engine.mjs";
 import {POINT_EFFECTS,resetPointPools,spendEffect,authorizeExtraHeal} from "./point-rules.mjs";
+import {POINT_THEMES} from "./themes.mjs";
+export {POINT_THEMES};
 import {spendPointDialog} from "./point-dialog.mjs";
-export const POINT_THEMES={fantasy:["Destiny Points","Doom Points","✦","◆"],horror:["Hope Points","Horror Points","✧","☠"],scifi:["Resolve Points","Entropy Points","⬡","◈"],superhero:["Cosmic Points","Villain Points","✦","ϟ"],western:["Grit Points","Outlaw Points","★","◆"],postapocalyptic:["Survival Points","Ruin Points","◆","☢"],steampunk:["Ingenuity Points","Havoc Points","⚙","◆"],cyberpunk:["Edge Points","Corruption Points","⬡","ϟ"],mixed:["Fortune Points","Threat Points","✦","◆"]};
 const label=(v,fallback)=>typeof v==="string"&&v.trim()?v.trim().slice(0,80):fallback;
 const bounded=(v,max=99)=>Math.max(0,Math.min(max,Number.isFinite(Number(v))?Math.trunc(Number(v)):0));
 const strings=v=>Array.isArray(v)?v.filter(x=>typeof x==="string"):[];

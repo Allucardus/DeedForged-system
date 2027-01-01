@@ -1,8 +1,8 @@
 {
   "id": "deedforged",
   "title": "Deedforged",
-  "description": "Deedforged universal classless RPG. Native compendiums, character creation wizard, campaign calendar, map watches and genre playtests; Foundry v14.",
-  "version": "0.4.17",
+  "description": "Deedforged universal classless RPG. Unified skill dice, reusable ability effects, customizable themes, modular character sheets, integrated dice tray and native compendiums. Foundry VTT v14.",
+  "version": "0.5.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371",
@@ -14,11 +14,14 @@
     }
   ],
   "esmodules": [
-    "scripts/main.mjs"
+    "scripts/main.mjs",
+    "scripts/embedded-dice.mjs"
   ],
   "styles": [
     "styles/deedforged.css",
-    "styles/campaign-calendar.css"
+    "styles/character-sheet.css",
+    "styles/campaign-calendar.css",
+    "styles/embedded-dice.css"
   ],
   "documentTypes": {
     "Actor": {
@@ -37,7 +40,8 @@
       "project": {},
       "ancestry": {},
       "background": {},
-      "originTrait": {}
+      "originTrait": {},
+      "attributeTalent": {}
     }
   },
   "initiative": "1d4",
@@ -174,6 +178,28 @@
       "name": "origin-traits",
       "label": "Deedforged Origin Traits",
       "path": "packs/origin-traits",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "themed-equipment",
+      "label": "Deedforged \u2014 Equipment by Genre",
+      "path": "packs/themed-equipment",
+      "type": "Item",
+      "system": "deedforged",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "attribute-talents",
+      "label": "Deedforged \u2014 Attribute Talents",
+      "path": "packs/attribute-talents",
       "type": "Item",
       "system": "deedforged",
       "ownership": {

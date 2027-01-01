@@ -49,7 +49,7 @@ test("Duplicate preview preserves actor copies, differing Marks/properties/quant
  const plan=duplicatePlan([a,b,variant,quantity,owned,marked],stock,i=>i.folder.id==="stock");assert.deepEqual(plan.map(x=>[x.item.id,x.keep.id]),[["2","1"]]);assert.ok(alreadyImported(a,stock[0],"stock"));assert.equal(a.id,"1");
 });
 test("Every canonical stock icon exists and identity is unique; character token index is complete",async()=>{
- const c=await readStockItems();assert.equal(c.length,577);assert.equal(new Set(c.map(i=>i.type+":"+i.system.key)).size,577);assert.equal(new Set(c.map(i=>i.img)).size,577);
+ const c=await readStockItems();assert.equal(c.length,591);assert.equal(new Set(c.map(i=>i.type+":"+i.system.key)).size,591);assert.equal(new Set(c.map(i=>i.img)).size,591);
  for(const i of c)await fs.access(new URL("../"+i.img.replace("systems/deedforged/",""),import.meta.url));
  const t=JSON.parse(await fs.readFile(new URL("../data/character-art.json",import.meta.url),"utf8"));assert.equal(t.length,160);assert.equal(new Set(t.map(i=>i.img)).size,160);for(const i of t)await fs.access(new URL("../"+i.img.replace("systems/deedforged/",""),import.meta.url));
 });

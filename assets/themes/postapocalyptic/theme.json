@@ -1,0 +1,15 @@
+{
+  "name": "Post-apocalyptic",
+  "inherits": "horror",
+  "bannerPosition": "right 54%",
+  "colors": {
+    "background": "#14170f",
+    "primary": "#20241a",
+    "secondary": "#303526",
+    "accent": "#ead683",
+    "highlight": "#ffab79",
+    "text": "#f4f0d5",
+    "muted": "#c2c6aa",
+    "border": "#686e50"
+  }
+}

@@ -1,0 +1,45 @@
+  {{! refreshActionTracker updates these counts and pips without rebuilding the sheet. }}
+  <div class="df-turn df-resource-row df-turn-strip">
+    <div class="df-resource-cell df-rule-actions">
+      <div class="df-counter-title"><strong>Actions</strong><small>Per turn</small></div>
+      <div class="df-dots df-resource-dots">
+        {{#if owner}}<button type="button" class="df-step" data-action="adjustActionTracker" data-tracker="actions" data-delta="-1" title="Manually remove one action" aria-label="Remove one action">−</button>{{/if}}
+        <div class="df-action-pips" aria-hidden="true">
+          {{#each actDots}}<span data-df-action-pip class="{{#if on}}on{{/if}}"></span>{{/each}}
+        </div>
+        <b data-df-actions-count aria-live="polite">{{sys.action.value}} / {{sys.action.max}}</b>
+        {{#if owner}}<button type="button" class="df-step" data-action="adjustActionTracker" data-tracker="actions" data-delta="1" title="Manually restore one action" aria-label="Restore one action">+</button>{{/if}}
+      </div>
+    </div>
+    <div class="df-resource-cell df-rule-reaction">
+      <div class="df-counter-title"><strong>Reaction</strong><small>Per round</small></div>
+      <div class="df-dots df-resource-dots">
+        {{#if owner}}<button type="button" class="df-step" data-action="adjustActionTracker" data-tracker="reaction" data-delta="-1" title="Manually remove reaction" aria-label="Remove reaction">−</button>{{/if}}
+        <span data-df-reaction-pip class="{{#if sys.action.reaction}}on{{/if}}" aria-hidden="true"></span>
+        <b data-df-reactions-count aria-live="polite">{{sys.action.reaction}} / 1</b>
+        {{#if owner}}<button type="button" class="df-step" data-action="adjustActionTracker" data-tracker="reaction" data-delta="1" title="Manually restore reaction" aria-label="Restore reaction">+</button>{{/if}}
+      </div>
+    </div>
+    {{#each healPips}}
+      <div class="df-resource-cell df-rule-{{track}}" data-df-heal-cell>
+        <div class="df-counter-title"><strong>{{label}}</strong><small data-df-heal-attempts>{{attemptText}}</small></div>
+        <div class="df-dots df-resource-dots">
+          <span data-df-heal-pip="{{kind}}" class="{{#if available}}on{{/if}}" title="{{status}}"></span>
+          <b data-df-heal-count aria-live="polite">{{value}} / 1</b>
+          {{#if ../owner}}<button type="button" class="df-step df-heal-reset" data-action="resetHealingSlot" data-kind="{{kind}}" {{#unless resettable}}disabled{{/unless}} title="Reset this healing slot for a situational reason" aria-label="Reset {{label}}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>{{/if}}
+        </div>
+      </div>
+    {{/each}}
+  </div>
+  <div class="df-defense-line df-defense-strip">
+    <strong><i class="fa-solid fa-shield" aria-hidden="true"></i> Round defense</strong>
+    {{#if roundDefense}}
+      <span class="df-pill">{{roundDefense.domain}} · {{#if roundDefense.score includeZero=true}}CR {{/if}}{{defenseCR}}</span>
+      <b>{{roundDefense.label}}</b>
+      <small>Base defense this round. Range and other modifiers can raise the final CR.</small>
+    {{else}}
+      <span class="df-pill">Not set</span>
+      <small>Choose and roll defense when first attacked this round. No reaction required.</small>
+    {{/if}}
+    {{#if gm}}<div class="df-heal-controls"><button type="button" data-action="correctHealing">Correct healing slots</button></div>{{/if}}
+  </div>

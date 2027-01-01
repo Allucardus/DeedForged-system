@@ -1,0 +1,2087 @@
+{
+  "scenarios": 160,
+  "maximumDifference": 0,
+  "assumptions": "Matched trained pools, equal rank, full H allocation, one target, identical CR and guard, no additional effects or Effort. Not a global balance claim.",
+  "rows": [
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 0,
+      "total": 16,
+      "weaponExpectedHarm": 0.8125,
+      "abilityExpectedHarm": 0.8125
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 1,
+      "total": 16,
+      "weaponExpectedHarm": 1.625,
+      "abilityExpectedHarm": 1.625
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 2,
+      "total": 16,
+      "weaponExpectedHarm": 2.4375,
+      "abilityExpectedHarm": 2.4375
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 3,
+      "total": 16,
+      "weaponExpectedHarm": 3.25,
+      "abilityExpectedHarm": 3.25
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 4,
+      "total": 16,
+      "weaponExpectedHarm": 4.0625,
+      "abilityExpectedHarm": 4.0625
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 0,
+      "total": 16,
+      "weaponExpectedHarm": 0.8125,
+      "abilityExpectedHarm": 0.8125
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 1,
+      "total": 16,
+      "weaponExpectedHarm": 0.8125,
+      "abilityExpectedHarm": 0.8125
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 2,
+      "total": 16,
+      "weaponExpectedHarm": 0.8125,
+      "abilityExpectedHarm": 0.8125
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 3,
+      "total": 16,
+      "weaponExpectedHarm": 1.625,
+      "abilityExpectedHarm": 1.625
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 4,
+      "total": 16,
+      "weaponExpectedHarm": 2.4375,
+      "abilityExpectedHarm": 2.4375
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 0,
+      "total": 16,
+      "weaponExpectedHarm": 0.0625,
+      "abilityExpectedHarm": 0.0625
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 1,
+      "total": 16,
+      "weaponExpectedHarm": 0.125,
+      "abilityExpectedHarm": 0.125
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 2,
+      "total": 16,
+      "weaponExpectedHarm": 0.1875,
+      "abilityExpectedHarm": 0.1875
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 3,
+      "total": 16,
+      "weaponExpectedHarm": 0.25,
+      "abilityExpectedHarm": 0.25
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 4,
+      "total": 16,
+      "weaponExpectedHarm": 0.3125,
+      "abilityExpectedHarm": 0.3125
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 0,
+      "total": 16,
+      "weaponExpectedHarm": 0.0625,
+      "abilityExpectedHarm": 0.0625
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 1,
+      "total": 16,
+      "weaponExpectedHarm": 0.0625,
+      "abilityExpectedHarm": 0.0625
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 2,
+      "total": 16,
+      "weaponExpectedHarm": 0.0625,
+      "abilityExpectedHarm": 0.0625
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 3,
+      "total": 16,
+      "weaponExpectedHarm": 0.125,
+      "abilityExpectedHarm": 0.125
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 4,
+      "total": 16,
+      "weaponExpectedHarm": 0.1875,
+      "abilityExpectedHarm": 0.1875
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 0,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 1,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 2,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 3,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 4,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 0,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 1,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 2,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 3,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 4,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 0,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 1,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 2,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 3,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 4,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 0,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 1,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 2,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 3,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 4,
+      "total": 16,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 0,
+      "total": 216,
+      "weaponExpectedHarm": 0.9861111111111112,
+      "abilityExpectedHarm": 0.9861111111111112
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 1,
+      "total": 216,
+      "weaponExpectedHarm": 1.9722222222222223,
+      "abilityExpectedHarm": 1.9722222222222223
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 2,
+      "total": 216,
+      "weaponExpectedHarm": 2.9583333333333335,
+      "abilityExpectedHarm": 2.9583333333333335
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 3,
+      "total": 216,
+      "weaponExpectedHarm": 3.9444444444444446,
+      "abilityExpectedHarm": 3.9444444444444446
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 4,
+      "total": 216,
+      "weaponExpectedHarm": 4.930555555555555,
+      "abilityExpectedHarm": 4.930555555555555
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 0,
+      "total": 216,
+      "weaponExpectedHarm": 0.9861111111111112,
+      "abilityExpectedHarm": 0.9861111111111112
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 1,
+      "total": 216,
+      "weaponExpectedHarm": 0.9861111111111112,
+      "abilityExpectedHarm": 0.9861111111111112
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 2,
+      "total": 216,
+      "weaponExpectedHarm": 0.9861111111111112,
+      "abilityExpectedHarm": 0.9861111111111112
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 3,
+      "total": 216,
+      "weaponExpectedHarm": 1.9722222222222223,
+      "abilityExpectedHarm": 1.9722222222222223
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 4,
+      "total": 216,
+      "weaponExpectedHarm": 2.9583333333333335,
+      "abilityExpectedHarm": 2.9583333333333335
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 0,
+      "total": 216,
+      "weaponExpectedHarm": 0.7546296296296297,
+      "abilityExpectedHarm": 0.7546296296296297
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 1,
+      "total": 216,
+      "weaponExpectedHarm": 1.5092592592592593,
+      "abilityExpectedHarm": 1.5092592592592593
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 2,
+      "total": 216,
+      "weaponExpectedHarm": 2.263888888888889,
+      "abilityExpectedHarm": 2.263888888888889
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 3,
+      "total": 216,
+      "weaponExpectedHarm": 3.0185185185185186,
+      "abilityExpectedHarm": 3.0185185185185186
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 4,
+      "total": 216,
+      "weaponExpectedHarm": 3.7731481481481484,
+      "abilityExpectedHarm": 3.7731481481481484
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 0,
+      "total": 216,
+      "weaponExpectedHarm": 0.7546296296296297,
+      "abilityExpectedHarm": 0.7546296296296297
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 1,
+      "total": 216,
+      "weaponExpectedHarm": 0.7546296296296297,
+      "abilityExpectedHarm": 0.7546296296296297
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 2,
+      "total": 216,
+      "weaponExpectedHarm": 0.7546296296296297,
+      "abilityExpectedHarm": 0.7546296296296297
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 3,
+      "total": 216,
+      "weaponExpectedHarm": 1.5092592592592593,
+      "abilityExpectedHarm": 1.5092592592592593
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 4,
+      "total": 216,
+      "weaponExpectedHarm": 2.263888888888889,
+      "abilityExpectedHarm": 2.263888888888889
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 0,
+      "total": 216,
+      "weaponExpectedHarm": 0.0787037037037037,
+      "abilityExpectedHarm": 0.0787037037037037
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 1,
+      "total": 216,
+      "weaponExpectedHarm": 0.1574074074074074,
+      "abilityExpectedHarm": 0.1574074074074074
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 2,
+      "total": 216,
+      "weaponExpectedHarm": 0.2361111111111111,
+      "abilityExpectedHarm": 0.2361111111111111
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 3,
+      "total": 216,
+      "weaponExpectedHarm": 0.3148148148148148,
+      "abilityExpectedHarm": 0.3148148148148148
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 4,
+      "total": 216,
+      "weaponExpectedHarm": 0.39351851851851855,
+      "abilityExpectedHarm": 0.39351851851851855
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 0,
+      "total": 216,
+      "weaponExpectedHarm": 0.0787037037037037,
+      "abilityExpectedHarm": 0.0787037037037037
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 1,
+      "total": 216,
+      "weaponExpectedHarm": 0.0787037037037037,
+      "abilityExpectedHarm": 0.0787037037037037
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 2,
+      "total": 216,
+      "weaponExpectedHarm": 0.0787037037037037,
+      "abilityExpectedHarm": 0.0787037037037037
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 3,
+      "total": 216,
+      "weaponExpectedHarm": 0.1574074074074074,
+      "abilityExpectedHarm": 0.1574074074074074
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 4,
+      "total": 216,
+      "weaponExpectedHarm": 0.2361111111111111,
+      "abilityExpectedHarm": 0.2361111111111111
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 0,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 1,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 2,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 3,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 4,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 0,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 1,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 2,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 3,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 4,
+      "total": 216,
+      "weaponExpectedHarm": 0,
+      "abilityExpectedHarm": 0
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 0,
+      "total": 640,
+      "weaponExpectedHarm": 0.9953125,
+      "abilityExpectedHarm": 0.9953125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 1,
+      "total": 640,
+      "weaponExpectedHarm": 1.990625,
+      "abilityExpectedHarm": 1.990625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 2,
+      "total": 640,
+      "weaponExpectedHarm": 2.9859375,
+      "abilityExpectedHarm": 2.9859375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 3,
+      "total": 640,
+      "weaponExpectedHarm": 3.98125,
+      "abilityExpectedHarm": 3.98125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 4,
+      "total": 640,
+      "weaponExpectedHarm": 4.9765625,
+      "abilityExpectedHarm": 4.9765625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 0,
+      "total": 640,
+      "weaponExpectedHarm": 0.9953125,
+      "abilityExpectedHarm": 0.9953125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 1,
+      "total": 640,
+      "weaponExpectedHarm": 0.9953125,
+      "abilityExpectedHarm": 0.9953125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 2,
+      "total": 640,
+      "weaponExpectedHarm": 0.9953125,
+      "abilityExpectedHarm": 0.9953125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 3,
+      "total": 640,
+      "weaponExpectedHarm": 1.990625,
+      "abilityExpectedHarm": 1.990625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 4,
+      "total": 640,
+      "weaponExpectedHarm": 2.9859375,
+      "abilityExpectedHarm": 2.9859375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 0,
+      "total": 640,
+      "weaponExpectedHarm": 0.9171875,
+      "abilityExpectedHarm": 0.9171875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 1,
+      "total": 640,
+      "weaponExpectedHarm": 1.834375,
+      "abilityExpectedHarm": 1.834375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 2,
+      "total": 640,
+      "weaponExpectedHarm": 2.7515625,
+      "abilityExpectedHarm": 2.7515625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 3,
+      "total": 640,
+      "weaponExpectedHarm": 3.66875,
+      "abilityExpectedHarm": 3.66875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 4,
+      "total": 640,
+      "weaponExpectedHarm": 4.5859375,
+      "abilityExpectedHarm": 4.5859375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 0,
+      "total": 640,
+      "weaponExpectedHarm": 0.9171875,
+      "abilityExpectedHarm": 0.9171875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 1,
+      "total": 640,
+      "weaponExpectedHarm": 0.9171875,
+      "abilityExpectedHarm": 0.9171875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 2,
+      "total": 640,
+      "weaponExpectedHarm": 0.9171875,
+      "abilityExpectedHarm": 0.9171875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 3,
+      "total": 640,
+      "weaponExpectedHarm": 1.834375,
+      "abilityExpectedHarm": 1.834375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 4,
+      "total": 640,
+      "weaponExpectedHarm": 2.7515625,
+      "abilityExpectedHarm": 2.7515625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 0,
+      "total": 640,
+      "weaponExpectedHarm": 0.6890625,
+      "abilityExpectedHarm": 0.6890625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 1,
+      "total": 640,
+      "weaponExpectedHarm": 1.378125,
+      "abilityExpectedHarm": 1.378125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 2,
+      "total": 640,
+      "weaponExpectedHarm": 2.0671875,
+      "abilityExpectedHarm": 2.0671875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 3,
+      "total": 640,
+      "weaponExpectedHarm": 2.75625,
+      "abilityExpectedHarm": 2.75625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 4,
+      "total": 640,
+      "weaponExpectedHarm": 3.4453125,
+      "abilityExpectedHarm": 3.4453125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 0,
+      "total": 640,
+      "weaponExpectedHarm": 0.6890625,
+      "abilityExpectedHarm": 0.6890625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 1,
+      "total": 640,
+      "weaponExpectedHarm": 0.6890625,
+      "abilityExpectedHarm": 0.6890625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 2,
+      "total": 640,
+      "weaponExpectedHarm": 0.6890625,
+      "abilityExpectedHarm": 0.6890625
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 3,
+      "total": 640,
+      "weaponExpectedHarm": 1.378125,
+      "abilityExpectedHarm": 1.378125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 4,
+      "total": 640,
+      "weaponExpectedHarm": 2.0671875,
+      "abilityExpectedHarm": 2.0671875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 0,
+      "total": 640,
+      "weaponExpectedHarm": 0.2359375,
+      "abilityExpectedHarm": 0.2359375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 1,
+      "total": 640,
+      "weaponExpectedHarm": 0.471875,
+      "abilityExpectedHarm": 0.471875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 2,
+      "total": 640,
+      "weaponExpectedHarm": 0.7078125,
+      "abilityExpectedHarm": 0.7078125
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 3,
+      "total": 640,
+      "weaponExpectedHarm": 0.94375,
+      "abilityExpectedHarm": 0.94375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 4,
+      "total": 640,
+      "weaponExpectedHarm": 1.1796875,
+      "abilityExpectedHarm": 1.1796875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 0,
+      "total": 640,
+      "weaponExpectedHarm": 0.2359375,
+      "abilityExpectedHarm": 0.2359375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 1,
+      "total": 640,
+      "weaponExpectedHarm": 0.2359375,
+      "abilityExpectedHarm": 0.2359375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 2,
+      "total": 640,
+      "weaponExpectedHarm": 0.2359375,
+      "abilityExpectedHarm": 0.2359375
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 3,
+      "total": 640,
+      "weaponExpectedHarm": 0.471875,
+      "abilityExpectedHarm": 0.471875
+    },
+    {
+      "ranks": [
+        4,
+        3,
+        3
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 4,
+      "total": 640,
+      "weaponExpectedHarm": 0.7078125,
+      "abilityExpectedHarm": 0.7078125
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 0,
+      "total": 10000,
+      "weaponExpectedHarm": 1,
+      "abilityExpectedHarm": 1
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 1,
+      "total": 10000,
+      "weaponExpectedHarm": 2,
+      "abilityExpectedHarm": 2
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 2,
+      "total": 10000,
+      "weaponExpectedHarm": 3,
+      "abilityExpectedHarm": 3
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 3,
+      "total": 10000,
+      "weaponExpectedHarm": 4,
+      "abilityExpectedHarm": 4
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 0,
+      "rank": 4,
+      "total": 10000,
+      "weaponExpectedHarm": 5,
+      "abilityExpectedHarm": 5
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 0,
+      "total": 10000,
+      "weaponExpectedHarm": 1,
+      "abilityExpectedHarm": 1
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 1,
+      "total": 10000,
+      "weaponExpectedHarm": 1,
+      "abilityExpectedHarm": 1
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 2,
+      "total": 10000,
+      "weaponExpectedHarm": 1,
+      "abilityExpectedHarm": 1
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 3,
+      "total": 10000,
+      "weaponExpectedHarm": 2,
+      "abilityExpectedHarm": 2
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 3,
+      "guard": 2,
+      "rank": 4,
+      "total": 10000,
+      "weaponExpectedHarm": 3,
+      "abilityExpectedHarm": 3
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 0,
+      "total": 10000,
+      "weaponExpectedHarm": 0.9825,
+      "abilityExpectedHarm": 0.9825
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 1,
+      "total": 10000,
+      "weaponExpectedHarm": 1.965,
+      "abilityExpectedHarm": 1.965
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 2,
+      "total": 10000,
+      "weaponExpectedHarm": 2.9475,
+      "abilityExpectedHarm": 2.9475
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 3,
+      "total": 10000,
+      "weaponExpectedHarm": 3.93,
+      "abilityExpectedHarm": 3.93
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 0,
+      "rank": 4,
+      "total": 10000,
+      "weaponExpectedHarm": 4.9125,
+      "abilityExpectedHarm": 4.9125
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 0,
+      "total": 10000,
+      "weaponExpectedHarm": 0.9825,
+      "abilityExpectedHarm": 0.9825
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 1,
+      "total": 10000,
+      "weaponExpectedHarm": 0.9825,
+      "abilityExpectedHarm": 0.9825
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 2,
+      "total": 10000,
+      "weaponExpectedHarm": 0.9825,
+      "abilityExpectedHarm": 0.9825
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 3,
+      "total": 10000,
+      "weaponExpectedHarm": 1.965,
+      "abilityExpectedHarm": 1.965
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 5,
+      "guard": 2,
+      "rank": 4,
+      "total": 10000,
+      "weaponExpectedHarm": 2.9475,
+      "abilityExpectedHarm": 2.9475
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 0,
+      "total": 10000,
+      "weaponExpectedHarm": 0.8897,
+      "abilityExpectedHarm": 0.8897
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 1,
+      "total": 10000,
+      "weaponExpectedHarm": 1.7794,
+      "abilityExpectedHarm": 1.7794
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 2,
+      "total": 10000,
+      "weaponExpectedHarm": 2.6691,
+      "abilityExpectedHarm": 2.6691
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 3,
+      "total": 10000,
+      "weaponExpectedHarm": 3.5588,
+      "abilityExpectedHarm": 3.5588
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 0,
+      "rank": 4,
+      "total": 10000,
+      "weaponExpectedHarm": 4.4485,
+      "abilityExpectedHarm": 4.4485
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 0,
+      "total": 10000,
+      "weaponExpectedHarm": 0.8897,
+      "abilityExpectedHarm": 0.8897
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 1,
+      "total": 10000,
+      "weaponExpectedHarm": 0.8897,
+      "abilityExpectedHarm": 0.8897
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 2,
+      "total": 10000,
+      "weaponExpectedHarm": 0.8897,
+      "abilityExpectedHarm": 0.8897
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 3,
+      "total": 10000,
+      "weaponExpectedHarm": 1.7794,
+      "abilityExpectedHarm": 1.7794
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 7,
+      "guard": 2,
+      "rank": 4,
+      "total": 10000,
+      "weaponExpectedHarm": 2.6691,
+      "abilityExpectedHarm": 2.6691
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 0,
+      "total": 10000,
+      "weaponExpectedHarm": 0.6257,
+      "abilityExpectedHarm": 0.6257
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 1,
+      "total": 10000,
+      "weaponExpectedHarm": 1.2514,
+      "abilityExpectedHarm": 1.2514
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 2,
+      "total": 10000,
+      "weaponExpectedHarm": 1.8771,
+      "abilityExpectedHarm": 1.8771
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 3,
+      "total": 10000,
+      "weaponExpectedHarm": 2.5028,
+      "abilityExpectedHarm": 2.5028
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 0,
+      "rank": 4,
+      "total": 10000,
+      "weaponExpectedHarm": 3.1285,
+      "abilityExpectedHarm": 3.1285
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 0,
+      "total": 10000,
+      "weaponExpectedHarm": 0.6257,
+      "abilityExpectedHarm": 0.6257
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 1,
+      "total": 10000,
+      "weaponExpectedHarm": 0.6257,
+      "abilityExpectedHarm": 0.6257
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 2,
+      "total": 10000,
+      "weaponExpectedHarm": 0.6257,
+      "abilityExpectedHarm": 0.6257
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 3,
+      "total": 10000,
+      "weaponExpectedHarm": 1.2514,
+      "abilityExpectedHarm": 1.2514
+    },
+    {
+      "ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cr": 9,
+      "guard": 2,
+      "rank": 4,
+      "total": 10000,
+      "weaponExpectedHarm": 1.8771,
+      "abilityExpectedHarm": 1.8771
+    }
+  ]
+}

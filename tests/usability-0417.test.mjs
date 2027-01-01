@@ -19,8 +19,8 @@ test("Counter diameter, audience, movement and count are independent",()=>{
  const old={hidden:true,getFlag:()=>({label:"Old",value:9,start:10})};
  assert.equal(counterAudience(old),"gm");assert.equal(visibleCounter(old,{id:"p1"}),false);
 });
-test("All twelve selectable boss special powers are legal and modeled",()=>{
- assert.equal(BOSS_POWERS.length,12);assert.ok(BOSS_MECHANICS.length>=13);
+test("All eighteen selectable boss special powers are legal and modeled",()=>{
+ assert.equal(BOSS_POWERS.length,18);assert.ok(BOSS_MECHANICS.length>=13);
  for(const power of BOSS_POWERS)for(const tier of ["Novice","Advanced Veteran"]){
   const source=bossSource({...bossDefaults(tier),power:power.key});
   const item=source.items.find(i=>i.name===power.name);assert.equal(item.type,"ability");
@@ -45,7 +45,11 @@ test("Point picker hides irrelevant context and validates affordability and real
  assert.ok(validatePointDraft({...raw,consent:""},args).errors.length);
 });
 test("Character sheet retains accessible counts and correction actions",()=>{
- const t=fs.readFileSync(new URL("../templates/actor.hbs",import.meta.url),"utf8");
- for(const name of ["actions-count","reactions-count","heal-count"])assert.match(t,new RegExp('class="df-sr-only" data-df-'+name));
- assert.match(t,/Mental armor reduction/);assert.match(t,/df-armor-ph/);assert.match(t,/data-action="adjustActionTracker"/);assert.match(t,/data-action="resetHealingSlot"/);
+ const t=fs.readFileSync(new URL("../templates/actor/trackers.hbs",import.meta.url),"utf8");
+ // Numeric counts are now visible as well as announced on updates.
+ for(const name of ["actions-count","reactions-count","heal-count"]){
+  assert.ok(t.includes('data-df-'+name+' aria-live="polite"'),name);
+ }
+ const health=fs.readFileSync(new URL("../templates/actor/health.hbs",import.meta.url),"utf8");
+ assert.match(health,/Mental armor reduction/);assert.match(health,/df-armor-ph/);assert.match(t,/data-action="adjustActionTracker"/);assert.match(t,/data-action="resetHealingSlot"/);
 });

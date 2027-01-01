@@ -1,0 +1,15 @@
+{
+  "name": "Haunted Mansion",
+  "inherits": "horror",
+  "bannerPosition": "right 0%",
+  "colors": {
+    "background": "#0d1314",
+    "primary": "#151f20",
+    "secondary": "#22302f",
+    "accent": "#ff9990",
+    "highlight": "#c3d6ae",
+    "text": "#f0ede1",
+    "muted": "#b3c4bb",
+    "border": "#52645c"
+  }
+}

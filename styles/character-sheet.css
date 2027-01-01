@@ -1,0 +1,663 @@
+/* Quick play layout: status and tabs remain on screen; only the active body scrolls. */
+.deedforged .df-actor-layout{height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.deedforged .df-fixed{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:9px 12px 0;background:#202a30;border-bottom:1px solid #657675}
+.df-fixed .df-hero{padding:8px;gap:9px}.df-fixed .df-portrait{width:54px;height:54px}
+.df-fixed .df-identity>input{font-size:20px;margin:1px 0;padding:3px 7px}
+.df-fixed .df-health .df-panel{padding:7px}.df-fixed .df-label{margin-bottom:3px;font-size:12px}
+.df-fixed .df-turn{padding:5px 10px;gap:7px}.df-fixed .df-big{font-size:17px}.df-fixed .df-dots{min-height:18px}
+.df-fixed .df-dots>span{height:14px;width:14px}.df-vitals{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.df-vitals b{font-size:17px;color:var(--df-teal)}.df-defense-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px}.df-defense-line .df-label{margin:0}
+.deedforged .df-tab-scroll{flex:1;height:auto;min-height:0;padding:9px 12px 20px;gap:8px}
+.df-tabs{display:flex;gap:3px;flex-wrap:wrap}.df-tabs button{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0;padding:7px 8px}
+.df-actor-layout [hidden]{display:none!important}.df-actor-layout .df-itemdesc>summary{background:transparent;color:#b6c5c3;padding:0;cursor:pointer;font-size:11px}
+.df-quick-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #42525a;border-radius:7px;background:#293840;margin:4px 0}
+.df-quick-row>img{height:34px;width:34px;object-fit:cover;border-radius:5px}.df-quick-row .df-itembody{flex-grow:1}
+.df-start{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#473d29;border:1px solid #bb965d;padding:8px;border-radius:6px;margin:5px 0}
+.df-search-label{display:flex;align-items:center;gap:8px;padding:7px 0}.df-search-label input{flex:1;height:30px;padding:4px 8px}
+@media(max-height:820px){.df-fixed .df-health .df-label .df-pill{font-size:9px}.df-fixed .df-hero{padding:5px}.df-fixed .df-portrait{width:45px;height:45px}}
+.df-fixed .df-resource-row{gap:5px;padding:5px 7px}.df-fixed .df-resource-cell .df-resource-dots{gap:3px}
+
+/* Measure the sheet itself. A narrow Foundry window can sit on a very wide screen. */
+.df-actor .df-actor-layout { container: df-sheet / inline-size; }
+.deedforged.df-actor .df-fixed .df-banner.df-hero {
+  --surface:var(--df-theme-primary,#172831);
+  --accent:var(--df-theme-accent,#efc788);
+  --ink:var(--df-theme-text,#f6f2e7);
+  --ring:var(--df-theme-highlight,#82decb);
+  --portrait:clamp(64px,9cqi,88px);
+  --shade:color-mix(in srgb,var(--surface) var(--df-theme-overlay,65%),transparent);
+  display:grid;
+  grid-template-columns:var(--portrait) minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px 17px;
+  padding:13px 16px;
+  border:1px solid var(--df-theme-border,#374a52);
+  border-bottom-color:var(--accent);
+  border-radius:10px 10px 3px 3px;
+  background:linear-gradient(90deg,var(--surface) 5%,var(--shade) 50%,transparent 100%),
+    var(--df-theme-banner,none) var(--df-theme-position,right 55%)/cover var(--surface);
+  color:var(--ink);
+  font-family:var(--df-theme-body,system-ui,sans-serif);
+}
+.df-banner .df-medallion {
+  position:relative;
+  width:var(--portrait);
+  height:var(--portrait);
+  padding:4px;
+  background:var(--surface);
+  border:2px solid var(--accent);
+  border-radius:50%;
+  box-shadow:0 0 0 4px var(--surface),0 0 0 5px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.df-banner .df-medallion::after {
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:50%;
+  width:10px;
+  height:10px;
+  background:var(--accent);
+  border:2px solid var(--surface);
+  transform:translateX(-50%) rotate(45deg);
+  pointer-events:none;
+}
+.df-actor .df-banner .df-medallion .df-portrait {
+  display:block;
+  width:100%;
+  height:100%;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  object-fit:cover;
+}
+.df-banner .df-portrait[data-action] {cursor:pointer}
+.df-banner .df-medallion:has([data-action]:hover) {border-color:var(--ring)}
+.df-banner .df-identity {min-width:0;text-shadow:0 1px 4px #0009}
+.df-banner .df-kicker {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--accent);
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.16em;
+  line-height:1.4;
+}
+.df-banner .df-kicker i {font-size:15px}
+.df-actor .df-fixed .df-banner .df-identity > input[name=name] {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:1.2em;
+  padding:0;
+  margin:2px 0;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:4px;
+  font:400 clamp(25px,3.7cqi,36px)/1.15 var(--df-theme-heading,Georgia,serif);
+  text-overflow:ellipsis;
+  text-shadow:inherit;
+  color:var(--ink);
+  opacity:1;
+}
+.df-actor .df-fixed .df-banner .df-identity > input[name=name]:enabled:is(:hover,:focus) {
+  background:var(--surface);
+  border-color:var(--accent);
+  text-overflow:clip;
+}
+.df-banner .df-origin-summary {flex-wrap:nowrap;gap:9px;font-size:13px}
+.df-banner .df-lineage {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.df-banner .df-lineage span {color:var(--accent);font-size:.72em;vertical-align:middle}
+.df-banner .df-banner-actions {display:flex;gap:6px;align-self:start;align-items:center}
+.df-actor .df-banner button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  flex:none;
+  width:auto;
+  height:32px;
+  padding:0 9px;
+  color:var(--ink);
+  font-family:inherit; font-size:12px; font-weight:500; line-height:1.2;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,var(--surface));
+  border-radius:6px;
+  box-shadow:0 2px 6px #0003;
+}
+.df-banner .df-edit-toggle {position:relative;display:inline-flex}
+.df-banner .df-banner-actions i,.df-banner .df-origin-summary i {color:var(--accent);pointer-events:none}
+.df-banner .df-edit-toggle i {position:absolute;z-index:1;left:10px;top:50%;transform:translateY(-50%);font-size:12px}
+.df-actor .df-banner .df-edit-toggle button {padding-left:29px}
+.df-actor .df-banner .df-origin-summary button {height:23px;padding:0 6px;font-size:11px;gap:5px}
+.df-actor .df-banner button:is(:hover,.df-selected),
+.df-actor .df-editing .df-banner .df-edit-toggle button {
+  border-color:var(--accent);
+  background:var(--df-theme-secondary,#223640);
+}
+.df-actor .df-banner :is(button,input):focus-visible {outline:2px solid var(--ring);outline-offset:2px}
+
+/* Keep the changing Edit details / Done editing label visible at every size. */
+@container df-sheet (max-width: 880px) {
+  .df-banner .df-origin-summary button span {display:none}
+  .df-banner .df-banner-actions {display:grid;grid-template-columns:auto auto;gap:5px;align-self:center}
+  .df-actor .df-banner .df-banner-actions button {width:100%;height:29px}
+}
+@container df-sheet (max-width: 610px) {
+  .deedforged.df-actor .df-fixed .df-banner.df-hero {--portrait:54px;padding:10px 12px;gap:8px 14px}
+  .df-banner .df-banner-actions > button span {display:none}
+  .df-actor .df-banner .df-banner-actions > button {padding:0 7px}
+  .df-banner .df-kicker {font-size:9px;letter-spacing:.08em}
+}
+@container df-sheet (max-width: 475px) {
+  .deedforged.df-actor .df-fixed .df-banner.df-hero {grid-template-columns:var(--portrait) minmax(0,1fr)}
+  .df-banner .df-banner-actions {grid-column:1/-1;display:flex;justify-content:flex-end;flex-wrap:wrap}
+  .df-actor .df-banner .df-banner-actions button {width:auto}
+}
+
+/* The sheet supplies the surfaces. Health, actions and reactions keep their rule colors. */
+.df-actor .df-fixed {
+  --status-bg:var(--df-theme-primary,#172831);
+  --status-fg:var(--df-theme-text,#f6f2e7);
+  --status-muted:var(--df-theme-muted,#acc0c6);
+  --status-line:var(--df-theme-border,#374a52);
+  --status-gold:var(--df-theme-accent,#efc788);
+  background:var(--df-theme-background,#101e25);
+  border-color:var(--status-line);
+  /* Make room for the tab body even when Edit details or a defeat notice is open. */
+  max-height:75%;
+  overflow-y:auto;
+}
+.df-actor .df-fixed > * {flex-shrink:0}
+.df-actor .df-fixed :is(.df-vital-strip,.df-turn-strip,.df-defense-strip) {
+  color:var(--status-fg);
+  font:12px/1.35 var(--df-theme-body,system-ui,sans-serif);
+  border:1px solid var(--status-line);
+  background:var(--status-bg);
+  border-radius:6px;
+  padding:7px 0;
+}
+.df-actor .df-fixed :is(.df-vital-strip,.df-turn-strip) {
+  display:grid;
+  grid-template-columns:1.12fr 1.12fr 1fr 1fr;
+  gap:0;
+  font-variant-numeric:tabular-nums;
+}
+.df-actor .df-fixed .df-vital-strip {
+  background:var(--df-theme-secondary,#223640);
+  margin-top:-6px;
+  border-top:0;
+  border-radius:0 0 7px 7px;
+}
+.df-actor .df-fixed .df-banner {border-radius:10px 10px 0 0}
+.df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell) {
+  min-width:0;
+  padding:0 11px;
+  border-left:1px solid var(--status-line);
+  color:var(--status-fg);
+}
+.df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell):first-child {border-left:0}
+.df-vital-head,.df-vital-line,.df-armor-edit label,.df-counter-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+}
+.df-vital-head {min-height:23px}
+.df-vital-head strong {display:flex;align-items:center;gap:6px}
+.df-vital-head i {color:var(--df-rule,var(--status-gold));font-size:14px}
+.df-vital-head > span,.df-vital-line,.df-armor-edit small,.df-counter-title small {
+  color:var(--status-muted);
+  font-size:11px;
+}
+.df-hp-number {white-space:nowrap}
+.df-hp-number b {
+  color:var(--df-rule);
+  font:600 19px/1 var(--df-theme-heading,Georgia,serif);
+}
+.df-vital-strip .df-gauge {height:6px;margin:6px 0 8px}
+.df-vital-line {flex-wrap:wrap;min-height:18px;overflow-wrap:anywhere}
+.df-vital-line .df-injury {color:var(--df-rule);font-weight:600}
+.df-vital-strip .df-vital-line b {color:var(--df-rule,var(--df-theme-highlight,#82decb));font-size:12px}
+.df-armor-kind {text-transform:capitalize;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.df-vital-edit,.df-armor-edit {margin-top:6px;border-top:1px solid var(--status-line);padding-top:6px}
+.df-vital-edit {display:flex;gap:5px;align-items:center}
+.df-vital-strip .df-progressrow {display:grid;gap:3px}
+.df-vital-strip .df-progressrow .df-marks {width:100%;max-width:none}
+.df-armor-edit small {display:block;margin:2px 0 5px}
+.df-actor .df-fixed .df-turn-strip {padding:5px 0}
+.df-turn-strip .df-counter-title strong {color:var(--df-rule)}
+.df-actor .df-fixed .df-turn-strip .df-resource-dots {
+  margin-top:3px;
+  gap:6px;
+  flex-wrap:wrap;
+  min-height:23px;
+}
+.df-turn-strip .df-resource-cell .df-resource-dots b {font-size:12px}
+.df-action-pips {display:flex;flex-wrap:wrap;gap:3px;min-width:0}
+.df-turn-strip .df-resource-dots :is([data-df-action-pip],[data-df-reaction-pip],[data-df-heal-pip]) {
+  width:12px;
+  height:12px;
+  border:1px solid var(--df-rule);
+  border-radius:50%;
+  background:var(--df-theme-background,#101e25);
+}
+.df-turn-strip .df-resource-dots :is([data-df-action-pip],[data-df-reaction-pip],[data-df-heal-pip]).on {
+  background:var(--df-rule);
+  box-shadow:inset 0 0 0 1px #19242e55;
+}
+.df-actor .df-turn-strip .df-resource-cell button.df-step {
+  width:23px;
+  height:23px;
+  background:var(--df-theme-secondary,#223640);
+  border:1px solid var(--status-line);
+  border-radius:5px;
+}
+.df-actor .df-turn-strip button.df-step:enabled:is(:hover,:focus-visible) {border-color:var(--df-rule)}
+.df-actor .df-fixed .df-defense-strip {padding:3px 10px;gap:5px 8px;min-height:29px}
+.df-defense-strip i {color:var(--status-gold);margin-right:3px}
+.df-defense-strip small {flex:1 1 205px;color:var(--status-muted);font-size:11px}
+.df-defense-strip .df-heal-controls {margin-left:auto}
+.df-actor .df-defense-strip .df-heal-controls button {
+  min-height:22px;
+  background:var(--df-theme-secondary,#223640);
+  color:var(--status-fg);
+  border-color:var(--status-line);
+}
+.df-actor .df-defense-strip .df-heal-controls button:hover {border-color:var(--status-gold)}
+
+/* Break on the width of the actor window, independently of the game canvas. */
+@container df-sheet (max-width: 760px) {
+  .df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell) {padding:0 7px}
+  .df-vital-head strong {gap:4px;font-size:11px}
+  .df-vital-head i {display:none}
+  .df-hp-number b {font-size:16px}
+}
+@container df-sheet (max-width: 665px) {
+  .df-actor .df-fixed :is(.df-vital-strip,.df-turn-strip) {grid-template-columns:1fr 1fr;row-gap:9px}
+  .df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell):nth-child(odd) {border-left:0}
+  .df-actor .df-fixed {max-height:69%}
+}
+@container df-sheet (max-width: 365px) {
+  .df-actor .df-fixed :is(.df-vital-strip,.df-turn-strip) {grid-template-columns:1fr}
+  .df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell) {border-left:0}
+}
+/* Match each armor value to the track it protects. */
+.df-vital-strip .df-armor-ph b {color:#ca7568}
+.df-vital-strip .df-armor-mh b {color:#7ebbb8}
+
+/* Use the current module or system theme for both navigation and Play. */
+.df-actor .df-actor-layout {
+  --play-base:var(--df-theme-background,#101e25);
+  --play-panel:var(--df-theme-primary,#172831);
+  --play-raised:var(--df-theme-secondary,#223640);
+  --play-ink:var(--df-theme-text,#f6f2e7);
+  --play-soft:var(--df-theme-muted,#acc0c6);
+  --play-edge:var(--df-theme-border,#374a52);
+  --play-gold:var(--df-theme-accent,#efc788);
+  --play-mint:var(--df-theme-highlight,#82decb);
+}
+.df-actor .df-tabs {
+  display:grid;
+  grid-template-columns:repeat(9,auto);
+  gap:0;
+  background:var(--play-panel);
+  border-radius:6px 6px 0 0;
+}
+.df-actor .df-tabs button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:auto;
+  min-width:0;
+  height:37px;
+  padding:0 4px;
+  font:500 12px/1.2 var(--df-theme-body,system-ui,sans-serif);
+  background:transparent;
+  border:0;
+  border-bottom:3px solid transparent;
+  border-radius:0;
+  color:var(--play-soft);
+  box-shadow:none;
+}
+.df-actor .df-tabs button:hover {background:var(--play-raised);color:var(--play-ink)}
+.df-actor .df-tabs button.df-selected {
+  background:linear-gradient(transparent,color-mix(in srgb,var(--play-gold) 11%,transparent));
+  color:var(--play-gold);
+  border-bottom-color:var(--play-gold);
+}
+.df-tabs .df-badge {
+  display:inline-block;
+  min-width:16px;
+  padding:2px 4px;
+  border:none;
+  background:var(--play-gold);
+  color:#172126;
+  font-size:10px;
+  font-weight:700;
+}
+.df-actor :is(.df-tabs,[data-df-tab="combat"]) button:focus-visible {
+  outline:2px solid var(--play-mint);
+  outline-offset:-2px;
+}
+.df-actor .df-tab-scroll:has(> [data-df-tab="combat"]:not([hidden])) {background:var(--play-base)}
+.df-actor [data-df-tab="combat"] {
+  flex:none;
+  color:var(--play-ink);
+  font:13px/1.4 var(--df-theme-body,system-ui,sans-serif);
+}
+.df-play-notice,.df-play-heading,.df-loadout-foot,.df-play-search,.df-recovery-tools {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+  padding:10px 12px;
+}
+.df-play-notice,.df-play-heading {justify-content:space-between}
+.df-play-notice {
+  margin-bottom:9px;
+  background:var(--play-panel);
+  border-radius:7px;
+  border-left:3px solid var(--play-gold);
+}
+.df-play-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(254px,32cqi,315px);
+  align-items:start;
+  gap:11px;
+}
+.df-play-grid > :only-child {grid-column:1/-1}
+.df-play-side {display:grid;gap:11px;min-width:0}
+.df-play-panel {
+  min-width:0;
+  border:1px solid var(--play-edge);
+  border-radius:10px;
+  background:var(--play-panel);
+  overflow:hidden;
+}
+.df-play-heading {
+  background:var(--play-raised);
+  border-bottom:1px solid var(--play-edge);
+  min-height:46px;
+}
+.df-actor .df-play-heading h2 {
+  margin:0;
+  padding:0;
+  color:var(--play-ink);
+  font:400 19px/1.2 var(--df-theme-heading,Georgia,serif);
+  border:0;
+}
+.df-play-heading h2 i {color:var(--play-gold);font-size:15px;margin-right:3px}
+.df-actor [data-df-tab="combat"] button {
+  width:auto;
+  height:auto;
+  min-height:30px;
+  line-height:1.25;
+  padding:6px 9px;
+  border:1px solid var(--play-edge);
+  border-radius:6px;
+  background:var(--play-raised);
+  color:var(--play-ink);
+  font-family:inherit;
+  font-weight:500;
+}
+.df-actor [data-df-tab="combat"] button.df-primary {
+  background:linear-gradient(color-mix(in srgb,var(--play-gold) 78%,white),var(--play-gold));
+  border-color:var(--play-gold);
+  color:#161e22;
+  font-weight:700;
+}
+.df-actor [data-df-tab="combat"] button:enabled:hover {
+  border-color:var(--play-gold);
+  filter:brightness(1.12);
+}
+.df-play-search {background:var(--play-panel);flex-wrap:nowrap}
+.df-play-search .df-search-label {flex:1;min-width:0;padding:0}
+.df-play-search .df-search-label span {
+  position:absolute;
+  width:1px;
+  height:1px;
+  clip-path:inset(50%);
+  overflow:hidden;
+}
+.df-actor .df-play-search input {
+  min-width:0;
+  width:100%;
+  height:33px;
+  background:var(--play-base);
+  color:var(--play-ink);
+  padding:4px 9px;
+  border-color:var(--play-edge);
+}
+.df-play-search input::placeholder {color:var(--play-soft)}
+.df-actor .df-play-search button[data-df-favorites] {border-radius:18px;color:var(--play-soft)}
+.df-actor .df-play-search button[aria-pressed=true] {color:var(--play-gold);border-color:var(--play-gold)}
+.df-loadout .df-quick-row {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:0;
+  padding:8px 10px;
+  background:transparent;
+  border:0;
+  border-top:1px solid var(--play-edge);
+  border-radius:0;
+}
+.df-loadout .df-quick-row:hover {background:color-mix(in srgb,var(--play-raised) 42%,transparent)}
+.df-loadout .df-quick-row > img {object-fit:cover;border:1px solid var(--play-edge)}
+.df-loadout .df-quick-row .df-itembody {flex:1 1 125px;min-width:0;overflow-wrap:anywhere}
+.df-loadout .df-itembody small,.df-loadout-foot small {color:var(--play-soft);font-size:11px}
+.df-actor .df-loadout .df-quick-row :is(.df-star,.df-info-button) {
+  background:none;
+  border-color:transparent;
+  color:var(--play-soft);
+  padding:3px;
+  min-width:25px;
+}
+.df-actor .df-loadout .df-quick-row .df-star[aria-pressed=true] {color:var(--play-gold)}
+.df-row-actions {display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.df-actor .df-loadout .df-row-actions .df-use {
+  background:color-mix(in srgb,var(--play-mint) 13%,var(--play-panel));
+  color:var(--play-mint);
+  border-color:color-mix(in srgb,var(--play-mint) 45%,var(--play-panel));
+  min-width:67px;
+}
+.df-loadout-foot {border-top:1px solid var(--play-edge);padding:7px 10px}
+.df-loadout-foot small {margin-right:auto}
+.df-actor .df-loadout-foot button {font-size:11px;padding:4px 7px;min-height:26px}
+.df-loadout :is(.df-empty,[data-df-no-matches]) {padding:15px;text-align:center;color:var(--play-soft)}
+.df-turn-tools {display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+.df-actor .df-play-side button {white-space:normal;min-height:34px;min-width:0;padding:6px 4px}
+.df-turn-tools button i,.df-recovery-tools i {color:var(--play-gold);margin-right:3px}
+.df-turn-tools .df-end-turn i {color:inherit}
+.df-turn-tools .df-end-turn,.df-turn-tools button[data-action=initiative]:last-child {grid-column:1/-1}
+.df-recovery-tools button {flex:1 1 auto}
+
+/* Keep all tabs reachable without horizontal scrolling, even in a small pop-out. */
+@container df-sheet (max-width: 820px) {
+  .df-actor .df-tabs button {font-size:11px;padding:0 2px}
+  .df-tabs button > i {display:none}
+}
+@container df-sheet (max-width: 710px) {
+  .df-actor .df-tabs {grid-template-columns:repeat(5,1fr)}
+  .df-actor .df-tabs button {height:30px;white-space:normal}
+  .df-play-grid {grid-template-columns:minmax(0,1fr)}
+  .df-play-side {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+}
+@container df-sheet (max-width: 515px) {
+  .df-actor .df-tabs {grid-template-columns:repeat(3,1fr)}
+  .df-play-side {grid-template-columns:1fr}
+  .df-play-search {padding:8px}
+  .df-play-heading {padding:8px}
+}
+
+/* Growth shares the active sheet theme, including themes supplied by modules. */
+.df-actor-layout .df-growth {
+  --growth-line: var(--df-theme-border, #46585e);
+  --growth-muted: var(--df-theme-muted, #bcd0d6);
+  color: var(--df-theme-text, #f6f2e7);
+  font: 13px/1.45 var(--df-theme-body, system-ui, sans-serif);
+  min-width: 0;
+}
+.df-actor-layout .df-growth h2, .df-learned-talents > details > summary {
+  color: var(--df-theme-accent, #efc788);
+  font: 600 16px/1.35 var(--df-theme-heading, Georgia, serif);
+}
+.df-growth .df-growth-help, .df-growth .df-growth-title small {
+  color: var(--growth-muted);
+  font-size: 12px;
+}
+.df-growth .df-growth-help { margin: 6px 0 10px; }
+.df-growth .df-growth-row:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  background: var(--df-theme-secondary, #283941);
+  border: 1px solid var(--growth-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 5px 0;
+}
+.df-growth .df-growth-title { flex: 1 1 182px; min-width: 0; overflow-wrap: anywhere; }
+.df-growth .df-growth-title small { display: block; }
+.df-growth .df-growth-title p { margin: 5px 0; }
+.df-growth summary { cursor: pointer; }
+.df-growth .df-growth-row :is(select, button) { width: auto; flex: none; margin: 0; min-height: 29px; }
+.df-growth .df-growth-row select {
+  background-color: var(--df-theme-primary, #172831);
+  color: var(--df-theme-text, #f6f2e7);
+  border: 1px solid var(--growth-line);
+  padding-inline: 6px;
+}
+.df-actor-layout .df-pool-value, .df-actor-layout .df-pool-next {
+  color: var(--df-theme-highlight, #82decb);
+  font-variant-numeric: tabular-nums;
+}
+.df-pool-next button { margin-left: 8px; }
+.df-actor-layout .df-attr > b { font-size: clamp(15px, 2.2cqi, 21px); }
+.df-actor-layout .df-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 101px), 1fr)); }
+.df-actor-layout .df-sheet-stats h2 { color: var(--df-theme-accent, #efc788); }
+.df-actor-layout .df-attr,
+.df-actor-layout .df-group:is([data-df-group="skill,specialization"],[data-df-group="ability"],[data-df-group="weapon"]) {
+  background: var(--df-theme-secondary, #283941);
+  color: var(--df-theme-text, #f6f2e7);
+  border-color: var(--df-theme-border, #46585e);
+}
+.df-actor-layout .df-attr > b { color: var(--df-theme-highlight, #82decb); }
+.df-actor-layout .df-attr :is(small,label) { color: var(--df-theme-muted, #bcd0d6); }
+.df-actor-layout :is(.df-attr,.df-growth) :is(button,input) {
+  background: var(--df-theme-primary, #172831);
+  border-color: var(--df-theme-border, #46585e);
+  color: var(--df-theme-text, #f6f2e7);
+}
+.df-actor-layout .df-growth .df-primary {
+  background: var(--df-theme-accent, #efc788);
+  color: #18232a;
+}
+.df-actor-layout :is(.df-attr,.df-growth) button:hover {
+  border-color: var(--df-theme-highlight, #82decb);
+  filter: brightness(1.15);
+}
+.df-actor-layout .df-group:is([data-df-group="skill,specialization"],[data-df-group="ability"],[data-df-group="weapon"]) > :is(summary,.df-columns) {
+  background: var(--df-theme-primary, #172831);
+  color: var(--df-theme-accent, #efc788);
+}
+.df-actor-layout .df-group:is([data-df-group="skill,specialization"],[data-df-group="ability"],[data-df-group="weapon"]) .df-compact > summary {
+  color: var(--df-theme-text, #f6f2e7);
+}
+.df-actor-layout .df-group:is([data-df-group="skill,specialization"],[data-df-group="ability"],[data-df-group="weapon"]) .df-compact > summary:hover {
+  background: var(--df-theme-primary, #172831);
+}
+
+/* Keep the GM controls in the same row until the trait needs the space. */
+.df-actor-layout .df-identity-tab {
+  --origin-edge:var(--df-theme-border,#46585e);
+  --origin-accent:var(--df-theme-accent,#efc788);
+  --origin-active:var(--df-theme-highlight,#82decb);
+  --origin-muted:var(--df-theme-muted,#bcd0d6);
+  --origin-bg:var(--df-theme-primary,#172831);
+  --origin-row:var(--df-theme-secondary,#283941);
+  --origin-text:var(--df-theme-text,#f6f2e7);
+  container: identity / inline-size;
+}
+.df-identity-tab .df-identity-panel {
+  color:var(--origin-text);
+  background:var(--origin-bg);
+  border:1px solid var(--origin-edge);
+  font:13px/1.45 var(--df-theme-body,system-ui,sans-serif);
+  overflow-wrap:anywhere;
+}
+.df-identity-tab .df-identity-panel :is(h2,h3) {
+  color:var(--origin-accent);
+  font:600 16px/1.35 var(--df-theme-heading,Georgia,serif);
+  margin:10px 0 5px;
+}
+.df-identity-tab .df-identity-panel h2 { margin-top:0; border-color:var(--origin-edge); }
+.df-identity-tab .df-identity-panel :is(input,select,textarea,button) {
+  background:var(--origin-row);
+  color:var(--origin-text);
+  border-color:var(--origin-edge);
+}
+.df-identity-tab .df-identity-panel :is(button:hover,button:focus-visible) { border-color:var(--origin-active); }
+.df-identity-tab button.df-primary { background:var(--origin-accent);color:#18232a; }
+.df-identity-tab .df-trait-line button { background:var(--origin-bg); }
+.df-identity-tab .df-identity-panel :is(p,small,.df-field>span) { color:var(--origin-muted); }
+.df-identity-tab .df-identity-panel p { margin:5px 0; }
+.df-identity-tab .df-trait-heading,.df-identity-tab .df-trait-line {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+}
+.df-identity-tab .df-trait-heading {
+  justify-content:space-between; padding-top:10px; margin-top:12px; border-top:1px solid var(--origin-edge);
+}
+.df-identity-tab .df-trait-heading h3 { margin:0; }
+.df-identity-tab .df-trait-heading span,.df-identity-tab .df-trait-line small {
+  color:var(--origin-muted); font:12px var(--df-theme-body,system-ui,sans-serif); margin-left:9px;
+}
+.df-identity-tab .df-trait-board button { flex:none;width:auto;min-height:28px; }
+.df-identity-tab .df-trait-line {
+  margin:5px 0; padding:7px 10px; background:var(--origin-row); border-radius:5px;
+  border-left:3px solid var(--origin-active);
+}
+.df-identity-tab .df-trait-line>div { min-width:0;flex:1 1 200px; }
+.df-identity-tab .df-trait-line.df-legacy { border-color:var(--origin-accent); }
+.df-identity-tab .df-trait-links { color:var(--origin-active);font-size:12px; }
+.df-identity-tab .df-legacy .df-trait-links,.df-identity-tab .df-trait-board .df-trait-alert { color:var(--origin-accent); }
+.df-identity-tab summary { cursor:pointer;color:var(--origin-accent);font-weight:600; }
+.df-identity-tab details { margin-top:10px; }
+@container identity (max-width:490px) {
+  .df-identity-tab .df-trait-line>div { flex-basis:100%; }
+  .df-identity-tab .df-identity-panel :is(.df-grid2,.df-origin-trait) { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Keep point totals on the compact row. Open it for the roll and default effects. */
+.df-actor-layout .df-effect-summary {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));
+  gap:6px;
+  margin-bottom:6px;
+}
+.df-actor-layout .df-effect-summary > div {
+  border-inline-start:2px solid var(--df-theme-highlight,#82decb);
+  padding:4px 9px;
+  background:var(--df-theme-primary,#172831);
+}
+.df-actor-layout .df-effect-summary small {
+  display:block;
+  color:var(--df-theme-muted,#bcd0d6);
+}
+.df-actor-layout .df-paused { color:var(--df-theme-accent,#efc788); }
+.df-actor-layout .df-wp-options { overflow-wrap:anywhere; }
+.df-actor-layout .df-group[data-df-group="ability"] .df-expanded > button {
+  margin-top:6px;
+  width:auto;
+}
+.df-actor-layout .df-governing {
+  color:var(--df-theme-muted,#bcd0d6);
+  font-weight:400;
+  margin-inline-start:6px;
+}
+.df-actor-layout .df-group[data-df-group="ability"] .df-compact[open] > summary {
+  background:var(--df-theme-primary,#172831);
+}

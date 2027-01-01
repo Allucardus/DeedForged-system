@@ -10,10 +10,12 @@ export const WEAPON_TRAITS={
  heavy:"With a damaging hit and one extra success, bypass 2 Armor; no stacking of bypass.",
  crushing:"May buy Impaired on a fitting hit with 2 successes, as the GM approves.",
  precise:"Ignore 1 Armor on a damaging hit; use only the largest bypass.",
- cleave:"May describe a sweeping strike; an area power or approved area attack is still needed to strike multiple targets.",
- reach:"Use the listed melee reach; cannot attack past it.",
+ cleave:"May allocate Weapon Points or Effort to selected 5-ft sweep squares within legal melee reach.",
+ scatter:"May allocate Weapon Points or Effort to selected 5-ft scatter squares within enhanced normal range.",
+ "weapon-duration":"If also tagged grapple, points extend an eligible restraint condition; no repeat damage.",
+ reach:"Use listed melee reach; at most one Weapon Point or Effort step adds 5 ft. No attacks beyond enhanced reach.",
  grapple:"May use a suitable success to grab or hold a target; follow the condition cost.",
- ranged:"Can shoot past normal range; +1 base CR per extra 5 ft. or part.",
+ ranged:"Can increase normal range by 5 ft per Weapon Point or Effort; beyond normal range +1 base CR per 5 ft or part.",
  "long-range":"Cannot shoot with a hostile within 5 ft. unless Point Blank allows it.",
  "point-blank":"Allows a Long Range attack while engaged; all other range rules apply.",
  "two-handed":"Needs two free hands to use.",
@@ -59,7 +61,7 @@ export const OTHER_TRAITS={
 const normalize=s=>String(s??"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 export function tags(i){const s=i?.system??i??{}, words=String(s.tags??"").toLowerCase().split(/[,;\s]+/).filter(Boolean);if(s.thrownRange>0&&!words.includes("thrown"))words.push("thrown");return [...new Set(words.map(normalize))];}
 export function traitBadges(i){return tags(i).map(key=>({key,label:key.replaceAll("-"," ").replace(/^./,c=>c.toUpperCase()),description:WEAPON_TRAITS[key]??OTHER_TRAITS[key]??"Custom trait: see this item's effect and limits."}));}
-const specForName=n=>{n=normalize(n);if(/bow|archery/.test(n)&&!n.includes("crossbow"))return "Archery";if(/crossbow/.test(n))return "Crossbows";if(/sword|rapier|katana|sabre|saber|blade/.test(n))return "Swordsmanship";if(/dagger|knife|cutter|stiletto/.test(n))return "Daggers";if(/axe|hatchet/.test(n))return "Axes";if(/spear|polearm|poleaxe|halberd|pike|lance/.test(n))return "Polearms";if(/hammer|mace|club|staff|cane|baton|maul|flashlight/.test(n))return "Blunt Weapons";if(/shield/.test(n))return "Shield Combat";if(/unarmed|fist|kick/.test(n))return "Unarmed Combat";if(/sling|throw|javelin/.test(n))return "Thrown Weapons";if(/pistol|sidearm|carbine|rifle|firearm|beam|pulse|laser|gun/.test(n))return "Firearms";return "";};
+const specForName=n=>{n=normalize(n);if(/bow|archery/.test(n)&&!n.includes("crossbow"))return "Archery";if(/crossbow/.test(n))return "Crossbows";if(/sword|rapier|katana|sabre|saber|blade/.test(n))return "Swordsmanship";if(/dagger|knife|cutter|stiletto/.test(n))return "Daggers";if(/spear|polearm|poleaxe|halberd|pike|lance/.test(n))return "Polearms";if(/axe|hatchet/.test(n))return "Axes";if(/hammer|mace|club|staff|cane|baton|maul|flashlight/.test(n))return "Blunt Weapons";if(/shield/.test(n))return "Shield Combat";if(/unarmed|fist|kick/.test(n))return "Unarmed Combat";if(/sling|throw|javelin/.test(n))return "Thrown Weapons";if(/pistol|sidearm|carbine|rifle|firearm|beam|pulse|laser|gun|launcher|revolver|handgun/.test(n))return "Firearms";return "";};
 export function specializationName(i,thrown=false){if(thrown)return "Thrown Weapons";const s=i?.system??{};return s.masterySkill||specForName(s.weaponType||i?.name);}
 export const techniqueMastery=i=>i?.type==="ability"&&["physical","mental"].includes(i.system.kind)?i.system.masterySkill||"": "";
 export function damageType(i){
