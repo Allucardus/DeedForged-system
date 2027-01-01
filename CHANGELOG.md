@@ -1,40 +1,74 @@
 # Deedforged changelog
 
-**Kurt Palmer · Through 0.4.18-local.5 (draft) · December 31, 2026**
+**Kurt Palmer · Through 0.5.0 · December 31, 2026**
 
 This history covers the tabletop rules, Foundry VTT system, books and adventures. Private builds and draft decisions are labeled where documented. Later entries supersede earlier rules. The latest Foundry compatibility target is **14.371**.
 
-[0.4 series](#04-series) · [0.3 series](#03-series) · [Early development](#early-development) · [Verification](#verification)
+[0.5 series](#05-series) · [0.4 series](#04-series) · [0.3 series](#03-series) · [Early development](#early-development) · [Verification](#verification)
 
-## 0.4 series
+## 0.5 series
 
-### 0.4.18-local.5 — Integration playtest
+### 0.5.0 — Unified Skill Dice and Customizable Themes
 
-*December 31, 2026 · Draft for Foundry v14 · Review in a copied world*
+*December 31, 2026 · Foundry VTT v14*
+
+**New Features**
+
+- Added a modular character sheet with customizable campaign themes.
+- Added genre-specific banners and color palettes.
+- Added support for third-party modules to register additional themes.
+- Added an integrated dice tray above the chat input, with detachable and redockable controls.
+- Added Attribute Specializations and Masteries.
+- Added Active and Legacy Trait management.
+- Added reusable Ability Points and Weapon Points.
+- Added starting equipment allocation using Starting Equipment Points (SEP).
+
+**Rules Changes**
+
+- Unified checks around Attributes and governing Skills.
+- Skill advancement now allows players to increase die size or die quantity.
+- Powers use governing Skills for checks and advancement.
+- Weapon Specializations provide reusable Weapon Points for attack effects.
+- Martial techniques share an effect budget based on the higher applicable rank.
+- Updated Critical Boost mechanics for matching dice.
+- Expanded support for charged abilities, concentration and flexible areas of effect.
+- Legacy Traits retain their history while restricting advancement and acquisition.
 
 **Improvements**
 
-- The modular character sheet, browser, wizard and chat dice tray follow the campaign theme. Modules can supply additional themes.
-- The wizard shows the governing skill separately from prerequisites. Players can select skill pools, preview starting purchases and save default power effects.
-- The Growth tab lists available skill pools and attribute talents. The Identity tab shows active and Legacy traits and lets the GM review and record changes.
-- The browser highlights weapon specializations, prerequisite restrictions and governing skills. The dice tray explains matching faces and Critical Boosts.
+- Redesigned the character sheet header, resource trackers and navigation.
+- Reorganized the Play tab and added character-wide search.
+- Updated the Growth tab to support Skill dice pools and Attribute talents.
+- Updated the Character Creation Wizard to support selectable starting dice pools, governing Skills and equipment allocations.
+- Added party-based starting equipment budgets and configurable SEP-to-coin conversion.
+- Updated the Compendium Browser to display governing Skills, Weapon Points, prerequisites and Trait eligibility.
+- Added genre-based equipment filtering.
+- Applied campaign themes to the Character Creation Wizard, Compendium Browser and dice tray.
 
-**Changes**
+**Data Updates**
 
-- Checks use an attribute and a governing skill. Weapon specializations grant reusable Weapon Points. Martial techniques share a single budget based on the higher rank.
-- The GM sets starting resources. Players can buy starting equipment with SEP or coins. Unused SEP converts at the campaign rate.
+- Added Attribute Specialization and Mastery definitions.
+- Expanded equipment catalogs and organized equipment by genre.
+- Updated governing Skill assignments for existing abilities.
+- Updated compendium rules and reference material.
 
 **Bug Fixes**
 
-- Editing skill Marks from either the progress bar or the item editor now uses the same training checks.
-- Restored the tray above chat, with the option to use the detached window.
-- Updated regression checks for modular sheet controls, old equipment carts and v14 scene levels. Pack tests open temporary copies to protect the installed databases.
+- Corrected Skill advancement when editing Marks through the Item sheet.
+- Corrected inconsistencies between embedded and detached dice tray behavior.
+- Improved handling of suspended equipment purchases.
+- Updated automated tests for modular character sheets and Foundry v14 compatibility.
 
-**Verification and migration**
+**Migration Notes**
 
-- The integration review passed 247 automated checks in 62 test files. The wizard and item information changes also passed a live Foundry playtest.
-- Back up existing worlds before using the GM migration preview. Review custom powers for missing governing skills. The interface cleanup adds no migration.
-- See the [draft handoff](LOCAL_PLAYTEST_HANDOFF.md) for the detailed test plan.
+- Back up existing worlds before upgrading.
+- Cancel incomplete charged abilities before migrating existing characters.
+- Use the GM migration preview to review existing characters.
+- Custom powers may require manual governing Skill assignments.
+- Review existing Traits, weapon specializations and ability effects after migration.
+
+## 0.4 series
+
 
 ### 0.4.17 — Character sheet and GM tools
 
