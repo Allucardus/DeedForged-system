@@ -540,7 +540,7 @@
 .df-actor-layout .df-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 101px), 1fr)); }
 .df-actor-layout .df-sheet-stats h2 { color: var(--df-theme-accent, #efc788); }
 .df-actor-layout .df-attr,
-.df-actor-layout .df-group[data-df-group="skill,specialization"] {
+.df-actor-layout .df-group:is([data-df-group="skill,specialization"],[data-df-group="ability"],[data-df-group="weapon"]) {
   background: var(--df-theme-secondary, #283941);
   color: var(--df-theme-text, #f6f2e7);
   border-color: var(--df-theme-border, #46585e);
@@ -560,14 +560,14 @@
   border-color: var(--df-theme-highlight, #82decb);
   filter: brightness(1.15);
 }
-.df-actor-layout .df-group[data-df-group="skill,specialization"] > :is(summary,.df-columns) {
+.df-actor-layout .df-group:is([data-df-group="skill,specialization"],[data-df-group="ability"],[data-df-group="weapon"]) > :is(summary,.df-columns) {
   background: var(--df-theme-primary, #172831);
   color: var(--df-theme-accent, #efc788);
 }
-.df-actor-layout .df-group[data-df-group="skill,specialization"] .df-compact > summary {
+.df-actor-layout .df-group:is([data-df-group="skill,specialization"],[data-df-group="ability"],[data-df-group="weapon"]) .df-compact > summary {
   color: var(--df-theme-text, #f6f2e7);
 }
-.df-actor-layout .df-group[data-df-group="skill,specialization"] .df-compact > summary:hover {
+.df-actor-layout .df-group:is([data-df-group="skill,specialization"],[data-df-group="ability"],[data-df-group="weapon"]) .df-compact > summary:hover {
   background: var(--df-theme-primary, #172831);
 }
 
@@ -629,4 +629,35 @@
 @container identity (max-width:490px) {
   .df-identity-tab .df-trait-line>div { flex-basis:100%; }
   .df-identity-tab .df-identity-panel :is(.df-grid2,.df-origin-trait) { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Keep point totals on the compact row. Open it for the roll and default effects. */
+.df-actor-layout .df-effect-summary {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));
+  gap:6px;
+  margin-bottom:6px;
+}
+.df-actor-layout .df-effect-summary > div {
+  border-inline-start:2px solid var(--df-theme-highlight,#82decb);
+  padding:4px 9px;
+  background:var(--df-theme-primary,#172831);
+}
+.df-actor-layout .df-effect-summary small {
+  display:block;
+  color:var(--df-theme-muted,#bcd0d6);
+}
+.df-actor-layout .df-paused { color:var(--df-theme-accent,#efc788); }
+.df-actor-layout .df-wp-options { overflow-wrap:anywhere; }
+.df-actor-layout .df-group[data-df-group="ability"] .df-expanded > button {
+  margin-top:6px;
+  width:auto;
+}
+.df-actor-layout .df-governing {
+  color:var(--df-theme-muted,#bcd0d6);
+  font-weight:400;
+  margin-inline-start:6px;
+}
+.df-actor-layout .df-group[data-df-group="ability"] .df-compact[open] > summary {
+  background:var(--df-theme-primary,#172831);
 }

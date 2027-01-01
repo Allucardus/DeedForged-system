@@ -1,3 +1,4 @@
+import {pointDisplay, governingOptions} from "./sheet-points.mjs";
 import {traitPanel, changeTrait} from "./sheet-traits.mjs";
 import {applyTheme} from "./themes.mjs";
 import {skillDisplay, learnedTalents, savePool, trainingChange} from "./sheet-growth.mjs";
@@ -192,7 +193,7 @@ export async function editEntryMarks(a,i){
   patch["system.training"] = change.training;
  }
  if(i.type==="ability"&&R.rank(n)<E.propertyCount(i.system.props)){
-  if(!await E.confirmation("Reassign power upgrades?","<p>These Marks support fewer upgrades than are currently assigned. Saving will reset the permanent power upgrades, and you can choose the remaining earned upgrades again on the Growth tab.</p>"))return;
+  if(!await E.confirmation("Reset default effects?","<p>The saved effects exceed the new rank. Saving clears them. You can set new defaults on the Powers tab.</p>"))return;
   patch["system.props"]=R.emptyProps();
  }
  if(markEntry(a,i).marks!==entry.marks)throw Error("Marks changed while editing. Reopen the tracker.");
@@ -272,6 +273,7 @@ function summarizeItem(a,i){
  const progress=i.type==="mode"?markProgress(s.modeMarks,"movement"):i.type==="weapon"?markProgress(s.creatureBasic?s.marks:E.masteryItem(a,i)?.system.marks??0):markProgress(s.marks);
  return {
   ...skillDisplay(a,i,r,growth),
+  points:pointDisplay(a,i,E),
   originTrait:s.originTrait,originLocked:!!I.traitReason(a,i),
   compact:["skill","specialization","ability"].includes(i.type)&&!CP.isBond(i),
   parentLabel:typeof s.parent==="string"?s.parent:"",
@@ -405,5 +407,8 @@ export class DeedItemSheet extends PreserveView(api.HandlebarsApplicationMixin(s
   const actorSkill = !!actor && ["skill","specialization"].includes(i.type);
   const growth = actorSkill ? E.growthFor(actor,i) : null;
   const display = actorSkill ? skillDisplay(actor,i,r,growth) : null;
-  return {...ctx,actorSkill,damageTypes:Object.entries(G.DAMAGE_TYPES).map(([key,label])=>({key,label,selected:key===G.damageType(i)})),useModes:["","passive","at-will","challenge","charged","consumable"].map(key=>({key,selected:key===s.itemUse})),gear:i.type==="gear",doc:i,sys:s,owner:i.isOwner,gm:game.user.isGM,companion:i.type==="companion",project:i.type==="project",animationModes:[{key:"target",label:"At target",selected:s.animationMode!=="projectile"},{key:"projectile",label:"From attacker to target",selected:s.animationMode==="projectile"}],sourceBook:X.bookName(s.sourceBook),ability:i.type==="ability",traitGated:["ability","specialization"].includes(i.type),weapon:i.type==="weapon",armor:i.type==="armor",mode:i.type==="mode",skill:["skill","specialization"].includes(i.type),rank:R.RANKS[r],die:display?.die ?? R.DICE[r],pending:actorSkill ? growth.pending : i.type==="ability"?0:Math.max(0,r-E.propertyCount(s.props)),properties:Object.entries(R.PROPS).map(([key,label])=>({key,label,value:s.props[key]??0,max:key==="V"?2:4})),kinds:["utility","physical","mental","control","heal-ph","heal-mh","stabilize","cleanse","defense","bond"].map(k=>({key:k,label:A.KINDS[k],tone:toneFor(k),selected:k===s.kind}))};}
+  const power = i.type === "ability" && s.kind !== "bond";
+  const points = pointDisplay(actor,i,E);
+  const governing = power ? governingOptions(i,E.abilitySkillMap) : null;
+  return {...ctx,actorSkill,points,governing,actorPower:power && actor?.type==="character",damageTypes:Object.entries(G.DAMAGE_TYPES).map(([key,label])=>({key,label,selected:key===G.damageType(i)})),useModes:["","passive","at-will","challenge","charged","consumable"].map(key=>({key,selected:key===s.itemUse})),gear:i.type==="gear",doc:i,sys:s,owner:i.isOwner,gm:game.user.isGM,companion:i.type==="companion",project:i.type==="project",animationModes:[{key:"target",label:"At target",selected:s.animationMode!=="projectile"},{key:"projectile",label:"From attacker to target",selected:s.animationMode==="projectile"}],sourceBook:X.bookName(s.sourceBook),ability:i.type==="ability",traitGated:["ability","specialization"].includes(i.type),weapon:i.type==="weapon",armor:i.type==="armor",mode:i.type==="mode",skill:["skill","specialization"].includes(i.type),rank:R.RANKS[r],die:display?.die ?? R.DICE[r],pending:actorSkill ? growth.pending : i.type==="ability"?0:Math.max(0,r-E.propertyCount(s.props)),properties:Object.entries(R.PROPS).map(([key,label])=>({key,label,value:s.props[key]??0,max:key==="V"?2:4})),kinds:["utility","physical","mental","control","heal-ph","heal-mh","stabilize","cleanse","defense","bond"].map(k=>({key:k,label:A.KINDS[k],tone:toneFor(k),selected:k===s.kind}))};}
 }

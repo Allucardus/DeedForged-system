@@ -1,13 +1,13 @@
   {{#each groups}}
     <details data-df-tab="{{tab}}" data-df-group="{{types}}" class="df-group" hidden {{#if items}}open{{/if}}><summary>{{title}} <span>{{items.length}}</span></summary>
     {{#if ../owner}}<div class="df-section-actions">{{#each addTypes}}<button type="button" data-action="newitem" data-type="{{type}}"><i class="fa-solid fa-plus"></i> Add {{label}}</button>{{/each}}{{#unless companionGroup}}<button type="button" data-action="learn" data-types="{{types}}"><i class="fa-solid fa-book-open"></i> Browse library</button>{{/unless}}</div>{{/if}}
-    {{#if compactGroup}}<div class="df-columns"><strong>Name</strong><span>{{#if skillGroup}}Rank / pool{{else}}Rank{{/if}}</span><span>Marks</span><span>Actions</span></div>{{/if}}
+    {{#if compactGroup}}<div class="df-columns"><strong>Name</strong><span>{{#if skillGroup}}Rank / pool{{else}}Rank / points{{/if}}</span><span>Marks</span><span>Actions</span></div>{{/if}}
     {{#each items}}
       {{#if compact}}
       <details class="df-itemrow df-compact" data-item-id="{{id}}" data-df-search-row>
         <summary title="Show or hide details">
-          <strong>{{name}}{{#if pending}} <em class="df-badge" title="Unspent ranks · {{pending}}">↑ {{pending}}</em>{{/if}}</strong>
-          <span class="df-rank" title="Rank {{rank}}">{{#if ../skillGroup}}{{rank}} {{rankName}} · <b class="df-pool-value">{{die}}</b>{{else}}{{rankName}} · {{die}}{{/if}}</span>
+          <strong>{{name}}{{#if points.skill}} <small class="df-governing">{{points.skill}}</small>{{/if}}{{#if points.locked}} <small class="df-paused">Growth paused</small>{{/if}}{{#if pending}} <em class="df-badge" title="Unspent ranks · {{pending}}">↑ {{pending}}</em>{{/if}}</strong>
+          <span class="df-rank" title="Rank {{rank}}">{{#if ../skillGroup}}{{rank}} {{rankName}} · <b class="df-pool-value">{{die}}</b>{{else}}{{rankName}} · {{#if points}}<b class="df-pool-value">{{points.badge}}</b>{{else}}Fixed{{/if}}{{/if}}</span>
           <span class="df-mark-cell">
             {{#if ../../owner}}
               <button type="button" class="df-count" data-action="editMarks" title="Edit marks for {{name}}">{{marks}} / {{#if progress.maxed}}Max{{else}}{{progress.next}}{{/if}}</button>
@@ -27,7 +27,20 @@
         </summary>
         <div class="df-expanded">
           {{#if ability}}
-            {{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}}{{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}
+            {{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{#if points}}
+              <div class="df-effect-summary">
+                <div><small>Base check</small><b>{{attributes}} + {{points.skill}}</b></div>
+                <div><small>Activation</small>{{cost}}{{#if weaponRange}} · equipped weapon range{{else if points.range}} · {{points.range}} ft.{{/if}}</div>
+                {{#if points.passive}}<div>Passive concentration protection</div>{{else}}
+                  <div><small>Default allocation</small>{{#if points.defaults}}{{points.defaults}}{{else}}None set{{/if}}{{#if damage}}<div>Base damage · {{points.harm}} {{damageType}} Harm</div>{{/if}}</div>
+                {{/if}}
+              </div>
+              {{#unless points.passive}}
+                {{#if points.martial}}<b>{{points.total}} shared points</b> · Up to {{points.ap}} AP for effects and {{points.wp}} WP for Harm with the default weapon.
+                {{else}}<b>{{points.ap}} AP (Ability Points)</b> · Reallocate on each use.{{/if}}
+                {{#if points.effects}}<div>AP options · {{points.effects}}</div>{{/if}}
+              {{/unless}}
+            {{else}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}}{{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}{{/if}}
           {{else}}
             {{#if weaponPoints}}<b>{{properties}}</b> · Use the governing combat skill for the roll. {{/if}}
             {{#if skillPool}}<b>Skill pool {{die}}</b> · {{/if}}{{attributes}}{{#if parentLabel}} · {{parentLabel}}{{/if}}
@@ -47,7 +60,7 @@
             {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}
             {{#if ability}}
               <button type="button" data-action="variant">New variant</button>
-              {{#if pending}}<button type="button" class="df-primary" data-action="upgrade">Choose permanent upgrade</button>{{/if}}
+              {{#if points.canEdit}}<button type="button" class="df-primary" data-action="upgrade">Set default effects</button>{{/if}}
             {{/if}}
           {{/if}}
         </div>
@@ -56,7 +69,10 @@
       <div class="df-itemrow" data-item-id="{{id}}" data-df-search-row>
         <img src="{{img}}" alt=""><div class="df-itembody"><div class="df-itemname">{{name}} {{#if pending}}<span class="df-badge" title="Unspent ranks · {{pending}}">↑ {{pending}}</span>{{/if}}</div>
         {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
-        {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · up to {{harm}} Harm · {{damageType}} · {{mastery}} · {{properties}}{{#if reload}} · {{#if loaded}}loaded{{else}}unloaded{{/if}}{{/if}}</small>
+        {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · up to {{harm}} Harm · {{damageType}} · {{#if points}}<b class="df-pool-value">{{points.badge}}</b> · {{#if points.source}}{{points.source}}{{else}}{{mastery}}{{/if}}{{#if points.skill}} · Roll {{points.skill}}{{/if}}
+          <div class="df-wp-options">Weapon Points per attack · {{#if points.effects}}{{points.effects}}{{else}}No adjustable effects{{/if}}</div>
+          {{#if points.thrown}}<div>Thrown · {{points.thrown.range}} ft. · {{points.thrown.badge}} · {{points.thrown.effects}}</div>{{/if}}
+          {{else}}{{mastery}} · {{properties}}{{/if}}{{#if reload}} · {{#if loaded}}loaded{{else}}unloaded{{/if}}{{/if}}</small>
         {{else if mode}}<small>{{modeSpeed}} ft. · rank {{modeRank}}</small>
         {{else if armor}}<small>Armor reduction {{guard}} · {{#if equipped}}Equipped{{else}}Unequipped{{/if}} · {{tags}}</small>
         {{else if companion}}<small>{{#if activeCompanion}}ACTIVE · {{/if}}Vit {{vit}}/{{vitMax}} · {{die}} · {{companionSpeed}} ft. · {{modeText}} · Command: {{commandSkill}}</small>{{#if learnedTricks}}<div><small>Tricks: {{learnedTricks}}</small></div>{{/if}}
@@ -68,7 +84,7 @@
         {{#if ../../owner}}<div class="df-itemactions">
           {{#if bond}}<button type="button" data-action="companionSheet">Open companion</button>{{else if companion}}{{#if legacyBondId}}<small>Archived (converted)</small>{{else}}<button type="button" data-action="companionAdopt">Convert to Companion Bond</button>{{/if}}{{else if project}}{{#unless projectClaimed}}<button type="button" data-action="projectWork">Work</button><button type="button" data-action="projectClaim">Claim</button>{{/unless}}{{else if mode}}{{else if armor}}<button type="button" data-action="equip" title="Equip / toggle"><i class="fa-solid fa-shield"></i></button>{{else if gear}}<button type="button" data-action="equip">{{#if equipped}}Unequip{{else}}Equip{{/if}}</button>{{#if itemUse}}<button type="button" data-action="gearUse">Use / details</button>{{/if}}{{#if consumable}}<button type="button" data-action="consume" title="Use one dose"><i class="fa-solid fa-flask"></i> Use</button>{{/if}}{{else}}<button type="button" data-action="roll" title="Roll now"><i class="fa-solid fa-dice-d20"></i></button>{{/if}}
           {{#if weapon}}{{#if reload}}<button type="button" data-action="reload" title="Reload"><i class="fa-solid fa-rotate"></i></button>{{/if}}{{/if}}
-          {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}{{#if ability}}{{#unless bond}}<button type="button" data-action="variant" title="New independent variant"><i class="fa-solid fa-copy"></i></button>{{#if pending}}<button type="button" class="df-primary" data-action="upgrade" title="Choose permanent upgrade"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}{{/unless}}{{/if}}
+          {{#if exceptional}}<button type="button" data-action="major">Select exceptional</button>{{/if}}{{#if ability}}{{#unless bond}}<button type="button" data-action="variant" title="New independent variant"><i class="fa-solid fa-copy"></i></button>{{#if points.canEdit}}<button type="button" class="df-primary" data-action="upgrade" title="Set default effects"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}{{/unless}}{{/if}}
           <button type="button" data-action="editItem" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="deleteItem" title="Remove"><i class="fa-solid fa-trash"></i></button>
         </div>{{/if}}
       </div>
