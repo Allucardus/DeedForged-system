@@ -9,7 +9,19 @@
           <span class="df-hp-number"><b>{{value}}</b> / {{max}}</span>
         </div>
         <div class="df-gauge" aria-hidden="true"><div style="width:{{pct}}%" class="{{key}}"></div></div>
-        <div class="df-vital-line"><span class="df-injury">{{state}}</span><span>{{dice}}</span></div>
+        <div class="df-heal-line" data-df-heal-cell>
+          <span data-df-heal-pip="{{slot.kind}}" class="{{#if slot.available}}on{{/if}}" title="{{slot.status}}" aria-hidden="true"></span>
+          <span>Heal <b data-df-heal-count aria-live="polite">{{slot.value}} / 1</b></span>
+          <small data-df-heal-attempts>{{slot.attemptText}}</small>
+          {{#if ../owner}}
+            <button type="button" data-action="resetHealingSlot" data-kind="{{slot.kind}}" {{#unless slot.resettable}}disabled{{/unless}}
+              title="Reset {{slot.label}} with GM approval" aria-label="Reset {{slot.label}}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+          {{/if}}
+          {{#if ../gm}}
+            <button type="button" data-action="correctHealing" data-kind="{{slot.kind}}" title="Correct {{slot.label}} eligibility" aria-label="Correct {{slot.label}} eligibility"><i class="fa-solid fa-pencil" aria-hidden="true"></i></button>
+          {{/if}}
+        </div>
+        <div class="df-injury-line" aria-live="polite"><span>{{state}}</span>{{#if penalty}}<b>{{penalty}}</b>{{/if}}</div>
         {{! The existing Edit details toggle reveals the adjustment fields and advancement. }}
         <div class="df-vital-edit" data-df-edit-only hidden>
           <input type="number" name="system.{{key}}.value" min="0" max="{{max}}" value="{{value}}" aria-label="{{label}} current" {{#unless ../owner}}disabled{{/unless}}>
@@ -36,17 +48,5 @@
         <label>Mental <input name="system.mentalArmor" type="number" value="{{sys.mentalArmor}}" min="0" max="3" aria-label="Mental armor reduction" {{#unless owner}}disabled{{/unless}}></label>
         <small>Every MH hit · temporary wards: set/clear with GM</small>
       </div>
-    </div>
-    <div class="df-vital-block df-rule-movement">
-      <div class="df-vital-head">
-        <strong><i class="fa-solid fa-person-running" aria-hidden="true"></i>Movement</strong>
-        <span title="Movement rank">MOV {{movementRank}}</span>
-      </div>
-      <div class="df-vital-line"><span>Ground stride</span><b class="df-movement-number">{{movementSpeed}} ft.</b></div>
-      {{#if inCombat}}
-        <div class="df-vital-line"><span>Prepaid</span><b>{{paidStride}} ft.</b></div>
-      {{else}}
-        <div class="df-vital-line" title="Prepaid movement is tracked in combat"><span>Prepaid</span><span>—</span></div>
-      {{/if}}
     </div>
   </div>

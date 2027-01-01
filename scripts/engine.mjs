@@ -1336,9 +1336,9 @@ export async function adjustActionTracker(t,kind,delta){
   await t.update({[p.key]:p.value});globalThis.Hooks?.callAll?.("deedforgedActionsChanged",t);
  });
 }
-export async function correctHealing(t){
+export async function correctHealing(t,track="heal-ph"){
  requireGM();owned(t);const key=healingEncounter(t);
- const f=await form("Correct encounter healing • "+t.name,field("Track",select("kind",[option("heal-ph","Physical"),option("heal-mh","Mental")]))+field("Eligibility",select("state",[option("available","Available (0 attempts)"),option("retry","One failed attempt"),option("exhausted","Two failed attempts (still available)"),option("healed","Successful heal used")]))+field("Reason",'<input name="reason" placeholder="Required: explain correction">')+"<p>Correct only eligibility, not health. Applies to the current encounter or challenge.</p>","Correct");if(!f)return;
+ const f=await form("Correct encounter healing • "+t.name,field("Track",select("kind",[option("heal-ph","Physical",track==="heal-ph"),option("heal-mh","Mental",track==="heal-mh")]))+field("Eligibility",select("state",[option("available","Available (0 attempts)"),option("retry","One failed attempt"),option("exhausted","Two failed attempts (still available)"),option("healed","Successful heal used")]))+field("Reason",'<input name="reason" placeholder="Required: explain correction">')+"<p>Correct only eligibility, not health. Applies to the current encounter or challenge.</p>","Correct");if(!f)return;
  if(!HT.HEAL_TRACKS.includes(f.kind)||!["available","retry","exhausted","healed"].includes(f.state)||!f.reason?.trim())throw Error("Choose a track, state and reason.");
  if(healingEncounter(t)!==key)throw Error("Encounter changed. Reopen correction.");
  const attempts={available:0,retry:1,exhausted:2,healed:1}[f.state],state={key,attempts,success:f.state==="healed"};

@@ -47,9 +47,10 @@ test("Point picker hides irrelevant context and validates affordability and real
 test("Character sheet retains accessible counts and correction actions",()=>{
  const t=fs.readFileSync(new URL("../templates/actor/trackers.hbs",import.meta.url),"utf8");
  // Numeric counts are now visible as well as announced on updates.
- for(const name of ["actions-count","reactions-count","heal-count"]){
+ for(const name of ["actions-count","reactions-count"]){
   assert.ok(t.includes('data-df-'+name+' aria-live="polite"'),name);
  }
  const health=fs.readFileSync(new URL("../templates/actor/health.hbs",import.meta.url),"utf8");
- assert.match(health,/Mental armor reduction/);assert.match(health,/df-armor-ph/);assert.match(t,/data-action="adjustActionTracker"/);assert.match(t,/data-action="resetHealingSlot"/);
+ assert.match(health,/data-df-heal-count aria-live="polite"/);
+ assert.match(health,/Mental armor reduction/);assert.match(health,/df-armor-ph/);assert.match(t,/data-action="adjustActionTracker"/);assert.match(health,/data-action="resetHealingSlot"/);
 });

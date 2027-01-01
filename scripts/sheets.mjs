@@ -1,3 +1,4 @@
+import {markTarget, markUpdate, railRows, injuryText, defenseView, turnLabel, wireSidebar} from "./sheet-sidebar.mjs";
 import {pointDisplay, governingOptions} from "./sheet-points.mjs";
 import {traitPanel, changeTrait} from "./sheet-traits.mjs";
 import {applyTheme} from "./themes.mjs";
@@ -70,7 +71,21 @@ const actorActions={
  }),
  originPower:safe(async function(e,t){const trait=I.originTraits(this.document.system).find(x=>I.identityKey(x.name)===I.identityKey(t.dataset.trait));if(!trait)throw Error("Enter a trait with a valid origin first.");await E.createCustomAbility(this.document,{originTrait:trait.name})}),
  chooseArtwork:safe(async function(){await chooseArtwork(this.document)}),
- correctHealing:safe(async function(){await E.correctHealing(this.document)}),
+ correctHealing:safe(async function(e,t){await E.correctHealing(this.document,t.dataset.kind)}),
+ railMarks:safe(async function(e,t){
+  const a=this.document,key=t.dataset.stat;
+  E.owned(a);
+  const {name,max}=markTarget(key);
+  const current=()=>key==="MOV"?a.system.movement.marks:a.system.stats[key].marks;
+  const before=current();
+  const f=await E.form(name+" • "+a.name,E.field("Cumulative Marks (0–"+max+")",
+   '<input type="number" name="marks" required min="0" step="1" max="'+max+'" value="'+before+'">'),"Save Marks");
+  if(!f)return;
+  // A roll on another client may have earned Marks while the dialog was open.
+  if(current()!==before)throw Error("Marks changed. Reopen the editor to review the new total.");
+  const update=markUpdate(key,f.marks);
+  if(Number(f.marks)!==before)await a.update(update);
+ }),
  adjustActionTracker:safe(async function(e,t){await E.adjustActionTracker(this.document,t.dataset.tracker,Number(t.dataset.delta))}),
  resetHealingSlot:safe(async function(e,t){await E.resetHealingSlot(this.document,t.dataset.kind)}),
  itemInfo:safe(async function(e,t){await openEntryDetails(this.document,getItem(this,t))}),
@@ -291,6 +306,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
     "systems/deedforged/templates/actor/health.hbs",
     "systems/deedforged/templates/actor/trackers.hbs",
     "systems/deedforged/templates/actor/navigation.hbs",
+    "systems/deedforged/templates/actor/sidebar.hbs",
     "systems/deedforged/templates/actor/shared/search.hbs",
     "systems/deedforged/templates/actor/tabs/identity.hbs",
     "systems/deedforged/templates/actor/tabs/play.hbs",
@@ -311,6 +327,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
  activateUX({rerender=false}={}){
   const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
   if(!rerender)this.rememberTabView();
+  wireSidebar(root,game.user.id);
   this.dfTab=showSheetSection(root,this.dfTab??"combat");
   if(!root.dataset.dfNavWired){
    root.dataset.dfNavWired="1";
@@ -344,6 +361,25 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
  refreshActionTracker(){
   const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
   const a=this.document,s=a.system.action;
+  // Combat can advance without this actor being updated. Refresh the open
+  // sheet using the same hook as the live action counters.
+  const combat=E.combatFor(a),active=E.activeTurn(a);
+  const end=root.querySelector("[data-action=endTurn]");
+  if(end){
+   end.disabled=!active||!a.isOwner;
+   end.title=!combat?"Outside combat":!active?"Waiting for your turn":game.user.isGM?"Advance combat":"Request the GM to end your turn";
+  }
+  const setText=(selector,text)=>{
+   const el=root.querySelector(selector);
+   if(el&&el.textContent!==text)el.textContent=text;
+  };
+  setText("[data-df-turn-label]",turnLabel(combat,active));
+  const view=defenseView(E.currentDefense(a),!!combat,s.reaction);
+  for(const [key,value] of Object.entries(view))setText("[data-df-defense-"+key+"]",value);
+  const reason=actionReason(a);
+  for(const button of root.querySelectorAll(".df-turn-tools :is([data-action=stride],[data-action=ridePilot],[data-action=simple])")){
+   button.disabled=!!reason;button.title=reason;
+  }
   const count=root.querySelector("[data-df-actions-count]");if(count)count.textContent=s.value+" / "+s.max;
   const reaction=root.querySelector("[data-df-reactions-count]");if(reaction)reaction.textContent=s.reaction+" / 1";
   for(const [j,pip] of [...root.querySelectorAll("[data-df-action-pip]")].entries())pip.classList.toggle("on",j<s.value);
@@ -372,7 +408,20 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
  async _prepareContext(options){
   const ctx=await super._prepareContext(options),a=this.document,s=a.system,items=a.items.map(i=>summarizeItem(a,i)).sort(byName);const groups=[["Skills & specializations",["skill","specialization"],"skills"],["Powers & techniques",["ability"],"powers"],["Weapons",["weapon"],"inventory"],["Movement modes",["mode"],"skills"],["Armor & gear",["armor","gear"],"inventory"],["Companions & familiars",["companion"],"companions"],["Artisan projects",["project"],"craft"]].map(([title,types,tab])=>({title,tab,skillGroup:types.includes("skill"),compactGroup:types.includes("skill")||types.includes("ability"),companionGroup:types.includes("companion"),types:types.join(","),addTypes:types.filter(type=>type!=="companion").map(type=>({type,label:A.TYPES[type]})),items:items.filter(i=>types.includes(i.type))}));
   const statRows=Object.entries(R.STATS).map(([key,name])=>{const marks=s.stats[key].marks,r=R.rank(marks,"stat");return {key,name,marks,rank:r,die:R.ATTRIBUTE_DICE[r],...markProgress(marks,"stat")}});
-  const hp=["ph","mh"].map(k=>({key:k,label:k==="ph"?"Physical health":"Mental health",value:s[k].value,max:s[k].max,pct:Math.floor(100*s[k].value/s[k].max),state:R.injuryLabel(s[k].value,s[k].max),healing:E.healingStatus(E.healingState(a,"heal-"+k)),healed:E.healingState(a,"heal-"+k).success,blocked:!R.canHeal(E.healingState(a,"heal-"+k)),dice:!s[k].value?"No actions":R.injury(s[k].value,s[k].max)+" dice removed",progress:markProgress(s.healthMarks?.[k]??0,"health")}));
+  const hp=["ph","mh"].map(k=>({
+   key:k,label:k==="ph"?"Physical health":"Mental health",value:s[k].value,max:s[k].max,
+   pct:Math.floor(100*s[k].value/s[k].max),state:R.injuryLabel(s[k].value,s[k].max),
+   penalty:injuryText(s[k]),slot:RT.healPip(E.healingState(a,"heal-"+k),"heal-"+k),
+   progress:markProgress(s.healthMarks?.[k]??0,"health")
+  }));
+  const movement=markProgress(s.movement.marks,"movement");
+  const speed=R.speed(movement.rank)-(s.guard.armor==="heavy"?5:0);
+  const combat=E.combatFor(a),active=E.activeTurn(a);
+  Object.assign(ctx,{
+   railRows:railRows(statRows,movement,speed),
+   defenseView:defenseView(E.currentDefense(a),!!combat,s.action.reaction),
+   turnLabel:turnLabel(combat,active)
+  });
   const favorites=a.getFlag?.(E.ID,"favorites")??[];
   const quick=items.filter(i=>i.formAvailable&&(i.weapon||i.ability&&i.kind!=="defense"&&!i.bond||i.consumable)).map(i=>({...i,favorite:favorites.includes(i.id),reason:actionReason(a,a.items.get(i.id)),canReload:i.reload&&!i.loaded,quickAction:i.consumable?"consume":"roll"}));
   const pending = items.filter(i => i.pending > 0);
@@ -382,7 +431,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
   }));
   // Count actionable rows. A single pool can spend several earned ranks.
   const growthCount = pending.length + talentGrowth.filter(t => t.eligible).length;
-  return {...ctx,traitsPanel:traitPanel(a),learnedTalents:learnedTalents(a.items),mentalArmorTotal:G.mentalArmorRating(a),defeat:defeatState(s),ancestryDisplay:I.ancestryName(s),startingLanguages:I.startingLanguages(s).join(", "),languageDisplay:I.knownLanguages(s).join(", "),languageStudy:Object.values(s.languageStudy??{}).filter(l=>l.marks<10).sort(byName),originTraits:I.originTraits(s),originSlots:[1,2,3,4].map(n=>({n,name:s["originTrait"+n],sources:Object.entries(GOAL_SOURCES).map(([key,label])=>({key,label,selected:s["originSource"+n]===key}))})),quick,pending,talentGrowth,growthCount,bonds:a.items.filter(CP.isBond).sort(byName).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:[...(p?.skills??[])].sort(byName),abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})).sort(byName),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};}),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})).sort(byName),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:E.activeTurn(a),doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!E.combatFor(a),roundDefense:E.currentDefense(a),defenseCR:E.currentDefense(a)?.score==null?"Base CR":E.currentDefense(a).score+1,showStarter:a.isOwner&&a.type==="character"&&!s.starterChosen,starterProgress:SB.starterProgress(a),stats:statRows,hp,groups,healPips:["heal-ph","heal-mh"].map(k=>RT.healPip(E.healingState(a,k),k)),actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:R.rank(s.movement.marks,"movement"),movementSpeed:R.speed(R.rank(s.movement.marks,"movement"))-(s.guard.armor==="heavy"?5:0),conditions:CN.conditionRows(a),rankNames:R.RANKS,movementProgress:markProgress(s.movement.marks,"movement")};
+  return {...ctx,traitsPanel:traitPanel(a),learnedTalents:learnedTalents(a.items),mentalArmorTotal:G.mentalArmorRating(a),defeat:defeatState(s),ancestryDisplay:I.ancestryName(s),startingLanguages:I.startingLanguages(s).join(", "),languageDisplay:I.knownLanguages(s).join(", "),languageStudy:Object.values(s.languageStudy??{}).filter(l=>l.marks<10).sort(byName),originTraits:I.originTraits(s),originSlots:[1,2,3,4].map(n=>({n,name:s["originTrait"+n],sources:Object.entries(GOAL_SOURCES).map(([key,label])=>({key,label,selected:s["originSource"+n]===key}))})),quick,pending,talentGrowth,growthCount,bonds:a.items.filter(CP.isBond).sort(byName).map(i=>{const p=CP.profile(i);return {id:i.id,name:i.name,profile:!!p,companionName:p?.name,kind:p?.kind,ph:p?.ph,mh:p?.mh,skills:[...(p?.skills??[])].sort(byName),abilities:p?.abilities?.map(b=>({name:b.name,marks:b.system.marks})).sort(byName),marks:i.system.marks,active:s.activeCompanion===i.id,speed:p?R.speed(R.rank(p.movement,"movement")):10};}),namedNotes:Object.entries(s.namedNotes??{}).map(([key,v])=>({key,...v})).sort(byName),forms:Object.values(s.forms??{}),typedDefenses:[...Object.entries(s.resistances??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" resistance "+v})),...Object.entries(s.weaknesses??{}).filter(([,v])=>v>0).map(([k,v])=>({label:k+" weakness "+v}))],actionReason:actionReason(a),activeTurn:active,doc:a,sys:s,owner:a.isOwner,gm:game.user.isGM,artisanDay:game.settings.get(E.ID,"artisanDay"),creature:a.type==="creature",paidStride:Number(E.strideState(a).remaining.toFixed(2)),inCombat:!!combat,showStarter:a.isOwner&&a.type==="character"&&!s.starterChosen,starterProgress:SB.starterProgress(a),stats:statRows,hp,groups,actDots:Array.from({length:s.action.max},(_,i)=>({on:i<s.action.value})),round:E.combatFor(a)?.round??"—",movementRank:movement.rank,movementSpeed:speed,conditions:CN.conditionRows(a),rankNames:R.RANKS,movementProgress:movement};
  }
 }
 // Embedded Items have an Actor parent. Library Items should keep their

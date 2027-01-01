@@ -43,8 +43,9 @@ test("Sheet contains all five resource controls and owned adjustment buttons",()
  const h=readFileSync(new URL("../templates/actor/trackers.hbs",import.meta.url),"utf8");
  assert.match(h,/data-df-reaction-pip/);
  assert.match(h,/data-action="adjustActionTracker"/);
- assert.match(h,/data-action="resetHealingSlot"/);
- assert.match(h,/healPips/);
  const health=readFileSync(new URL("../templates/actor/health.hbs",import.meta.url),"utf8");
- assert.match(health,/df-rule-movement/);
+ assert.match(health,/data-action="resetHealingSlot"/);
+ assert.ok(health.includes('data-df-heal-pip="{{slot.kind}}"'));
+ assert.match(health,/data-action="correctHealing"/);
+ assert.match(readFileSync(new URL("../templates/actor/sidebar.hbs",import.meta.url),"utf8"),/df-rule-movement/);
 });

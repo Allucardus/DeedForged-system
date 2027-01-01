@@ -1,0 +1,24 @@
+<aside class="df-rail" aria-label="Attributes and movement">
+  <button type="button" class="df-fold" data-df-fold aria-expanded="true" aria-label="Collapse attributes" title="Collapse attributes">
+    <span class="df-long">Attributes</span><i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+  </button>
+  {{#each railRows}}
+    <div class="df-rail-row {{#if movement}}df-rule-movement{{/if}}">
+      <button type="button" class="df-rail-die" {{#if ../owner}}{{#if movement}}data-action="movementPreview"{{else}}data-action="stat" data-stat="{{key}}"{{/if}}{{else}}disabled{{/if}}
+        title="{{name}} · Rank {{rank}} · {{die}}{{#if ../owner}} · {{#if movement}}Movement budget{{else}}Roll check{{/if}}{{/if}}"
+        aria-label="{{name}}, rank {{rank}}, {{die}}{{#if ../owner}}, {{#if movement}}movement budget{{else}}roll check{{/if}}{{/if}}">
+        <span class="df-long">{{name}}</span><span class="df-short">{{key}}</span>
+        <b>{{#if icon}}<i class="fa-solid {{icon}}" aria-hidden="true"></i>{{/if}}{{die}}</b>
+      </button>
+      <button type="button" class="df-rail-progress" {{#if ../owner}}data-action="railMarks" data-stat="{{key}}"{{else}}disabled{{/if}}
+        title="{{name}} · {{marks}} / {{next}} Marks{{#if maxed}} · Maximum rank{{/if}}{{#if ../owner}} · Edit Marks{{/if}}"
+        aria-label="{{name}} Marks, {{marks}} of {{next}}{{#if ../owner}}, edit{{/if}}">
+        <span class="df-rail-meter"><span style="width:{{percent}}%"></span></span>
+        <span class="df-long">{{marks}} / {{next}}</span>
+      </button>
+      {{#if movement}}{{#if ../inCombat}}
+        <small title="Prepaid movement remaining"><span class="df-long">Prepaid </span>{{../paidStride}} ft.</small>
+      {{/if}}{{/if}}
+    </div>
+  {{/each}}
+</aside>

@@ -195,7 +195,8 @@
   border-left:1px solid var(--status-line);
   color:var(--status-fg);
 }
-.df-actor .df-fixed :is(.df-vital-block,.df-turn-strip .df-resource-cell):first-child {border-left:0}
+/* Actions follows Armor until the counters wrap onto their own row. */
+.df-actor .df-fixed .df-vital-block:first-child {border-left:0}
 .df-vital-head,.df-vital-line,.df-armor-edit label,.df-counter-title {
   display:flex;
   align-items:center;
@@ -660,4 +661,187 @@
 }
 .df-actor-layout .df-group[data-df-group="ability"] .df-compact[open] > summary {
   background:var(--df-theme-primary,#172831);
+}
+
+/* Keep navigation full width. Only the content below it shares space with the rail. */
+.df-actor .df-sheet-body {
+  flex:1 1 0;
+  display:flex;
+  min-height:0;
+  min-width:0;
+  background:var(--play-base);
+}
+.df-actor .df-sheet-body .df-tab-scroll {
+  min-width:0;
+  container:df-pane / inline-size;
+  scrollbar-width:thin;
+}
+.df-actor .df-rail {
+  flex:0 0 148px;
+  min-height:0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:auto;
+  scrollbar-width:thin;
+  color:var(--play-ink);
+  background:var(--play-panel);
+  border-right:1px solid var(--play-edge);
+  font:12px/1.25 var(--df-theme-body,system-ui,sans-serif);
+}
+.df-actor .df-rail button {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  height:auto;
+  padding:0;
+  gap:4px;
+  border:0;
+  border-radius:4px;
+  color:inherit;
+  font:inherit;
+  box-shadow:none;
+  background:transparent;
+}
+.df-actor .df-rail button:disabled {opacity:1;cursor:default}
+.df-actor .df-rail button:enabled:hover {background:var(--play-raised);color:var(--play-gold)}
+.df-actor .df-rail button:focus-visible,.df-actor .df-heal-line button:focus-visible {outline:2px solid var(--play-mint);outline-offset:-2px}
+.df-actor .df-rail .df-fold {
+  flex:none;
+  color:var(--play-gold);
+  padding:8px 10px;
+  text-transform:uppercase;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.df-actor .df-rail-row {
+  flex:1 0 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:4px 9px;
+  border-top:1px solid var(--play-edge);
+  text-align:center;
+}
+.df-actor .df-rail-row small {font-size:10px;color:var(--play-soft)}
+.df-actor .df-rail .df-rail-die {font-size:12px;font-weight:600;min-height:23px;flex-wrap:wrap}
+.df-rail-die b {color:var(--play-mint);font:600 15px/1.2 var(--df-theme-heading,Georgia,serif)}
+.df-rail-die b i {font-size:13px;margin-right:4px}
+.df-actor .df-rail .df-rail-progress {min-height:20px;font-size:10px;color:var(--play-soft);white-space:nowrap}
+.df-rail-meter {flex:1;height:5px;overflow:hidden;background:var(--play-base);border-radius:5px}
+.df-rail-meter span {height:100%;display:block;background:var(--play-mint);border-radius:inherit}
+.df-rail-progress:hover .df-rail-meter span {background:var(--play-gold)}
+.df-rail .df-short,.df-compact-rail .df-rail .df-long,.df-compact-rail .df-rail-die i {display:none}
+.df-compact-rail .df-rail .df-short {display:inline}
+.df-actor .df-compact-rail .df-rail {flex-basis:68px}
+.df-actor .df-compact-rail .df-rail-row {padding:2px 5px}
+.df-actor .df-compact-rail .df-rail .df-rail-die {flex-direction:column;gap:1px;font-size:10px}
+.df-compact-rail .df-rail-die b {font-size:13px;white-space:normal}
+.df-actor .df-compact-rail .df-rail .df-fold {justify-content:center}
+.df-compact-rail .df-fold i {transform:rotate(180deg)}
+.df-actor .df-compact-rail .df-rail .df-rail-progress {min-height:16px}
+
+/* PH, MH and armor share a row with the action and reaction trackers. */
+.df-actor .df-fixed .df-dashboard {
+  display:grid;
+  grid-template-columns:1.28fr 1.28fr 1fr .95fr .85fr;
+  margin-top:-6px;
+  background:var(--status-bg);
+  color:var(--status-fg);
+  border:1px solid var(--status-line);
+  border-top:none;
+  border-radius:0 0 7px 7px;
+  padding-top:7px;
+  font:12px/1.3 var(--df-theme-body,system-ui,sans-serif);
+}
+.df-actor .df-fixed .df-dashboard :is(.df-vital-strip,.df-turn-strip) {display:contents}
+.df-actor .df-dashboard :is(.df-defense-strip,.df-defeat-notice) {grid-column:1/-1}
+.df-actor .df-fixed .df-dashboard .df-defense-strip {
+  border-width:1px 0 0;
+  border-radius:0 0 7px 7px;
+  padding:5px 10px;
+  margin-top:7px;
+  background:var(--play-raised);
+}
+.df-dashboard .df-defense-strip .df-pill {background:var(--play-panel);color:var(--play-mint);border-color:var(--play-edge)}
+.df-actor .df-fixed .df-dashboard .df-resource-cell {border-left:1px solid var(--status-line);display:flex;flex-direction:column;justify-content:space-between}
+.df-actor .df-dashboard .df-resource-cell small,.df-actor .df-heal-line small {color:var(--status-muted);font-size:11px}
+.df-actor .df-dashboard .df-counter-title {flex-wrap:wrap}
+.df-dashboard .df-counter-title b {white-space:nowrap}
+.df-actor .df-fixed .df-turn-strip .df-resource-dots {justify-content:space-between;margin:2px 0;gap:3px}
+.df-actor .df-dashboard .df-gauge {margin:4px 0}
+.df-actor .df-heal-line,.df-actor .df-injury-line {
+  display:flex;align-items:center;gap:3px 5px;flex-wrap:wrap;font-size:11px;color:var(--status-muted);
+}
+.df-actor .df-injury-line {justify-content:space-between;margin-top:2px}
+.df-actor .df-injury-line b {color:var(--df-rule)}
+.df-actor .df-heal-line [data-df-heal-pip] {height:7px;width:7px;border-radius:50%;border:1px solid var(--df-rule)}
+.df-actor .df-heal-line [data-df-heal-pip].on {background:var(--df-rule)}
+.df-actor .df-heal-line button {
+  padding:0;width:20px;height:21px;min-height:0;font-size:11px;
+  background:none;color:var(--df-rule);border:1px solid transparent;box-shadow:none;
+}
+.df-actor .df-heal-line button:hover:enabled {border-color:currentColor}
+.df-actor .df-heal-line button:disabled {opacity:.4}
+.df-actor .df-heal-line button i {margin:0}
+.deedforged.df-actor .df-fixed .df-banner.df-hero {--portrait:clamp(58px,8cqi,80px);padding-block:9px}
+.df-actor .df-banner .df-banner-actions {align-self:end}
+@container df-sheet (min-width:611px) and (max-width:880px) {
+  .df-actor .df-banner .df-banner-actions {display:flex;gap:4px}
+  .df-actor .df-banner .df-banner-actions > button {padding-inline:8px;width:auto}
+  .df-actor .df-banner .df-banner-actions > button span {display:none}
+}
+@container df-sheet (max-width:880px) {
+  .df-actor .df-fixed .df-dashboard :is(.df-vital-block,.df-resource-cell) {padding-inline:6px}
+  .df-dashboard .df-vital-head {gap:3px}
+  .df-dashboard .df-vital-head strong {font-size:11px;gap:3px}
+  .df-actor .df-heal-line {gap:2px}
+  .df-actor .df-turn-strip .df-resource-cell button.df-step {width:20px;height:21px}
+  .df-dashboard .df-action-pips {gap:2px}
+}
+@container df-sheet (max-width:740px) {
+  .df-actor .df-dashboard .df-vital-head i,.df-actor .df-heal-line [data-df-heal-pip] {display:none}
+  .df-actor .df-dashboard .df-vital-head {flex-wrap:wrap}
+  .df-actor .df-dashboard .df-hp-number b {font-size:15px}
+  .df-actor .df-dashboard .df-resource-dots [data-df-action-pip] {width:9px;height:9px}
+}
+@container df-sheet (max-width:665px) {
+  .df-actor .df-fixed .df-dashboard {grid-template-columns:repeat(6,minmax(0,1fr));row-gap:5px}
+  .df-actor .df-dashboard .df-vital-block {grid-column:span 2}
+  .df-actor .df-dashboard .df-resource-cell {grid-column:span 3;display:grid}
+  .df-actor .df-dashboard .df-resource-cell small {display:none}
+  .df-actor .df-fixed .df-dashboard .df-resource-cell:first-child {border-left:0}
+  .df-actor .df-fixed .df-dashboard .df-resource-cell {flex-direction:row;align-items:center;gap:4px;flex-wrap:wrap}
+  .df-actor .df-fixed .df-dashboard .df-defense-strip {margin-top:0}
+  .df-actor .df-fixed .df-dashboard .df-turn-strip .df-resource-dots {gap:5px}
+}
+@container df-sheet (max-width:500px) {
+  .df-actor .df-actor-layout:not(.df-compact-rail) .df-rail {flex-basis:108px}
+  .df-actor .df-rail-row {padding-inline:4px}
+  .df-actor .df-rail .df-rail-die {justify-content:center}
+  .df-actor .df-rail .df-fold {padding-inline:4px;letter-spacing:0}
+  .df-actor .df-rail .df-rail-die b i {display:none}
+}
+
+/* Measure the remaining pane, since the attribute rail can change width. */
+.df-actor .df-sheet-body .df-play-grid {grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:9px}
+.df-actor .df-sheet-body .df-play-side {position:sticky;top:0;gap:8px}
+.df-actor .df-sheet-body .df-play-heading {padding:7px 9px;flex-wrap:wrap}
+.df-actor .df-sheet-body .df-play-heading h2 {font-size:15px}
+.df-actor .df-sheet-body .df-loadout .df-quick-row {padding:5px 7px;gap:5px}
+.df-actor .df-sheet-body .df-play-search {padding:6px 8px}
+.df-actor .df-sheet-body .df-turn-tools {padding:7px;gap:5px}
+.df-actor .df-sheet-body .df-play-side button {font-size:12px;min-height:31px}
+.df-actor .df-sheet-body .df-end-turn:disabled {opacity:.5;cursor:default}
+@container df-pane (max-width:610px) {
+  .df-actor .df-sheet-body .df-play-grid {grid-template-columns:minmax(0,1fr)}
+  .df-actor .df-sheet-body .df-play-side {grid-row:1;position:static;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
+@container df-pane (max-width:460px) {
+  .df-actor .df-sheet-body .df-play-side {grid-template-columns:1fr}
+  .df-actor .df-sheet-body .df-play-search {flex-wrap:wrap}
+  .df-actor .df-sheet-body .df-loadout .df-quick-row {flex-wrap:wrap}
+  .df-actor .df-sheet-body .df-quick-row .df-row-actions {flex-wrap:wrap}
 }

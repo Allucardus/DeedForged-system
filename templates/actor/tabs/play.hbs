@@ -49,15 +49,14 @@
           <small>A–Z</small>
           <button type="button" data-df-nav="inventory">Gear</button>
           <button type="button" data-df-nav="powers">Powers</button>
-          {{#if owner}}<button type="button" data-action="learn">Learn / Equip</button>{{/if}}
         </div>
       </div>
       {{#if owner}}
         <div class="df-play-side">
           <div class="df-play-panel">
             <div class="df-play-heading">
-              <h2><i class="fa-solid fa-clock" aria-hidden="true"></i> {{#if activeTurn}}Your turn{{else}}Actions{{/if}}</h2>
-              {{#if inCombat}}<span class="df-pill">Round {{round}}</span>{{/if}}
+              <h2><i class="fa-solid fa-clock" aria-hidden="true"></i> Common Actions</h2>
+              <span class="df-pill" data-df-turn-label aria-live="polite">{{turnLabel}}</span>
             </div>
             <div class="df-turn-tools">
               <button type="button" data-action="stride" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fa-solid fa-person-walking"></i> Stride</button>
@@ -66,7 +65,7 @@
               <button type="button" data-action="simple" data-kind="interact" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fa-solid fa-hand"></i> Interact</button>
               <button type="button" data-action="simple" data-kind="stand" {{#if actionReason}}disabled title="{{actionReason}}"{{/if}}><i class="fa-solid fa-person"></i> Stand</button>
               <button type="button" data-action="movementPreview"><i class="fa-solid fa-ruler"></i> Move budget</button>
-              {{#if activeTurn}}<button type="button" class="df-primary df-end-turn" data-action="endTurn">End turn <i class="fa-solid fa-arrow-right"></i></button>{{/if}}
+              <button type="button" class="df-primary df-end-turn" data-action="endTurn" {{#unless activeTurn}}disabled{{/unless}}>End Turn <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
               <button type="button" data-action="initiative"><i class="fa-solid fa-dice"></i> Initiative</button>
               {{#if gm}}{{#if inCombat}}<button type="button" data-action="freeMove" title="The next GM token drag costs no actions">Free move (GM)</button>{{/if}}{{/if}}
             </div>

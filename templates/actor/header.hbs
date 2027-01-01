@@ -18,10 +18,10 @@
     <div class="df-banner-actions" role="group" aria-label="Sheet controls">
       {{#if owner}}
         <button type="button" data-action="adjustResources" aria-label="Adjust trackers" title="Adjust trackers — actions, reaction, PH and MH">
-          <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Adjust trackers</span>
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Trackers</span>
         </button>
         {{! The sheet rewrites this button's text when editing starts. Keep the icon outside it. }}
-        <span class="df-edit-toggle"><i class="fa-solid fa-pen" aria-hidden="true"></i><button type="button" data-action="editMode">Edit details</button></span>
+        <span class="df-edit-toggle"><i class="fa-solid fa-pen" aria-hidden="true"></i><button type="button" data-action="editMode" title="Toggle editable character details">Edit details</button></span>
         <button type="button" data-action="chooseArtwork" aria-label="Token art" title="Token art">
           <i class="fa-regular fa-image" aria-hidden="true"></i><span>Token art</span>
         </button>
