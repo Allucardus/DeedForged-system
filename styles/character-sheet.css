@@ -163,6 +163,7 @@
   --status-gold:var(--df-theme-accent,#efc788);
   background:var(--df-theme-background,#101e25);
   border-color:var(--status-line);
+  padding-bottom:6px;
   /* Make room for the tab body even when Edit details or a defeat notice is open. */
   max-height:75%;
   overflow-y:auto;
@@ -297,12 +298,23 @@
   --play-gold:var(--df-theme-accent,#efc788);
   --play-mint:var(--df-theme-highlight,#82decb);
 }
+/* The sidebar stays beside the tabs and the scrolling content on every page. */
+.df-actor .df-tab-column {
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  container:df-tab-column / inline-size;
+}
 .df-actor .df-tabs {
+  flex:none;
   display:grid;
+  border-bottom:1px solid var(--play-edge);
   grid-template-columns:repeat(9,auto);
   gap:0;
   background:var(--play-panel);
-  border-radius:6px 6px 0 0;
+  border-radius:0;
 }
 .df-actor .df-tabs button {
   display:flex;
@@ -476,18 +488,22 @@
 .df-recovery-tools button {flex:1 1 auto}
 
 /* Keep all tabs reachable without horizontal scrolling, even in a small pop-out. */
-@container df-sheet (max-width: 820px) {
+@container df-tab-column (max-width: 820px) {
   .df-actor .df-tabs button {font-size:11px;padding:0 2px}
   .df-tabs button > i {display:none}
 }
-@container df-sheet (max-width: 710px) {
+@container df-tab-column (max-width: 605px) {
   .df-actor .df-tabs {grid-template-columns:repeat(5,1fr)}
-  .df-actor .df-tabs button {height:30px;white-space:normal}
+  .df-actor .df-tabs button {height:auto;min-height:30px;white-space:normal}
+}
+@container df-tab-column (max-width: 415px) {
+  .df-actor .df-tabs {grid-template-columns:repeat(3,1fr)}
+}
+@container df-sheet (max-width: 710px) {
   .df-play-grid {grid-template-columns:minmax(0,1fr)}
   .df-play-side {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 }
 @container df-sheet (max-width: 515px) {
-  .df-actor .df-tabs {grid-template-columns:repeat(3,1fr)}
   .df-play-side {grid-template-columns:1fr}
   .df-play-search {padding:8px}
   .df-play-heading {padding:8px}
@@ -709,6 +725,7 @@
 .df-actor .df-rail button:focus-visible,.df-actor .df-heal-line button:focus-visible {outline:2px solid var(--play-mint);outline-offset:-2px}
 .df-actor .df-rail .df-fold {
   flex:none;
+  min-height:38px;
   color:var(--play-gold);
   padding:8px 10px;
   text-transform:uppercase;
