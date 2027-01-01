@@ -55,7 +55,7 @@ export const OTHER_TRAITS={
  storage:"Holds the listed supplies; drawing items still costs normal actions.",
  "memory-echo":"Shows a faint past event; a fitting check may reveal details.",
  enhancement:"Steps up one eligible die, not a permanent rank. Only one gear die step per check.",
- exceptional:"Has a specific fixed property and limits; earns no item Marks.",flexible:"Can bend around a small obstacle; GM confirms a legal attack.",enchantment:"Fixed exceptional property; select one per scene.",clothing:"Armor 0.",medium:"Armor 2; normal armor rules.",shield:"Allows Block; no extra flat armor.",regeneration:"Printed recovery effect; follow the recovery rules.",emergency:"Use only for the named emergency.",
+ exceptional:"Has a specific fixed property and limits; earns no item Marks.",flexible:"Can bend around a small obstacle; GM confirms a legal attack.",enchantment:"Fixed exceptional property; select one per scene.",clothing:"Armor 0.",medium:"Armor 2; step down one Agility Attribute die (already RP: d4−2).",shield:"Allows Block; no extra flat armor.",regeneration:"Printed recovery effect; follow the recovery rules.",emergency:"Use only for the named emergency.",
  transformation:"Changes the available form or appearance using the stated rules."
 };
 const normalize=s=>String(s??"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");

@@ -8,6 +8,15 @@ This history covers the tabletop rules, Foundry VTT system, books and adventures
 
 ## 0.5 series
 
+### Unreleased — Medium and Heavy Armor Revision
+
+*December 31, 2026 · Foundry VTT v14*
+
+- Medium and heavy armor no longer remove dice from Agility checks. One effective Agility Attribute die steps down (the smaller if two, exactly one if tied): d10 → d8 → d6 → d4 → RP (d4−1). Already-RP Agility rolls d4−2.
+- Applies automatically to checks, attacks, defenses, initiative and encounter simulations. Skill/equipment dice, earned ranks, Marks, and injury/condition removals are unchanged.
+- Medium armor retains Armor 2 and heavy armor Armor 3; heavy armor also retains −5 ft Stride (minimum 5 ft).
+- Armor explanations, the Starter Rules and Universal Core playtest PDFs have been revised. This source revision is not a new packaged Foundry release.
+
 ### 0.5.0 — Unified Skill Dice and Customizable Themes
 
 *December 31, 2026 · Foundry VTT v14*
