@@ -14,12 +14,14 @@
     }
   ],
   "esmodules": [
-    "scripts/main.mjs"
+    "scripts/main.mjs",
+    "scripts/embedded-dice.mjs"
   ],
   "styles": [
     "styles/deedforged.css",
     "styles/character-sheet.css",
-    "styles/campaign-calendar.css"
+    "styles/campaign-calendar.css",
+    "styles/embedded-dice.css"
   ],
   "documentTypes": {
     "Actor": {

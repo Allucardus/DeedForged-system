@@ -1,11 +1,15 @@
-import {applyTheme} from "./themes.mjs";
+import {linkedName} from "./unified-runtime.mjs";
+import {isRangedWeapon} from "./targeting.mjs";
+import {specializationName} from "./equipment.mjs";
+import {advancementAllowed,traitState} from "./next-rules.mjs";
+import {applyTheme,genreChoices} from "./themes.mjs";
 import {GOAL_SOURCES, GOALS} from "./character-goals.mjs";
 import * as E from "./engine.mjs";
-import { STATS as attr, RANKS as ranks } from "./rules.mjs";
+import { STATS as attr, PROPS } from "./rules.mjs";
 import { BOOKS } from "./catalog-ui.mjs";
 import { KINDS as kinds } from "./abilities.mjs";
 import { isBasicDefenseName, isGeneralCheck } from "./skill-system.mjs";
-import { traitReason, originTraits, ancestryName, identityKey } from "./identity.mjs";
+import { originTraits, ancestryName, identityKey } from "./identity.mjs";
 const e = E.esc;
 const books = {
   core: "Core rules",
@@ -65,8 +69,8 @@ const cols = {
   originTrait:['Linked origins','Source'],
   all: ['Category', 'Source', 'Requires'],
   skill: ['Attributes', 'Group', 'Source'],
-  specialization: ['Parent skill', 'Attributes', 'Requires'],
-  ability: ['Power type', 'Actions', 'Range', 'Requires'],
+  specialization: ['Parent skill', 'Grants', 'Requires'],
+  ability: ['Governing skill', 'Actions', 'Range', 'Requires'],
   weapon: ['Style', 'Damage', 'Range', 'Price'],
   armor: ['Protection', 'Guard', 'Price'],
   gear: ['Group', 'Use', 'Price'],
@@ -77,9 +81,9 @@ const facets = {
   ancestry:['Trait'], background:['Trait'], originTrait:['Ancestry','Background'],
   all: ['Category'],
   skill: ['Attribute', 'Group'],
-  specialization: ['Parent skill', 'Attribute', 'Rank needed'],
-  ability: ['Power type', 'Actions', 'Range', 'Rank needed', 'Attribute', 'Damage'],
-  weapon: ['Style', 'Damage', 'Trait', 'Price'],
+  specialization: ['Parent skill', 'Grants', 'Attribute', 'Rank needed'],
+  ability: ['Governing skill', 'Power type', 'Actions', 'Range', 'Rank needed', 'Attribute', 'Damage'],
+  weapon: ['Specialization', 'Style', 'Damage', 'Trait', 'Price'],
   armor: ['Protection', 'Guard', 'Price'],
   gear: ['Group', 'Use', 'Price'],
   mode: [],
@@ -153,8 +157,12 @@ export function browserEntries(data) {
         search:[n,types[t],source,s.description,...names].join(' ').toLowerCase()};
     }
     const pre = s.prerequisite || (t === 'specialization' ? s.parent : ''),
-      req = Math.max(s.prereqRank || 0, t === 'specialization' ? 2 : 0),
+      req = Math.max(s.prereqRank || 0, t === 'specialization' && pre===s.parent ? 2 : 0),
       gm = ['mode', 'project'].includes(t);
+    const item = data[id];
+    // A prerequisite unlocks the entry. The governing skill supplies the dice.
+    const power = t === 'ability' && s.kind !== 'bond';
+    const weaponSpec = E.isWeaponSpecialization(item);
     const tags = (s.tags || '').split(/[,\s]+/).filter(Boolean),
       a = s.attributes || '',
       phys = /MIG|AGI|END/.test(a),
@@ -165,13 +173,16 @@ export function browserEntries(data) {
       Attributes: a || '—',
       Attribute: a.split(/[ /,]+/).filter(Boolean).map(k => attr[k] || k),
       Group: t === 'gear' ? /potion|antidote|herbal|medical|medkit|medicine|bandage/i.test(n + s.tags) ? 'Healing & care' : /tool|kit|instrument|suppl|materials/i.test(n + s.tags) ? 'Tools & materials' : 'General gear' : phys && mental ? 'Flexible' : mental ? 'Mental' : 'Physical',
+      'Governing skill': power ? linkedName(item,E.abilitySkillMap) || 'GM assignment needed' : '—',
+      Grants: t === 'specialization' ? weaponSpec ? 'Weapon Points' : 'Skill pool' : '—',
+      Specialization: t === 'weapon' ? specializationName(item) || '—' : '—',
       'Power type': kinds[s.kind] || 'Other',
       Actions: s.reaction || s.kind === 'defense' ? 'Reaction' : s.cost ?? '—',
-      Range: s.self ? 'Self' : tags.includes('weapon-range') ? 'Weapon' : s.baseRange == null ? '—' : s.baseRange + ' ft',
+      Range: s.self ? 'Self' : tags.includes('weapon-range') ? 'Weapon' : s.baseRange == null ? '—' : (power ? E.abilityRange(item) : s.baseRange) + ' ft',
       'Parent skill': s.parent || '—',
       'Rank needed': pre ? 'Rank ' + req : 'None',
-      Requires: [pre?pre+' · '+req:gm?'GM approval':'',s.originTrait?'Trait: '+s.originTrait:''].filter(Boolean).join(' · ') || '—',
-      Style: s.skill === 'Ranged Combat' ? 'Ranged' : n === 'Unarmed' ? 'Unarmed' : 'Melee',
+      Requires: [t==='specialization' && pre!==s.parent ? s.parent+' · 2' : '',pre?pre+' · '+req:gm?'GM approval':'',s.originTrait?'Trait: '+s.originTrait:''].filter(Boolean).join(' · ') || '—',
+      Style: isRangedWeapon(item) ? 'Ranged' : n === 'Unarmed' ? 'Unarmed' : 'Melee',
       Damage: cap(s.damageType),
       Trait: tags,
       Price: coins(s.price),
@@ -183,7 +194,8 @@ export function browserEntries(data) {
       Difficulty: 'CR ' + s.recipeCR,
       Materials: coins(s.materialCost)
     };
-    const search = [n, s.originTrait, s.description, s.tags, t==="weapon"?s.skill:s.gearSkill, s.masterySkill, s.parent, s.damageType, s.sourceBook, values.Source, values.Attribute, ...cols[t].map(k => values[k]), types[t]].join(' ').toLowerCase();
+    const search = [n, values.Specialization, t==='weapon' && s.thrownRange ? 'Thrown Weapons' : '',
+      power ? values['Power type'] : '', weaponSpec ? 'WP' : '',  s.originTrait, s.description, s.tags, t==="weapon"?s.skill:s.gearSkill, s.masterySkill, s.parent, s.damageType, s.sourceBook, values.Source, values.Attribute, ...cols[t].map(k => values[k]), types[t]].join(' ').toLowerCase();
     return {
       t,
       n,
@@ -201,50 +213,43 @@ export function browserEntries(data) {
 const norm = name => String(name ?? "").trim().toLowerCase();
 const unique = x => x.t === "skill" || x.t === "specialization";
 
-// Use actor-owned ranks, including custom training, without mutating the actor.
+// Keep the browser preview in sync with the same rules used at final review.
 export function actorState(actor, entries) {
-  const names = new Set(),
-    training = new Map(),
-    base = new Set(),
-    reserved = new Set();
-  for (const item of actor.items) {
-    const name = norm(item.name);
-    names.add(item.type + ":" + name);
-    if (["skill", "specialization"].includes(item.type)) training.set(item.type + ":" + name, E.itemRank(item));
-  }
-  for (const x of entries) {
-    if (x.t === "skill") base.add(norm(x.n));
-    if (unique(x)) reserved.add(norm(x.n));
-  }
+  const names = new Set([...actor.items].map(i => i.type + ":" + norm(i.name)));
+  const reserved = new Set(entries.filter(unique).map(x=>norm(x.n)));
   const owned = new Set(entries.filter(x => names.has(x.t + ":" + norm(x.n))).map(x => x.id));
   const identity={ancestry:identityKey(ancestryName(actor.system)),background:identityKey(actor.system?.background)};
   const chosen=new Set(originTraits(actor.system).map(r=>identityKey(r.name)));
   for(const x of entries) if(x.reference && (x.t==='originTrait'?chosen.has(identityKey(x.n)):identity[x.t]===identityKey(x.n))) owned.add(x.id);
+  const legacy=new Set(traitState(actor.system).legacy.map(identityKey));
+  const campaign=actor.system?.starterChosen || (actor.system?.traitState?.version===1 && !actor.system?.starterDraft?.originSaved);
   function issue(x) {
     if (x.reference) {
       if(x.t!=='originTrait'||owned.has(x.id))return '';
-      if(chosen.size>=4)return 'All four trait slots are filled.';
+      if(legacy.has(identityKey(x.n)))return 'Legacy trait · Ask the GM to reactivate it in Identity.';
+      if(campaign && chosen.size>=8)return "All eight active trait slots are filled.";
+      if(!campaign && chosen.size>=4)return 'All four trait slots are filled.';
       if(x.s.category==='universal')return '';
-      if(x.s.category==='goal')return x.s.goalIds?.includes(actor.system.personalGoal?.id)?'':'Requires matching personal goal.';
+      if(x.s.category==='goal')return x.s.goalIds?.includes(actor.system?.personalGoal?.id)?'':'Requires matching personal goal.';
       if(!x.related.length)return 'No linked origin available. Check with your GM.';
       if(!x.related.some(d=>identity[d.type]===identityKey(d.name)))return 'No linked origin matches this character.';
       return '';
     }
-    const reason = traitReason(actor, {type: x.t, system: x.s});
-    if (reason) return reason;
-    if (x.gm) return "GM approval required for " + (x.t === "mode" ? "movement modes" : "recipes") + ".";
-    if (x.t === "specialization" && (training.get("skill:" + norm(x.s.parent)) ?? 0) < 2) return "Requires " + x.s.parent + " at rank 2 (30 Marks).";
-    if (x.pre) {
-      const key = norm(x.pre);
-      const rank = training.get("specialization:" + key) ?? training.get("skill:" + key) ?? (base.has(key) ? 0 : -1);
-      if (rank < x.req) return "Requires " + x.pre + " at rank " + x.req + " (" + ranks[x.req] + "). Current rank: " + (rank < 0 ? "unlearned" : rank) + ".";
+    // Use plain catalog data here. An owned Item can retain Legacy access,
+    // but that does not qualify a character to learn another copy.
+    try {
+      const reason=E.acquisitionIssue(actor,{type:x.t,name:x.n,system:x.s});
+      if(reason)return reason;
+    } catch (error) {
+      return error.message || "Check prerequisites with the GM.";
     }
     if (x.t === "ability" && (owned.has(x.id) || reserved.has(norm(x.n)) || isGeneralCheck(x.n) || isBasicDefenseName(x.n))) return "Choose a distinct variant name in the review dialog.";
     return "";
   }
   return {
     owned,
-    issue
+    issue,
+    legacy
   };
 }
 
@@ -266,7 +271,7 @@ export function mountBrowser(root, actor, data, initial) {
     busy = false;
   let {
     owned,
-    issue
+    issue, legacy
   } = actorState(actor, entries);
   const storeKey = "deedforged.browser." + game.world.id + "." + game.user.id;
   try {
@@ -274,11 +279,12 @@ export function mountBrowser(root, actor, data, initial) {
     stars = new Set(entries.filter(x => saved.has(x.key)).map(x => x.id));
   } catch {/* Storage may be disabled. */}
   const setting = game.settings.get(E.ID, "genre");
-  if (["fantasy", "scifi", "horror"].includes(setting)) genre = setting;
+  const settings=genreChoices();
+  if (Object.hasOwn(settings,setting) && setting!=="mixed") genre=setting;
   const scope = () => entries.filter(x => tab === "all" || tab === x.t);
   function matching() {
     const words = $('query').value.trim().toLowerCase().split(/\s+/);
-    const items = scope().filter(x => (!book || x.v.Source === book) && (!genre || !['scifi', 'horror'].includes(x.s.sourceBook) || x.s.sourceBook === genre) && (!hide || !owned.has(x.id)) && (!eligible || !issue(x) && !(unique(x) && owned.has(x.id))) && (!starOnly || stars.has(x.id)) && words.every(w => x.search.includes(w)) && Object.entries(selected).every(([k, opts]) => !opts.length || opts.some(o => [x.v[k]].flat().map(String).includes(o))));
+    const items = scope().filter(x => (!book || x.v.Source === book) && (!genre || !Object.hasOwn(settings,x.s.sourceBook) || x.s.sourceBook==='mixed' || x.s.sourceBook === genre) && (!hide || !owned.has(x.id)) && (!eligible || !issue(x) && !(unique(x) && owned.has(x.id))) && (!starOnly || stars.has(x.id)) && words.every(w => x.search.includes(w)) && Object.entries(selected).every(([k, opts]) => !opts.length || opts.some(o => [x.v[k]].flat().map(String).includes(o))));
     const value = x => sort === 'Name' ? x.n : x.v[sort];
     return items.sort((a, b) => dir * cmp(value(a), value(b)) || cmp(a.n, b.n));
   }
@@ -288,9 +294,7 @@ export function mountBrowser(root, actor, data, initial) {
     const group = scope();
     $('filters').innerHTML = '<div class="pair"><h2>Filters</h2><button class="link" data-reset>Clear all</button><button id="closeFilter" data-close>Done</button></div><details open><summary>Library</summary><label>Genre<select id="genre">' + Object.entries({
       '': 'All genres',
-      fantasy: 'Fantasy / common',
-      scifi: 'Sci-fi + common',
-      horror: 'Horror + common'
+      ...Object.fromEntries(Object.entries(settings).filter(([id])=>id!=="mixed").map(([id,name])=>[id,name+" + common"]))
     }).map(([v, n]) => opt(v, n, genre)).join('') + '</select></label><label>Sourcebook<select id="book">' + opt('', 'All sourcebooks', book) + [...new Set(entries.map(x => x.v.Source))].sort(cmp).map(b => opt(b, b, book)).join('') + '</select></label>' + check('hide', 'Hide owned entries', hide) + check('eligible', 'Eligible only', eligible) + '</details>' + facets[tab].map((k, i) => {
       const counts = new Map();
       for (const x of group) for (const v of [x.v[k]].flat()) if (v !== undefined && v !== '—') counts.set(String(v), (counts.get(String(v)) || 0) + 1);
@@ -303,7 +307,7 @@ export function mountBrowser(root, actor, data, initial) {
       has = owned.has(x.id);
     if (x.reference) {
       const related=x.related.map(d=>'<button class="link" data-reference="'+e(d.uuid)+'">'+e(d.name)+'</button>').join(' · ');
-      const status=has?'Selected in Identity':why || (x.t==='originTrait'?'Matching origin · GM approval required':'Reference only');
+      const status=x.t==='originTrait' && legacy.has(identityKey(x.n))?'Legacy trait · Ask the GM to reactivate it in Identity.':has?'Selected in Identity':why || (x.t==='originTrait'?'Matching origin · GM approval required':'Reference only');
       const img=data[x.id].img;
       const route=img&&(/^(?:https?:|\/)/i.test(img)?img:foundry.utils.getRoute(img));
       return '<div class="line"><h3 class="gold">'+e(x.n)+'</h3><small>'+e(s.sourceBook || data[x.id].location || "")+'</small></div>'+
@@ -313,17 +317,27 @@ export function mountBrowser(root, actor, data, initial) {
         '<button class="btn" data-reference="'+e(data[x.id].uuid)+'">Open Item</button></div>'+
         '<small class="muted">Record your choices in Identity on the character sheet.</small>';
     }
+    const item=data[x.id], power=x.t==="ability" && s.kind!=="bond";
+    const spec=x.v.Grants==="Weapon Points";
+    const learned=has && actor.items.find(i=>i.type===x.t && norm(i.name)===norm(x.n));
+    const paused=learned && ["ability","skill","specialization"].includes(x.t) && !advancementAllowed(actor,learned);
     const fields = {
       Source: x.v.Source,
       ...Object.fromEntries(cols[x.t].map(k => [k, x.v[k]])),
       Attributes: ["gear","armor","mode"].includes(x.t)?null:s.attributes,
-      Skill: x.t==="weapon"?s.skill:s.gearSkill,
-      Mastery: s.masterySkill,
+      Skill: x.t==="weapon" ? (isRangedWeapon(item) ? "Ranged Combat" : "Melee Combat") : s.gearSkill,
+      Mastery: x.t==="weapon"?x.v.Specialization:s.masterySkill,
+      'Power type': power ? x.v['Power type'] : null,
+      'Weapon Points': x.t==="weapon" ? E.weaponPoints(actor,item)+" WP · "+(E.weaponEffectProperties(item)||"No adjustable effects") : null,
+      'Thrown attack': x.t==="weapon" && s.thrownRange ? "Ranged Combat · Thrown Weapons · "+E.weaponPoints(actor,item,true)+" WP" : null,
+      'Training': spec ? "Roll "+s.parent+". Each rank grants 1 reusable WP instead of extra dice." : null,
+      'Allocation': power ? E.characterTechnique(actor,item) ? "AP for effects and WP for Harm share the higher rank limit." : "Ability Points refresh each use." : null,
+      'Advancement': paused ? "Paused · Check active traits in Identity" : null,
       Damage: cap(s.damageType),
       Traits: s.tags,
       'Thrown range': s.thrownRange ? s.thrownRange + ' ft' : '',
       'Required trait': ['ability','specialization'].includes(x.t) ? s.originTrait || 'Universal' : null,
-      Properties: x.t==="ability"?s.allowed:null,
+      Properties: power ? [...E.effectiveAllowed({...item,system:{...s,allowed:s.allowed||''},parent:actor})].map(k=>PROPS[k]||k).join(", ") : null,
       Hours: x.t==="project"?s.workHours:null,
       Goal: x.t==="project"?s.recipeGoal:null,
       Uses: s.itemMaxUses || null,
@@ -342,7 +356,7 @@ export function mountBrowser(root, actor, data, initial) {
   function render(top = true) {
     ({
       owned,
-      issue
+      issue, legacy
     } = actorState(actor, entries));
     const rows = matching(),
       list = $('list'),

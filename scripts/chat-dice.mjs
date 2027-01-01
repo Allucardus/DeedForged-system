@@ -120,10 +120,11 @@ function checkCard(result){
   const mark=d.success?"✓":d.near?"≈":"×";
   return `<span class="df-die ${d.success?"yes":d.near?"near":""}">${d.label} ${mark}<b>${change}</b></span>`;
  }).join("");
- const matches=result.matches.map(m=>m.count+" × "+m.face).join(", ");
- const bonus=result.critical?`<p>Critical · ${result.normalSuccesses} normal + ${result.criticalBonus} bonus (matched ${matches})</p>`:"";
- const count=result.successes===1?"1 full success":result.successes+" full successes";
- return `<div class="df-dice">${dice}</div><p><b>${result.outcome}</b> · ${count}</p>${bonus}`;
+ // The engine already applied matching faces and counted Critical Boosts.
+ // Show its breakdown even if a match fell short of the target.
+ const explanation=E.criticalMessage(result);
+ const count=result.normalSuccesses===1?"1 full success":result.normalSuccesses+" full successes";
+ return `<div class="df-dice">${dice}</div><p><b>${result.outcome}</b></p><small>${count} from dice</small>${explanation?"<p>"+E.esc(explanation)+"</p>":""}`;
 }
 
 export async function rollCheck(formula,mode,{cr,modifier,d4}){
