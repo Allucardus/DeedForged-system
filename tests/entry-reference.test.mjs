@@ -39,7 +39,12 @@ const legacyRef=ref.profiles.Werewolf[0];legacy.system.weaknesses={silver:3};leg
 for(const i of legacy.items)for(const c of legacyRef.items.filter(c=>c.name===i.name))for(const [k,v] of Object.entries(c.fields??{}))i.system[k]=v.old;
 legacy.items.find(i=>i.name==="Bite").system.description="My custom bite.";
 const plan=planCreatureReference(legacy,ref);assert.ok(plan);assert.equal(plan.actor["system.weaknesses"],undefined,"preserve custom silver rating");assert.ok(!plan.updates.some(p=>p._id===legacy.items.find(i=>i.name==="Bite").id&&p["system.description"]));
-const template=fs.readFileSync(new URL("../templates/actor.hbs",import.meta.url),"utf8");assert.ok((template.match(/data-action="itemInfo"/g)??[]).length>=3);
+// Check the actual controls in each partial. An extra button on Growth
+// should never mask a missing info button in the inventory.
+for (const [path,count] of [["tabs/play",1],["shared/item-groups",2],["tabs/growth",1]]) {
+ const partial=fs.readFileSync(new URL("../templates/actor/"+path+".hbs",import.meta.url),"utf8");
+ assert.ok((partial.match(/data-action="itemInfo"/g)??[]).length>=count,path);
+}
 const hero=mock(actors.find(a=>a.type==="character"));for(const i of catalog){const obj={...i,system:{...i.system,props:{...R.emptyProps(),...i.system.props},marks:0}};assert.ok(detailMarkup(hero,obj).includes("Description"));}
 console.log("PASS all stock rules cards and catalog entries, six creature defenses, actual attack-mode matchup, typed Harm and safe legacy migration.");
 const learnedSword={name:"Swordsmanship",type:"specialization",system:{marks:30,parent:"Melee Combat",attributes:"MIG",props:R.emptyProps(),tags:"",description:"Sword technique"}};

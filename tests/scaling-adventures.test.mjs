@@ -31,7 +31,13 @@ test("Five scaling adventures are separate actual native LevelDB Adventure recor
     assert.ok(x.items.filter(i=>["armor","gear","weapon"].includes(i.type)).every(i=>!i.system.marks));
    }
    for(const x of a.actors){await asset(x.img);await asset(x.prototypeToken.texture.src);for(const i of x.items){await asset(i.img);if(["physical","mental"].includes(i.system.kind))assert.ok(i.system.damageType);}}
-   for(const s of a.scenes){await asset(s.background.src);assert.equal(s.grid.distance,5);assert.equal(s.grid.size,64);assert.ok(a.journal[0].pages.some(p=>p._id===s.journalEntryPage));assert.ok(a.folders.some(f=>f._id===s.folder));}
+   for(const s of a.scenes){
+    // Foundry v14 keeps each map on its Level. Check the starting Level
+    // and every other map the adventure actually ships.
+    const start=s.levels.find(level=>level._id===s.initialLevel);
+    assert.ok(start?.background?.src,s.name+" needs a starting map");
+    for(const level of s.levels)if(level.background?.src)await asset(level.background.src);
+    assert.equal(s.grid.distance,5);assert.equal(s.grid.size,64);assert.ok(a.journal[0].pages.some(p=>p._id===s.journalEntryPage));assert.ok(a.folders.some(f=>f._id===s.folder));}
   }
   assert.deepEqual(profileMarks.sort((x,y)=>x[0]-y[0]||Number(x[1])-Number(y[1])),[[1,false],[2,false],[3,false],[4,false],[4,true]]);
  }finally{await rm(temp,{recursive:true,force:true});}

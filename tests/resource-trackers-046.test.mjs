@@ -40,10 +40,11 @@ test("Ordinary check critical banner and notification report natural matches, no
  try{globalThis.ui={notifications:{info:x=>notes.push(x)}};E.announceCritical(crit,"Athletics");E.announceCritical(noCrit,"Athletics");assert.equal(notes.length,1);assert.match(notes[0],/Athletics — Critical success/);}finally{globalThis.ui=saved;}
 });
 test("Sheet contains all five resource controls and owned adjustment buttons",()=>{
- const h=readFileSync(new URL("../templates/actor.hbs",import.meta.url),"utf8");
+ const h=readFileSync(new URL("../templates/actor/trackers.hbs",import.meta.url),"utf8");
  assert.match(h,/data-df-reaction-pip/);
  assert.match(h,/data-action="adjustActionTracker"/);
  assert.match(h,/data-action="resetHealingSlot"/);
  assert.match(h,/healPips/);
- assert.match(h,/df-rule-movement/);
+ const health=readFileSync(new URL("../templates/actor/health.hbs",import.meta.url),"utf8");
+ assert.match(health,/df-rule-movement/);
 });
