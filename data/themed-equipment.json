@@ -199,7 +199,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-cyberpunk-medical-kit.webp",
     "system": {
       "key": "sep-cyberpunk-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -217,7 +217,7 @@
   {
     "name": "Street Runner Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-cyberpunk-basic-kit.webp",
     "system": {
       "key": "sep-cyberpunk-basic-kit",
       "catalog": "Street Runner Kit",
@@ -694,7 +694,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-eastern-medical-kit.webp",
     "system": {
       "key": "sep-eastern-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -736,7 +736,7 @@
   {
     "name": "Traveler’s Pack",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-eastern-basic-kit.webp",
     "system": {
       "key": "sep-eastern-basic-kit",
       "catalog": "Traveler’s Pack",
@@ -1177,7 +1177,7 @@
   {
     "name": "Adventurer’s Pack",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-fantasy-basic-kit.webp",
     "system": {
       "key": "sep-fantasy-basic-kit",
       "catalog": "Adventurer’s Pack",
@@ -1267,7 +1267,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-fantasy-medical-kit.webp",
     "system": {
       "key": "sep-fantasy-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -1863,7 +1863,7 @@
   {
     "name": "Investigator’s Field Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-horror-basic-kit.webp",
     "system": {
       "key": "sep-horror-basic-kit",
       "catalog": "Investigator’s Field Kit",
@@ -1881,7 +1881,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-horror-medical-kit.webp",
     "system": {
       "key": "sep-horror-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -2289,7 +2289,7 @@
   {
     "name": "Adventurer’s Pack",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-mixed-basic-kit.webp",
     "system": {
       "key": "sep-mixed-basic-kit",
       "catalog": "Adventurer’s Pack",
@@ -2373,7 +2373,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-mixed-medical-kit.webp",
     "system": {
       "key": "sep-mixed-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -2842,7 +2842,7 @@
   {
     "name": "Everyday Field Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-modern-basic-kit.webp",
     "system": {
       "key": "sep-modern-basic-kit",
       "catalog": "Everyday Field Kit",
@@ -2902,7 +2902,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-modern-medical-kit.webp",
     "system": {
       "key": "sep-modern-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -3273,7 +3273,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-postapocalyptic-medical-kit.webp",
     "system": {
       "key": "sep-postapocalyptic-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -3353,7 +3353,7 @@
   {
     "name": "Survival Pack",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-postapocalyptic-basic-kit.webp",
     "system": {
       "key": "sep-postapocalyptic-basic-kit",
       "catalog": "Survival Pack",
@@ -3695,7 +3695,7 @@
   {
     "name": "Expedition Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-scifi-basic-kit.webp",
     "system": {
       "key": "sep-scifi-basic-kit",
       "catalog": "Expedition Kit",
@@ -3713,7 +3713,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-scifi-medical-kit.webp",
     "system": {
       "key": "sep-scifi-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -4171,7 +4171,7 @@
   {
     "name": "Explorer’s Tool Bag",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-steampunk-basic-kit.webp",
     "system": {
       "key": "sep-steampunk-basic-kit",
       "catalog": "Explorer’s Tool Bag",
@@ -4213,7 +4213,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-steampunk-medical-kit.webp",
     "system": {
       "key": "sep-steampunk-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -4759,7 +4759,7 @@
   {
     "name": "Hero’s Utility Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-superhero-basic-kit.webp",
     "system": {
       "key": "sep-superhero-basic-kit",
       "catalog": "Hero’s Utility Kit",
@@ -4777,7 +4777,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-superhero-medical-kit.webp",
     "system": {
       "key": "sep-superhero-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -5100,7 +5100,7 @@
   {
     "name": "Medical Supply Kit",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-western-medical-kit.webp",
     "system": {
       "key": "sep-western-medical-kit",
       "catalog": "Medical Supply Kit",
@@ -5183,7 +5183,7 @@
   {
     "name": "Trail Pack",
     "type": "gear",
-    "img": "icons/svg/item-bag.svg",
+    "img": "systems/deedforged/assets/icons/gear-kit/sep-western-basic-kit.webp",
     "system": {
       "key": "sep-western-basic-kit",
       "catalog": "Trail Pack",

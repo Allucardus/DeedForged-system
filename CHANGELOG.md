@@ -1,12 +1,22 @@
 # Deedforged changelog
 
-**Kurt Palmer · Through 0.5.0 · December 31, 2026**
+**Kurt Palmer · Through 0.5.0 · January 1, 2027**
 
 This history covers the tabletop rules, Foundry VTT system, books and adventures. Private builds and draft decisions are labeled where documented. Later entries supersede earlier rules. The latest Foundry compatibility target is **14.371**.
 
 [0.5 series](#05-series) · [0.4 series](#04-series) · [0.3 series](#03-series) · [Early development](#early-development) · [Verification](#verification)
 
 ## 0.5 series
+
+### Unreleased — Artwork and Token Framing Update
+
+*January 1, 2027 · Foundry VTT v14*
+
+- Added 200 original AI-assisted illustrations: 17 ancestries, 16 backgrounds, 55 origin traits, 90 Attribute specializations and masteries, and 22 equipment kits.
+- Reviewed 1,176 existing raster assets and corrected 174: 16 bestiary tokens, five pregenerated hero tokens, seven expansion creature tokens (including the Marsh Hound), 92 themed character tokens, 18 starter-adventure assets, and 36 other adventure assets.
+- Reframed cropped heads, ears, horns, hats and hair, repaired split/mismatched adventure art, and preserved original token dimensions and transparent corners. Existing intentionally symbolic catalog icons remain.
+- Updated five stock compendiums and their applicable source data; corrected eight creature-reference skill icon paths. Existing document IDs, rules and statistics are unchanged.
+- Rechecked artwork paths, image decoding and round token transparency; reopened and compared the rebuilt LevelDB stock compendiums against the originals. Live Foundry copied-world testing remains outstanding. This is a source update, not a new packaged release.
 
 ### Unreleased — Medium and Heavy Armor Revision
 

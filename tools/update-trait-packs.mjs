@@ -26,6 +26,6 @@ try{
   ...GOALS.flatMap(g=>g.traits.map(name=>["goal",g.id,name,"Personal Goal: "+g.title+". "+g.description+" Select this trait separately; it unlocks eligible options but grants no automatic power or bonus."]))
  ]){
   const id=createHash("sha256").update("deedforged-trait-"+category+"-"+name).digest("hex").slice(0,16);
-  await db.put("!items!"+id,{_id:id,name,type:"originTrait",img:"systems/deedforged/assets/icons/skill/lore.webp",system:{sourceBook:"Character Goals & Traits v0.4.16",description,originUuids:[],category,goalIds:goalId?[goalId]:[]},folder:null,ownership:{default:0},effects:[],flags:{},sort:0});
+  await db.put("!items!"+id,{_id:id,name,type:"originTrait",img:"systems/deedforged/assets/icons/origin-trait/"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".webp",system:{sourceBook:"Character Goals & Traits v0.4.16",description,originUuids:[],category,goalIds:goalId?[goalId]:[]},folder:null,ownership:{default:0},effects:[],flags:{},sort:0});
  }
 }finally{await db.close();}

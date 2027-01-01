@@ -2,7 +2,7 @@
   {
     "name": "Load Bearing",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-load-bearing.webp",
     "system": {
       "key": "attribute-mig-load-bearing",
       "talentKind": "specialization",
@@ -15,7 +15,7 @@
   {
     "name": "Forceful Opening",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-forceful-opening.webp",
     "system": {
       "key": "attribute-mig-forceful-opening",
       "talentKind": "specialization",
@@ -28,7 +28,7 @@
   {
     "name": "Steady Grip",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-steady-grip.webp",
     "system": {
       "key": "attribute-mig-steady-grip",
       "talentKind": "specialization",
@@ -41,7 +41,7 @@
   {
     "name": "Leverage",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-leverage.webp",
     "system": {
       "key": "attribute-mig-leverage",
       "talentKind": "specialization",
@@ -54,7 +54,7 @@
   {
     "name": "Heavy Labor",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-heavy-labor.webp",
     "system": {
       "key": "attribute-mig-heavy-labor",
       "talentKind": "specialization",
@@ -67,7 +67,7 @@
   {
     "name": "Rescue Lift",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-rescue-lift.webp",
     "system": {
       "key": "attribute-mig-rescue-lift",
       "talentKind": "specialization",
@@ -80,7 +80,7 @@
   {
     "name": "Forge Work",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-forge-work.webp",
     "system": {
       "key": "attribute-mig-forge-work",
       "talentKind": "specialization",
@@ -93,7 +93,7 @@
   {
     "name": "Climbing Strength",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-climbing-strength.webp",
     "system": {
       "key": "attribute-mig-climbing-strength",
       "talentKind": "specialization",
@@ -106,7 +106,7 @@
   {
     "name": "Hauling",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-hauling.webp",
     "system": {
       "key": "attribute-mig-hauling",
       "talentKind": "specialization",
@@ -119,7 +119,7 @@
   {
     "name": "Controlled Demolition",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-controlled-demolition.webp",
     "system": {
       "key": "attribute-mig-controlled-demolition",
       "talentKind": "specialization",
@@ -132,7 +132,7 @@
   {
     "name": "Master of Leverage",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-master-of-leverage.webp",
     "system": {
       "key": "attribute-mig-master-of-leverage",
       "talentKind": "mastery",
@@ -145,7 +145,7 @@
   {
     "name": "Controlled Strength",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-controlled-strength.webp",
     "system": {
       "key": "attribute-mig-controlled-strength",
       "talentKind": "mastery",
@@ -158,7 +158,7 @@
   {
     "name": "Rescue Specialist",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-rescue-specialist.webp",
     "system": {
       "key": "attribute-mig-rescue-specialist",
       "talentKind": "mastery",
@@ -171,7 +171,7 @@
   {
     "name": "Master Smith’s Strength",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-master-smith-s-strength.webp",
     "system": {
       "key": "attribute-mig-master-smith-s-strength",
       "talentKind": "mastery",
@@ -184,7 +184,7 @@
   {
     "name": "Enduring Laborer",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-enduring-laborer.webp",
     "system": {
       "key": "attribute-mig-enduring-laborer",
       "talentKind": "mastery",
@@ -197,7 +197,7 @@
   {
     "name": "Balance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-balance.webp",
     "system": {
       "key": "attribute-agi-balance",
       "talentKind": "specialization",
@@ -210,7 +210,7 @@
   {
     "name": "Fine Manipulation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-fine-manipulation.webp",
     "system": {
       "key": "attribute-agi-fine-manipulation",
       "talentKind": "specialization",
@@ -223,7 +223,7 @@
   {
     "name": "Careful Footwork",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-careful-footwork.webp",
     "system": {
       "key": "attribute-agi-careful-footwork",
       "talentKind": "specialization",
@@ -236,7 +236,7 @@
   {
     "name": "Coordination",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-coordination.webp",
     "system": {
       "key": "attribute-agi-coordination",
       "talentKind": "specialization",
@@ -249,7 +249,7 @@
   {
     "name": "Quiet Footsteps",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-quiet-footsteps.webp",
     "system": {
       "key": "attribute-agi-quiet-footsteps",
       "talentKind": "specialization",
@@ -262,7 +262,7 @@
   {
     "name": "Acrobatic Control",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-acrobatic-control.webp",
     "system": {
       "key": "attribute-agi-acrobatic-control",
       "talentKind": "specialization",
@@ -275,7 +275,7 @@
   {
     "name": "Disassembly",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-disassembly.webp",
     "system": {
       "key": "attribute-agi-disassembly",
       "talentKind": "specialization",
@@ -288,7 +288,7 @@
   {
     "name": "Escape Artist",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-escape-artist.webp",
     "system": {
       "key": "attribute-agi-escape-artist",
       "talentKind": "specialization",
@@ -301,7 +301,7 @@
   {
     "name": "Stage Precision",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-stage-precision.webp",
     "system": {
       "key": "attribute-agi-stage-precision",
       "talentKind": "specialization",
@@ -314,7 +314,7 @@
   {
     "name": "Rapid Hands",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-rapid-hands.webp",
     "system": {
       "key": "attribute-agi-rapid-hands",
       "talentKind": "specialization",
@@ -327,7 +327,7 @@
   {
     "name": "Master Balance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-master-balance.webp",
     "system": {
       "key": "attribute-agi-master-balance",
       "talentKind": "mastery",
@@ -340,7 +340,7 @@
   {
     "name": "Master Dexterity",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-master-dexterity.webp",
     "system": {
       "key": "attribute-agi-master-dexterity",
       "talentKind": "mastery",
@@ -353,7 +353,7 @@
   {
     "name": "Silent Passage",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-silent-passage.webp",
     "system": {
       "key": "attribute-agi-silent-passage",
       "talentKind": "mastery",
@@ -366,7 +366,7 @@
   {
     "name": "Acrobatic Virtuoso",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-acrobatic-virtuoso.webp",
     "system": {
       "key": "attribute-agi-acrobatic-virtuoso",
       "talentKind": "mastery",
@@ -379,7 +379,7 @@
   {
     "name": "Precision Technician",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-precision-technician.webp",
     "system": {
       "key": "attribute-agi-precision-technician",
       "talentKind": "mastery",
@@ -392,7 +392,7 @@
   {
     "name": "Long March",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-long-march.webp",
     "system": {
       "key": "attribute-end-long-march",
       "talentKind": "specialization",
@@ -405,7 +405,7 @@
   {
     "name": "Weather Tolerance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-weather-tolerance.webp",
     "system": {
       "key": "attribute-end-weather-tolerance",
       "talentKind": "specialization",
@@ -418,7 +418,7 @@
   {
     "name": "Breath Control",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-breath-control.webp",
     "system": {
       "key": "attribute-end-breath-control",
       "talentKind": "specialization",
@@ -431,7 +431,7 @@
   {
     "name": "Sustained Work",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-sustained-work.webp",
     "system": {
       "key": "attribute-end-sustained-work",
       "talentKind": "specialization",
@@ -444,7 +444,7 @@
   {
     "name": "Wilderness Hardiness",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-wilderness-hardiness.webp",
     "system": {
       "key": "attribute-end-wilderness-hardiness",
       "talentKind": "specialization",
@@ -457,7 +457,7 @@
   {
     "name": "Steady Recovery",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-steady-recovery.webp",
     "system": {
       "key": "attribute-end-steady-recovery",
       "talentKind": "specialization",
@@ -470,7 +470,7 @@
   {
     "name": "Rescue Stamina",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-rescue-stamina.webp",
     "system": {
       "key": "attribute-end-rescue-stamina",
       "talentKind": "specialization",
@@ -483,7 +483,7 @@
   {
     "name": "Physical Discipline",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-physical-discipline.webp",
     "system": {
       "key": "attribute-end-physical-discipline",
       "talentKind": "specialization",
@@ -496,7 +496,7 @@
   {
     "name": "Environmental Adaptation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-environmental-adaptation.webp",
     "system": {
       "key": "attribute-end-environmental-adaptation",
       "talentKind": "specialization",
@@ -509,7 +509,7 @@
   {
     "name": "Patient Watch",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-patient-watch.webp",
     "system": {
       "key": "attribute-end-patient-watch",
       "talentKind": "specialization",
@@ -522,7 +522,7 @@
   {
     "name": "Master Endurance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-master-endurance.webp",
     "system": {
       "key": "attribute-end-master-endurance",
       "talentKind": "mastery",
@@ -535,7 +535,7 @@
   {
     "name": "Unwavering Stamina",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-unwavering-stamina.webp",
     "system": {
       "key": "attribute-end-unwavering-stamina",
       "talentKind": "mastery",
@@ -548,7 +548,7 @@
   {
     "name": "Wilderness Veteran",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-wilderness-veteran.webp",
     "system": {
       "key": "attribute-end-wilderness-veteran",
       "talentKind": "mastery",
@@ -561,7 +561,7 @@
   {
     "name": "Rescue Endurance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-rescue-endurance.webp",
     "system": {
       "key": "attribute-end-rescue-endurance",
       "talentKind": "mastery",
@@ -574,7 +574,7 @@
   {
     "name": "Disciplined Conditioning",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-disciplined-conditioning.webp",
     "system": {
       "key": "attribute-end-disciplined-conditioning",
       "talentKind": "mastery",
@@ -587,7 +587,7 @@
   {
     "name": "Pattern Recognition",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-pattern-recognition.webp",
     "system": {
       "key": "attribute-rea-pattern-recognition",
       "talentKind": "specialization",
@@ -600,7 +600,7 @@
   {
     "name": "Logical Deduction",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-logical-deduction.webp",
     "system": {
       "key": "attribute-rea-logical-deduction",
       "talentKind": "specialization",
@@ -613,7 +613,7 @@
   {
     "name": "Planning",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-planning.webp",
     "system": {
       "key": "attribute-rea-planning",
       "talentKind": "specialization",
@@ -626,7 +626,7 @@
   {
     "name": "Technical Reading",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-technical-reading.webp",
     "system": {
       "key": "attribute-rea-technical-reading",
       "talentKind": "specialization",
@@ -639,7 +639,7 @@
   {
     "name": "Arcane Theory",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-arcane-theory.webp",
     "system": {
       "key": "attribute-rea-arcane-theory",
       "talentKind": "specialization",
@@ -652,7 +652,7 @@
   {
     "name": "Mechanical Analysis",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-mechanical-analysis.webp",
     "system": {
       "key": "attribute-rea-mechanical-analysis",
       "talentKind": "specialization",
@@ -665,7 +665,7 @@
   {
     "name": "Historical Research",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-historical-research.webp",
     "system": {
       "key": "attribute-rea-historical-research",
       "talentKind": "specialization",
@@ -678,7 +678,7 @@
   {
     "name": "Medical Study",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-medical-study.webp",
     "system": {
       "key": "attribute-rea-medical-study",
       "talentKind": "specialization",
@@ -691,7 +691,7 @@
   {
     "name": "Inventive Design",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-inventive-design.webp",
     "system": {
       "key": "attribute-rea-inventive-design",
       "talentKind": "specialization",
@@ -704,7 +704,7 @@
   {
     "name": "Financial Analysis",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-financial-analysis.webp",
     "system": {
       "key": "attribute-rea-financial-analysis",
       "talentKind": "specialization",
@@ -717,7 +717,7 @@
   {
     "name": "Master Logician",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-master-logician.webp",
     "system": {
       "key": "attribute-rea-master-logician",
       "talentKind": "mastery",
@@ -730,7 +730,7 @@
   {
     "name": "Strategic Planner",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-strategic-planner.webp",
     "system": {
       "key": "attribute-rea-strategic-planner",
       "talentKind": "mastery",
@@ -743,7 +743,7 @@
   {
     "name": "Master Researcher",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-master-researcher.webp",
     "system": {
       "key": "attribute-rea-master-researcher",
       "talentKind": "mastery",
@@ -756,7 +756,7 @@
   {
     "name": "Master Engineer",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-master-engineer.webp",
     "system": {
       "key": "attribute-rea-master-engineer",
       "talentKind": "mastery",
@@ -769,7 +769,7 @@
   {
     "name": "Master Theorist",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-master-theorist.webp",
     "system": {
       "key": "attribute-rea-master-theorist",
       "talentKind": "mastery",
@@ -782,7 +782,7 @@
   {
     "name": "Detail Spotting",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-detail-spotting.webp",
     "system": {
       "key": "attribute-awa-detail-spotting",
       "talentKind": "specialization",
@@ -795,7 +795,7 @@
   {
     "name": "Spatial Orientation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-spatial-orientation.webp",
     "system": {
       "key": "attribute-awa-spatial-orientation",
       "talentKind": "specialization",
@@ -808,7 +808,7 @@
   {
     "name": "Listening",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-listening.webp",
     "system": {
       "key": "attribute-awa-listening",
       "talentKind": "specialization",
@@ -821,7 +821,7 @@
   {
     "name": "Observation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-observation.webp",
     "system": {
       "key": "attribute-awa-observation",
       "talentKind": "specialization",
@@ -834,7 +834,7 @@
   {
     "name": "Trail Reading",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-trail-reading.webp",
     "system": {
       "key": "attribute-awa-trail-reading",
       "talentKind": "specialization",
@@ -847,7 +847,7 @@
   {
     "name": "Evidence Recognition",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-evidence-recognition.webp",
     "system": {
       "key": "attribute-awa-evidence-recognition",
       "talentKind": "specialization",
@@ -860,7 +860,7 @@
   {
     "name": "Animal Observation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-animal-observation.webp",
     "system": {
       "key": "attribute-awa-animal-observation",
       "talentKind": "specialization",
@@ -873,7 +873,7 @@
   {
     "name": "Environmental Watch",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-environmental-watch.webp",
     "system": {
       "key": "attribute-awa-environmental-watch",
       "talentKind": "specialization",
@@ -886,7 +886,7 @@
   {
     "name": "Social Signals",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-social-signals.webp",
     "system": {
       "key": "attribute-awa-social-signals",
       "talentKind": "specialization",
@@ -899,7 +899,7 @@
   {
     "name": "Wilderness Signs",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-wilderness-signs.webp",
     "system": {
       "key": "attribute-awa-wilderness-signs",
       "talentKind": "specialization",
@@ -912,7 +912,7 @@
   {
     "name": "Master Observer",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-master-observer.webp",
     "system": {
       "key": "attribute-awa-master-observer",
       "talentKind": "mastery",
@@ -925,7 +925,7 @@
   {
     "name": "Master Orientation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-master-orientation.webp",
     "system": {
       "key": "attribute-awa-master-orientation",
       "talentKind": "mastery",
@@ -938,7 +938,7 @@
   {
     "name": "Master Tracker",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-master-tracker.webp",
     "system": {
       "key": "attribute-awa-master-tracker",
       "talentKind": "mastery",
@@ -951,7 +951,7 @@
   {
     "name": "Forensic Eye",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-forensic-eye.webp",
     "system": {
       "key": "attribute-awa-forensic-eye",
       "talentKind": "mastery",
@@ -964,7 +964,7 @@
   {
     "name": "Wilderness Sentinel",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-wilderness-sentinel.webp",
     "system": {
       "key": "attribute-awa-wilderness-sentinel",
       "talentKind": "mastery",
@@ -977,7 +977,7 @@
   {
     "name": "Clear Expression",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-clear-expression.webp",
     "system": {
       "key": "attribute-pre-clear-expression",
       "talentKind": "specialization",
@@ -990,7 +990,7 @@
   {
     "name": "Steady Composure",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-steady-composure.webp",
     "system": {
       "key": "attribute-pre-steady-composure",
       "talentKind": "specialization",
@@ -1003,7 +1003,7 @@
   {
     "name": "Public Speaking",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-public-speaking.webp",
     "system": {
       "key": "attribute-pre-public-speaking",
       "talentKind": "specialization",
@@ -1016,7 +1016,7 @@
   {
     "name": "Courtesy",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-courtesy.webp",
     "system": {
       "key": "attribute-pre-courtesy",
       "talentKind": "specialization",
@@ -1029,7 +1029,7 @@
   {
     "name": "Negotiation Preparation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-negotiation-preparation.webp",
     "system": {
       "key": "attribute-pre-negotiation-preparation",
       "talentKind": "specialization",
@@ -1042,7 +1042,7 @@
   {
     "name": "Community Outreach",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-community-outreach.webp",
     "system": {
       "key": "attribute-pre-community-outreach",
       "talentKind": "specialization",
@@ -1055,7 +1055,7 @@
   {
     "name": "Inspiring Example",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-inspiring-example.webp",
     "system": {
       "key": "attribute-pre-inspiring-example",
       "talentKind": "specialization",
@@ -1068,7 +1068,7 @@
   {
     "name": "Performance Presence",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-performance-presence.webp",
     "system": {
       "key": "attribute-pre-performance-presence",
       "talentKind": "specialization",
@@ -1081,7 +1081,7 @@
   {
     "name": "Animal Rapport",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-animal-rapport.webp",
     "system": {
       "key": "attribute-pre-animal-rapport",
       "talentKind": "specialization",
@@ -1094,7 +1094,7 @@
   {
     "name": "Compassionate Listening",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-compassionate-listening.webp",
     "system": {
       "key": "attribute-pre-compassionate-listening",
       "talentKind": "specialization",
@@ -1107,7 +1107,7 @@
   {
     "name": "Master Orator",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-master-orator.webp",
     "system": {
       "key": "attribute-pre-master-orator",
       "talentKind": "mastery",
@@ -1120,7 +1120,7 @@
   {
     "name": "Master Communicator",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-master-communicator.webp",
     "system": {
       "key": "attribute-pre-master-communicator",
       "talentKind": "mastery",
@@ -1133,7 +1133,7 @@
   {
     "name": "Community Luminary",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-community-luminary.webp",
     "system": {
       "key": "attribute-pre-community-luminary",
       "talentKind": "mastery",
@@ -1146,7 +1146,7 @@
   {
     "name": "Master Diplomat",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-master-diplomat.webp",
     "system": {
       "key": "attribute-pre-master-diplomat",
       "talentKind": "mastery",
@@ -1159,7 +1159,7 @@
   {
     "name": "Inspiring Mentor",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-inspiring-mentor.webp",
     "system": {
       "key": "attribute-pre-inspiring-mentor",
       "talentKind": "mastery",

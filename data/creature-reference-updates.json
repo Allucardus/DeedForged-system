@@ -768,7 +768,7 @@
               "_id": "1fe75e8dbc8c4de7",
               "type": "skill",
               "name": "Melee Combat",
-              "img": "icons/svg/book.svg",
+              "img": "systems/deedforged/assets/icons/skill/melee-combat.webp",
               "system": {
                 "key": "melee-combat",
                 "catalog": "Melee Combat",
@@ -1195,7 +1195,7 @@
               "_id": "bb6fde52263e2a3e",
               "type": "skill",
               "name": "Acrobatics",
-              "img": "icons/svg/book.svg",
+              "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
               "system": {
                 "key": "acrobatics",
                 "catalog": "Acrobatics",
@@ -1478,7 +1478,7 @@
               "_id": "cff00f3db57f721c",
               "type": "skill",
               "name": "Investigation",
-              "img": "icons/svg/book.svg",
+              "img": "systems/deedforged/assets/icons/skill/investigation.webp",
               "system": {
                 "key": "investigation",
                 "catalog": "Investigation",
@@ -1932,7 +1932,7 @@
               "_id": "810034cc64b54496",
               "type": "skill",
               "name": "Acrobatics",
-              "img": "icons/svg/book.svg",
+              "img": "systems/deedforged/assets/icons/skill/acrobatics.webp",
               "system": {
                 "key": "acrobatics",
                 "catalog": "Acrobatics",
@@ -2989,7 +2989,7 @@
               "_id": "5b1457223bd0a21c",
               "type": "skill",
               "name": "Investigation",
-              "img": "icons/svg/book.svg",
+              "img": "systems/deedforged/assets/icons/skill/investigation.webp",
               "system": {
                 "key": "investigation",
                 "catalog": "Investigation",
@@ -3547,7 +3547,7 @@
               "_id": "88c95ccb815ecfa9",
               "type": "skill",
               "name": "Insight",
-              "img": "icons/svg/book.svg",
+              "img": "systems/deedforged/assets/icons/skill/insight.webp",
               "system": {
                 "key": "insight",
                 "catalog": "Insight",
@@ -3702,7 +3702,7 @@
               "_id": "4718a41cde33f70e",
               "type": "skill",
               "name": "Insight",
-              "img": "icons/svg/book.svg",
+              "img": "systems/deedforged/assets/icons/skill/insight.webp",
               "system": {
                 "key": "insight",
                 "catalog": "Insight",
@@ -3818,7 +3818,7 @@
               "_id": "c3dddd3b1376b2e1",
               "type": "skill",
               "name": "Insight",
-              "img": "icons/svg/book.svg",
+              "img": "systems/deedforged/assets/icons/skill/insight.webp",
               "system": {
                 "key": "insight",
                 "catalog": "Insight",
