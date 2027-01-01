@@ -11,4 +11,4 @@ Windows Command Prompt: copy /b deedforged-system-v0.4.3.zip.part00+deedforged-s
 
 macOS/Linux: cat deedforged-system-v0.4.3.zip.part* > deedforged-system-v0.4.3.zip.
 
-Combined SHA-256: 8dd7044fc89b769e5c82b8ba92433aa21237f5567435cc29bd88329f8dc282db. See [release notes](../../RELEASE_0.4.3.md). Stop Foundry, back up worlds, and replace the complete old system folder.
+Combined SHA-256: 8dd7044fc89b769e5c82b8ba92433aa21237f5567435cc29bd88329f8dc282db. See [release notes](../../CHANGELOG.md#043--foundry-14-chat). Stop Foundry, back up worlds, and replace the complete old system folder.
