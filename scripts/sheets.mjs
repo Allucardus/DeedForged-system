@@ -467,8 +467,11 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
  }
  refreshTargetingHints(){
   const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
+  // Self is already shown in the row. Only add a second line for a real target.
+  const targets=E.targetDocs();
   for(const el of root.querySelectorAll("[data-df-range-hint]")){
-   const item=getItem(this,el);const hint=E.attackRangeHint(this.document,item);
+   const item=getItem(this,el);
+   const hint=targets.length && !item?.system.self ? E.attackRangeHint(this.document,item,targets) : null;
    el.textContent=hint?.text??"";el.dataset.state=hint?.state??"neutral";el.hidden=!hint;
   }
  }

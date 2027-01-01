@@ -45,17 +45,17 @@ Roadmap for Character Sheet Refinements
 ☑ Add a sidebar, have attributes display vertically.
 
 # Phase 2: Play Tab
-☐ Move Round Defense from the header into the Play tab.
-☐ Hide Round Defense outside combat.
-☐ Move combat actions from Notes / GM into Common Actions.
-☐ Move Conditions from Notes / GM into Play.
-☐ Move Forms into Play, with contextual visibility for shapeshifting characters.
-☐ Refine the Weapons & Powers layout.
-☐ Improve visual distinction between available and unavailable actions.
-☐ Review action costs and contextual tooltips.
-☐ Minimize scrolling during combat.
-☐ Evaluate whether General Check remains necessary.
-☐ Review Recovery controls and their placement.
+☑ Move Round Defense from the header into the Play tab.
+☑ Hide Round Defense outside combat.
+☑ Move combat actions from Notes / GM into Common Actions.
+☑ Move Conditions from Notes / GM into Play.
+☑ Move Forms into Play, with contextual visibility for shapeshifting characters.
+☑ Refine the Weapons & Powers layout.
+☑ Improve visual distinction between available and unavailable actions.
+☑ Review action costs and contextual tooltips.
+☑ Minimize scrolling during combat.
+☑ Evaluate whether General Check remains necessary. -> **Not necessary - remove from anywhere it appears.**
+☑ Review Recovery controls and their placement.
 
 # Phase 3: Identity Tab
 ☐ Personal Goals should be linked to the compendium entry.
@@ -133,3 +133,10 @@ Roadmap for Character Sheet Refinements
 ☐ Remove obsolete CSS and unused code.
 ☐ Update documentation and changelog.
 ☐ Perform final visual inspection across themes.
+
+## Phase 12 Notes:
+- The search placeholder is getting truncated. Perhaps simply “Search weapons & powers…”
+- The healing controls could use slightly more breathing room.
+- The disabled End Turn button could be visually quieter.
+- The companion health values could benefit from miniature progress bars.
+- We should standardize title capitalization throughout the remaining interface.
