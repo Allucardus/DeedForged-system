@@ -16,16 +16,17 @@ Roadmap for Character Sheet Refinements
 * Standalone Equipment Shop
 * Shared SEP Management Interface.
 
-# Phase 1: Header & Banner
+# Phase 1: Header, Banner, Sidebar
 * "Correct Healing Slots" is not intuitive. Perhaps change to a small edit button next to the slots.
 * "Round defense" column isn't very intuitive, either. Needs rethinking.
+* Add a sidebar, have attributes display vertically.
 
 # Phase 2: Itentity Tab
 * Personal Goals should be linked to the compendium entry.
 * Languages section needs severe polishing.
 
 # Phase 3: Skills & Stats Tab
-* Attributes should be moved to the header, but will need to be more compact. ... MUCH more compact.
+* Remove attributes, they are now on the header.
 * 'Ability Library' button is now obsolete (funcationality is replaced by Compendium Browser via 'Learn/Equip' button) this button can be removed, as well as any underlying code.
 * "Learn/Equip" button is redundant to "Browse Library" buttons and can be removed.
 * "Character Ideas" should be relocated to Character Creation Wizard.
@@ -56,7 +57,7 @@ Roadmap for Character Sheet Refinements
 * Move Downtime functions from Gear Tab to Craft Tab.
 
 # Phase 8: Growth Tab
-* Remove Attributes column - these will moved to the header.
+* Remove Attributes column - these will be on the sidebar.
 * Later consideration: Incorporate Character Creation Wizard to handle growth/advancement for user friendliness.
 
 # Phase 9: Notes / GM Tab
