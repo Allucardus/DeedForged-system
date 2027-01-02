@@ -290,15 +290,14 @@ export function boostFields(keys,slots=2,{minimum=1}={}){
 }
 export const boostSelection=f=>[f.boost0,f.boost1].filter(Boolean);
 export const describeBoosts=boosts=>boosts?.length?"<p><b>Temporary Effort:</b> "+boosts.map(k=>esc(R.BOOST_NAMES[k]??k)).join(" · ")+"</p>":"";
-export function penalty(a,stat,track,agiFree=true){
+export function penalty(a,stat,track){
  const health=a.system[track];let n=R.injury(health.value,health.max);if(!Number.isFinite(n))throw Error("Incapacitated.");
- if(stat==="AGI"&&agiFree&&["medium","heavy"].includes(a.system.guard.armor))n++;
  return n+CN.impairment(a.system.conditions,track);
 }
 export async function pickDice(pool,n,title="Retain dice",{optional=false}={}){
  const count=R.retainedCount(pool,n);if(count===pool.length&&!optional)return pool;
  const defaults=R.defaultRetain(pool,n);
- const f=await form(title,`<p>Required removals: ${pool.length-count}. Keep 1–${count} dice; uncheck more for a situational penalty.</p>`+pool.map((d,i)=>check("d"+i,d.label+" • "+R.DICE[d.rank],defaults.includes(i))).join(""),"Roll selected dice");
+ const f=await form(title,`<p>Required removals: ${pool.length-count}. Keep 1–${count} dice; uncheck more for a situational penalty.</p>`+pool.map((d,i)=>check("d"+i,d.label+" • "+R.dieLabel(d),defaults.includes(i))).join(""),"Roll selected dice");
  if(!f)return null;return R.retain(pool,pool.map((d,i)=>i).filter(i=>f["d"+i]),n);
 }
 // One fresh Foundry digital Roll per die. No seeded or cached face values,
@@ -317,7 +316,7 @@ export function criticalMessage(res){
  if([...counts.values()].some(n=>n>=2))return "Matching faces did not qualify. A critical needs two retained trained dice; Raw Potential and Equipment d4 cannot trigger it.";
  return "";
 }
-export const showDice=(res,{critical=true}={})=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}${d.matchAdjustment?" • natural match +"+d.matchAdjustment:""}" class="df-die ${(d.success||d.forcedCritical)?"yes":d.near?"near":""}">${R.DICE[d.rank]}<b>${d.value}${d.rpAdjustment||d.modifier||d.criticalBoost?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>${critical&&criticalMessage(res)?`<p class="${res.critical?"df-critical-result":"df-critical-note"}">${esc(criticalMessage(res))}${res.critical?" No direct Harm or Recovery bonus.":""}</p>`:""}`;
+export const showDice=(res,{critical=true}={})=>`<div class="df-dice">${res.faces.map(d=>`<span title="${esc(d.label)} • threshold ${d.threshold}${d.matchAdjustment?" • natural match +"+d.matchAdjustment:""}" class="df-die ${(d.success||d.forcedCritical)?"yes":d.near?"near":""}">${R.dieLabel(d)}<b>${d.value}${d.rpAdjustment||d.modifier||d.criticalBoost?" → "+d.adjusted:""}</b></span>`).join("")}</div><p><b>${esc(res.outcome)}</b> • ${res.successes} full • CR ${res.cr}</p>${critical&&criticalMessage(res)?`<p class="${res.critical?"df-critical-result":"df-critical-note"}">${esc(criticalMessage(res))}${res.critical?" No direct Harm or Recovery bonus.":""}</p>`:""}`;
 export function announceCritical(res,name="Check"){
  if(res.critical)globalThis.ui?.notifications?.info?.(name+" — "+criticalMessage(res));
 }
@@ -435,7 +434,7 @@ function liveCheckPreview(root,a,i,context){
    const mode=context.distanceCheck?describeTargeting(check,context.declaredTargets.map(t=>t.actor.name)):check.reaction?"1 reaction":check.actions+" action(s)";
    const cr=check.rangePenalties?.length?" • CR "+check.rangePenalties.map(n=>check.cr+n).join(" / ")+" before defense":"";
    const available=combatFor(a)?a.system.action.value:3,after=check.chargeId?" • prepaid charge":check.reaction?"":" • "+(available-check.actions)+" actions left"+(combatFor(a)?"":" in check budget");
-   out.textContent=mode+" • "+R.STATS[check.stat]+" + "+(check.thrown?"Ranged Combat":pool.slice(1).map(d=>d.label).join(", "))+" • "+pool.map(d=>R.DICE[d.rank]).join(" + ")+(removed?" • remove "+Math.min(pool.length-1,removed)+" die/dice":"")+cr+after+(i&&isDamage(i)?" • up to "+(1+(check.p?.H??0))+" Harm before armor":"");
+   out.textContent=mode+" • "+R.STATS[check.stat]+" + "+(check.thrown?"Ranged Combat":pool.slice(1).map(d=>d.label).join(", "))+" • "+pool.map(d=>R.dieLabel(d)).join(" + ")+(removed?" • remove "+Math.min(pool.length-1,removed)+" die/dice":"")+cr+after+(i&&isDamage(i)?" • up to "+(1+(check.p?.H??0))+" Harm before armor":"");
    out.dataset.state="ready";
   }catch(e){out.textContent=e.message;out.dataset.state="warning";}
  };
@@ -457,7 +456,7 @@ export async function configureCheck(a,i=null,{attack=false,stat:preferredStat=n
  const defaultStat=charged?charged.stat:autoThrow?"AGI":preferredStat&&R.STATS[preferredStat]?preferredStat:statsFor(s.attributes)[0];
  const skillList=a.items.filter(x=>["skill","specialization"].includes(x.type)&&!SK.isGeneralCheck(x.name)&&!WP.isWeaponSpecialization(x)&&!I.traitReason(a,x)).sort((x,y)=>x.name.localeCompare(y.name));
  const link=ability?UR.linkedName(i,abilitySkillMap):"";if(ability&&!link)throw Error("Assign a governing Skill before use.");
- const opts=skillList.filter(x=>ability?(x.name===link||!WP.combatSkill(link)&&x.system.parent===link):!weapon||x.type==="skill"&&(x.name===weaponCombatName(i)||s.thrownRange&&x.name==="Ranged Combat")).map(x=>option(x.id,x.name+" • "+US.skillDice(itemRank(x),x.system.training).map(d=>R.DICE[d.rank]).join(" + "),x.name===(autoThrow?"Ranged Combat":preferredSkill||link||(weapon?weaponCombatName(i):s.skill)),{group:x.type==="specialization"?"Specializations":"Skills",tone:"skills"}));
+ const opts=skillList.filter(x=>ability?(x.name===link||!WP.combatSkill(link)&&x.system.parent===link):!weapon||x.type==="skill"&&(x.name===weaponCombatName(i)||s.thrownRange&&x.name==="Ranged Combat")).map(x=>option(x.id,x.name+" • "+US.skillDice(itemRank(x),x.system.training).map(d=>R.dieLabel(d)).join(" + "),x.name===(autoThrow?"Ranged Combat":preferredSkill||link||(weapon?weaponCombatName(i):s.skill)),{group:x.type==="specialization"?"Specializations":"Skills",tone:"skills"}));
  const props=ability?["T","S","N",...US.EFFECT_KEYS.filter(k=>effectiveAllowed(i).includes(k)),...(characterTechnique(a,i)?["H"]:[])]:["T","S","N",...(weapon?[...new Set([...Object.keys(WP.properties(i,false)),...(s.thrownRange?Object.keys(WP.properties(i,true)):[])])]:[])];
  let controls=(combatFor(a)?'<p class="df-help"><b>'+remaining+'/'+a.system.action.max+' actions remaining</b> • '+a.system.action.reaction+' reaction remaining.</p>':"");
  if(distanceCheck){
@@ -501,7 +500,7 @@ export async function configureCheck(a,i=null,{attack=false,stat:preferredStat=n
  if(!attack)advanced+=field("Injury track",select("track",[option("auto","By chosen attribute"),option("ph","Physical"),option("mh","Mental")]))+
  field("GM-approved hardship advancement",select("healthMark",[option("","None (normal check)"),option("ph","PH • resist physical hardship"),option("mh","MH • resist mental hardship")]))+
  '<p class="df-help">One Mark per track per encounter/challenge. Real hardship attempt only, success or failure; not damage, routine use or healing alone.</p>';
- advanced+=check("meaningful","Meaningful use — record Marks",true)+check("agiFree","AGI needs free movement (worn armor)",true);
+ advanced+=check("meaningful","Meaningful use — record Marks",true);
  if(attack)advanced+=check("agile","Agile follow-up (if eligible)");
  advanced+=check("visual","Obscured / blinded visually aimed check (+1 CR)",!!a.system.conditions?.obscured&&(weapon||s.kind==="physical"||preferredSkill==="Perception"));
  if(ability)advanced+=`<p class="df-help">${esc(s.description)}<br>Default preset: ${esc(U.propertySummary(s.props))}</p>`;
@@ -662,7 +661,7 @@ export async function promptConcentration(message){
  concentrationDialogs.add(message.id);
  try{
   const q=message.getFlag(ID,"concentrationRequest"),a=await uuidActor(q.actorUuid),c=liveCharge(a),entry=CH.chargePending(c)[0];
-  const f=await form("Maintain concentration • "+a.name,`<p>${esc(R.STATS[entry.stat])} + ${esc(entry.name)} • CR ${entry.cr}. Roll free: success maintains the charge; failure loses it only.</p><p>${esc(entry.pool.map(d=>R.DICE[d.rank]).join(" + "))}</p>`,"Roll concentration");
+  const f=await form("Maintain concentration • "+a.name,`<p>${esc(R.STATS[entry.stat])} + ${esc(entry.name)} • CR ${entry.cr}. Roll free: success maintains the charge; failure loses it only.</p><p>${esc(entry.pool.map(d=>R.dieLabel(d)).join(" + "))}</p>`,"Roll concentration");
   if(!f||!await canRespondConcentration(message))return null;
   const roll=await rollPool(entry.pool);
   const result=await chat(a,"Concentration roll • "+a.name,showRawDice(roll.dice),{concentrationResponse:{requestId:message.id,actorUuid:a.uuid,chargeId:c.id,id:entry.id,faces:roll.dice.map(d=>d.value)}},roll.rolls);
@@ -748,7 +747,7 @@ export async function declareAttack(a,i=null,existing=null){
  const sharedArea=area&&!healing;
  if(!sharedArea&&targets.length>pool.length)throw Error("At least one die must be assigned to each support target.");
  let assigned=pool.map(()=>0);
- if(targets.length>1&&!sharedArea){const af=await form("Allocate support dice before resolution",pool.map((d,j)=>field(d.label+" "+R.DICE[d.rank],select("die"+j,targets.map((t,k)=>option(k,t.actor.name,k===j%targets.length))))).join(""),"Allocate");if(!af)return;assigned=pool.map((_,j)=>Number(af["die"+j]));if(targets.some((_,k)=>!assigned.includes(k)))throw Error("Every target needs at least one die.");}
+ if(targets.length>1&&!sharedArea){const af=await form("Allocate support dice before resolution",pool.map((d,j)=>field(d.label+" "+R.dieLabel(d),select("die"+j,targets.map((t,k)=>option(k,t.actor.name,k===j%targets.length))))).join(""),"Allocate");if(!af)return;assigned=pool.map((_,j)=>Number(af["die"+j]));if(targets.some((_,k)=>!assigned.includes(k)))throw Error("Every target needs at least one die.");}
  const data={workflow:2,actorUuid:a.uuid,itemId:i.id,...f,p:plan.p,areaShape:footprint.shape,areaCells:areaCells(targets),healing,targets:targets.map(t=>t.uuid),targetNames:targets.map(t=>t.actor.name),kind:i.system.kind,pool,assigned,sharedArea,createdRound:roundKey(a),createdTurn:currentTurnKey(a)};
  const validated=validateDeclaration(a,i,data),canonical=validated.pool;
  data.attackType=validated.attackType;data.rangePenalties=validated.rangePenalties;data.range=validated.range;
@@ -845,15 +844,14 @@ function defenseForm(a,kind,heading="",ctx=null){
  return {defs,body:heading+intro+field(prior?"Keep, reinforce or switch":"Choose defense",select("def",choices))+
  (!prior&&reactionAvailable(a)?check("reinforceFirst","Also spend reaction to roll twice for THIS attack only (first roll is the round defense)"):"")+
  details("Defense options • equipment, armor & hardship",check("remember","Remember selected defense as the free first-defense preference")+check("gear","Eligible defensive equipment adds 1d4 (Shield Block instead adds a Melee Combat die; no stacking)")+check("adjustDice","Remove additional dice")+
- (isPrimaryGM()?field("Next attack dice penalty (prepared defense)",number("bonus",a.system.defenseBonus??0,0,9))+field("Qualifying hardship",select("healthMark",[option("","None"),option("ph","Physical hardship"),option("mh","Mental hardship")])):"")+
- check("agiFree","AGI needs free movement",true))};
+ (isPrimaryGM()?field("Next attack dice penalty (prepared defense)",number("bonus",a.system.defenseBonus??0,0,9))+field("Qualifying hardship",select("healthMark",[option("","None"),option("ph","Physical hardship"),option("mh","Mental hardship")])):"") + "<p>Medium/heavy armor automatically steps down one Agility die; already-RP Agility rolls d4−2.</p>")};
 }
 async function chooseDefenseRoll(a,kind,defs,f){
  const d=defs[Number(f.def)];if(!d)throw Error("Choose an eligible defense.");
  if(!d.stat)return {defense:holdDefense(a,kind),choice:null,rolls:[],pool:[],faces:[],gear:false,bonus:0,agiFree:true,reinforceFirst:false};
  const prior=currentDefense(a),reinforceFirst=!!f.reinforceFirst&&!prior;
  if((prior||reinforceFirst)&&!reactionAvailable(a))throw Error("No reaction available.");
- const gm=isPrimaryGM(),gear=!!f.gear&&d.key!=="shield",bonus=gm?Number(f.bonus??a.system.defenseBonus??0):(a.system.defenseBonus??0),agiFree=!!f.agiFree;
+ const gm=isPrimaryGM(),gear=!!f.gear&&d.key!=="shield",bonus=gm?Number(f.bonus??a.system.defenseBonus??0):(a.system.defenseBonus??0),agiFree=true;
  if(!gm&&gear&&!legalGear(a,d))throw Error("That defense does not qualify for defensive equipment.");
  if(!Number.isInteger(bonus)||bonus<0||bonus>9)throw Error("Invalid defense bonus.");
  const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=await pickDice(defenseDicePool(a,d,gear),penalty(a,d.stat,track,agiFree),"Defender • "+a.name,{optional:!!f.adjustDice});if(!pool)return null;
@@ -888,11 +886,11 @@ const lookupMessage=id=>game.messages?.get?.(id)??messagesList().find(m=>m.id===
 const usersList=()=>game.users?.contents??(typeof game.users?.[Symbol.iterator]==="function"?Array.from(game.users):[]);
 const playerController=a=>usersList().filter(u=>u.active&&!u.isGM&&a.testUserPermission(u,"OWNER")).sort((x,y)=>String(x.id).localeCompare(String(y.id)))[0]??null;
 const canDefend=a=>!incapacitated(a)&&(!currentDefense(a)||reactionAvailable(a));
-const showRawDice=dice=>`<div class="df-dice">${dice.map(d=>`<span class="df-die" title="${esc(d.label)}">${R.DICE[d.rank]}<b>${d.value}${R.rpAdjustment(d)?" → "+R.dieFace(d):""}</b></span>`).join("")}</div>`;
+const showRawDice=dice=>`<div class="df-dice">${dice.map(d=>`<span class="df-die" title="${esc(d.label)}">${R.dieLabel(d)}<b>${d.value}${R.rpAdjustment(d)?" → "+R.dieFace(d):""}</b></span>`).join("")}</div>`;
 function retainedPool(expected,pool,n){
  if(!Array.isArray(pool)||pool.length<1||pool.length>R.retainedCount(expected,n))throw Error("Defense dice changed.");
  const remaining=expected.slice();
- return pool.map(d=>{const ix=remaining.findIndex(x=>x.rank===d.rank&&x.label===d.label&&x.sides===d.sides);if(ix<0)throw Error("Illegal retained defense die.");return remaining.splice(ix,1)[0];});
+ return pool.map(d=>{const ix=remaining.findIndex(x=>x.rank===d.rank&&x.label===d.label&&x.sides===d.sides&&R.rpAdjustment(x)===R.rpAdjustment(d));if(ix<0)throw Error("Illegal retained defense die.");return remaining.splice(ix,1)[0];});
 }
 export function nativeFaces(message,pool,recorded){
  const rolls=Array.from(message.rolls??message._source?.rolls??[]).map(r=>typeof r==="string"?foundry.dice.Roll.fromJSON(r):r);
@@ -1107,7 +1105,7 @@ export function validateDeclaration(a,i,f){
  if(!Array.isArray(f.targets)||!f.targets.length||f.targets.some(t=>typeof t!=="string")||!Array.isArray(f.assigned)||!Array.isArray(f.pool))throw Error("Malformed attack request.");
  const expected=poolFor(a,f.stat,i,p,{skill,steps});
  if((f.pool.length<1||f.pool.length>R.retainedCount(expected,penalty(a,f.stat,f.track,f.agiFree))||(!f.adjustDice&&f.pool.length!==R.retainedCount(expected,penalty(a,f.stat,f.track,f.agiFree)))))throw Error("Pool changed after declaration.");
- const canonical=f.pool.map(d=>{const ix=expected.findIndex(x=>x.rank===d.rank&&x.label===d.label&&x.sides===d.sides);if(ix<0)throw Error("Illegal declared pool.");return expected.splice(ix,1)[0]});
+ const canonical=f.pool.map(d=>{const ix=expected.findIndex(x=>x.rank===d.rank&&x.label===d.label&&x.sides===d.sides&&R.rpAdjustment(x)===R.rpAdjustment(d));if(ix<0)throw Error("Illegal declared pool.");return expected.splice(ix,1)[0]});
  return {skill,ability,kind,healing,support,damaging,p,pool:canonical,range:profile.normal,rangePenalties:plan.penalties,rangeWeapon:profile.weapon,attackType,steps};
 }
 async function lastingChargePlan(a,i,f,targets,p,footprint){
@@ -1719,12 +1717,17 @@ export async function chooseStarter(a, wizard = null){
     content:raw=>'<p>Choose an ancestry, background, or both. Blank ancestry means Human. You know Common and your ancestry language. Choose four traits from ancestry, background, a personal goal, or Universal; traits only unlock options, never grant free powers or bonuses.</p>'+field("Ancestry",'<input name="ancestry" value="'+esc(raw.ancestry??"")+'" placeholder="Human">')+field("Background",'<input name="background" value="'+esc(raw.background??"")+'" placeholder="e.g. Sailor">')+field("Personal goal",select("goalId",[option("","Choose a goal"),...GOALS.map(g=>option(g.id,g.title,raw.goalId===g.id))]))+[1,2,3,4].map(n=>field("Trait "+n,'<input maxlength="60" name="originTrait'+n+'" value="'+esc(raw["originTrait"+n]??"")+'" placeholder="'+(n===1?"Keen Sense":"Seafarer")+'">')+field("Trait "+n+" comes from",select("originSource"+n,Object.entries(GOAL_SOURCES).map(([k,label])=>option(k,label,raw["originSource"+n]===k))))).join("")+'<p>Example: Elf → Keen Sense → Night Vision. Pick Night Vision as a normal starting power if your GM agrees.</p>',
     validate:raw=>{const identity={...raw,personalGoal:makeGoal(raw.goalId)??a.system.personalGoal??{}};const errors=I.validateOrigin(identity);try{NR.validateStartingTraits(identity)}catch(e){errors.push(e.message)}return validation(errors.map(message=>issue("",message)),identity)}});
    if(!identity)return;
+   if(!identity.traitBindings){
+    const {loadBrowserOrigins}=await import("./compendium-browser.mjs"),{identityFor}=await import("./starter-plan.mjs");
+    const origins=await loadBrowserOrigins(game.packs),chosen=I.originTraits(identity);
+    identity.traitBindings=identityFor({ancestry:identity.ancestry??"",background:identity.background??"",goal:identity.personalGoal,traits:chosen.map(t=>t.name),traitSources:Object.fromEntries(chosen.map(t=>[t.name,t.source])),custom:chosen.map(t=>({t:"originTrait",n:t.name,category:t.source,goalId:identity.personalGoal?.id,links:[t.origin]}))},origins).traitBindings;
+   }
    draft={...draft,originSaved:true};
    if (build) draft.order = build.order;
    // Save these with the order so a disconnect during power creation
    // doesn't make the player choose the same pools again.
    if (build?.skillPools) draft.skillPools = build.skillPools;
-   await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),...(identity.personalGoal?{"system.personalGoal":identity.personalGoal}:{}),"system.traitState":NR.validateStartingTraits(identity),"system.starterDraft":draft});
+   await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),...(identity.personalGoal?{"system.personalGoal":identity.personalGoal}:{}),"system.traitState":NR.validateStartingTraits(identity),"system.traitBindings":identity.traitBindings,"system.starterDraft":draft});
   }
   if(!draft.tier||!draft.skillsSaved||existing.length!==5||SK.startTier(draft.tier).rank===1&&!Object.hasOwn(R.STATS,draft.startingStat??"")){
    const ctx = {
@@ -1946,8 +1949,8 @@ export async function openTraitManagement(){
  requireGM();const actors=game.actors.filter(a=>a.type==="character");
  const f=await form("Active and Legacy Traits",field("Hero",select("actor",actors.map(a=>option(a.id,a.name)))),"Choose");if(!f)return;
  const a=game.actors.get(f.actor),state=NR.traitState(a.system);
- const choice=await form("Manage Traits • "+a.name,"<p>Active: "+esc(state.active.join(", "))+"</p><p>Legacy: "+esc(state.legacy.join(", "))+"</p>"+field("Trait",' <input name="trait" maxlength="60"> ')+field("Destination",select("to",[option("active","Active"),option("legacy","Legacy")]))+field("Milestone or downtime reason",'<input name="reason" maxlength="500">')+check("approved","GM confirms eligibility and earned transition"),"Save transition");
- if(choice)return NR.transitionTrait(a,choice.trait,choice.to,{reason:choice.reason,approved:!!choice.approved,eligible:!!choice.approved});
+ const choice=await form("Manage Traits • "+a.name,"<p>Active: "+esc(state.active.join(", "))+"</p><p>Legacy: "+esc(state.legacy.join(", "))+"</p>"+field("Trait",' <input name="trait" maxlength="60"> ')+field("Destination",select("to",[option("active","Active"),option("legacy","Legacy")]))+field("Approved mechanical tags (new traits)",'<input name="tags" placeholder="natural-weapon, claws">')+field("Milestone or downtime reason",'<input name="reason" maxlength="500">')+check("approved","GM confirms eligibility and earned transition"),"Save transition");
+ if(choice)return NR.transitionTrait(a,choice.trait,choice.to,{reason:choice.reason,approved:!!choice.approved,eligible:!!choice.approved,tags:choice.tags});
 }
 export async function openUnifiedMigration(){
  requireGM();await loadCatalog();

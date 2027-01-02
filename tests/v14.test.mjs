@@ -56,6 +56,8 @@ for(const [doc,scope,sheet,options] of register){assert.equal(scope,manifest.id)
 await fs.access(new URL("../templates/content.hbs",import.meta.url));
 let patch;hooks.get("preCreateActor")({type:"character",updateSource:p=>patch=p},{});
 assert.equal(patch["prototypeToken.actorLink"],true);assert.equal(patch["prototypeToken.bar1.attribute"],"ph");assert.equal(patch["prototypeToken.bar2.attribute"],"mh");
+hooks.get("preCreateActor")({type:"character",system:{traitState:{version:1,active:[],legacy:["Natural Weapons"]}},updateSource:p=>patch=p},{});
+assert.equal(patch["system.traitBindings"],undefined,"retained traits must not be replaced by empty bindings");
 hooks.get("preCreateActor")({type:"creature",updateSource:p=>patch=p},{prototypeToken:{bar1:{attribute:"guard"}}});
 assert.equal(patch["prototypeToken.actorLink"],false);assert.equal(patch["prototypeToken.bar1.attribute"],undefined);assert.equal(patch["prototypeToken.bar2.attribute"],"mh");
 console.log("PASS v14 registration, data models, sheet/menu parts and token defaults.");

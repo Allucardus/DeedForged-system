@@ -946,6 +946,12 @@
               },
               "allowed": "PR",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "dd51ba9de35236c5"
@@ -2026,6 +2032,12 @@
               },
               "allowed": "PR",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "eff578aab9dfeca7"

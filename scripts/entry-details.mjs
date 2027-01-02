@@ -1,3 +1,4 @@
+import {requirementText} from "./mechanical-tags.mjs";
 // Read-only rules cards. Derive numbers from the same engine used to resolve rolls.
 import * as R from "./rules.mjs";
 import * as E from "./engine.mjs";
@@ -14,7 +15,7 @@ const stats=s=>String(s.attributes??"").split(/[^A-Z]+/).filter(k=>names.include
 const rows=(values)=>values.filter(([k,v])=>v!==undefined&&v!==null&&v!=="");
 const plain=s=>esc(s).replace(/\n/g,"<br>");
 const list=(a)=>Array.from(a??[]);
-const statDice=(a,s)=>stats(s).map(k=>k+" "+US.attributeDice(E.actorRank(a,k)).map(d=>R.DICE[d.rank]).join(" + ")).join(" / ")||"Choose a fitting attribute";
+const statDice=(a,s)=>stats(s).map(k=>k+" "+R.armorAgilityDice(US.attributeDice(E.actorRank(a,k)),k,a.system.guard?.armor).map(R.dieLabel).join(" + ")).join(" / ")||"Choose a fitting attribute";
 const ratingText=(values)=>Object.entries(values??{}).filter(([,v])=>Number(v)>0).map(([key,v])=>(G.DAMAGE_TYPES[key]??G.MATERIAL_TYPES[key]??key)+" "+v).join(", ")||"None";
 export const attackMatchups=(item,mode,p=item?.system?.props)=>[...D.BASIC_DEFENSES,D.SHIELD_DEFENSE].map(d=>({...d,defenseName:d.label,...D.matchup([d.stat,d.specialization,""],D.attackContext(item,{attackType:mode},p))}));
 function attackModes(actor,i){
@@ -49,7 +50,7 @@ export function entryDetails(a,i){
   const modes=attack?attackModes(a,i):[];
   basics.push(["Actions",s.kind==="defense"?"Free first defense / 1 reaction to reinforce or switch":s.reaction?"1 reaction":(s.cost??1)+" action(s)"]);
   if(type==="ability"){
-   basics.push(["Required trait",s.originTrait||"Universal"],["Governing Skill",UR.linkedName(i,E.abilitySkillMap)||"Assign Skill"],["Ability Points",E.abilityPoints(a,i)+" reusable"],["Saved preset",U.propertySummary(UR.effects(p))],["Allowed upgrades",String(E.effectiveAllowed(i)).split("").map(k=>R.PROPS[k]).filter(Boolean).join(", ")||"None"]);
+   basics.push(["Required trait",requirementText(i)],["Governing Skill",UR.linkedName(i,E.abilitySkillMap)||"Assign Skill"],["Ability Points",E.abilityPoints(a,i)+" reusable"],["Saved preset",U.propertySummary(UR.effects(p))],["Allowed upgrades",String(E.effectiveAllowed(i)).split("").map(k=>R.PROPS[k]).filter(Boolean).join(", ")||"None"]);
   }else{
    const skill=E.weaponSkill(a,i,false);
    basics.push(["Attack dice",(()=>{const st=UR.skillState(a,i,skill,E.abilitySkillMap);return US.skillDice(st.rank,st.training).map(d=>R.DICE[d.rank]).join(" + ")})()],["Weapon Points",s.creatureBasic?"Fixed":E.weaponPoints(a,i)+" reusable"],["Legal effects",E.weaponEffectProperties(i)],["Skill / mastery",s.creatureBasic?"Fixed natural attack":(skill?.name??s.skill??"Untrained")+" / "+(G.specializationName(i)||"No matching specialty")]);
@@ -67,7 +68,7 @@ export function entryDetails(a,i){
   else if(R.supportKind(s.kind))add("How to use","Roll against the task CR. On a success, apply the listed recovery or condition effect. No opposed defense or Harm packet.","skill");
   else if(s.kind==="utility")add("How to use","Describe the action and choose the task CR. Roll the Attribute and governing Skill pool. A success allows the stated effect; a Minor Success never grants damaging Harm. Apply narrative effects with the GM.","skill");
  }
- if(type==="armor"){basics.push(["Armor",s.guard??0],["Equipped",s.equipped?"Yes":"No"]);add("How armor works","Equipped armor reduces every PH Harm packet by its rating; it is not spent. It never reduces MH. Armor and resistance reduce a damaging hit to at least 1 Harm. Medium and heavy armor penalize Agility rolls that need free motion; heavy armor also reduces ground movement by 5 ft.","harm");}
+ if(type==="armor"){basics.push(["Armor",s.guard??0],["Equipped",s.equipped?"Yes":"No"]);add("How armor works","Equipped armor reduces every PH Harm packet by its rating; it is not spent. It never reduces MH. Armor and resistance reduce a damaging hit to at least 1 Harm. Medium and heavy armor step down one Agility Attribute die (the smaller when two are rolled, only one if tied): d10 → d8 → d6 → d4 → RP (d4−1). An already-RP Agility die rolls d4−2. Skill and equipment dice and permanent ranks are unchanged. Heavy armor also reduces ground movement by 5 ft (minimum 5 ft).","harm");}
  if(type==="gear"||type==="armor"||type==="weapon"){
   basics.push(["Quantity",s.quantity??1],["Price",(s.price??0)+" coins"],["Equipped",s.equipped?"Yes":"No"],["Exceptional",s.exceptional?(a.system.activeExceptional===i.id?"Selected":"Not selected"):null]);
   if(type==="gear"){

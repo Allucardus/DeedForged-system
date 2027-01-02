@@ -9,7 +9,7 @@ import * as I from "./identity.mjs";
 import {START_TIERS,startTier} from "./skill-system.mjs";
 const physical=stat=>["MIG","AGI","END"].includes(stat);
 const num=(v,f)=>Number.isFinite(Number(v))&&v!==null?Number(v):f;
-const strPool=p=>p.map(d=>R.DICE[d.rank]).join("+");
+const strPool=p=>p.map(d=>R.dieLabel(d)).join("+");
 const choices=(keys,n)=>n===0?[[]]:keys.flatMap((k,i)=>choices(keys.slice(i),n-1).map(xs=>[k,...xs]));
 const gearCrit=d=>d.label==="Equipment d4";
 const packets=new WeakMap();
@@ -70,7 +70,7 @@ export function profile(raw,{full=false,boosts=true}={}){
    }
   }
  }
- const unique=rows=>[...new Map(rows.map(x=>[[x.item.id,x.stat,x.cost,x.h,x.v,x.pool.map(d=>[d.rank,gearCrit(d)]).join(),x.track].join("|"),x])).values()];
+ const unique=rows=>[...new Map(rows.map(x=>[[x.item.id,x.stat,x.cost,x.h,x.v,x.pool.map(d=>[d.rank,gearCrit(d),R.rpAdjustment(d)]).join(),x.track].join("|"),x])).values()];
  const defenses=E.defenseChoices(a,"physical").filter(d=>d.stat).map(d=>({name:d.label.split(" • ")[0],stat:d.stat,choice:[d.stat,d.name,d.item?.type==="ability"?d.item.id:""],pool:E.defenseDicePool(a,d)}));
  if(!attacks.length)notes.add("No modeled damaging attack");
  if(Object.keys(s.conditions).length)notes.add("Existing conditions not projected (injury from PH/MH is included)");
@@ -86,12 +86,12 @@ export function profileSummary(p){
 }
 const alive=x=>x.ph>0&&x.mh>0;
 const retainedCache=new WeakMap();
-const retained=(x,pool,stat)=>{const tr=physical(stat)?"ph":"mh",n=R.injury(x[tr],x.p[tr].max)+(stat==="AGI"&&["medium","heavy"].includes(x.p.armor)?1:0);
+const retained=(x,pool,stat)=>{const tr=physical(stat)?"ph":"mh",n=R.injury(x[tr],x.p[tr].max);
  let map=retainedCache.get(pool);if(!map)retainedCache.set(pool,map=new Map());if(!map.has(n))map.set(n,R.defaultRetain(pool,n).map(i=>pool[i]));return map.get(n);};
 const meanScoreCache=new Map();
 function meanScore(pool){
- const key=pool.map(d=>d.rank).join();if(meanScoreCache.has(key))return meanScoreCache.get(key);
- let v=0;for(let k=1;k<=10;k++)v+=1-pool.reduce((acc,d)=>acc*Math.max(0,Math.min(1,(k-1+(d.rank===0?1:0))/d.sides)),1);
+ const key=pool.map(d=>[d.rank,R.rpAdjustment(d)]).join();if(meanScoreCache.has(key))return meanScoreCache.get(key);
+ let v=-pool.reduce((acc,d)=>acc*Math.max(0,Math.min(1,(-1-R.rpAdjustment(d))/d.sides)),1);for(let k=1;k<=10;k++)v+=1-pool.reduce((acc,d)=>acc*Math.max(0,Math.min(1,(k-1+(-R.rpAdjustment(d)))/d.sides)),1);
  meanScoreCache.set(key,v);return v;
 }
 // A fast decision heuristic; all actual generated outcomes use R.evaluate,
@@ -99,7 +99,7 @@ function meanScore(pool){
 const chanceCache=new Map();
 export function exactChance(pool,cr,modifier=0){
  if(pool.reduce((n,d)=>n*d.sides,1)>100000)throw Error("Exact probability check exceeds 100,000 outcomes; use simulation.");
- const key=pool.map(d=>d.rank+":"+Number(gearCrit(d))).join()+"/"+cr+"/"+modifier;
+ const key=pool.map(d=>d.rank+":"+Number(gearCrit(d))+":"+R.rpAdjustment(d)).join()+"/"+cr+"/"+modifier;
  if(chanceCache.has(key))return chanceCache.get(key);
  let hit=0,crit=0,total=0;
  function walk(i,dice){if(i===pool.length){const r=R.evaluate(dice,cr,modifier);total++;hit+=Number(r.successes>0);crit+=Number(r.critical);return;}
@@ -112,7 +112,7 @@ export function exactChance(pool,cr,modifier=0){
 // any-pair heuristic, low-face matches cannot turn impossible checks into hits.
 const hitCache=new Map();
 export function exactHitChance(pool,cr,mod=0){
- const key=pool.map(d=>d.rank+":"+Number(gearCrit(d))+":"+d.sides).join()+"/"+cr+"/"+mod;
+ const key=pool.map(d=>d.rank+":"+Number(gearCrit(d))+":"+R.rpAdjustment(d)+":"+d.sides).join()+"/"+cr+"/"+mod;
  if(hitCache.has(key))return hitCache.get(key);
  const trained=pool.filter(d=>d.rank>0&&!gearCrit(d)),other=pool.filter(d=>d.rank===0||gearCrit(d));
  if(trained.length>12)throw Error("Too many trained dice for exact encounter probability.");
@@ -128,7 +128,7 @@ export function exactHitChance(pool,cr,mod=0){
   }
   dp=next;
  }
- const total=trained.reduce((n,d)=>n*d.sides,1),otherMiss=other.reduce((a,d)=>a*Math.max(0,Math.min(1,(cr-1-mod+(d.rank===0?1:0))/d.sides)),1);
+ const total=trained.reduce((n,d)=>n*d.sides,1),otherMiss=other.reduce((a,d)=>a*Math.max(0,Math.min(1,(cr-1-mod+(-R.rpAdjustment(d)))/d.sides)),1);
  const hit=1-otherMiss*dp[full]/total;if(hitCache.size<20000)hitCache.set(key,hit);return hit;
 }
 function chance(pool,cr,mod=0){return pool.length<=3?exactChance(pool,cr,mod).hit:exactHitChance(pool,cr,mod);}

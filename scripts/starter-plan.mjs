@@ -1,3 +1,4 @@
+import {boundTrait} from "./mechanical-tags.mjs";
 import {validateStartingTraits} from "./next-rules.mjs";
 import {makeOrder} from "./sep-wizard-adapter.mjs";
 import {makeGoal, traitCategories} from "./character-goals.mjs";
@@ -25,6 +26,7 @@ export function identityFor(hero, origins) {
   if (goal) identity.personalGoal=goal;
   if (hero.traits.length > 4) throw Error("Choose at most four traits.");
   if (hero.requireIdentity && (!goal || hero.traits.length!==4)) throw Error("Choose one long-term personal goal and four distinct traits.");
+  identity.traitBindings={version:1,entries:[]};
   for (let i = 1; i <= 4; i++) {
     const name = hero.traits[i - 1] || "";
     const traits = origins.filter(x => x.type === "originTrait" && I.identityKey(x.name) === I.identityKey(name));
@@ -38,6 +40,7 @@ export function identityFor(hero, origins) {
     const preferred=hero.traitSources?.[name];
     const source=eligible.includes(preferred)?preferred:eligible[0];
     if (name && !source) throw Error("Review the origin for " + name + ".");
+    if(name)identity.traitBindings.entries.push(boundTrait(name,traits.filter(x=>traitCategories(x,identity,origins).includes(source))));
     identity["originTrait" + i] = name;
     identity["originSource" + i] = source || ["ancestry","background","goal","universal"][i-1];
   }
@@ -87,7 +90,7 @@ export async function designPower(hero, origins) {
           n: name,
           k: system.kind,
           d: system.description || "Companion bond",
-          o: system.originTrait
+          o: system.originTrait, traitRequirements:system.traitRequirements, key: "ability:"+system.key
         }
       };
     }

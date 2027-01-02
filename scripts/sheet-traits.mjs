@@ -1,3 +1,4 @@
+import {itemDependsOnTrait,tagsForTrait,parseTags,setTraitTags} from "./mechanical-tags.mjs";
 import {identityKey, originTraits} from "./identity.mjs";
 import {traitState, transitionTrait, advancementAllowed} from "./next-rules.mjs";
 import {previewTraitState} from "./unified-consistency.mjs";
@@ -16,9 +17,9 @@ export function traitPanel(actor) {
   const origins = originTraits({...s,traitState:null});
   function row(name) {
     const source = origins.find(x => same(x.name,name));
-    const links = [...actor.items].filter(i => same(i.system.originTrait,name))
+    const links = [...actor.items].filter(i => itemDependsOnTrait(s,i,name))
       .map(i => ({name:i.name, locked:!advancementAllowed(actor,i)})).sort(byName);
-    return {name, origin:source?.origin ?? "Campaign", links};
+    return {name, origin:source?.origin ?? "Campaign", tags:tagsForTrait(s,name).join(", "),links};
   }
   const history = game.user.isGM ? (s.traitChangeLog ?? []).slice().reverse().map(entry => ({
     trait:entry.trait, reason:entry.reason, destination:entry.to === "active" ? "Active" : "Legacy",
@@ -65,6 +66,11 @@ const busy = new WeakSet();
 export async function changeTrait(actor, action, name = "") {
   if (busy.has(actor)) throw Error("Finish the open trait change first.");
   checkAccess(actor);
+  if(action==="tags"){
+    const choice=await validatedDialog({title:"Approve mechanical tags",label:"Save tags",initial:{tags:tagsForTrait(actor.system,name).join(", ")},content:raw=>'<p>'+esc(name)+'</p><label class="df-field">Tags<input name="tags" value="'+esc(raw.tags)+'"></label><label class="df-field">Reason<input name="reason" value="'+esc(raw.reason)+'"></label>',validate:raw=>{try{const tags=parseTags(raw.tags);if(!String(raw.reason??"").trim())throw Error("Enter the reason for the change.");return validation([],{tags,reason:raw.reason});}catch(error){return validation([issue("tags",error.message)],null);}}});
+    if(choice)return setTraitTags(actor,name,choice.tags,choice.reason);
+    return;
+  }
   const adding = action === "add", retiring = action === "retire";
   const label = adding ? "Add active trait" : retiring ? "Move to Legacy" : "Reactivate";
   const snapshot = JSON.stringify(traitState(actor.system));
@@ -80,7 +86,7 @@ export async function changeTrait(actor, action, name = "") {
     const choice = await validatedDialog({
       title:label, label, width:510,
       content:raw => '<p><b>' + esc(actor.name) + '</b></p>' +
-        (adding ? '<label class="df-field">Trait name<input name="trait" maxlength="60" value="' + esc(raw.trait) + '"></label>'
+        (adding ? '<label class="df-field">Trait name<input name="trait" maxlength="60" value="' + esc(raw.trait) + '"></label><label class="df-field">Approved mechanical tags<input name="tags" value="' + esc(raw.tags) + '" placeholder="natural-weapon, claws"></label>'
           : '<p><b>' + esc(name) + '</b> · ' + (retiring ? 'Active → Legacy' : 'Legacy → Active') + '</p>') +
         impact + (retiring ? '<p>Learned entries keep their Marks and remain usable. This trait no longer qualifies the hero for new entries.</p>' : '') +
         '<label class="df-field">Milestone or downtime reason<textarea name="reason" rows="3" maxlength="500">' + esc(raw.reason) + '</textarea></label>' +
@@ -93,14 +99,15 @@ export async function changeTrait(actor, action, name = "") {
         catch (error) { errors.push(issue(adding ? "trait" : "",error.message)); }
         if (!reason || reason.length > 500) errors.push(issue("reason","Enter a milestone or downtime reason."));
         if (!raw.approved) errors.push(issue("approved","Confirm eligibility to continue."));
-        return validation(errors,{trait,reason});
+        let tags;try{if(adding)tags=parseTags(raw.tags);}catch(error){errors.push(issue("tags",error.message));}
+        return validation(errors,{trait,reason,tags});
       }
     });
     if (!choice) return;
     if (snapshot !== JSON.stringify(traitState(actor.system))) throw Error("Traits changed while the dialog was open. Review the new list first.");
     const to = checkRequest(actor,action,choice.trait);
     // Only the engine transition writes state and history.
-    return await transitionTrait(actor,choice.trait,to,{reason:choice.reason,approved:true,eligible:true});
+    return await transitionTrait(actor,choice.trait,to,{reason:choice.reason,approved:true,eligible:true,tags:choice.tags});
   } finally {
     busy.delete(actor);
   }

@@ -32,7 +32,13 @@
         "H": 0,
         "V": 0
       },
-      "marks": 0
+      "marks": 0,
+      "traitRequirements": {
+        "version": 1,
+        "all": "arcane-training",
+        "any": "",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 250000,
@@ -79,7 +85,13 @@
         "H": 0,
         "V": 0
       },
-      "marks": 0
+      "marks": 0,
+      "traitRequirements": {
+        "version": 1,
+        "all": "arcane-training",
+        "any": "",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 251000,
@@ -126,7 +138,13 @@
         "H": 0,
         "V": 0
       },
-      "marks": 0
+      "marks": 0,
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 252000,
@@ -173,7 +191,13 @@
         "H": 0,
         "V": 0
       },
-      "marks": 0
+      "marks": 0,
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 253000,
@@ -361,7 +385,13 @@
         "H": 0,
         "V": 0
       },
-      "marks": 0
+      "marks": 0,
+      "traitRequirements": {
+        "version": 1,
+        "all": "mental-discipline",
+        "any": "",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 257000,
@@ -408,7 +438,13 @@
         "H": 0,
         "V": 0
       },
-      "marks": 0
+      "marks": 0,
+      "traitRequirements": {
+        "version": 1,
+        "all": "arcane-training",
+        "any": "",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 258000,
@@ -455,7 +491,13 @@
         "H": 0,
         "V": 0
       },
-      "marks": 0
+      "marks": 0,
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 259000,
@@ -503,7 +545,13 @@
         "V": 0
       },
       "marks": 0,
-      "damageType": "fire"
+      "damageType": "fire",
+      "traitRequirements": {
+        "version": 1,
+        "all": "",
+        "any": "arcane-training,innate-magic",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 260000,
@@ -551,7 +599,13 @@
         "V": 0
       },
       "marks": 0,
-      "damageType": "cold"
+      "damageType": "cold",
+      "traitRequirements": {
+        "version": 1,
+        "all": "",
+        "any": "arcane-training,innate-magic",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 261000,
@@ -599,7 +653,13 @@
         "V": 0
       },
       "marks": 0,
-      "damageType": "force"
+      "damageType": "force",
+      "traitRequirements": {
+        "version": 1,
+        "all": "",
+        "any": "arcane-training,innate-magic",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 262000,
@@ -647,7 +707,13 @@
         "V": 0
       },
       "marks": 0,
-      "damageType": "force"
+      "damageType": "force",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     },
     "folder": null,
     "sort": 263000,

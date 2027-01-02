@@ -1373,6 +1373,12 @@
               },
               "allowed": "PQR",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "8e55372580b1cb95"
@@ -1858,6 +1864,12 @@
               },
               "allowed": "PR",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "0b7f57eedb3d38c8"
@@ -2194,6 +2206,12 @@
               },
               "allowed": "PQV",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "2cf52c568506fc16"

@@ -2,7 +2,7 @@
   {
     "name": "Load Bearing",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-load-bearing.webp",
     "system": {
       "key": "attribute-mig-load-bearing",
       "talentKind": "specialization",
@@ -15,7 +15,7 @@
   {
     "name": "Forceful Opening",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-forceful-opening.webp",
     "system": {
       "key": "attribute-mig-forceful-opening",
       "talentKind": "specialization",
@@ -28,7 +28,7 @@
   {
     "name": "Steady Grip",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-steady-grip.webp",
     "system": {
       "key": "attribute-mig-steady-grip",
       "talentKind": "specialization",
@@ -41,7 +41,7 @@
   {
     "name": "Leverage",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-leverage.webp",
     "system": {
       "key": "attribute-mig-leverage",
       "talentKind": "specialization",
@@ -54,85 +54,121 @@
   {
     "name": "Heavy Labor",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-heavy-labor.webp",
     "system": {
       "key": "attribute-mig-heavy-labor",
       "talentKind": "specialization",
       "talentAttribute": "MIG",
       "talentScope": "perform strenuous construction work",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform strenuous construction work. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform strenuous construction work. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Rescue Lift",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-rescue-lift.webp",
     "system": {
       "key": "attribute-mig-rescue-lift",
       "talentKind": "specialization",
       "talentAttribute": "MIG",
       "talentScope": "lift a trapped person safely",
       "originTrait": "Protector",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: lift a trapped person safely. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: lift a trapped person safely. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "rescue-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Forge Work",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-forge-work.webp",
     "system": {
       "key": "attribute-mig-forge-work",
       "talentKind": "specialization",
       "talentAttribute": "MIG",
       "talentScope": "shape a resistant material by hand",
       "originTrait": "Artisan",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: shape a resistant material by hand. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: shape a resistant material by hand. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "craft-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Climbing Strength",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-climbing-strength.webp",
     "system": {
       "key": "attribute-mig-climbing-strength",
       "talentKind": "specialization",
       "talentAttribute": "MIG",
       "talentScope": "pull yourself over an obstacle",
       "originTrait": "Trailblazer",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: pull yourself over an obstacle. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: pull yourself over an obstacle. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "trail-reading",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Hauling",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-hauling.webp",
     "system": {
       "key": "attribute-mig-hauling",
       "talentKind": "specialization",
       "talentAttribute": "MIG",
       "talentScope": "haul a cart or sled across difficult ground",
       "originTrait": "Survivor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: haul a cart or sled across difficult ground. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: haul a cart or sled across difficult ground. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "survival-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Controlled Demolition",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-controlled-demolition.webp",
     "system": {
       "key": "attribute-mig-controlled-demolition",
       "talentKind": "specialization",
       "talentAttribute": "MIG",
       "talentScope": "disassemble a mundane structure safely",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: disassemble a mundane structure safely. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: disassemble a mundane structure safely. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master of Leverage",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-master-of-leverage.webp",
     "system": {
       "key": "attribute-mig-master-of-leverage",
       "talentKind": "mastery",
@@ -145,7 +181,7 @@
   {
     "name": "Controlled Strength",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-controlled-strength.webp",
     "system": {
       "key": "attribute-mig-controlled-strength",
       "talentKind": "mastery",
@@ -158,46 +194,64 @@
   {
     "name": "Rescue Specialist",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-rescue-specialist.webp",
     "system": {
       "key": "attribute-mig-rescue-specialist",
       "talentKind": "mastery",
       "talentAttribute": "MIG",
       "talentScope": "free trapped people from heavy debris",
       "originTrait": "Protector",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: free trapped people from heavy debris. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: free trapped people from heavy debris. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "rescue-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Smith’s Strength",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-master-smith-s-strength.webp",
     "system": {
       "key": "attribute-mig-master-smith-s-strength",
       "talentKind": "mastery",
       "talentAttribute": "MIG",
       "talentScope": "perform demanding manual forge work",
       "originTrait": "Artisan",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform demanding manual forge work. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform demanding manual forge work. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "craft-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Enduring Laborer",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-mig-enduring-laborer.webp",
     "system": {
       "key": "attribute-mig-enduring-laborer",
       "talentKind": "mastery",
       "talentAttribute": "MIG",
       "talentScope": "complete demanding heavy labor",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete demanding heavy labor. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete demanding heavy labor. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Balance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-balance.webp",
     "system": {
       "key": "attribute-agi-balance",
       "talentKind": "specialization",
@@ -210,7 +264,7 @@
   {
     "name": "Fine Manipulation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-fine-manipulation.webp",
     "system": {
       "key": "attribute-agi-fine-manipulation",
       "talentKind": "specialization",
@@ -223,7 +277,7 @@
   {
     "name": "Careful Footwork",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-careful-footwork.webp",
     "system": {
       "key": "attribute-agi-careful-footwork",
       "talentKind": "specialization",
@@ -236,7 +290,7 @@
   {
     "name": "Coordination",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-coordination.webp",
     "system": {
       "key": "attribute-agi-coordination",
       "talentKind": "specialization",
@@ -249,85 +303,121 @@
   {
     "name": "Quiet Footsteps",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-quiet-footsteps.webp",
     "system": {
       "key": "attribute-agi-quiet-footsteps",
       "talentKind": "specialization",
       "talentAttribute": "AGI",
       "talentScope": "move unnoticed in a noncombat scene",
       "originTrait": "Quiet Step",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: move unnoticed in a noncombat scene. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: move unnoticed in a noncombat scene. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "stealth-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Acrobatic Control",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-acrobatic-control.webp",
     "system": {
       "key": "attribute-agi-acrobatic-control",
       "talentKind": "specialization",
       "talentAttribute": "AGI",
       "talentScope": "perform a difficult acrobatic maneuver",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform a difficult acrobatic maneuver. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform a difficult acrobatic maneuver. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Disassembly",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-disassembly.webp",
     "system": {
       "key": "attribute-agi-disassembly",
       "talentKind": "specialization",
       "talentAttribute": "AGI",
       "talentScope": "remove delicate mechanical components",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: remove delicate mechanical components. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: remove delicate mechanical components. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Escape Artist",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-escape-artist.webp",
     "system": {
       "key": "attribute-agi-escape-artist",
       "talentKind": "specialization",
       "talentAttribute": "AGI",
       "talentScope": "slip ordinary restraints outside combat",
       "originTrait": "Infiltrator",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: slip ordinary restraints outside combat. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: slip ordinary restraints outside combat. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "infiltration",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Stage Precision",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-stage-precision.webp",
     "system": {
       "key": "attribute-agi-stage-precision",
       "talentKind": "specialization",
       "talentAttribute": "AGI",
       "talentScope": "perform exacting choreography",
       "originTrait": "Adaptable",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform exacting choreography. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform exacting choreography. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "adaptability",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Rapid Hands",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-rapid-hands.webp",
     "system": {
       "key": "attribute-agi-rapid-hands",
       "talentKind": "specialization",
       "talentAttribute": "AGI",
       "talentScope": "complete a delicate timed manual task",
       "originTrait": "Quick Reflexes",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete a delicate timed manual task. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete a delicate timed manual task. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "quick-reflexes",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Balance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-master-balance.webp",
     "system": {
       "key": "attribute-agi-master-balance",
       "talentKind": "mastery",
@@ -340,7 +430,7 @@
   {
     "name": "Master Dexterity",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-master-dexterity.webp",
     "system": {
       "key": "attribute-agi-master-dexterity",
       "talentKind": "mastery",
@@ -353,46 +443,64 @@
   {
     "name": "Silent Passage",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-silent-passage.webp",
     "system": {
       "key": "attribute-agi-silent-passage",
       "talentKind": "mastery",
       "talentAttribute": "AGI",
       "talentScope": "traverse a quiet area undetected outside combat",
       "originTrait": "Quiet Step",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: traverse a quiet area undetected outside combat. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: traverse a quiet area undetected outside combat. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "stealth-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Acrobatic Virtuoso",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-acrobatic-virtuoso.webp",
     "system": {
       "key": "attribute-agi-acrobatic-virtuoso",
       "talentKind": "mastery",
       "talentAttribute": "AGI",
       "talentScope": "perform an elaborate acrobatic routine",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform an elaborate acrobatic routine. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform an elaborate acrobatic routine. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Precision Technician",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-agi-precision-technician.webp",
     "system": {
       "key": "attribute-agi-precision-technician",
       "talentKind": "mastery",
       "talentAttribute": "AGI",
       "talentScope": "handle delicate devices without damage",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: handle delicate devices without damage. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: handle delicate devices without damage. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Long March",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-long-march.webp",
     "system": {
       "key": "attribute-end-long-march",
       "talentKind": "specialization",
@@ -405,7 +513,7 @@
   {
     "name": "Weather Tolerance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-weather-tolerance.webp",
     "system": {
       "key": "attribute-end-weather-tolerance",
       "talentKind": "specialization",
@@ -418,7 +526,7 @@
   {
     "name": "Breath Control",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-breath-control.webp",
     "system": {
       "key": "attribute-end-breath-control",
       "talentKind": "specialization",
@@ -431,7 +539,7 @@
   {
     "name": "Sustained Work",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-sustained-work.webp",
     "system": {
       "key": "attribute-end-sustained-work",
       "talentKind": "specialization",
@@ -444,85 +552,121 @@
   {
     "name": "Wilderness Hardiness",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-wilderness-hardiness.webp",
     "system": {
       "key": "attribute-end-wilderness-hardiness",
       "talentKind": "specialization",
       "talentAttribute": "END",
       "talentScope": "endure scarcity during an expedition",
       "originTrait": "Survivor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: endure scarcity during an expedition. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: endure scarcity during an expedition. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "survival-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Steady Recovery",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-steady-recovery.webp",
     "system": {
       "key": "attribute-end-steady-recovery",
       "talentKind": "specialization",
       "talentAttribute": "END",
       "talentScope": "maintain an ordinary rehabilitation routine; not a healing roll",
       "originTrait": "Disciplined",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: maintain an ordinary rehabilitation routine; not a healing roll. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: maintain an ordinary rehabilitation routine; not a healing roll. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "disciplined-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Rescue Stamina",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-rescue-stamina.webp",
     "system": {
       "key": "attribute-end-rescue-stamina",
       "talentKind": "specialization",
       "talentAttribute": "END",
       "talentScope": "sustain a search and rescue task",
       "originTrait": "Protector",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: sustain a search and rescue task. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: sustain a search and rescue task. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "rescue-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Physical Discipline",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-physical-discipline.webp",
     "system": {
       "key": "attribute-end-physical-discipline",
       "talentKind": "specialization",
       "talentAttribute": "END",
       "talentScope": "complete a demanding training drill",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete a demanding training drill. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete a demanding training drill. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Environmental Adaptation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-environmental-adaptation.webp",
     "system": {
       "key": "attribute-end-environmental-adaptation",
       "talentKind": "specialization",
       "talentAttribute": "END",
       "talentScope": "function through unusual ordinary conditions",
       "originTrait": "Adaptable",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: function through unusual ordinary conditions. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: function through unusual ordinary conditions. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "adaptability",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Patient Watch",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-patient-watch.webp",
     "system": {
       "key": "attribute-end-patient-watch",
       "talentKind": "specialization",
       "talentAttribute": "END",
       "talentScope": "stay awake on a long noncombat watch",
       "originTrait": "Alertness",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: stay awake on a long noncombat watch. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: stay awake on a long noncombat watch. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "alertness",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Endurance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-master-endurance.webp",
     "system": {
       "key": "attribute-end-master-endurance",
       "talentKind": "mastery",
@@ -535,7 +679,7 @@
   {
     "name": "Unwavering Stamina",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-unwavering-stamina.webp",
     "system": {
       "key": "attribute-end-unwavering-stamina",
       "talentKind": "mastery",
@@ -548,46 +692,64 @@
   {
     "name": "Wilderness Veteran",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-wilderness-veteran.webp",
     "system": {
       "key": "attribute-end-wilderness-veteran",
       "talentKind": "mastery",
       "talentAttribute": "END",
       "talentScope": "endure prolonged environmental hardship",
       "originTrait": "Survivor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: endure prolonged environmental hardship. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: endure prolonged environmental hardship. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "survival-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Rescue Endurance",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-rescue-endurance.webp",
     "system": {
       "key": "attribute-end-rescue-endurance",
       "talentKind": "mastery",
       "talentAttribute": "END",
       "talentScope": "complete an extended rescue operation",
       "originTrait": "Protector",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete an extended rescue operation. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete an extended rescue operation. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "rescue-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Disciplined Conditioning",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-end-disciplined-conditioning.webp",
     "system": {
       "key": "attribute-end-disciplined-conditioning",
       "talentKind": "mastery",
       "talentAttribute": "END",
       "talentScope": "complete an extraordinary mundane conditioning challenge",
       "originTrait": "Disciplined",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete an extraordinary mundane conditioning challenge. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete an extraordinary mundane conditioning challenge. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "disciplined-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Pattern Recognition",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-pattern-recognition.webp",
     "system": {
       "key": "attribute-rea-pattern-recognition",
       "talentKind": "specialization",
@@ -600,7 +762,7 @@
   {
     "name": "Logical Deduction",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-logical-deduction.webp",
     "system": {
       "key": "attribute-rea-logical-deduction",
       "talentKind": "specialization",
@@ -613,7 +775,7 @@
   {
     "name": "Planning",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-planning.webp",
     "system": {
       "key": "attribute-rea-planning",
       "talentKind": "specialization",
@@ -626,7 +788,7 @@
   {
     "name": "Technical Reading",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-technical-reading.webp",
     "system": {
       "key": "attribute-rea-technical-reading",
       "talentKind": "specialization",
@@ -639,85 +801,121 @@
   {
     "name": "Arcane Theory",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-arcane-theory.webp",
     "system": {
       "key": "attribute-rea-arcane-theory",
       "talentKind": "specialization",
       "talentAttribute": "REA",
       "talentScope": "interpret theoretical notes without casting",
       "originTrait": "Arcane Study",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret theoretical notes without casting. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret theoretical notes without casting. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "arcane-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Mechanical Analysis",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-mechanical-analysis.webp",
     "system": {
       "key": "attribute-rea-mechanical-analysis",
       "talentKind": "specialization",
       "talentAttribute": "REA",
       "talentScope": "diagnose a mundane mechanism",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: diagnose a mundane mechanism. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: diagnose a mundane mechanism. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Historical Research",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-historical-research.webp",
     "system": {
       "key": "attribute-rea-historical-research",
       "talentKind": "specialization",
       "talentAttribute": "REA",
       "talentScope": "reconstruct a documented history",
       "originTrait": "Scholar of Secrets",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: reconstruct a documented history. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: reconstruct a documented history. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "research-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Medical Study",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-medical-study.webp",
     "system": {
       "key": "attribute-rea-medical-study",
       "talentKind": "specialization",
       "talentAttribute": "REA",
       "talentScope": "interpret medical records without treatment",
       "originTrait": "Field Medicine",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret medical records without treatment. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret medical records without treatment. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "medical-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Inventive Design",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-inventive-design.webp",
     "system": {
       "key": "attribute-rea-inventive-design",
       "talentKind": "specialization",
       "talentAttribute": "REA",
       "talentScope": "draft a new mundane device",
       "originTrait": "Inventor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: draft a new mundane device. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: draft a new mundane device. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "invention",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Financial Analysis",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-financial-analysis.webp",
     "system": {
       "key": "attribute-rea-financial-analysis",
       "talentKind": "specialization",
       "talentAttribute": "REA",
       "talentScope": "assess ledgers and material resources",
       "originTrait": "Resourceful",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: assess ledgers and material resources. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: assess ledgers and material resources. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "resourcefulness",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Logician",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-master-logician.webp",
     "system": {
       "key": "attribute-rea-master-logician",
       "talentKind": "mastery",
@@ -730,7 +928,7 @@
   {
     "name": "Strategic Planner",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-strategic-planner.webp",
     "system": {
       "key": "attribute-rea-strategic-planner",
       "talentKind": "mastery",
@@ -743,46 +941,64 @@
   {
     "name": "Master Researcher",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-master-researcher.webp",
     "system": {
       "key": "attribute-rea-master-researcher",
       "talentKind": "mastery",
       "talentAttribute": "REA",
       "talentScope": "synthesize scattered written sources",
       "originTrait": "Scholar of Secrets",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: synthesize scattered written sources. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: synthesize scattered written sources. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "research-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Engineer",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-master-engineer.webp",
     "system": {
       "key": "attribute-rea-master-engineer",
       "talentKind": "mastery",
       "talentAttribute": "REA",
       "talentScope": "diagnose a complex ordinary device",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: diagnose a complex ordinary device. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: diagnose a complex ordinary device. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Theorist",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-rea-master-theorist.webp",
     "system": {
       "key": "attribute-rea-master-theorist",
       "talentKind": "mastery",
       "talentAttribute": "REA",
       "talentScope": "interpret advanced extraordinary theory without using powers",
       "originTrait": "Arcane Study",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret advanced extraordinary theory without using powers. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret advanced extraordinary theory without using powers. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "arcane-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Detail Spotting",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-detail-spotting.webp",
     "system": {
       "key": "attribute-awa-detail-spotting",
       "talentKind": "specialization",
@@ -795,7 +1011,7 @@
   {
     "name": "Spatial Orientation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-spatial-orientation.webp",
     "system": {
       "key": "attribute-awa-spatial-orientation",
       "talentKind": "specialization",
@@ -808,7 +1024,7 @@
   {
     "name": "Listening",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-listening.webp",
     "system": {
       "key": "attribute-awa-listening",
       "talentKind": "specialization",
@@ -821,7 +1037,7 @@
   {
     "name": "Observation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-observation.webp",
     "system": {
       "key": "attribute-awa-observation",
       "talentKind": "specialization",
@@ -834,85 +1050,121 @@
   {
     "name": "Trail Reading",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-trail-reading.webp",
     "system": {
       "key": "attribute-awa-trail-reading",
       "talentKind": "specialization",
       "talentAttribute": "AWA",
       "talentScope": "follow environmental signs outside combat",
       "originTrait": "Trailblazer",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: follow environmental signs outside combat. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: follow environmental signs outside combat. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "trail-reading",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Evidence Recognition",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-evidence-recognition.webp",
     "system": {
       "key": "attribute-awa-evidence-recognition",
       "talentKind": "specialization",
       "talentAttribute": "AWA",
       "talentScope": "notice meaningful forensic details",
       "originTrait": "Investigator",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice meaningful forensic details. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice meaningful forensic details. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "investigation",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Animal Observation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-animal-observation.webp",
     "system": {
       "key": "attribute-awa-animal-observation",
       "talentKind": "specialization",
       "talentAttribute": "AWA",
       "talentScope": "interpret observable animal behavior",
       "originTrait": "Animal Affinity",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret observable animal behavior. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret observable animal behavior. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "animal-affinity",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Environmental Watch",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-environmental-watch.webp",
     "system": {
       "key": "attribute-awa-environmental-watch",
       "talentKind": "specialization",
       "talentAttribute": "AWA",
       "talentScope": "notice developing mundane hazards",
       "originTrait": "Alertness",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice developing mundane hazards. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice developing mundane hazards. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "alertness",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Social Signals",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-social-signals.webp",
     "system": {
       "key": "attribute-awa-social-signals",
       "talentKind": "specialization",
       "talentAttribute": "AWA",
       "talentScope": "notice subtle visible body-language cues",
       "originTrait": "Social Insight",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice subtle visible body-language cues. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice subtle visible body-language cues. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "social-insight",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Wilderness Signs",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-wilderness-signs.webp",
     "system": {
       "key": "attribute-awa-wilderness-signs",
       "talentKind": "specialization",
       "talentAttribute": "AWA",
       "talentScope": "identify environmental patterns",
       "originTrait": "Survivor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: identify environmental patterns. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: identify environmental patterns. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "survival-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Observer",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-master-observer.webp",
     "system": {
       "key": "attribute-awa-master-observer",
       "talentKind": "mastery",
@@ -925,7 +1177,7 @@
   {
     "name": "Master Orientation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-master-orientation.webp",
     "system": {
       "key": "attribute-awa-master-orientation",
       "talentKind": "mastery",
@@ -938,46 +1190,64 @@
   {
     "name": "Master Tracker",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-master-tracker.webp",
     "system": {
       "key": "attribute-awa-master-tracker",
       "talentKind": "mastery",
       "talentAttribute": "AWA",
       "talentScope": "interpret complex traces outside combat",
       "originTrait": "Trailblazer",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret complex traces outside combat. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret complex traces outside combat. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "trail-reading",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Forensic Eye",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-forensic-eye.webp",
     "system": {
       "key": "attribute-awa-forensic-eye",
       "talentKind": "mastery",
       "talentAttribute": "AWA",
       "talentScope": "notice minute mundane evidence",
       "originTrait": "Investigator",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice minute mundane evidence. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice minute mundane evidence. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "investigation",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Wilderness Sentinel",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-awa-wilderness-sentinel.webp",
     "system": {
       "key": "attribute-awa-wilderness-sentinel",
       "talentKind": "mastery",
       "talentAttribute": "AWA",
       "talentScope": "identify subtle environmental warning signs",
       "originTrait": "Alertness",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: identify subtle environmental warning signs. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: identify subtle environmental warning signs. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "alertness",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Clear Expression",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-clear-expression.webp",
     "system": {
       "key": "attribute-pre-clear-expression",
       "talentKind": "specialization",
@@ -990,7 +1260,7 @@
   {
     "name": "Steady Composure",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-steady-composure.webp",
     "system": {
       "key": "attribute-pre-steady-composure",
       "talentKind": "specialization",
@@ -1003,7 +1273,7 @@
   {
     "name": "Public Speaking",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-public-speaking.webp",
     "system": {
       "key": "attribute-pre-public-speaking",
       "talentKind": "specialization",
@@ -1016,7 +1286,7 @@
   {
     "name": "Courtesy",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-courtesy.webp",
     "system": {
       "key": "attribute-pre-courtesy",
       "talentKind": "specialization",
@@ -1029,85 +1299,121 @@
   {
     "name": "Negotiation Preparation",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-negotiation-preparation.webp",
     "system": {
       "key": "attribute-pre-negotiation-preparation",
       "talentKind": "specialization",
       "talentAttribute": "PRE",
       "talentScope": "prepare a proposal without opposing a person",
       "originTrait": "Diplomat",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: prepare a proposal without opposing a person. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: prepare a proposal without opposing a person. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "diplomacy",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Community Outreach",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-community-outreach.webp",
     "system": {
       "key": "attribute-pre-community-outreach",
       "talentKind": "specialization",
       "talentAttribute": "PRE",
       "talentScope": "organize a cooperative community activity",
       "originTrait": "Community Builder",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: organize a cooperative community activity. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: organize a cooperative community activity. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "community-building",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Inspiring Example",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-inspiring-example.webp",
     "system": {
       "key": "attribute-pre-inspiring-example",
       "talentKind": "specialization",
       "talentAttribute": "PRE",
       "talentScope": "deliver encouragement without an opposed check or power",
       "originTrait": "Leader",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: deliver encouragement without an opposed check or power. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: deliver encouragement without an opposed check or power. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "leadership",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Performance Presence",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-performance-presence.webp",
     "system": {
       "key": "attribute-pre-performance-presence",
       "talentKind": "specialization",
       "talentAttribute": "PRE",
       "talentScope": "deliver an unopposed artistic performance",
       "originTrait": "Adaptable",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: deliver an unopposed artistic performance. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: deliver an unopposed artistic performance. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "adaptability",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Animal Rapport",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-animal-rapport.webp",
     "system": {
       "key": "attribute-pre-animal-rapport",
       "talentKind": "specialization",
       "talentAttribute": "PRE",
       "talentScope": "approach a cooperative animal calmly",
       "originTrait": "Animal Affinity",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: approach a cooperative animal calmly. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: approach a cooperative animal calmly. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "animal-affinity",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Compassionate Listening",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-compassionate-listening.webp",
     "system": {
       "key": "attribute-pre-compassionate-listening",
       "talentKind": "specialization",
       "talentAttribute": "PRE",
       "talentScope": "listen supportively without a healing check",
       "originTrait": "Empath",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: listen supportively without a healing check. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: listen supportively without a healing check. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "empathy",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Orator",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-master-orator.webp",
     "system": {
       "key": "attribute-pre-master-orator",
       "talentKind": "mastery",
@@ -1120,7 +1426,7 @@
   {
     "name": "Master Communicator",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-master-communicator.webp",
     "system": {
       "key": "attribute-pre-master-communicator",
       "talentKind": "mastery",
@@ -1133,40 +1439,58 @@
   {
     "name": "Community Luminary",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-community-luminary.webp",
     "system": {
       "key": "attribute-pre-community-luminary",
       "talentKind": "mastery",
       "talentAttribute": "PRE",
       "talentScope": "organize a difficult cooperative community event",
       "originTrait": "Community Builder",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: organize a difficult cooperative community event. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: organize a difficult cooperative community event. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "community-building",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Master Diplomat",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-master-diplomat.webp",
     "system": {
       "key": "attribute-pre-master-diplomat",
       "talentKind": "mastery",
       "talentAttribute": "PRE",
       "talentScope": "prepare a complex diplomatic proposal, not an opposed negotiation",
       "originTrait": "Diplomat",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: prepare a complex diplomatic proposal, not an opposed negotiation. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: prepare a complex diplomatic proposal, not an opposed negotiation. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "diplomacy",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
     "name": "Inspiring Mentor",
     "type": "attributeTalent",
-    "img": "icons/svg/book.svg",
+    "img": "systems/deedforged/assets/icons/attribute-talent/attribute-pre-inspiring-mentor.webp",
     "system": {
       "key": "attribute-pre-inspiring-mentor",
       "talentKind": "mastery",
       "talentAttribute": "PRE",
       "talentScope": "guide a cooperative group in a demanding mundane task",
       "originTrait": "Leader",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: guide a cooperative group in a demanding mundane task. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: guide a cooperative group in a demanding mundane task. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "leadership",
+        "any": "",
+        "none": ""
+      }
     }
   }
 ]

@@ -1,12 +1,43 @@
 # Deedforged changelog
 
-**Kurt Palmer · Through 0.5.0 · December 31, 2026**
+**Kurt Palmer · Through 0.5.0 · January 1, 2027**
 
 This history covers the tabletop rules, Foundry VTT system, books and adventures. Private builds and draft decisions are labeled where documented. Later entries supersede earlier rules. The latest Foundry compatibility target is **14.371**.
 
 [0.5 series](#05-series) · [0.4 series](#04-series) · [0.3 series](#03-series) · [Early development](#early-development) · [Verification](#verification)
 
 ## 0.5 series
+
+### Unreleased — Mechanical capability tags (playtest)
+
+*January 1, 2027 · Foundry VTT v14 · feature/mechanical-tags-prerequisites*
+
+- Introduced stable, extensible mechanical capability tags on Origin Traits, with all/any/excluded tag prerequisites for powers, specializations and Attribute talents. Custom origin labels no longer determine access.
+- Audited all 183 existing powers; converted 44 named power prerequisites, 29 specialization prerequisites and 54 Attribute talent prerequisites, and gated six additional genuine form-changing examples. Updated four native compendiums and preserved all original document IDs.
+- Beast Shape now requires shapeshifting, not Natural Weapons. Added a universal Shapeshifting trait; natural weapons can be tagged independently. Broadened Rapid Ascent, Adaptive Skin and the three stock elemental/force magic templates to suitable alternate capabilities.
+- Character creation saves approved trait-reference bindings; campaign trait management supports GM-approved tags. Legacy access retains learned use and Marks but pauses new learning and advancement. Older custom name-based gates remain compatible until explicitly revised.
+- Regression review: synchronized 31 expansion templates and preserved 18 authored hero grants across eight adventures plus two duplicate standalone hero grants. Older learned copies use their own original prerequisite for compatibility, not an assumed stock label. Preserved legacy-only actor imports and refreshed the approved trait-source cache without retaining deleted references.
+- Added the full power audit and developer data contract in docs; no change to published releases or live worlds. Live copied-world testing and integration with the character-sheet branch are still required.
+
+
+### Unreleased — Artwork and Token Framing Update
+
+*January 1, 2027 · Foundry VTT v14*
+
+- Added 200 original AI-assisted illustrations: 17 ancestries, 16 backgrounds, 55 origin traits, 90 Attribute specializations and masteries, and 22 equipment kits.
+- Reviewed 1,176 existing raster assets and corrected 174: 16 bestiary tokens, five pregenerated hero tokens, seven expansion creature tokens (including the Marsh Hound), 92 themed character tokens, 18 starter-adventure assets, and 36 other adventure assets.
+- Reframed cropped heads, ears, horns, hats and hair, repaired split/mismatched adventure art, and preserved original token dimensions and transparent corners. Existing intentionally symbolic catalog icons remain.
+- Updated five stock compendiums and their applicable source data; corrected eight creature-reference skill icon paths. Existing document IDs, rules and statistics are unchanged.
+- Rechecked artwork paths, image decoding and round token transparency; reopened and compared the rebuilt LevelDB stock compendiums against the originals. Live Foundry copied-world testing remains outstanding. This is a source update, not a new packaged release.
+
+### Unreleased — Medium and Heavy Armor Revision
+
+*December 31, 2026 · Foundry VTT v14*
+
+- Medium and heavy armor no longer remove dice from Agility checks. One effective Agility Attribute die steps down (the smaller if two, exactly one if tied): d10 → d8 → d6 → d4 → RP (d4−1). Already-RP Agility rolls d4−2.
+- Applies automatically to checks, attacks, defenses, initiative and encounter simulations. Skill/equipment dice, earned ranks, Marks, and injury/condition removals are unchanged.
+- Medium armor retains Armor 2 and heavy armor Armor 3; heavy armor also retains −5 ft Stride (minimum 5 ft).
+- Armor explanations, the Starter Rules and Universal Core playtest PDFs have been revised. This source revision is not a new packaged Foundry release.
 
 ### 0.5.0 — Unified Skill Dice and Customizable Themes
 

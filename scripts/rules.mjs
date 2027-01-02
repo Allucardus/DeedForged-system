@@ -21,7 +21,16 @@ export function gainHealthMark(marks,track){
  return {marks:next,increase,max:track.max+increase,value:track.value>0?Math.min(track.max+increase,track.value+increase):0};
 }
 export const die=(r,label="")=>({rank:clamp(r,0,4),label,sides:[4,4,6,8,10][clamp(r,0,4)]});
-export const rpAdjustment=d=>d.rank===0?-1:0;
+// Armor changes only the effective Agility Attribute die, never training or pool size.
+export function armorAgilityDice(dice,stat,armor){
+ if(stat!=="AGI"||!["medium","heavy"].includes(armor)||!dice.length)return dice;
+ const result=dice.slice(),index=dice.reduce((best,d,i)=>d.rank<=dice[best].rank?i:best,0),d=dice[index];
+ const label=d.label+" (armor)";
+ result[index]=d.rank===0?{...d,label,armorRP:true}:die(d.rank-1,label);
+ return result;
+}
+export const rpAdjustment=d=>d.rank===0?(d.armorRP?-2:-1):0;
+export const dieLabel=d=>d.rank===0&&d.armorRP?"RP (d4−2)":DICE[d.rank];
 export const dieFace=d=>d.value+rpAdjustment(d);
 export const threshold=(d,cr)=>cr;
 // Natural matching trained dice are grouped independently per retained target pool.
