@@ -77,6 +77,6 @@ test("Native origin packs have valid Items and resolve all trait references",asy
  Object.assign(actor.system,{originTrait3:"Alertness",originSource3:"universal",originTrait4:"Athletic Training",originSource4:"universal"});
  assert.match(actorState(actor,entries).issue(keen),/slots/);
  packs.get("deedforged.ancestries").visible=false;
- assert.equal((await loadBrowserOrigins(packs)).length,71);
+ assert.equal((await loadBrowserOrigins(packs)).length,72);
  }finally{await rm(temp,{recursive:true,force:true});}
 });
