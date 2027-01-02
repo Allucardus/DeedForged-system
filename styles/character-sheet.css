@@ -566,7 +566,7 @@
 }
 .df-actor .df-profile-grid {
   display:grid;
-  grid-template-columns:minmax(0,1.12fr) repeat(2,minmax(0,1fr));
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.98fr) minmax(0,1.1fr);
   height:100%;
   gap:10px;
 }
@@ -638,16 +638,11 @@
 .df-actor .df-id-languages span {background:var(--play-raised);padding:3px 7px;border-radius:4px}
 .df-actor .df-id-study {display:grid;grid-template-columns:1fr auto;gap:3px}
 .df-actor .df-id-study progress {grid-column:1/-1;width:100%;height:8px;accent-color:var(--play-mint)}
-.df-actor .df-id-panel dl {display:grid;gap:9px;margin:0;padding:10px}
+.df-actor .df-id-panel dl {display:grid;margin:0}
 .df-actor .df-id-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
 .df-actor .df-id-facts .df-id-wide {grid-column:1/-1}
 .df-actor .df-id-panel dt {color:var(--play-gold);font-size:12px;font-weight:600}
-.df-actor .df-id-panel dd {margin:2px 0 0;white-space:pre-wrap}
-.df-actor .df-id-values div {display:grid;grid-template-columns:55px minmax(0,1fr);align-items:baseline}
-.df-actor .df-id-story {padding:9px 10px;line-height:1.5}
-.df-actor .df-id-story > :first-child {margin-top:0}
-.df-actor .df-id-story > :last-child {margin-bottom:0}
-.df-actor .df-id-story pre {white-space:pre-wrap}
+.df-actor .df-id-panel dd {white-space:pre-wrap}
 @container df-pane (max-width:709px) {
   .df-actor .df-identity-tab {flex:none}
   .df-actor .df-profile-grid {height:auto;grid-template-columns:1fr 1fr;align-items:start}
@@ -1038,3 +1033,53 @@
 }
 .df-actor .df-trait-tags i {color:var(--play-mint)}
 .df-actor .df-id-legacy .df-trait-tags i {color:var(--play-gold)}
+
+/* Separate the trait actions from the tags that describe the character. */
+.df-actor .df-id-trait .df-id-content {gap:5px;padding:4px 7px 7px}
+.df-actor .df-trait-tools {display:flex;gap:5px;flex-wrap:wrap}
+.df-actor .df-trait-tools:not(:has(button)) {display:none}
+.df-actor .df-identity-tab .df-trait-tools button {
+  display:grid;place-items:center;width:32px;min-height:29px;padding:3px;
+}
+.df-actor .df-trait-tools i {margin:0;color:var(--play-gold)}
+.df-actor .df-trait-tools button[data-transition="retire"] {margin-inline-start:auto}
+.df-actor .df-identity-tab :is(summary,button):focus-visible {
+  outline:2px solid var(--play-gold);outline-offset:1px;
+}
+.df-actor .df-id-biography {white-space:pre-wrap;line-height:1.45}
+
+/* Short facts stay together. Longer values can wrap without truncation. */
+.df-actor .df-id-panel dl {padding:7px 9px;gap:5px 9px;line-height:1.32}
+.df-actor .df-id-panel dl div {display:block;min-width:0}
+.df-actor .df-id-panel dl :is(dt,dd) {display:inline;margin:0}
+.df-actor .df-id-panel dt::after {content:": ";white-space:pre}
+.df-actor .df-identity-tab .df-profile-column {gap:7px}
+.df-actor .df-story-block :is(h2,h3) {flex-wrap:wrap}
+.df-actor .df-background-panel h3 {
+  display:flex;align-items:center;gap:5px;border:none;margin:0;padding:4px 8px 2px;
+  font:600 13px/1.25 var(--df-theme-body,system-ui,sans-serif);color:var(--play-gold)
+}
+.df-actor .df-background-panel .df-story-block + .df-story-block {border-top:1px solid var(--play-edge)}
+.df-actor .df-story-block button[data-action="readStory"] {
+  margin-inline-start:auto;padding:2px 4px;color:var(--play-gold);
+  background:transparent;border-color:transparent;font-size:12px
+}
+.df-actor .df-story-block button[hidden] {display:none}
+.df-actor .df-story-block button[data-action="editStory"] {margin-inline-start:auto}
+.df-actor .df-story-block button:not([hidden]) + button[data-action="editStory"] {margin-inline-start:0}
+.df-actor .df-story-block > small {display:block;margin:5px 9px 8px}
+.df-actor .df-story-preview {
+  margin:3px 9px 7px;line-height:1.32;overflow:hidden;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+}
+.df-story-reader {
+  padding:1em 1.25em;max-height:65vh;overflow:auto;overflow-wrap:anywhere;
+  background:var(--df-theme-background);color:var(--df-theme-text);
+  font:normal 16px/1.6 var(--df-theme-body,system-ui,sans-serif);
+}
+.df-story-reader :is(h1,h2,h3,h4,h5,h6) {color:var(--df-theme-accent);font-family:var(--df-theme-heading,Georgia,serif)}
+.df-story-reader p {margin:0 0 .85em}
+.df-story-reader pre {white-space:pre-wrap}
+.df-actor .df-background-panel .df-story-preview {margin-block:1px 5px}
+.df-actor .df-background-panel h3 {padding-block:3px 1px}
+.df-actor .df-identity-tab .df-id-values {line-height:1.3;gap:4px}

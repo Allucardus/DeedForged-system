@@ -1,8 +1,9 @@
+import {applyTheme} from "./themes.mjs";
 import * as E from "./engine.mjs";
 import {GOALS} from "./character-goals.mjs";
 import {ancestryName, identityKey, startingLanguages, knownLanguages, LANGUAGE_MARKS} from "./identity.mjs";
 
-const physical = {age:"Age",pronouns:"Pronouns",height:"Height",weight:"Weight",eyes:"Eye Color",hair:"Hair Color",features:"Distinguishing Features"};
+const physical = {age:"Age",pronouns:"Pronouns",height:"Height",weight:"Weight",eyes:"Eyes",hair:"Hair",features:"Distinguishing Features"};
 const values = {ideals:"Ideals",bonds:"Bonds",flaws:"Flaws"};
 const stories = {appearance:"Appearance",personality:"Personality",history:"Origin Story",motivations:"Motivations"};
 const goalPack = "world.deedforged-personal-goals";
@@ -27,6 +28,47 @@ export function safeStory(html) {
   return tag==="br" || tag==="hr" ? "<"+tag+">" : "<"+tag+">"+text+"</"+tag+">";
  }
  return Array.from(source.content.childNodes,render).join("");
+}
+
+// Preserve paragraph breaks as spaces in the preview. The reader uses
+// the original formatted story, cleaned by the same filter as the editor.
+function narrative(key, value){
+ const html = safeStory(value);
+ const label = stories[key];
+ if(!html)return {key,label,preview:""};
+ const copy = document.createElement("template");
+ copy.innerHTML = html.replace(/<br>|<\/(p|div|li|h[1-6]|blockquote|pre)>/g,"$& ");
+ return {key,label,preview:copy.content.textContent.replace(/\s+/g," ").trim()};
+}
+
+// A hidden tab has no width. Measure again when it opens or resizes.
+export function watchPreviews(root){
+ const rows = root.querySelectorAll(".df-story-preview");
+ if(!rows.length || typeof ResizeObserver === "undefined")return;
+ const observer = new ResizeObserver(entries=>{
+  for(const {target} of entries){
+   if(!target.clientWidth)continue;
+   const button = target.parentElement.querySelector('[data-action="readStory"]');
+   if(button)button.hidden = target.scrollHeight <= target.clientHeight + 1;
+  }
+ });
+ for(const row of rows)observer.observe(row);
+ return observer;
+}
+
+export async function readStory(actor,key){
+ if(!Object.hasOwn(stories,key))throw Error("Unknown narrative field.");
+ const html = safeStory(readProfile(actor)[key]);
+ if(!html)return;
+ const buttons = [{action:"close",label:"Close",default:true,callback:()=>false}];
+ if(actor.isOwner)buttons.push({action:"edit",label:"Edit",callback:()=>true});
+ const edit = await foundry.applications.api.DialogV2.wait({
+  window:{title:stories[key]+" · "+actor.name,resizable:true},
+  position:{width:Math.min(640, window.innerWidth-32)},
+  content:'<article class="df-story-reader" tabindex="0">'+html+'</article>',
+  buttons,rejectClose:false,render:(_event,dialog)=>applyTheme(dialog.element)
+ });
+ if(edit===true && actor.isOwner)await editStory(actor,key);
 }
 
 export function languageRows(system){
@@ -83,7 +125,7 @@ export function identityContext(actor,traits){
    typeof api?.setTraitTags === "function");
  }
  const icons={personality:"fa-masks-theater",history:"fa-book-open",motivations:"fa-compass"};
- const story=key=>({key,label:stories[key],icon:icons[key],html:safeStory(profile[key])});
+ const story=key=>({...narrative(key,profile[key]),icon:icons[key]});
  const goal=GOALS.find(g=>g.id===s.personalGoal?.id);
  const pack=game.packs?.get?.(goalPack);
  return {

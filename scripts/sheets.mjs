@@ -69,6 +69,7 @@ export async function editNamedNote(a,key=null){
 export async function popNote(a,key){const note=a.system.namedNotes?.[key];if(!note)throw Error("Note not found.");if(a.isOwner||game.user.isGM)return editNamedNote(a,key);return E.form(note.name,'<div class="df-note-reading">'+E.esc(note.text).replace(/\n/g,"<br>")+"</div>","Close");}
 const actorActions={
  editProfile:safe(async function(e,t){await IdentitySheet.editDescription(this.document,t.dataset.group)}),
+ readStory:safe(async function(e,t){await IdentitySheet.readStory(this.document,t.dataset.field)}),
  editStory:safe(async function(e,t){await IdentitySheet.editStory(this.document,t.dataset.field)}),
  readOrigin:safe(async function(e,t){await IdentitySheet.openReference(t.dataset.uuid)}),
  readGoal:safe(async function(){await IdentitySheet.readGoal(this.document)}),
@@ -361,6 +362,8 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
   const root=this.element?.querySelector?.(".df-actor-layout");if(!root)return;
   if(!rerender)this.rememberTabView();
   wireSidebar(root,game.user.id);
+  this.dfStoryObserver?.disconnect();
+  this.dfStoryObserver=IdentitySheet.watchPreviews(root);
   this.dfTab=showSheetSection(root,this.dfTab??"combat");
   if(!root.dataset.dfNavWired){
    root.dataset.dfNavWired="1";

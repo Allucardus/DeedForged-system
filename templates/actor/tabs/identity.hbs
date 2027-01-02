@@ -1,6 +1,6 @@
 <section class="df-identity-tab" data-df-tab="identity" hidden>
  <div class="df-profile-grid">
-  <div class="df-scroll df-profile-column" data-df-scroll-key="origins" role="region" aria-label="Origins and languages" tabindex="0">
+  <div class="df-scroll df-profile-column" data-df-scroll-key="origins" role="region" aria-label="Origins and traits" tabindex="0">
    <section class="df-id-panel">
     <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Origins</h2>
     {{#each identityView.origins}}
@@ -44,11 +44,13 @@
            {{else}}<small>No mechanical tags assigned.</small>{{/each}}
           </div>
          {{/if}}
-         {{#if canEditTags}}<button type="button" data-action="changeTrait" data-transition="tags" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Edit Tags</button>{{/if}}
-         {{#each refs}}<button type="button" data-action="readOrigin" data-uuid="{{uuid}}">Read Trait · {{source}}</button>{{/each}}
          {{#each links}}<small>{{name}}{{#if locked}} · Advancement paused{{/if}}</small>{{else}}<small>No linked entries learned.</small>{{/each}}
-         {{#if ../owner}}{{#if ../sys.starterChosen}}<button type="button" data-action="originPower" data-trait="{{name}}">Design Linked Power</button>{{/if}}{{/if}}
-         {{#if ../gm}}<button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="retire" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Move to Legacy</button>{{/if}}
+         <div class="df-trait-tools" role="group" aria-label="{{name}} controls">
+          {{#each refs}}<button type="button" title="Read Trait · {{../name}} · {{source}}" aria-label="Read Trait · {{../name}} · {{source}}" data-action="readOrigin" data-uuid="{{uuid}}"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>{{/each}}
+          {{#if canEditTags}}<button type="button" title="Edit Tags · {{name}}" aria-label="Edit Tags · {{name}}" data-action="changeTrait" data-transition="tags" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{/if}}><i class="fa-solid fa-tags" aria-hidden="true"></i></button>{{/if}}
+          {{#if ../owner}}{{#if ../sys.starterChosen}}<button type="button" title="Design Linked Power · {{name}}" aria-label="Design Linked Power · {{name}}" data-action="originPower" data-trait="{{name}}"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></button>{{/if}}{{/if}}
+          {{#if ../gm}}<button type="button" title="Move to Legacy · {{name}}" aria-label="Move to Legacy · {{name}}" data-action="changeTrait" data-trait="{{name}}" data-transition="retire" {{#if ../traitsPanel.inCombat}}disabled{{/if}}><i class="fa-solid fa-box-archive" aria-hidden="true"></i></button>{{/if}}
+         </div>
         </div>
        </details>
       {{else}}<small class="df-id-message">No active traits.</small>{{/each}}
@@ -67,10 +69,12 @@
            {{else}}<small>No mechanical tags assigned.</small>{{/each}}
           </div>
          {{/if}}
-         {{#if canEditTags}}<button type="button" data-action="changeTrait" data-transition="tags" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Edit Tags</button>{{/if}}
-         {{#each refs}}<button type="button" data-action="readOrigin" data-uuid="{{uuid}}">Read Trait · {{source}}</button>{{/each}}
          {{#each links}}<small>{{name}}{{#if locked}} · Advancement paused{{/if}}</small>{{else}}<small>No linked entries learned.</small>{{/each}}
-         {{#if ../gm}}<button type="button" data-action="changeTrait" data-transition="restore" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{else if ../traitsPanel.full}}disabled{{/if}}>Reactivate</button>{{/if}}
+         <div class="df-trait-tools" role="group" aria-label="{{name}} controls">
+          {{#each refs}}<button type="button" title="Read Trait · {{../name}} · {{source}}" aria-label="Read Trait · {{../name}} · {{source}}" data-action="readOrigin" data-uuid="{{uuid}}"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>{{/each}}
+          {{#if canEditTags}}<button type="button" title="Edit Tags · {{name}}" aria-label="Edit Tags · {{name}}" data-action="changeTrait" data-transition="tags" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{/if}}><i class="fa-solid fa-tags" aria-hidden="true"></i></button>{{/if}}
+          {{#if ../gm}}<button type="button" title="Reactivate · {{name}}" aria-label="Reactivate · {{name}}" data-action="changeTrait" data-transition="restore" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{else if ../traitsPanel.full}}disabled{{/if}}><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>{{/if}}
+         </div>
         </div>
        </details>
       {{else}}<small class="df-id-message">No Legacy traits yet.</small>{{/each}}
@@ -95,6 +99,23 @@
       </details>
 
    </section>
+  </div>
+  <div class="df-scroll df-profile-column" data-df-scroll-key="description" role="region" aria-label="Physical description and languages" tabindex="0">
+   <section class="df-id-panel">
+    <h2><i class="fa-solid fa-address-card"></i> Physical Description
+     {{#if owner}}<button type="button" data-action="editProfile" data-group="physical" title="Edit Physical Description" aria-label="Edit physical description"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>{{/if}}
+    </h2>
+    <dl class="df-id-facts">{{#each identityView.physical}}<div {{#if wide}}class="df-id-wide"{{/if}}><dt>{{label}}</dt><dd>{{#if value}}{{value}}{{else}}—{{/if}}</dd></div>{{/each}}</dl>
+   </section>
+   {{#with identityView.appearance}}
+    <section class="df-id-panel df-story-block">
+     <h2><i class="fa-solid fa-eye" aria-hidden="true"></i> {{label}}
+      {{#if preview}}<button type="button" data-action="readStory" data-field="{{key}}" aria-label="Read More · {{label}}" title="Read {{label}}">Read More</button>{{/if}}
+      {{#if ../owner}}<button type="button" data-action="editStory" data-field="{{key}}" aria-label="Edit {{label}}" title="Edit {{label}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>{{/if}}
+     </h2>
+     {{#if preview}}<div class="df-story-preview">{{preview}}</div>{{else}}<small>Nothing recorded yet.</small>{{/if}}
+    </section>
+   {{/with}}
    <section class="df-id-panel df-language-panel">
     <h2><i class="fa-solid fa-language"></i> Languages
      {{#if owner}}<button type="button" data-action="languagePractice" title="Record language practice">Practice</button>{{/if}}
@@ -114,29 +135,31 @@
      </div>
     </details>
    </section>
-  </div>
-  <div class="df-scroll df-profile-column" data-df-scroll-key="description" role="region" aria-label="Physical description" tabindex="0">
-   <section class="df-id-panel">
-    <h2><i class="fa-solid fa-address-card"></i> Description
-     {{#if owner}}<button type="button" data-action="editProfile" data-group="physical" aria-label="Edit physical description"><i class="fa-solid fa-pen"></i> Edit</button>{{/if}}
-    </h2>
-    <dl class="df-id-facts">{{#each identityView.physical}}<div {{#if wide}}class="df-id-wide"{{/if}}><dt>{{label}}</dt><dd>{{#if value}}{{value}}{{else}}—{{/if}}</dd></div>{{/each}}</dl>
-   </section>
-   {{#with identityView.appearance}}
-    <section class="df-id-panel"><h2><i class="fa-solid fa-eye"></i> {{label}}
-     {{#if ../owner}}<button type="button" data-action="editStory" data-field="{{key}}" title="Edit {{label}}" aria-label="Edit {{label}}"><i class="fa-solid fa-pen"></i></button>{{/if}}</h2>
-     <div class="df-id-story">{{#if html}}{{{html}}}{{else}}<small>No appearance recorded.</small>{{/if}}</div>
+   {{#if identityView.hasNotes}}
+    <section class="df-id-panel">
+     <details data-df-view-key="biography">
+      <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i> Identity &amp; Equipment Notes</summary>
+      <div class="df-id-content">
+       <div class="df-id-biography">{{sys.biography}}</div>
+       {{#if owner}}<button type="button" data-action="notesOpen">Edit Notes</button>{{else}}{{#if gm}}<button type="button" data-action="notesOpen">Edit Notes</button>{{/if}}{{/if}}
+      </div>
+     </details>
     </section>
-   {{/with}}
-   {{#if identityView.hasNotes}}<button type="button" data-action="notesOpen"><i class="fa-solid fa-book-open"></i> Open Existing Identity Notes</button>{{/if}}
+   {{/if}}
   </div>
   <div class="df-scroll df-profile-column" data-df-scroll-key="story" role="region" aria-label="Personality and history" tabindex="0">
-   {{#each identityView.stories}}
-    <section class="df-id-panel"><h2><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}}
-     {{#if ../owner}}<button type="button" data-action="editStory" data-field="{{key}}" aria-label="Edit {{label}}" title="Edit {{label}}"><i class="fa-solid fa-pen"></i></button>{{/if}}</h2>
-     <div class="df-id-story">{{#if html}}{{{html}}}{{else}}<small>Nothing recorded yet.</small>{{/if}}</div>
+   <section class="df-id-panel df-background-panel">
+    <h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> Character Background</h2>
+    {{#each identityView.stories}}
+    <section class="df-story-block">
+     <h3><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}}
+      {{#if preview}}<button type="button" data-action="readStory" data-field="{{key}}" aria-label="Read More · {{label}}" title="Read {{label}}">Read More</button>{{/if}}
+      {{#if ../owner}}<button type="button" data-action="editStory" data-field="{{key}}" aria-label="Edit {{label}}" title="Edit {{label}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>{{/if}}
+     </h3>
+     {{#if preview}}<div class="df-story-preview">{{preview}}</div>{{else}}<small>Nothing recorded yet.</small>{{/if}}
     </section>
-   {{/each}}
+    {{/each}}
+   </section>
    <section class="df-id-panel">
     <h2><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Ideals, Bonds &amp; Flaws {{#if owner}}<button type="button" data-action="editProfile" data-group="values" title="Edit ideals, bonds and flaws" aria-label="Edit ideals, bonds and flaws"><i class="fa-solid fa-pen"></i></button>{{/if}}</h2>
     <dl class="df-id-values">{{#each identityView.values}}<div><dt>{{label}}</dt><dd>{{#if value}}{{value}}{{else}}—{{/if}}</dd></div>{{/each}}</dl>

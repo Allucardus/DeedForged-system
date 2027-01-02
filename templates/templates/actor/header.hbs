@@ -1,0 +1,30 @@
+  <header class="df-hero df-banner">
+    <div class="df-medallion">
+      <img src="{{doc.img}}" class="df-portrait" alt="{{doc.name}}"
+        {{#if owner}}data-action="editImage" data-edit="img" title="Edit portrait"{{/if}}>
+    </div>
+    <div class="df-identity">
+      <div class="df-kicker"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> Deedforged · {{#if creature}}Creature{{else}}Character{{/if}}</div>
+      <input type="text" name="name" value="{{doc.name}}" title="{{doc.name}}" aria-label="Name" {{#unless owner}}disabled{{/unless}}>
+      <div class="df-origin-summary">
+        <span class="df-lineage" title="{{ancestryDisplay}}{{#if sys.background}} · {{sys.background}}{{/if}}">
+          {{ancestryDisplay}}{{#if sys.background}}{{#if ancestryDisplay}} <span aria-hidden="true">◆</span> {{/if}}{{sys.background}}{{/if}}
+        </span>
+      </div>
+    </div>
+    <div class="df-banner-actions" role="group" aria-label="Sheet controls">
+      {{#if owner}}
+        <button type="button" data-action="adjustResources" aria-label="Adjust trackers" title="Adjust trackers — actions, reaction, PH and MH">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Trackers</span>
+        </button>
+        {{! The sheet rewrites this button's text when editing starts. Keep the icon outside it. }}
+        <span class="df-edit-toggle"><i class="fa-solid fa-pen" aria-hidden="true"></i><button type="button" data-action="editMode" title="Toggle editable character details">Edit details</button></span>
+        <button type="button" data-action="chooseArtwork" aria-label="Token art" title="Token art">
+          <i class="fa-regular fa-image" aria-hidden="true"></i><span>Token art</span>
+        </button>
+      {{/if}}
+      <button type="button" data-action="help" aria-label="Rules" title="Rules reference">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Rules</span>
+      </button>
+    </div>
+  </header>
