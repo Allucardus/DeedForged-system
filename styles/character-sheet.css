@@ -556,66 +556,107 @@
   background: var(--df-theme-primary, #172831);
 }
 
-/* Keep the GM controls in the same row until the trait needs the space. */
-.df-actor-layout .df-identity-tab {
-  --origin-edge:var(--df-theme-border,#46585e);
-  --origin-accent:var(--df-theme-accent,#efc788);
-  --origin-active:var(--df-theme-highlight,#82decb);
-  --origin-muted:var(--df-theme-muted,#bcd0d6);
-  --origin-bg:var(--df-theme-primary,#172831);
-  --origin-row:var(--df-theme-secondary,#283941);
-  --origin-text:var(--df-theme-text,#f6f2e7);
-  container: identity / inline-size;
+/* The columns scroll independently at desktop width. A narrow sheet uses
+   one reading order so there are no small nested scrolling areas. */
+.df-actor .df-identity-tab {
+  flex:1 0 0;
+  min-height:0;
+  color:var(--play-ink);
+  font:13px/1.4 var(--df-theme-body,system-ui,sans-serif);
 }
-.df-identity-tab .df-identity-panel {
-  color:var(--origin-text);
-  background:var(--origin-bg);
-  border:1px solid var(--origin-edge);
-  font:13px/1.45 var(--df-theme-body,system-ui,sans-serif);
+.df-actor .df-profile-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) repeat(2,minmax(0,1fr));
+  height:100%;
+  gap:10px;
+}
+.df-actor .df-identity-tab .df-profile-column {
+  min-width:0;
+  height:100%;
+  padding:0 3px 5px 0;
+  gap:9px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--play-edge) transparent;
   overflow-wrap:anywhere;
 }
-.df-identity-tab .df-identity-panel :is(h2,h3) {
-  color:var(--origin-accent);
-  font:600 16px/1.35 var(--df-theme-heading,Georgia,serif);
-  margin:10px 0 5px;
+.df-actor .df-profile-column > * {flex:none}
+.df-actor .df-identity-tab .df-id-panel {
+  border:1px solid var(--play-edge);
+  border-radius:8px;
+  background:var(--play-panel);
+  min-width:0;
 }
-.df-identity-tab .df-identity-panel h2 { margin-top:0; border-color:var(--origin-edge); }
-.df-identity-tab .df-identity-panel :is(input,select,textarea,button) {
-  background:var(--origin-row);
-  color:var(--origin-text);
-  border-color:var(--origin-edge);
+.df-actor .df-identity-tab h2 {
+  display:flex;align-items:center;justify-content:flex-start;gap:6px;
+  margin:0;padding:5px 9px;min-height:37px;
+  background:var(--play-raised);border-radius:7px 7px 0 0;
+  border:0;border-bottom:1px solid var(--play-edge);
+  font:600 15px/1.2 var(--df-theme-heading,Georgia,serif);
+  color:var(--play-ink);
 }
-.df-identity-tab .df-identity-panel :is(button:hover,button:focus-visible) { border-color:var(--origin-active); }
-.df-identity-tab button.df-primary { background:var(--origin-accent);color:#18232a; }
-.df-identity-tab .df-trait-line button { background:var(--origin-bg); }
-.df-identity-tab .df-identity-panel :is(p,small,.df-field>span) { color:var(--origin-muted); }
-.df-identity-tab .df-identity-panel p { margin:5px 0; }
-.df-identity-tab .df-trait-heading,.df-identity-tab .df-trait-line {
-  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+.df-actor .df-identity-tab h2 > i,.df-actor .df-identity-tab summary i,
+.df-actor .df-identity-tab summary::marker {color:var(--play-gold)}
+.df-actor .df-identity-tab button {
+  background:var(--play-raised);color:var(--play-ink);
+  min-width:0;width:auto;min-height:27px;height:auto;
+  border:1px solid var(--play-edge);border-radius:5px;
+  font:600 12px/1.25 var(--df-theme-body,system-ui,sans-serif);
+  padding:5px 7px;white-space:normal;
 }
-.df-identity-tab .df-trait-heading {
-  justify-content:space-between; padding-top:10px; margin-top:12px; border-top:1px solid var(--origin-edge);
+.df-actor .df-identity-tab h2 button {margin-left:auto;background:var(--play-panel)}
+.df-actor .df-identity-tab :is(button:enabled,summary):hover {color:var(--play-gold);border-color:var(--play-gold)}
+.df-actor .df-identity-tab button:disabled {opacity:.6;cursor:default}
+.df-actor .df-identity-tab :focus-visible {outline:2px solid var(--play-gold);outline-offset:-2px}
+.df-actor .df-identity-tab :is(input,select,textarea) {
+  display:block;width:100%;min-width:0;padding:5px;
+  border:1px solid var(--play-edge);color:var(--play-ink);
+  background:var(--play-base);font:inherit;
 }
-.df-identity-tab .df-trait-heading h3 { margin:0; }
-.df-identity-tab .df-trait-heading span,.df-identity-tab .df-trait-line small {
-  color:var(--origin-muted); font:12px var(--df-theme-body,system-ui,sans-serif); margin-left:9px;
+.df-actor .df-identity-tab .df-id-panel details {margin:0;padding:0;border:0;background:none}
+.df-actor .df-identity-tab .df-id-panel > details + details {border-top:1px solid var(--play-edge)}
+.df-actor .df-id-panel summary {cursor:pointer;padding:6px 9px;font-weight:600;line-height:1.35}
+.df-actor .df-id-panel summary b {font-weight:500;color:var(--play-mint)}
+.df-actor .df-id-panel small {font-size:12px;color:var(--play-soft)}
+.df-actor .df-id-panel .df-id-content {display:grid;grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:6px}
+.df-actor .df-id-content :is(p,ul) {margin:0}
+.df-actor .df-id-panel .df-id-message {display:block;padding:4px 10px}
+.df-actor .df-id-panel details.df-id-trait {
+  border-left:3px solid var(--play-mint);
+  border-radius:4px;background:var(--play-base);margin:0 7px 4px;
 }
-.df-identity-tab .df-trait-board button { flex:none;width:auto;min-height:28px; }
-.df-identity-tab .df-trait-line {
-  margin:5px 0; padding:7px 10px; background:var(--origin-row); border-radius:5px;
-  border-left:3px solid var(--origin-active);
+.df-actor .df-id-panel details.df-id-legacy {border-left:3px dashed var(--play-gold)}
+.df-actor .df-id-trait summary {padding:4px 7px}
+.df-actor .df-id-trait small {font-weight:400;margin-left:4px}
+.df-actor .df-id-panel .df-id-add {margin:2px 7px 7px}
+.df-actor .df-trait-record > :not(summary) {margin:6px 9px;font-size:12px}
+.df-actor .df-trait-record > small {display:block}
+.df-actor .df-trait-record .df-origin-trait {grid-template-columns:1fr 1fr}
+.df-actor .df-id-languages {display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.df-actor .df-id-languages strong {min-width:60px}
+.df-actor .df-language-panel .df-id-content {gap:4px;padding:6px 9px}
+.df-actor .df-language-panel .df-id-content > strong {font-size:12px;color:var(--play-gold)}
+.df-actor .df-id-languages span {background:var(--play-raised);padding:3px 7px;border-radius:4px}
+.df-actor .df-id-study {display:grid;grid-template-columns:1fr auto;gap:3px}
+.df-actor .df-id-study progress {grid-column:1/-1;width:100%;height:8px;accent-color:var(--play-mint)}
+.df-actor .df-id-panel dl {display:grid;gap:9px;margin:0;padding:10px}
+.df-actor .df-id-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+.df-actor .df-id-facts .df-id-wide {grid-column:1/-1}
+.df-actor .df-id-panel dt {color:var(--play-gold);font-size:12px;font-weight:600}
+.df-actor .df-id-panel dd {margin:2px 0 0;white-space:pre-wrap}
+.df-actor .df-id-values div {display:grid;grid-template-columns:55px minmax(0,1fr);align-items:baseline}
+.df-actor .df-id-story {padding:9px 10px;line-height:1.5}
+.df-actor .df-id-story > :first-child {margin-top:0}
+.df-actor .df-id-story > :last-child {margin-bottom:0}
+.df-actor .df-id-story pre {white-space:pre-wrap}
+@container df-pane (max-width:709px) {
+  .df-actor .df-identity-tab {flex:none}
+  .df-actor .df-profile-grid {height:auto;grid-template-columns:1fr 1fr;align-items:start}
+  .df-actor .df-identity-tab .df-profile-column {height:auto;overflow:visible}
+  .df-actor .df-profile-column:last-child {grid-column:1/-1}
 }
-.df-identity-tab .df-trait-line>div { min-width:0;flex:1 1 200px; }
-.df-identity-tab .df-trait-line.df-legacy { border-color:var(--origin-accent); }
-.df-identity-tab .df-trait-links { color:var(--origin-active);font-size:12px; }
-.df-identity-tab .df-legacy .df-trait-links,.df-identity-tab .df-trait-board .df-trait-alert { color:var(--origin-accent); }
-.df-identity-tab summary { cursor:pointer;color:var(--origin-accent);font-weight:600; }
-.df-identity-tab details { margin-top:10px; }
-@container identity (max-width:490px) {
-  .df-identity-tab .df-trait-line>div { flex-basis:100%; }
-  .df-identity-tab .df-identity-panel :is(.df-grid2,.df-origin-trait) { grid-template-columns:minmax(0,1fr); }
+@container df-pane (max-width:510px) {
+  .df-actor .df-profile-grid {grid-template-columns:minmax(0,1fr)}
 }
-
 /* Keep point totals on the compact row. Open it for the roll and default effects. */
 .df-actor-layout .df-effect-summary {
   display:grid;
@@ -978,3 +1019,22 @@
 @container df-sheet (max-width:740px) {
   .df-actor .df-dashboard [data-df-action-pip] {height:10px;width:10px}
 }
+
+/* Long setting-specific tag names should wrap inside the Origins column. */
+.df-actor .df-id-trait .df-trait-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.df-actor .df-trait-tags span {
+  max-width:100%;
+  overflow-wrap:anywhere;
+  padding:2px 6px;
+  font-size:12px;
+  line-height:1.4;
+  border:1px solid var(--play-edge);
+  border-radius:5px;
+  background:var(--play-raised);
+}
+.df-actor .df-trait-tags i {color:var(--play-mint)}
+.df-actor .df-id-legacy .df-trait-tags i {color:var(--play-gold)}

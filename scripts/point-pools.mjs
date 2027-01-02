@@ -66,13 +66,18 @@ async function awardAdventureEvent(old,catalog){
  if(f.event?.startsWith("goal:")&&goals.length){const id=f.event.slice(5),actor=game.actors.get(id);const selection=actor?.getFlag(E.ID,"storyGoal");
   if(selection?.adventure===a.id&&(!selection.goal.startsWith("campaign:")||selection.goal==="campaign:"+actor.system.personalGoal?.id))return save(updatePool(current(),"player",1,actor.name+" personal goal milestone",a.id+":"+f.event));}
 }
-export async function chooseStoryGoal(){
+export async function chooseStoryGoal(sheetActor=null){
  const pool=current(),adventure=(await adventureEvents()).find(a=>a.id===pool.adventure);
  const actors=game.actors.contents.filter(x=>x.type==="character"&&x.isOwner&&(game.user.isGM?x.hasPlayerOwner:true));
  if(!actors.length)throw Error("No owned hero available.");
- const pick=await E.form("Personal story goal",E.field("Hero",E.select("actor",actors.map(x=>E.option(x.id,x.name)))),"Open goal");
- if(!pick)return;
- const actor=actors.find(x=>x.id===pick.actor);if(!actor?.isOwner)throw Error("Choose an owned hero.");
+ // A sheet already identifies its hero. Keep the original picker for the point bar.
+ let actor=actors.find(x=>x===sheetActor);
+ if(!sheetActor){
+  const pick=await E.form("Personal story goal",E.field("Hero",E.select("actor",actors.map(x=>E.option(x.id,x.name)))),"Open goal");
+  if(!pick)return;
+  actor=actors.find(x=>x.id===pick.actor);
+ }
+ if(!actor?.isOwner)throw Error("Choose an owned hero.");
  let goal=actor.system.personalGoal;
  if(!goal?.id){
   const f=await E.form("Choose a long-term personal goal • "+actor.name,E.field("Goal",E.select("id",[...GOALS.map(g=>E.option(g.id,g.title+" — "+g.description)),E.option("custom","Custom (agree with GM)")]))+E.field("Custom goal title",'<input name="title" maxlength="60">')+E.field("Custom pursuit and milestones",'<textarea name="description" maxlength="500"></textarea>'),"Save goal");

@@ -1,61 +1,146 @@
-  <section class="df-identity-tab" data-df-tab="identity" hidden>
-    <div class="df-panel df-identity-panel"><h2>Origin</h2>
-      <div class="df-grid2"><label class="df-field"><span>Ancestry (blank = Human)</span><input name="system.ancestry" value="{{sys.ancestry}}" placeholder="Human" {{#unless owner}}disabled{{/unless}}></label>
-      <label class="df-field"><span>Background (optional)</span><input name="system.background" value="{{sys.background}}" placeholder="e.g. Sailor, Miner, Scholar" {{#unless owner}}disabled{{/unless}}></label></div>
-      <h3>Personal goal</h3>
-      {{#if sys.personalGoal.title}}<p><b>{{sys.personalGoal.title}}</b> — {{sys.personalGoal.description}}</p><p><b>Milestones:</b> {{sys.personalGoal.milestones}}</p>{{#each sys.personalGoal.progress}}<p>• {{this}}</p>{{/each}}{{else}}<p>Choose a long-term goal using the Personal story goal button.</p>{{/if}}
-      {{#if traitsPanel.managed}}
-        <div class="df-trait-board">
-          <div class="df-trait-heading">
-            <h3>Active traits <span>{{traitsPanel.active.length}} / 8</span></h3>
-            {{#if gm}}<button type="button" class="df-primary" data-action="changeTrait" data-transition="add" {{#if traitsPanel.inCombat}}disabled{{/if}} {{#if traitsPanel.full}}disabled{{/if}}>+ Add active trait</button>{{/if}}
+<section class="df-identity-tab" data-df-tab="identity" hidden>
+ <div class="df-profile-grid">
+  <div class="df-scroll df-profile-column" data-df-scroll-key="origins" role="region" aria-label="Origins and languages" tabindex="0">
+   <section class="df-id-panel">
+    <h2><i class="fa-solid fa-compass" aria-hidden="true"></i> Origins</h2>
+    {{#each identityView.origins}}
+     <details data-df-view-key="origin-{{key}}">
+      <summary>{{label}} · <b>{{#if name}}{{name}}{{else}}Unspecified{{/if}}</b></summary>
+      <div class="df-id-content">
+       {{#each refs}}<button type="button" data-action="readOrigin" data-uuid="{{uuid}}"><i class="fa-solid fa-book-open"></i> Open {{../label}} · {{source}}</button>
+       {{else}}<small>No matching reference. Custom entries are welcome.</small>{{/each}}
+       {{#if ../owner}}<label>{{label}} <input name="system.{{key}}" value="{{raw}}" placeholder="{{#if @first}}Human{{else}}Optional{{/if}}"></label>{{/if}}
+      </div>
+     </details>
+    {{/each}}
+    <details data-df-view-key="personal-goal">
+     <summary>Personal Goal · <b>{{#if sys.personalGoal.title}}{{sys.personalGoal.title}}{{else}}Unselected{{/if}}</b></summary>
+     <div class="df-id-content">
+      {{#if sys.personalGoal.title}}
+       <p>{{sys.personalGoal.description}}</p>
+       <strong>Possible Milestones</strong><p>{{sys.personalGoal.milestones}}</p>
+       {{#if sys.personalGoal.progress}}<strong>Progress</strong><ul>{{#each sys.personalGoal.progress}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+       {{#if identityView.goal}}
+        <small>Associated traits · {{#each identityView.goal.traits}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</small>
+        <button type="button" data-action="readGoal"><i class="fa-solid fa-book-open"></i> {{#if identityView.hasPack}}Open Goal Entry{{else}}Read Goal{{/if}}</button>
+       {{/if}}
+      {{else}}<small>Choose a long-term pursuit in character creation or through the personal story goal menu.</small>{{/if}}
+      {{#if identityView.goalReader}}<button type="button" data-action="storyGoal">{{#if sys.personalGoal.id}}Record Progress{{else}}Choose Goal{{/if}}</button>{{/if}}
+      {{#if identityView.canSetup}}<button type="button" data-action="setupGoals">{{#if identityView.hasPack}}Add Missing Goal Entries{{else}}Create Goal Compendium{{/if}}</button>{{/if}}
+     </div>
+    </details>
+    {{#if traitsPanel.managed}}
+     <details open data-df-view-key="active-traits">
+      <summary><i class="fa-solid fa-circle-check"></i> Active Traits · {{traitsPanel.active.length}} / 8</summary>
+      {{#if traitsPanel.inCombat}}<small class="df-id-message">Trait changes are unavailable during combat.</small>
+      {{else if traitsPanel.full}}<small class="df-id-message">Move a trait to Legacy to free a slot.</small>{{/if}}
+      {{#each traitsPanel.active}}
+       <details class="df-id-trait" data-df-view-key="active-{{name}}">
+        <summary>{{name}} <small>{{origin}}</small></summary>
+        <div class="df-id-content">
+         {{#if hasTagData}}
+          <div class="df-trait-tags" role="group" aria-label="Mechanical tags">
+           {{#each badges}}<span title="{{id}}"><i class="fa-solid fa-tag" aria-hidden="true"></i> {{label}}</span>
+           {{else}}<small>No mechanical tags assigned.</small>{{/each}}
           </div>
-          <p>Active traits let you learn and advance linked entries. You still learn each power separately.</p>
-          {{#if traitsPanel.inCombat}}<p class="df-trait-alert">Trait changes are unavailable during combat.</p>
-          {{else if traitsPanel.full}}<p class="df-trait-alert">All eight slots are filled. Move a trait to Legacy to free a slot.</p>{{/if}}
-          {{#each traitsPanel.active}}
-            <div class="df-trait-line">
-              <div><strong>{{name}}</strong><small>{{origin}}</small>
-                {{#if links}}<div class="df-trait-links">{{#each links}}{{name}}{{#if locked}} (advancement paused){{/if}}{{#unless @last}} · {{/unless}}{{/each}}</div>{{/if}}
-              </div>
-              {{#if ../owner}}{{#if ../sys.starterChosen}}<button type="button" data-action="originPower" data-trait="{{name}}">Design linked power</button>{{/if}}{{/if}}
-              {{#if ../gm}}<button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="retire" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Move to Legacy</button>{{/if}}
-            </div>
-          {{else}}<p>No active traits.</p>{{/each}}
-          <div class="df-trait-heading"><h3>Legacy traits <span>{{traitsPanel.legacy.length}}</span></h3></div>
-          <p>Keep using learned entries and retain their Marks. Learning and advancement require reactivation.</p>
-          {{#each traitsPanel.legacy}}
-            <div class="df-trait-line df-legacy">
-              <div><strong>{{name}}</strong><small>{{origin}}</small>
-                {{#if links}}<div class="df-trait-links">Advancement paused · {{#each links}}{{name}}{{#unless @last}} · {{/unless}}{{/each}}</div>{{/if}}
-              </div>
-              {{#if ../gm}}<button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="restore" {{#if ../traitsPanel.inCombat}}disabled{{/if}} {{#if ../traitsPanel.full}}disabled{{/if}}>Reactivate</button>{{/if}}
-            </div>
-          {{else}}<p>No Legacy traits yet.</p>{{/each}}
-          {{#unless gm}}<p>Ask the GM about changing traits during downtime or at a milestone.</p>{{/unless}}
-          {{#if traitsPanel.history}}
-            <details><summary>Trait history · {{traitsPanel.history.length}}</summary>
-              {{#each traitsPanel.history}}<p><strong>{{trait}} → {{destination}}</strong> · {{date}}<br>{{reason}}</p>{{/each}}
-            </details>
-          {{/if}}
+         {{/if}}
+         {{#if canEditTags}}<button type="button" data-action="changeTrait" data-transition="tags" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Edit Tags</button>{{/if}}
+         {{#each refs}}<button type="button" data-action="readOrigin" data-uuid="{{uuid}}">Read Trait · {{source}}</button>{{/each}}
+         {{#each links}}<small>{{name}}{{#if locked}} · Advancement paused{{/if}}</small>{{else}}<small>No linked entries learned.</small>{{/each}}
+         {{#if ../owner}}{{#if ../sys.starterChosen}}<button type="button" data-action="originPower" data-trait="{{name}}">Design Linked Power</button>{{/if}}{{/if}}
+         {{#if ../gm}}<button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="retire" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Move to Legacy</button>{{/if}}
         </div>
-      {{/if}}
-      <details class="df-trait-record" {{#unless traitsPanel.managed}}open{{/unless}}>
-        <summary>Starting traits and sources</summary>
+       </details>
+      {{else}}<small class="df-id-message">No active traits.</small>{{/each}}
+      {{#if gm}}<button type="button" class="df-id-add" data-action="changeTrait" data-transition="add" {{#if traitsPanel.inCombat}}disabled{{else if traitsPanel.full}}disabled{{/if}}>+ Add Active Trait</button>{{/if}}
+     </details>
+     <details data-df-view-key="legacy-traits">
+      <summary><i class="fa-solid fa-box-archive"></i> Legacy Traits · {{traitsPanel.legacy.length}}</summary>
+      <small class="df-id-message">Keep learned entries and Marks. Another active trait can still qualify you for advancement.</small>
+      {{#each traitsPanel.legacy}}
+       <details class="df-id-trait df-id-legacy" data-df-view-key="legacy-{{name}}">
+        <summary>{{name}} <small>{{origin}}</small></summary>
+        <div class="df-id-content">
+         {{#if hasTagData}}
+          <div class="df-trait-tags" role="group" aria-label="Mechanical tags">
+           {{#each badges}}<span title="{{id}}"><i class="fa-solid fa-tag" aria-hidden="true"></i> {{label}}</span>
+           {{else}}<small>No mechanical tags assigned.</small>{{/each}}
+          </div>
+         {{/if}}
+         {{#if canEditTags}}<button type="button" data-action="changeTrait" data-transition="tags" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Edit Tags</button>{{/if}}
+         {{#each refs}}<button type="button" data-action="readOrigin" data-uuid="{{uuid}}">Read Trait · {{source}}</button>{{/each}}
+         {{#each links}}<small>{{name}}{{#if locked}} · Advancement paused{{/if}}</small>{{else}}<small>No linked entries learned.</small>{{/each}}
+         {{#if ../gm}}<button type="button" data-action="changeTrait" data-transition="restore" data-trait="{{name}}" {{#if ../traitsPanel.inCombat}}disabled{{else if ../traitsPanel.full}}disabled{{/if}}>Reactivate</button>{{/if}}
+        </div>
+       </details>
+      {{else}}<small class="df-id-message">No Legacy traits yet.</small>{{/each}}
+      {{#unless gm}}<small class="df-id-message">Ask the GM about changing traits during downtime or at a milestone.</small>{{/unless}}
+     </details>
+     {{#if traitsPanel.history}}<details data-df-view-key="trait-history"><summary>Trait History · {{traitsPanel.history.length}}</summary>
+      {{#each traitsPanel.history}}<p class="df-id-message">{{trait}} → {{destination}} · {{date}}<br>{{reason}}</p>{{/each}}
+     </details>{{/if}}
+    {{/if}}
+      <details class="df-trait-record" data-df-view-key="starting-traits" {{#unless traitsPanel.managed}}open{{/unless}}>
+        <summary>Starting Traits &amp; Sources</summary>
         {{#if traitsPanel.stored}}
           <p>These four fields record the original choices. Editing them does not change the active list.</p>
         {{else}}
           <p>Choose four starting traits from ancestry, background, personal goal or Universal. Traits unlock options without granting automatic powers or bonuses.</p>
         {{/if}}
-        {{#each originSlots}}<div class="df-origin-trait"><label class="df-field"><span>Trait {{n}}</span><input name="system.originTrait{{n}}" maxlength="60" value="{{name}}" {{#unless ../owner}}disabled{{/unless}}></label><label>Comes from<select name="system.originSource{{n}}" {{#unless ../owner}}disabled{{/unless}}>{{#each sources}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></div>{{/each}}
+        {{#each originSlots}}<div class="df-origin-trait"><label class="df-field"><span>Trait {{n}}</span><input name="system.originTrait{{n}}" maxlength="60" value="{{name}}" {{#unless ../identityView.canEditSources}}disabled{{/unless}}></label><label>Comes from<select name="system.originSource{{n}}" {{#unless ../identityView.canEditSources}}disabled{{/unless}}>{{#each sources}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label></div>{{/each}}
         {{#unless traitsPanel.managed}}
           {{#each originTraits}}<div class="df-origin-link"><span class="df-trait">{{name}} · {{origin}} ({{source}})</span>{{#if ../owner}}{{#if ../sys.starterChosen}}<button type="button" data-action="originPower" data-trait="{{name}}">Design linked power</button>{{/if}}{{/if}}</div>{{/each}}
         {{/unless}}
         <small>Examples include an Elf with Keen Sense or a Sailor with Seafarer. Learn linked powers separately.</small>
       </details>
+
+   </section>
+   <section class="df-id-panel df-language-panel">
+    <h2><i class="fa-solid fa-language"></i> Languages
+     {{#if owner}}<button type="button" data-action="languagePractice" title="Record language practice">Practice</button>{{/if}}
+    </h2>
+    <div class="df-id-content">
+     <div class="df-id-languages"><strong>Starting</strong>{{#each identityView.languages.starting}}<span>{{this}}</span>{{/each}}</div>
+     {{#if identityView.languages.learned}}<div class="df-id-languages"><strong>Learned</strong>{{#each identityView.languages.learned}}<span>{{this}}</span>{{/each}}</div>{{/if}}
+     {{#if identityView.languages.study}}<strong>Studying</strong>
+      {{#each identityView.languages.study}}<div class="df-id-study">{{name}} <small>{{marks}} / {{max}} Marks</small>
+       <progress value="{{marks}}" max="{{max}}" aria-label="{{name}} study progress"></progress></div>{{/each}}
+     {{/if}}
     </div>
-    <div class="df-panel df-identity-panel"><h2>Languages</h2><p><b>Starting languages:</b> {{startingLanguages}}</p><p><b>All known languages:</b> {{languageDisplay}}</p>
-    <label class="df-field"><span>Additional languages (comma separated, custom names allowed)</span><textarea name="system.knownLanguages" rows="2" {{#unless owner}}disabled{{/unless}}>{{sys.knownLanguages}}</textarea></label><small>Every character knows Common and their ancestry language. No ancestry means Human. Background does not grant a language automatically. Private messages use the recipient's assigned character languages. Study does not unlock speech until 10 Marks.</small>
-    {{#each languageStudy}}<div class="df-origin-link"><b>{{name}}</b><progress class="df-marks" value="{{marks}}" max="10"></progress><small>{{marks}} / 10 Marks</small></div>{{/each}}
-    {{#if owner}}<button type="button" data-action="languagePractice">Record language practice</button>{{/if}}</div>
-  </section>
+    <details data-df-view-key="language-details"><summary>{{#if owner}}Manage Languages{{else}}Language Rules{{/if}}</summary>
+     <div class="df-id-content">
+      {{#if owner}}<label>Additional languages, separated by commas<textarea name="system.knownLanguages" rows="2">{{sys.knownLanguages}}</textarea></label>{{/if}}
+      <small>Everyone starts with Common and their ancestry language. Blank ancestry defaults to Human. Background grants no automatic language. Private messages use the recipient’s assigned character. Study unlocks speech at 10 Marks.</small>
+     </div>
+    </details>
+   </section>
+  </div>
+  <div class="df-scroll df-profile-column" data-df-scroll-key="description" role="region" aria-label="Physical description" tabindex="0">
+   <section class="df-id-panel">
+    <h2><i class="fa-solid fa-address-card"></i> Description
+     {{#if owner}}<button type="button" data-action="editProfile" data-group="physical" aria-label="Edit physical description"><i class="fa-solid fa-pen"></i> Edit</button>{{/if}}
+    </h2>
+    <dl class="df-id-facts">{{#each identityView.physical}}<div {{#if wide}}class="df-id-wide"{{/if}}><dt>{{label}}</dt><dd>{{#if value}}{{value}}{{else}}—{{/if}}</dd></div>{{/each}}</dl>
+   </section>
+   {{#with identityView.appearance}}
+    <section class="df-id-panel"><h2><i class="fa-solid fa-eye"></i> {{label}}
+     {{#if ../owner}}<button type="button" data-action="editStory" data-field="{{key}}" title="Edit {{label}}" aria-label="Edit {{label}}"><i class="fa-solid fa-pen"></i></button>{{/if}}</h2>
+     <div class="df-id-story">{{#if html}}{{{html}}}{{else}}<small>No appearance recorded.</small>{{/if}}</div>
+    </section>
+   {{/with}}
+   {{#if identityView.hasNotes}}<button type="button" data-action="notesOpen"><i class="fa-solid fa-book-open"></i> Open Existing Identity Notes</button>{{/if}}
+  </div>
+  <div class="df-scroll df-profile-column" data-df-scroll-key="story" role="region" aria-label="Personality and history" tabindex="0">
+   {{#each identityView.stories}}
+    <section class="df-id-panel"><h2><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}}
+     {{#if ../owner}}<button type="button" data-action="editStory" data-field="{{key}}" aria-label="Edit {{label}}" title="Edit {{label}}"><i class="fa-solid fa-pen"></i></button>{{/if}}</h2>
+     <div class="df-id-story">{{#if html}}{{{html}}}{{else}}<small>Nothing recorded yet.</small>{{/if}}</div>
+    </section>
+   {{/each}}
+   <section class="df-id-panel">
+    <h2><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Ideals, Bonds &amp; Flaws {{#if owner}}<button type="button" data-action="editProfile" data-group="values" title="Edit ideals, bonds and flaws" aria-label="Edit ideals, bonds and flaws"><i class="fa-solid fa-pen"></i></button>{{/if}}</h2>
+    <dl class="df-id-values">{{#each identityView.values}}<div><dt>{{label}}</dt><dd>{{#if value}}{{value}}{{else}}—{{/if}}</dd></div>{{/each}}</dl>
+   </section>
+  </div>
+ </div>
+</section>

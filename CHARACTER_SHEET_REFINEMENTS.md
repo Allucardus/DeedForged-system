@@ -140,3 +140,5 @@ Roadmap for Character Sheet Refinements
 - The disabled End Turn button could be visually quieter.
 - The companion health values could benefit from miniature progress bars.
 - We should standardize title capitalization throughout the remaining interface.
+- Remove "Identity and Languages" Link on the banner.
+- Prettify the "Round Defense" of the play tab, also make more compact.
