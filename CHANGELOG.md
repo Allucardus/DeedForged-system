@@ -16,6 +16,7 @@ This history covers the tabletop rules, Foundry VTT system, books and adventures
 - Audited all 183 existing powers; converted 44 named power prerequisites, 29 specialization prerequisites and 54 Attribute talent prerequisites, and gated six additional genuine form-changing examples. Updated four native compendiums and preserved all original document IDs.
 - Beast Shape now requires shapeshifting, not Natural Weapons. Added a universal Shapeshifting trait; natural weapons can be tagged independently. Broadened Rapid Ascent, Adaptive Skin and the three stock elemental/force magic templates to suitable alternate capabilities.
 - Character creation saves approved trait-reference bindings; campaign trait management supports GM-approved tags. Legacy access retains learned use and Marks but pauses new learning and advancement. Older custom name-based gates remain compatible until explicitly revised.
+- Regression review: synchronized 31 expansion templates and preserved 18 authored hero grants across eight adventures plus two duplicate standalone hero grants. Older learned copies use their own original prerequisite for compatibility, not an assumed stock label. Preserved legacy-only actor imports and refreshed the approved trait-source cache without retaining deleted references.
 - Added the full power audit and developer data contract in docs; no change to published releases or live worlds. Live copied-world testing and integration with the character-sheet branch are still required.
 
 

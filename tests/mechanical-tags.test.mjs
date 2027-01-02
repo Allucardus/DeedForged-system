@@ -71,3 +71,39 @@ test("stock form gate migration, all 183 audited powers and all 133 gated keys",
  assert.equal(T.itemTraitAccess(natural,old).learn,false);
  assert.equal(T.itemTraitAccess({originTrait1:"Shapeshifting"},beast).learn,true);
 });
+
+test("old learned copies respect their own original prerequisite, never grant new access",()=>{
+ const stock={type:"ability",system:{key:"tumble"}};
+ assert.ok(STOCK_REQUIREMENTS["ability:tumble"]);
+ assert.deepEqual(T.itemTraitAccess({},stock,true),{learn:false,advance:false,use:true});
+ assert.deepEqual(T.itemTraitAccess({},stock,false),{learn:false,advance:false,use:false});
+ const gated={...stock,system:{...stock.system,originTrait:"Old Acrobatics"}};
+ assert.deepEqual(T.itemTraitAccess({},gated,true),{learn:false,advance:false,use:false});
+ assert.deepEqual(T.itemTraitAccess({originTrait1:"Old Acrobatics"},gated,true),{learn:false,advance:false,use:true});
+});
+test("deleted or hidden source references do not qualify after browser refresh",()=>{
+ const origin={type:"ancestry",name:"Catfolk",uuid:"Item.cat",system:{}};
+ const trait={type:"originTrait",name:"Claws",uuid:"Item.claws",system:{originUuids:[origin.uuid],mechanicalTags:"natural-weapon"}};
+ const s=identityFor({ancestry:"Catfolk",background:"",traits:["Claws"],custom:[]},[origin,trait]);
+ T.registerTraitSources([origin,trait]);
+ assert.doesNotThrow(()=>T.validateBindings(s,traitCategories));
+ T.registerTraitSources([origin]);
+ assert.throws(()=>T.validateBindings(s,traitCategories),/GM approval/);
+ assert.equal(T.itemTraitAccess(s,power("natural-weapon")).learn,true,"saved character snapshots remain valid");
+});
+test("shipped pregenerated grants retain learned use and growth without weakening the stock catalog",async()=>{
+ let count=0;
+ const review=(actor,item)=>{
+  if(!STOCK_REQUIREMENTS[item.type+":"+item.system?.key])return;
+  assert.deepEqual(item.system.traitRequirements,req(),actor.name+" / "+item.name);
+  assert.deepEqual(T.itemTraitAccess(actor.system,item,true),{learn:true,advance:true,use:true},actor.name+" / "+item.name);
+  assert.throws(()=>T.validateStockRequirement(item),/Only the GM/);
+  count++;
+ };
+ for(const pack of ["starter-adventures","scaling-adventures"]){
+  for(const [k,v] of await readPackRows(pack))if(k.startsWith("!adventures!"))for(const actor of v.actors)for(const item of actor.items)review(actor,item);
+ }
+ const heroes=await readPackRows("reedwater-heroes"),actors=new Map(heroes.filter(([k])=>k.startsWith("!actors!")).map(([k,v])=>[k.slice(8),v]));
+ for(const [k,item] of heroes)if(k.startsWith("!actors.items!"))review(actors.get(k.slice(14).split(".")[0]),item);
+ assert.equal(count,20);
+});

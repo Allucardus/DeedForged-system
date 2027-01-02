@@ -10289,6 +10289,12 @@
             },
             "refunded": 1,
             "allowed": "PR"
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "",
+            "any": "",
+            "none": ""
           }
         }
       },
@@ -11288,6 +11294,12 @@
             },
             "refunded": 1,
             "allowed": "PR"
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "",
+            "any": "",
+            "none": ""
           }
         }
       },

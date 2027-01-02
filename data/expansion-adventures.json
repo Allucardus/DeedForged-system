@@ -57,7 +57,13 @@
           "prereqRank": 2,
           "description": "Use for meaningful construct link tasks; unlock at Adept in Engineering.",
           "sourceBook": "companions",
-          "originTrait": "Machine Interface"
+          "originTrait": "Machine Interface",
+          "traitRequirements": {
+            "version": 1,
+            "all": "machine-interface",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "691d1d4d97869d20",
         "folder": "d3342117afd8cb49",
@@ -78,7 +84,13 @@
           "prereqRank": 2,
           "description": "Use for meaningful familiar binding tasks; unlock at Adept in Arcana.",
           "sourceBook": "companions",
-          "originTrait": "Animal Affinity"
+          "originTrait": "Animal Affinity",
+          "traitRequirements": {
+            "version": 1,
+            "all": "animal-affinity",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "beb5fb8c5388e958",
         "folder": "d3342117afd8cb49",
@@ -1471,7 +1483,13 @@
           "prereqRank": 2,
           "description": "Use for meaningful glasswork tasks; unlock at Adept in Crafting.",
           "sourceBook": "artisan",
-          "originTrait": "Artisan"
+          "originTrait": "Artisan",
+          "traitRequirements": {
+            "version": 1,
+            "all": "craft-training",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "f9af3ff7312945b9",
         "folder": "3b3b3ff0b5a9caec",
@@ -1512,7 +1530,13 @@
           "prereqRank": 2,
           "description": "Use for meaningful construction tasks; unlock at Adept in Engineering.",
           "sourceBook": "artisan",
-          "originTrait": "Community Builder"
+          "originTrait": "Community Builder",
+          "traitRequirements": {
+            "version": 1,
+            "all": "community-building",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "ce6fba6ab040cfed",
         "folder": "3b3b3ff0b5a9caec",
@@ -6465,7 +6489,13 @@
           "parent": "Arcana",
           "prerequisite": "Arcana",
           "prereqRank": 2,
-          "originTrait": "Arcane Study"
+          "originTrait": "Arcane Study",
+          "traitRequirements": {
+            "version": 1,
+            "all": "arcane-training",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "41ba88b88d6c05e8",
         "folder": "14a88770b82e7749",
@@ -6546,7 +6576,13 @@
           "parent": "Arcana",
           "prerequisite": "Arcana",
           "prereqRank": 2,
-          "originTrait": "Steward"
+          "originTrait": "Steward",
+          "traitRequirements": {
+            "version": 1,
+            "all": "nature-stewardship",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "fc3ded4081681fc4",
         "folder": "14a88770b82e7749",
@@ -6647,7 +6683,13 @@
           "parent": "Religion",
           "prerequisite": "Religion",
           "prereqRank": 2,
-          "originTrait": "Spirit Seeker"
+          "originTrait": "Spirit Seeker",
+          "traitRequirements": {
+            "version": 1,
+            "all": "spirit-communication",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "029c6f19e07bda68",
         "folder": "14a88770b82e7749",
@@ -6748,7 +6790,13 @@
           "parent": "Arcana",
           "prerequisite": "Arcana",
           "prereqRank": 2,
-          "originTrait": "Experimentalist"
+          "originTrait": "Experimentalist",
+          "traitRequirements": {
+            "version": 1,
+            "all": "experimentation",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "953502626b80def5",
         "folder": "14a88770b82e7749",
@@ -6867,6 +6915,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "shapeshifting",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "0ace5bbf192e0efb",
@@ -6966,6 +7020,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "shapeshifting",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "9807f39fddefc792",
@@ -6995,11 +7055,17 @@
           "area": false,
           "self": true,
           "reaction": false,
-          "originTrait": "Natural Weapons",
+          "originTrait": "",
           "rollSkill": "Arcana",
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "shapeshifting",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "24e2ae17ee7b6a9c",
@@ -7033,6 +7099,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "shapeshifting",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "f868ea62b3dfa0d4",
@@ -7066,6 +7138,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "shapeshifting",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "ddaf3339c3985d2b",
@@ -7100,6 +7178,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "",
+            "any": "environmental-adaptation,shapeshifting",
+            "none": ""
           }
         },
         "_id": "01cbcb5d7cff6a72",
@@ -7600,6 +7684,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "spirit-communication",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "7ea11e423e34389c",
@@ -7734,6 +7824,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "spiritual-study",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "73a6de6f2f700e93",
@@ -8242,6 +8338,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "steadfastness",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "046ff731c63b0bae",
@@ -8342,6 +8444,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "enhanced-senses",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "2627be7a3af65e19",
@@ -8376,6 +8484,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "aquatic-adaptation",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "96ade65512498639",
@@ -8443,6 +8557,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "artificial-body",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "db0b5d1d1f940393",
@@ -10076,7 +10196,13 @@
           "parent": "Technology",
           "prerequisite": "Technology",
           "prereqRank": 2,
-          "originTrait": "Technical Aptitude"
+          "originTrait": "Technical Aptitude",
+          "traitRequirements": {
+            "version": 1,
+            "all": "technology-training",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "ed861bd8fe1437ca",
         "folder": "75b82cb58bcabe15",
@@ -10137,7 +10263,13 @@
           "parent": "Technology",
           "prerequisite": "Technology",
           "prereqRank": 2,
-          "originTrait": "Seafarer"
+          "originTrait": "Seafarer",
+          "traitRequirements": {
+            "version": 1,
+            "all": "seafaring",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "2d1271b0b668cd71",
         "folder": "75b82cb58bcabe15",
@@ -10218,7 +10350,13 @@
           "parent": "Medicine",
           "prerequisite": "Medicine",
           "prereqRank": 2,
-          "originTrait": "Technical Aptitude"
+          "originTrait": "Technical Aptitude",
+          "traitRequirements": {
+            "version": 1,
+            "all": "technology-training",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "ad2b613427a02a68",
         "folder": "75b82cb58bcabe15",
@@ -10385,6 +10523,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "machine-interface",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "af93e4058527b4e3",
@@ -10419,6 +10563,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "technology-training",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "b6b99626c7db4476",
@@ -10453,6 +10603,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "investigation",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "fd34267158fdcb8e",
@@ -12320,7 +12476,13 @@
           "parent": "Lore",
           "prerequisite": "Lore",
           "prereqRank": 2,
-          "originTrait": "Mystic"
+          "originTrait": "Mystic",
+          "traitRequirements": {
+            "version": 1,
+            "all": "spiritual-study",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "a95c9b6bc8c51f19",
         "folder": "734ed43f0570c317",
@@ -12401,7 +12563,13 @@
           "parent": "Religion",
           "prerequisite": "Religion",
           "prereqRank": 2,
-          "originTrait": "Scholar of Secrets"
+          "originTrait": "Scholar of Secrets",
+          "traitRequirements": {
+            "version": 1,
+            "all": "research-training",
+            "any": "",
+            "none": ""
+          }
         },
         "_id": "e061edc752e8d415",
         "folder": "734ed43f0570c317",
@@ -12495,6 +12663,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "social-insight",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "5d183e135403fa0e",
@@ -12628,6 +12802,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "trail-reading",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "2f16134532f7780b",
@@ -12862,6 +13042,12 @@
           "props": {
             "P": 0,
             "Q": 0
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "survival-training",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "84d8092613b49a58",

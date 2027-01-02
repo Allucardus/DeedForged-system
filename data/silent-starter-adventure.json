@@ -597,6 +597,12 @@
               },
               "allowed": "PQ",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "5571fa7fb391d06c"
@@ -695,6 +701,12 @@
               },
               "allowed": "PQ",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "a90a29d1fe12a954"
@@ -1034,6 +1046,12 @@
               },
               "allowed": "PQV",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "b066367200dc3b70"
@@ -1082,6 +1100,12 @@
               },
               "allowed": "PR",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "ff0002c9065d8c47"
@@ -1492,6 +1516,12 @@
               },
               "allowed": "PQ",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "ecff65baabfcdad7"
@@ -2268,6 +2298,12 @@
               },
               "allowed": "PQR",
               "refunded": 1
+            },
+            "traitRequirements": {
+              "version": 1,
+              "all": "",
+              "any": "",
+              "none": ""
             }
           },
           "_id": "0850ae6d93c2d2cd"

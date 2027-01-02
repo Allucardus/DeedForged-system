@@ -64,7 +64,7 @@ export function itemTraitAccess(system,item,learned=false){
  // Existing copies of a stock option which was previously permitted remain
  // usable, not learnable or advanceable, until they acquire the new capability.
  const stock=STOCK_REQUIREMENTS[item?.type+":"+s.key];
- const grandfather=learned&&s.traitRequirements?.version!==1&&stock&&named(stock.old,true)&&!r.none.some(t=>active.has(t));
+ const grandfather=learned&&s.traitRequirements?.version!==1&&stock&&named(s.originTrait,true)&&!r.none.some(t=>active.has(t));
  return {learn:live,advance:live,use:live||learned&&(retained||!!grandfather)};
  }catch{return {learn:false,advance:false,use:false};}
 }
@@ -82,6 +82,8 @@ export function withTraitBinding(system,name,tags){
 // Cache verified, visible reference records for synchronous Foundry document hooks.
 const sources=new Map(),sourceDocs=new Map();
 export function registerTraitSources(docs){
+ // A refresh replaces the visible reference snapshot, including removed items.
+ sources.clear();sourceDocs.clear();
  for(const d of docs){
   if(!d.uuid)continue;
   sourceDocs.set(d.uuid,d);

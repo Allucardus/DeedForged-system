@@ -33,3 +33,5 @@ for(const pack of ["powers","skills","attribute-talents","origin-traits"]){
  }finally{await db.close();}
  const backup=path+".pre-tags";await rename(path,backup);try{await rename(next,path);}catch(e){await rename(backup,path);throw e;}await rm(backup,{recursive:true,force:true});
 }
+
+await import("./sync-mechanical-tag-copies.mjs");

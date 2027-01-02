@@ -889,6 +889,12 @@
             },
             "refunded": 1,
             "allowed": "PR"
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "dd51ba9de35236c5",
@@ -2531,6 +2537,12 @@
             },
             "refunded": 1,
             "allowed": "PR"
+          },
+          "traitRequirements": {
+            "version": 1,
+            "all": "",
+            "any": "",
+            "none": ""
           }
         },
         "_id": "eff578aab9dfeca7",

@@ -174,7 +174,7 @@ Hooks.once("ready",async()=>{
 Hooks.on("preCreateActor",(a,data)=>{
  if(!["character","creature"].includes(a.type))return;
  const defaults={},token=data.prototypeToken??{};
- const sys=a.system??data.system??{};if(a.type==="character"&&!MT.traitNames(sys).active.length&&sys.traitBindings?.version!==1)defaults["system.traitBindings"]={version:1,entries:[]};
+ const sys=a.system??data.system??{},traits=MT.traitNames(sys);if(a.type==="character"&&!traits.active.length&&!traits.legacy.length&&sys.traitBindings?.version!==1)defaults["system.traitBindings"]={version:1,entries:[]};
  if(token.actorLink===undefined)defaults["prototypeToken.actorLink"]=a.type==="character";
  if(token.bar1?.attribute===undefined)defaults["prototypeToken.bar1.attribute"]="ph";
  if(token.bar2?.attribute===undefined)defaults["prototypeToken.bar2.attribute"]="mh";
