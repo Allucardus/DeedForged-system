@@ -27,7 +27,7 @@
         </summary>
         <div class="df-expanded">
           {{#if ability}}
-            {{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{#if points}}
+            {{#if charged}}<b>Accumulating Effort — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{#if points}}
               <div class="df-effect-summary">
                 <div><small>Base check</small><b>{{attributes}} + {{points.skill}}</b></div>
                 <div><small>Activation</small>{{cost}}{{#if weaponRange}} · equipped weapon range{{else if points.range}} · {{points.range}} ft.{{/if}}</div>
@@ -68,7 +68,7 @@
       {{else}}
       <div class="df-itemrow" data-item-id="{{id}}" data-df-search-row>
         <img src="{{img}}" alt=""><div class="df-itembody"><div class="df-itemname">{{name}} {{#if pending}}<span class="df-badge" title="Unspent ranks · {{pending}}">↑ {{pending}}</span>{{/if}}</div>
-        {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{#if charged}}<b>Charging — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
+        {{#if bond}}<small>Companion Bond · shared turn and reaction · open Companions</small>{{else if ability}}<small>{{#if charged}}<b>Accumulating Effort — {{#if chargePending}}concentration check pending{{else}}click die to continue/release{{/if}}</b> · {{/if}}{{cost}} · {{attributes}} · {{abilityDice}} · {{properties}} · {{#if weaponRange}}equipped bow range{{else}}normal range {{range}} ft.{{/if}} {{#if damage}} · {{damageType}} · Harm {{harm}}{{/if}}</small>
         {{else if weapon}}<small>{{attributes}} · normal range {{range}} ft. · up to {{harm}} Harm · {{damageType}} · {{#if points}}<b class="df-pool-value">{{points.badge}}</b> · {{#if points.source}}{{points.source}}{{else}}{{mastery}}{{/if}}{{#if points.skill}} · Roll {{points.skill}}{{/if}}
           <div class="df-wp-options">Weapon Points per attack · {{#if points.effects}}{{points.effects}}{{else}}No adjustable effects{{/if}}</div>
           {{#if points.thrown}}<div>Thrown · {{points.thrown.range}} ft. · {{points.thrown.badge}} · {{points.thrown.effects}}</div>{{/if}}

@@ -18,8 +18,8 @@ export async function refreshWorldBookLinks(){
  if(!game.user.isGM)throw Error("GM only.");
  const updates=[];
  for(const j of game.journal?.contents??[])for(const p of j.pages??[]){const raw=p.toObject(),next=externalPage(raw);if(next.type!==raw.type||next.text?.content!==raw.text?.content)updates.push({j,p,next});}
- if(!updates.length){ui.notifications.info("No old Deedforged PDF links or critical rules found.");return;}
- const ok=await foundry.applications.api.DialogV2.confirm({window:{title:"Refresh old PDF links and critical rule"},content:"<p>"+updates.length+" journal pages contain old PDF links or the retired exact critical rule passage. Update only those exact links and rules? Old PDF pages become text links. No other text or character data changes.</p>"});
+ if(!updates.length){ui.notifications.info("No old Deedforged PDF links or rules passages found.");return;}
+ const ok=await foundry.applications.api.DialogV2.confirm({window:{title:"Refresh old PDF links and rules passages"},content:"<p>"+updates.length+" journal pages contain old PDF links or superseded exact rules passages. Update only those exact links and rules? Old PDF pages become text links. No other text or character data changes.</p>"});
  if(!ok)return;
  for(const {p,next} of updates){const change={"text.content":next.text.content,"text.format":1};if(p.type!==next.type){change.type=next.type;change.src=null;}await p.update(change);}
  ui.notifications.info("Updated "+updates.length+" journal pages.");

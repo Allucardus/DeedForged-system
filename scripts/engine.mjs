@@ -394,7 +394,7 @@ function buildCheckIntent(a,i,f,context){
  // No duplicate "actions spent" choice for attacks or powers: one extra
  // action is bought per selected boost; the distance tax never buys a boost.
  const actions=reaction?1:minimum+boosts.length;
- if(charged&&minimum>charged.minimum)throw Error("This charge did not pay the longer range action cost. Choose a closer target.");
+ if(charged&&minimum>charged.minimum)throw Error("The accumulated Effort did not pay the longer range action cost. Choose a closer target.");
  if(!charged&&combatFor(a)&&!reaction&&actions>a.system.action.value)throw Error("This attack needs "+actions+" actions; only "+a.system.action.value+" remain.");
  if(reaction&&minimum>1)throw Error("Reaction attack exceeds one-action reach.");
  if(actions>(charged?5:3))throw Error("This activation exceeds three actions. Remove an extra boost.");
@@ -421,7 +421,7 @@ function buildCheckIntent(a,i,f,context){
 }
 export function describeTargeting(f,names=[]){
  const distance=(f.distances??[]).map((d,j)=>(names[j]?names[j]+": ":"")+d+" ft. (+"+(f.rangePenalties?.[j]??0)+" CR)").join(" · ");
- return [f.attackType, "Normal "+f.range+" ft.",distance,f.chargeId?"Prepaid charge":f.reaction?"1 reaction":f.actions+" action(s)"].filter(Boolean).join(" • ");
+ return [f.attackType, "Normal "+f.range+" ft.",distance,f.chargeId?"Previously paid Effort":f.reaction?"1 reaction":f.actions+" action(s)"].filter(Boolean).join(" • ");
 }
 function liveCheckPreview(root,a,i,context){
  const formEl=root?.querySelector?.("form")??root?.closest?.("form"),out=root?.querySelector?.("[data-df-check-preview]");
@@ -447,7 +447,7 @@ function liveCheckPreview(root,a,i,context){
    const pool=poolFor(a,check.stat,i,check.p,{skill,steps:check.steps,specialization:check.specialization}),removed=penalty(a,check.stat,check.track,check.agiFree);
    const mode=context.distanceCheck?describeTargeting(check,context.declaredTargets.map(t=>t.actor.name)):check.reaction?"1 reaction":check.actions+" action(s)";
    const cr=check.rangePenalties?.length?" • CR "+check.rangePenalties.map(n=>check.cr+n).join(" / ")+" before defense":"";
-   const available=combatFor(a)?a.system.action.value:3,after=check.chargeId?" • prepaid charge":check.reaction?"":" • "+(available-check.actions)+" actions left"+(combatFor(a)?"":" in check budget");
+   const available=combatFor(a)?a.system.action.value:3,after=check.chargeId?" • previously paid Effort":check.reaction?"":" • "+(available-check.actions)+" actions left"+(combatFor(a)?"":" in check budget");
    out.textContent=mode+" • "+R.STATS[check.stat]+" + "+(check.thrown?"Ranged Combat":pool.slice(1).map(d=>d.label).join(", "))+" • "+pool.map(d=>R.dieLabel(d)).join(" + ")+(removed?" • remove "+Math.min(pool.length-1,removed)+" die/dice":"")+cr+after+(i&&isDamage(i)?" • up to "+(1+(check.p?.H??0))+" Harm before armor":"");
    out.dataset.state="ready";
   }catch(e){out.textContent=e.message;out.dataset.state="warning";}
@@ -501,7 +501,7 @@ export async function configureCheck(a,i=null,{attack=false,stat:preferredStat=n
  }
  if(attack&&ability&&(s.area||effectiveAllowed(i).includes("A")))controls+=field("Area shape",select("areaShape",[option("","Automatic: single / custom / innate",true),option("custom","Custom 5-ft squares (1 point each)"),option("cone","15-ft cone (4 points)"),option("burst","20-ft-diameter burst (4 points)")]));
  if(weapon||ability)controls+='<p class="df-help"><b>Automatic cost:</b> normal item cost; at least 2 actions beyond 20 ft. + 5 ft. per relevant Skill rank. Each selected boost adds one action. Ranged attacks beyond normal range add +1 CR per 5 ft.</p>';
- if(charged)controls+='<p class="df-help"><b>Charged:</b> '+esc(charged.boosts.map(k=>R.BOOST_NAMES[k]).join(" · ")||"Base ability")+' • release uses no additional actions. Attribute, Skill and Effort are locked; choose current targets and CR.</p>';
+ if(charged)controls+='<p class="df-help"><b>Accumulated Effort:</b> '+esc(charged.boosts.map(k=>R.BOOST_NAMES[k]).join(" · ")||"Base ability")+' • release uses no additional actions. Attribute, Skill and Effort are locked; choose current targets and CR.</p>';
  else if(!reaction)controls+=boostFields(props,Math.max(0,Math.min(2,remaining-base,3-base)),{minimum:base});
  else controls+='<p class="df-help">Reaction only: normal actions cannot buy boosts.</p>';
  let advanced="";
@@ -519,7 +519,7 @@ export async function configureCheck(a,i=null,{attack=false,stat:preferredStat=n
  if(attack)advanced+=check("agile","Agile follow-up (if eligible)");
  advanced+=check("visual","Obscured / blinded visually aimed check (+1 CR)",!!a.system.conditions?.obscured&&(weapon||s.kind==="physical"||preferredSkill==="Perception"));
  if(ability)advanced+=`<p class="df-help">${esc(s.description)}<br>Default preset: ${esc(U.propertySummary(s.props))}</p>`;
- if(!charged&&attack&&CH.eligibleCharge(i)&&!CO.intervention(i)&&combatFor(a)&&!CH.currentCharge(a.system.chargedAbility,combatFor(a)))controls+=check("startCharge","Charge instead of rolling now (up to 3 rounds; no effect yet)");
+ if(!charged&&attack&&CH.eligibleCharge(i)&&!CO.intervention(i)&&combatFor(a)&&!CH.currentCharge(a.system.chargedAbility,combatFor(a)))controls+=check("startCharge","Begin Accumulating Effort instead of rolling now (up to 3 rounds; no effect yet)");
  controls+=check("adjustDice","Remove additional dice for this roll")+'<div class="df-live-preview" data-df-check-preview aria-live="polite">Review the dice, measured range and action cost before rolling.</div>'+details("Advanced choices • attack mode & penalties",advanced);
  const f=await form((attack?"Attack / recovery • ":"Check • ")+(i?.name??a.name),controls,charged?"Release":attack?"Confirm":"Roll",[],root=>liveCheckPreview(root,a,i,context));if(!f)return null;
  return buildCheckIntent(a,i,f,context);
@@ -632,7 +632,7 @@ async function publishConcentration(a,c){
  if(!owner){
   const roll=await rollPool(entry.pool),res=R.evaluate(roll.dice,entry.cr);await commitConcentration(a,c,entry,res,roll.rolls);return;
  }
- const m=await chat(a,"Concentration required • "+a.name,`<p>${esc(entry.stat)} + ${esc(entry.name)} • CR ${entry.cr}. ${esc(owner.name??owner.id)}, roll to maintain the charge. No action, reaction or Marks. Failure loses the charge only.</p>`,{concentrationRequest:{actorUuid:a.uuid,chargeId:c.id,id:entry.id},concentrationStatus:"pending"});
+ const m=await chat(a,"Concentration required • "+a.name,`<p>${esc(entry.stat)} + ${esc(entry.name)} • CR ${entry.cr}. ${esc(owner.name??owner.id)}, roll to maintain the accumulated Effort. No action, reaction or Marks. Failure loses only the accumulated Effort.</p>`,{concentrationRequest:{actorUuid:a.uuid,chargeId:c.id,id:entry.id},concentrationStatus:"pending"});
  dispatchConcentration(m);
 }
 async function commitConcentration(a,c,entry,res,rolls=[]){
@@ -642,7 +642,7 @@ async function commitConcentration(a,c,entry,res,rolls=[]){
  await a.update({"system.chargedAbility.pending":pending,...(lost?{"system.chargedAbility.id":""}:{})});
  const request=messagesList().find(m=>m.getFlag?.(ID,"concentrationRequest")?.id===entry.id);
  if(request)await request.setFlag(ID,"concentrationStatus",lost?"lost":"maintained");
- await chat(a,lost?"Charge interrupted":"Concentration maintained",showDice(res)+"<p>"+(lost?"Unreleased ability lost; no additional ill effect or refund.":"Charge maintained.")+" No action, reaction or Marks.</p>",{},rolls);
+ await chat(a,lost?"Accumulating Effort interrupted":"Concentration maintained",showDice(res)+"<p>"+(lost?"Unreleased ability lost; no additional ill effect or refund.":"Accumulated Effort maintained.")+" No action, reaction or Marks.</p>",{},rolls);
  if(!lost&&pending.length)await publishConcentration(a,liveCharge(a));
 }
 export async function checkChargeConcentration(a,event=null){
@@ -651,7 +651,7 @@ export async function checkChargeConcentration(a,event=null){
   const c=liveCharge(a);if(!c)return;const i=a.items.get(c.itemId);
   if(CH.concentrationBlocked(a.system,i)||incapacitated(a)||!G.formAvailable(a,i)||I.traitReason(a,i)){
    await a.update({"system.chargedAbility.id":"","system.chargedAbility.pending":[]});
-   await chat(a,"Charge interrupted","<p>Ability is no longer usable. No other ill effect or refund.</p>");return;
+   await chat(a,"Accumulating Effort interrupted","<p>Ability is no longer usable. No other ill effect or refund.</p>");return;
   }
   const pending=[...CH.chargePending(c)],tracks=CH.harmTracks(c,a.system),domain=CO.chargeDomain(i);
   const effect=event&&CO.domainMatches(event.scope,domain)?event:null;
@@ -676,7 +676,7 @@ export async function promptConcentration(message){
  concentrationDialogs.add(message.id);
  try{
   const q=message.getFlag(ID,"concentrationRequest"),a=await uuidActor(q.actorUuid),c=liveCharge(a),entry=CH.chargePending(c)[0];
-  const f=await form("Maintain concentration • "+a.name,`<p>${esc(R.STATS[entry.stat])} + ${esc(entry.name)} • CR ${entry.cr}. Roll free: success maintains the charge; failure loses it only.</p><p>${esc(entry.pool.map(d=>R.dieLabel(d)).join(" + "))}</p>`,"Roll concentration");
+  const f=await form("Maintain concentration • "+a.name,`<p>${esc(R.STATS[entry.stat])} + ${esc(entry.name)} • CR ${entry.cr}. Roll free: success maintains the accumulated Effort; failure loses it only.</p><p>${esc(entry.pool.map(d=>R.dieLabel(d)).join(" + "))}</p>`,"Roll concentration");
   if(!f||!await canRespondConcentration(message))return null;
   const roll=await rollPool(entry.pool);
   const result=await chat(a,"Concentration roll • "+a.name,showRawDice(roll.dice),{concentrationResponse:{requestId:message.id,actorUuid:a.uuid,chargeId:c.id,id:entry.id,faces:roll.dice.map(d=>d.value)}},roll.rolls);
@@ -703,29 +703,29 @@ export function dispatchConcentration(message){
 }
 export const waitForConcentrationQueue=()=>concentrationQueue;
 function assertChargeReady(a,c,i){
- if(CH.chargePending(c).length)throw Error("Roll the pending concentration check before strengthening or releasing.");
- if(!activeTurn(a)||!liveCharge(a)||liveCharge(a).id!==c.id||CH.concentrationBlocked(a.system,i)||incapacitated(a)||!G.formAvailable(a,i)||I.traitReason(a,i))throw Error("The charge is no longer usable.");
+ if(CH.chargePending(c).length)throw Error("Roll the pending concentration check before accumulating more Effort or releasing.");
+ if(!activeTurn(a)||!liveCharge(a)||liveCharge(a).id!==c.id||CH.concentrationBlocked(a.system,i)||incapacitated(a)||!G.formAvailable(a,i)||I.traitReason(a,i))throw Error("The accumulated Effort is no longer usable.");
  if(c.ph!==a.system.ph.value||c.mh!==a.system.mh.value)throw Error("Wait for the GM's concentration check to finish.");
 }
 async function chargeMenu(a,i,c){
  assertChargeReady(a,c,i);const combat=combatFor(a),n=CH.chargeRound(c,combat);
  const keys=["T","S","N",...US.EFFECT_KEYS.filter(k=>k!=="D"&&effectiveAllowed(i).includes(k)),...(characterTechnique(a,i)?["H"]:[])];
  const allowed=keys.filter(key=>{try{const next=CH.addChargeBoost(c,combat,key,a.system.action.value);const plan=rollBoostPlan(a,i,{stat:c.stat,skill:a.items.get(c.skillId),boosts:next.boosts,actions:c.minimum+next.boosts.length,minimum:c.minimum,weaponId:c.weaponId,charged:true,allocation:c.allocation??null});poolFor(a,c.stat,i,plan.p,{skill:a.items.get(c.skillId),steps:plan.steps});return true;}catch{return false;}});
- const f=await form("Charging • "+i.name,`<p><b>Round ${n}/3</b> • ${CH.spentChargeActions(c)} actions already spent. ${esc(c.boosts.map(k=>R.BOOST_NAMES[k]).join(" · ")||"Base ability")}. Choose release, cancellation, or (if available) one additional Effort for ${n} actions. Release by the end of round 3.</p>`+field("Next step",select("choice",[option("release","Release now",true),...allowed.map(k=>option(k,"Buy "+R.BOOST_NAMES[k]+" ("+n+" actions)")),option("cancel","Cancel charge (no refund)")])),"Confirm");
+ const f=await form("Accumulating Effort • "+i.name,`<p><b>Round ${n}/3</b> • ${CH.spentChargeActions(c)} actions already spent. ${esc(c.boosts.map(k=>R.BOOST_NAMES[k]).join(" · ")||"Base ability")}. Choose release, cancellation, or (if available) one additional Effort for ${n} actions. Release by the end of round 3.</p>`+field("Next step",select("choice",[option("release","Release now",true),...allowed.map(k=>option(k,"Buy "+R.BOOST_NAMES[k]+" ("+n+" actions)")),option("cancel","Cancel Accumulating Effort (no refund)")])),"Confirm");
  if(!f)return null;
  if(f.choice==="cancel"){if(liveCharge(a)?.id===c.id)await a.update({"system.chargedAbility.id":""});return null;}
  if(f.choice!=="release"){
-  if(!allowed.includes(f.choice))throw Error("Invalid charge boost.");
+  if(!allowed.includes(f.choice))throw Error("Invalid Accumulating Effort boost.");
   const expectedTurn=currentTurnKey(a);
   await actionMutation(a,async()=>{
-   const fresh=liveCharge(a);assertChargeReady(a,fresh??c,i);if(!fresh||fresh.id!==c.id||expectedTurn!==currentTurnKey(a))throw Error("Charge or turn changed.");
+   const fresh=liveCharge(a);assertChargeReady(a,fresh??c,i);if(!fresh||fresh.id!==c.id||expectedTurn!==currentTurnKey(a))throw Error("Accumulated Effort or turn changed.");
    const next=CH.addChargeBoost(fresh,combatFor(a),f.choice,a.system.action.value);
    const plan=rollBoostPlan(a,i,{stat:next.stat,skill:a.items.get(next.skillId),boosts:next.boosts,actions:next.minimum+next.boosts.length,minimum:next.minimum,weaponId:next.weaponId,charged:true,allocation:next.allocation??null});
    poolFor(a,next.stat,i,plan.p,{skill:a.items.get(next.skillId),steps:plan.steps});
    requireAction(a,n);await a.update({...actionPatch(a,n),"system.chargedAbility":next});
   });
   globalThis.Hooks?.callAll?.("deedforgedActionsChanged",a);
-  c=liveCharge(a);await chat(a,"Charge strengthened • "+i.name,`<p>Round ${n}: ${n} actions spent for one ${esc(R.BOOST_NAMES[f.choice])} Effort. No roll or effect yet. Click the ability again to release.</p>`);
+  c=liveCharge(a);await chat(a,"Effort accumulated • "+i.name,`<p>Round ${n}: ${n} actions spent for one ${esc(R.BOOST_NAMES[f.choice])} Effort. No roll or effect yet. Click the ability again to release.</p>`);
   return null;
  }
  return configureCheck(a,i,{attack:true,charged:c});
@@ -746,17 +746,17 @@ export async function declareAttack(a,i=null,existing=null){
  verifyDeclarationTargeting(a,i,f,targets);
  if(f.distances.length!==targets.length)throw Error("Target selection changed. Declare again.");
  if(!targets.length)throw Error("Target at least one token first (or use self-healing).");
- const counter=CO.intervention(i);if(counter&&targets.some(t=>{const c=liveCharge(t.actor);return !c||!CO.domainMatches(counter.scope,CO.chargeDomain(t.actor.items.get(c.itemId)));}))throw Error("Target a currently charging ability of the matching type.");
+ const counter=CO.intervention(i);if(counter&&targets.some(t=>{const c=liveCharge(t.actor);return !c||!CO.domainMatches(counter.scope,CO.chargeDomain(t.actor.items.get(c.itemId)));}))throw Error("Target a creature currently Accumulating Effort for an ability of the matching type.");
  if(new Set(targets.map(t=>t.actor.uuid)).size!==targets.length)throw Error("Use unlinked tokens for separate creatures.");
  const skill=a.items.get(f.skillId),minimum=minimumFor(a,i,skill,f.distances,f.thrown),plan=rollBoostPlan(a,i,{stat:f.stat,skill,thrown:f.thrown,boosts:f.boosts,actions:f.actions,minimum,reaction:f.reaction,weaponId:f.weaponId,charged:!!f.chargeId,allocation:f.allocation??null});
  const footprint=areaFor(i,plan.p,f.areaShape??"",targets),area=footprint.area;
  if(f.startingCharge){
-  if(!CH.eligibleCharge(i)||CO.intervention(i)||!combatFor(a)||liveCharge(a))throw Error("Only one non-reaction combat ability can be charged at a time.");
+  if(!CH.eligibleCharge(i)||CO.intervention(i)||!combatFor(a)||liveCharge(a))throw Error("Accumulating Effort is allowed for only one non-reaction combat ability at a time.");
   poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps,specialization:f.specialization??null});
   checkSupplies(a,i);
   const charge=CH.beginCharge({id:foundry.utils.randomID?.()??globalThis.crypto.randomUUID(),combat:combatFor(a).id,round:combatFor(a).round,itemId:i.id,stat:f.stat,skillId:f.skillId,weaponId:f.weaponId,minimum,boosts:f.boosts,ph:a.system.ph.value,mh:a.system.mh.value,allocation:f.allocation??null,areaShape:f.areaShape??""});
   await spend(a,f.actions,false,{expectedTurn:currentTurnKey(a),patch:{"system.chargedAbility":charge}});
-  return chat(a,"Charging • "+i.name,`<p>Round 1 • ${f.actions} action(s) paid. No roll, effect or Marks. Click the same ability to strengthen, release or cancel. Release by end of round 3.</p>`);
+  return chat(a,"Accumulating Effort • "+i.name,`<p>Round 1 • ${f.actions} action(s) paid. No roll, effect or Marks. Click the same ability to accumulate more Effort, release or cancel. Release by end of round 3.</p>`);
  }
  const pool=await pickDice(poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps,specialization:f.specialization??null}),penalty(a,f.stat,f.track,f.agiFree),"Attacker • retain dice",{optional:f.adjustDice});if(!pool)return;
  const sharedArea=area&&!healing;
@@ -782,7 +782,7 @@ export async function declareAttack(a,i=null,existing=null){
   if(f.chargeId){
    await actionMutation(a,async()=>{
     const fresh=liveCharge(a);assertChargeReady(a,fresh??c,i);
-    if(!fresh||fresh.id!==f.chargeId||currentTurnKey(a)!==data.createdTurn)throw Error("Charge or turn changed; no roll released.");
+    if(!fresh||fresh.id!==f.chargeId||currentTurnKey(a)!==data.createdTurn)throw Error("Accumulated Effort or turn changed; no roll released.");
     CH.validateCharge(fresh,combatFor(a),data,minimum);
     receipt.charge={...fresh};await a.update({"system.actionPayment":receipt,"system.chargedAbility.id":""});
    });
@@ -792,8 +792,8 @@ export async function declareAttack(a,i=null,existing=null){
 
  const description=sharedArea?"One locked area roll • "+AP.areaText(footprint)+"; compare the same dice to each target separately. GM confirms the affected tokens.":R.supportKind(i.system.kind)?"Recovery/effect roll; no opposed defense.":"Attack dice are locked. The defender establishes or uses their round defense; they may spend a reaction to reinforce or switch.";
  const message=await chat(a,"Rolled • "+i.name,
-  `<p>${esc(a.name)} → ${data.targetNames.map(esc).join(", ")} • ${f.chargeId?"Charged ability released":f.reaction?"Reaction":f.actions+" actions"}.</p>`+
-  showRawDice(rolled.dice)+describeBoosts(f.boosts)+`<p><b>${esc(describeTargeting(data,data.targetNames))}</b>${data.targeting?.mode&&data.targeting.mode!=="automatic"?" • GM-reviewed distance":""}</p><p>${description} Range, cover and special effects remain subject to GM review.</p><p>${f.chargeId?"Previously paid charge (no additional actions)":actionSummaryHtml(a,f.actions,f.reaction)}. Payment recorded; Marks and effects resolve after defense.</p>`,
+  `<p>${esc(a.name)} → ${data.targetNames.map(esc).join(", ")} • ${f.chargeId?"Accumulated Effort released":f.reaction?"Reaction":f.actions+" actions"}.</p>`+
+  showRawDice(rolled.dice)+describeBoosts(f.boosts)+`<p><b>${esc(describeTargeting(data,data.targetNames))}</b>${data.targeting?.mode&&data.targeting.mode!=="automatic"?" • GM-reviewed distance":""}</p><p>${description} Range, cover and special effects remain subject to GM review.</p><p>${f.chargeId?"Previously paid Effort (no additional actions)":actionSummaryHtml(a,f.actions,f.reaction)}. Payment recorded; Marks and effects resolve after defense.</p>`,
   {request:data,status:"pending"},rolled.rolls);
  // The global document hook also runs on the local client; the dispatcher
  // deduplicates by message ID. The explicit call covers local GM creation.
@@ -1097,7 +1097,7 @@ export function validateDeclaration(a,i,f){
  if(!Array.isArray(f.distances)||f.distances.length!==f.targets?.length||typeof f.engaged!=="boolean")throw Error("Invalid declared distances.");
  const minimum=minimumFor(a,i,skill,f.distances,thrown);
  if(f.chargeId){
-  if(!CH.eligibleCharge(i))throw Error("This ability cannot be charged.");
+  if(!CH.eligibleCharge(i))throw Error("This ability cannot use Accumulating Effort.");
   const saved=f.payment?a.system.actionPayment?.charge:liveCharge(a);
   CH.validateCharge(saved,combatFor(a),f,minimum);
  }
@@ -1149,7 +1149,7 @@ async function resolveRequest(message,{auto=false}={}){
  if(!author||(!author.isGM&&!a.testUserPermission(author,"OWNER")))throw Error("Request author is not an owner.");
  if(f.type==="consumable"){if(roundKey(a)!==f.createdRound||currentTurnKey(a)!==f.createdTurn)throw Error("Stale request.");await resolveConsumable(message,f,a,author);return;}
  const i=a.items.get(f.itemId);if(!i)throw Error("Declared item no longer exists.");
- if(f.chargeId&&!f.payment)throw Error("Charged release requires its original payment receipt.");
+ if(f.chargeId&&!f.payment)throw Error("Accumulating Effort release requires its original payment receipt.");
  if(roundKey(a)!==f.createdRound||currentTurnKey(a)!==f.createdTurn)throw Error("Stale request: cancel and declare again.");
  const {skill,ability,kind,healing,support,damaging,p,pool,range,rangePenalties,rangeWeapon,attackType}=validateDeclaration(a,i,f);
  checkDeclaredAction(a,f,author);if(i.system.tags.includes("reload")&&!i.system.loaded)throw Error("Reload required.");
@@ -1322,7 +1322,7 @@ async function resolveRequest(message,{auto=false}={}){
  
  Undo.finish(undo);
  await message.setFlag(ID,"finalSummary",lines.map(x=>x.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()));
- await message.setFlag(ID,"status","resolved");if(globalThis.Hooks?.callAll)Hooks.callAll("deedforgedAttackResolved",{message,actor:a,item:i,rows,request:f});await chat(a,"Resolved • "+i.name,lines.join("")+(minor==="reposition"?"<p>Minor Success: reposition 5 ft. manually.</p>":"")+`<p>${f.meaningful?"Meaningful Marks recorded after the exchange.":"Practice: no Marks."} • ${f.chargeId?"Charged release • no extra actions":actionSummaryHtml(a,f.actions,f.reaction)}</p>`,{},allRolls);
+ await message.setFlag(ID,"status","resolved");if(globalThis.Hooks?.callAll)Hooks.callAll("deedforgedAttackResolved",{message,actor:a,item:i,rows,request:f});await chat(a,"Resolved • "+i.name,lines.join("")+(minor==="reposition"?"<p>Minor Success: reposition 5 ft. manually.</p>":"")+`<p>${f.meaningful?"Meaningful Marks recorded after the exchange.":"Practice: no Marks."} • ${f.chargeId?"Accumulated Effort released • no extra actions":actionSummaryHtml(a,f.actions,f.reaction)}</p>`,{},allRolls);
  }catch(e){if(committed){try{await message.setFlag(ID,"status","error")}catch{};warn(Error("Exchange partially committed; GM reconcile manually. "+e.message))}else warn(e);}
  finally{resolving.delete(message.id)}
 }

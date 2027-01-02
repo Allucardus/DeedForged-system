@@ -7,7 +7,7 @@
     "system": {
       "key": "counterspell",
       "catalog": "Counterspell",
-      "description": "Opposed reaction against a charging magic ability when the GM confirms the trigger. One Success forces a mental concentration check; it does not damage or impose another condition.",
+      "description": "Opposed reaction against a magic ability using Accumulating Effort when the GM confirms the trigger. One Success forces a mental concentration check; it does not damage or impose another condition.",
       "sourceBook": "powers",
       "attributes": "REA",
       "cost": 1,
@@ -60,7 +60,7 @@
     "system": {
       "key": "arcane-interference",
       "catalog": "Arcane Interference",
-      "description": "One Success forces a charging magic user to make a mental concentration check at CR 5 before protections; no Harm or other effects.",
+      "description": "One Success forces a magic user who is Accumulating Effort to make a mental concentration check at CR 5 before protections; no Harm or other effects.",
       "sourceBook": "powers",
       "attributes": "REA",
       "cost": 2,
@@ -113,7 +113,7 @@
     "system": {
       "key": "signal-disruptor",
       "catalog": "Signal Disruptor",
-      "description": "One Success forces a charging technology user to make a mental concentration check. No Harm or other effects.",
+      "description": "One Success forces a technology user who is Accumulating Effort to make a mental concentration check. No Harm or other effects.",
       "sourceBook": "scifi",
       "attributes": "REA",
       "cost": 1,
@@ -166,7 +166,7 @@
     "system": {
       "key": "feedback-jammer",
       "catalog": "Feedback Jammer",
-      "description": "One Success raises the next concentration check for a matching active charge by 2 CR; the pressure is consumed by that check, never stacks, and expires with the charge.",
+      "description": "One Success raises the next concentration check for a matching ability using Accumulating Effort by 2 CR; the pressure is consumed by that check, never stacks, and expires when the accumulated Effort ends.",
       "sourceBook": "scifi",
       "attributes": "REA",
       "cost": 2,
@@ -219,7 +219,7 @@
     "system": {
       "key": "breaking-feint",
       "catalog": "Breaking Feint",
-      "description": "One Success forces a charging target to make a physical concentration check. No Harm or other effects.",
+      "description": "One Success forces a target who is Accumulating Effort to make a physical concentration check. No Harm or other effects.",
       "sourceBook": "powers",
       "attributes": "AGI",
       "cost": 1,
@@ -266,7 +266,7 @@
     "system": {
       "key": "disturbing-presence",
       "catalog": "Disturbing Presence",
-      "description": "One Success raises the next check for a currently charging opponent by 1 CR. Pressure is consumed by that check and does not stack.",
+      "description": "One Success raises the next check for an opponent currently Accumulating Effort by 1 CR. Pressure is consumed by that check and does not stack.",
       "sourceBook": "powers",
       "attributes": "PRE",
       "cost": 1,
@@ -413,7 +413,7 @@
     "system": {
       "key": "arcane-grounding",
       "catalog": "Arcane Grounding",
-      "description": "Passive learned ability: reduce concentration CR by 1 while charging a magic ability (minimum 2); never stacks.",
+      "description": "Passive learned ability: reduce concentration CR by 1 while Accumulating Effort for a magic ability (minimum 2); never stacks.",
       "sourceBook": "powers",
       "attributes": "REA",
       "cost": 1,
@@ -466,7 +466,7 @@
     "system": {
       "key": "signal-shielding",
       "catalog": "Signal Shielding",
-      "description": "Passive learned ability: reduce concentration CR by 1 while charging a technology ability (minimum 2); never stacks.",
+      "description": "Passive learned ability: reduce concentration CR by 1 while Accumulating Effort for a technology ability (minimum 2); never stacks.",
       "sourceBook": "scifi",
       "attributes": "REA",
       "cost": 1,

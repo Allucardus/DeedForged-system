@@ -26,7 +26,7 @@ Deedforged is a classless tabletop RPG by Kurt Palmer. Characters grow through w
 - Unified Attribute and Skill checks.
 - Reusable Ability Points and Weapon Points.
 - Integrated, detachable dice tray with Challenge Rating resolution and Critical Boosts.
-- Support for charged abilities, concentration and customizable effects.
+- Support for Accumulating Effort across rounds, concentration and customizable effects.
 
 ### Compendiums and Content
 
