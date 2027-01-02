@@ -13,11 +13,20 @@ test("Action and reaction corrections are bounded and independent",()=>{
  assert.equal(T.actionAdjustment(a,"reaction",1).changed,false);
  assert.throws(()=>T.actionAdjustment(a,"reaction",2));
 });
-test("Separate healing pips track successful heal and failed attempts; situational reset is explicit",()=>{
+test("Healing slots change only on success and reset independently",()=>{
  const s={key:"encounter",attempts:0,success:false};
  const first=R.nextHealing(s,false);
  assert.equal(T.healPip(first,"heal-ph").value,1);
- assert.equal(T.healPip(first,"heal-ph").attemptText,"1 failed");
+ for(const kind of ["heal-ph","heal-mh"]){
+  const ready=T.healPip(s,kind);
+  assert.equal(ready.status,"Available");
+  assert.equal(ready.resettable,false);
+  assert.deepEqual(T.healPip(first,kind),ready);
+  assert.deepEqual(T.healPip({...first,attempts:12},kind),ready);
+  const used=T.healPip(R.nextHealing(first,true),kind);
+  assert.equal(used.resettable,true);
+  assert.equal(used.value,0);
+ }
  assert.equal(T.healPip(R.nextHealing(first,false),"heal-ph").value,1);
  assert.equal(T.healPip(R.nextHealing(first,true),"heal-ph").value,0);
  assert.equal(T.healPip(s,"heal-mh").value,1);
@@ -47,5 +56,6 @@ test("Sheet contains all five resource controls and owned adjustment buttons",()
  assert.match(health,/data-action="resetHealingSlot"/);
  assert.ok(health.includes('data-df-heal-pip="{{slot.kind}}"'));
  assert.match(health,/data-action="correctHealing"/);
+ assert.doesNotMatch(health,/data-df-heal-attempts|attemptText/);
  assert.match(readFileSync(new URL("../templates/actor/sidebar.hbs",import.meta.url),"utf8"),/df-rule-movement/);
 });

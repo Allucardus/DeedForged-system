@@ -108,7 +108,7 @@ class GMDesk extends PreserveView(HandlebarsApplicationMixin(ApplicationV2)){
   return {...base,actors,count,pointPools:pointPools(game.settings.get(ID,"pointPools"),game.settings.get(ID,"genre")),mode:U.automationMode(),genre:game.settings.get(ID,"genre"),group:game.settings.get(ID,"groupChallenge")};
  }
 }
-function healSlot(a,track){const v=E.healingState(a,"heal-"+track);return v?.success?"used":(v?.attempts??0)+" failed";}
+function healSlot(a,track){const v=E.healingState(a,"heal-"+track);return v?.success?"used":"available";}
 let desk;
 export function openGMDesk(){E.requireGM();desk??=new GMDesk();desk.render({force:true});}
 export function refreshGMDesk(){if(desk?.rendered&&game.user.isGM)desk.render();}

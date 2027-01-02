@@ -1316,7 +1316,7 @@ export async function resetHealingSlot(t,kind){
  owned(t);if(!HT.HEAL_TRACKS.includes(kind))throw Error("Unknown healing track.");
  const key=healingEncounter(t),before=healingState(t,kind);
  if(!RT.healPip(before,kind).resettable)return;
- const f=await form("Reset "+kind.slice(-2).toUpperCase()+" healing • "+t.name,field("Situational reason",'<input name="reason" maxlength="200" placeholder="New scene, GM-approved exception, correction…">')+"<p>Restores one healing slot and clears attempts for this track only. No health is restored. Confirm the GM agrees.</p>"+check("agree","GM agreed to this correction"),"Reset healing");
+ const f=await form("Reset "+kind.slice(-2).toUpperCase()+" healing • "+t.name,field("Situational reason",'<input name="reason" maxlength="200" placeholder="New scene, GM-approved exception, correction…">')+"<p>Restores the healing slot for this track only. No health is restored. Confirm the GM agrees.</p>"+check("agree","GM agreed to this correction"),"Reset healing");
  if(!f)return;
  if(!f.reason?.trim()||!f.agree)throw Error("Enter a reason and confirm the GM agreed.");
  await actionMutation(t,async()=>{
@@ -1336,10 +1336,11 @@ export async function adjustActionTracker(t,kind,delta){
 }
 export async function correctHealing(t,track="heal-ph"){
  requireGM();owned(t);const key=healingEncounter(t);
- const f=await form("Correct encounter healing • "+t.name,field("Track",select("kind",[option("heal-ph","Physical",track==="heal-ph"),option("heal-mh","Mental",track==="heal-mh")]))+field("Eligibility",select("state",[option("available","Available (0 attempts)"),option("retry","One failed attempt"),option("exhausted","Two failed attempts (still available)"),option("healed","Successful heal used")]))+field("Reason",'<input name="reason" placeholder="Required: explain correction">')+"<p>Correct only eligibility, not health. Applies to the current encounter or challenge.</p>","Correct");if(!f)return;
- if(!HT.HEAL_TRACKS.includes(f.kind)||!["available","retry","exhausted","healed"].includes(f.state)||!f.reason?.trim())throw Error("Choose a track, state and reason.");
+ const f=await form("Correct encounter healing • "+t.name,field("Track",select("kind",[option("heal-ph","Physical",track==="heal-ph"),option("heal-mh","Mental",track==="heal-mh")]))+field("Eligibility",select("state",[option("available","Available"),option("retry","Available · Dramatic Recovery eligible"),option("healed","Successful heal used")]))+field("Reason",'<input name="reason" placeholder="Required: explain correction">')+"<p>Correct only eligibility, not health. Applies to the current encounter or challenge.</p>","Correct");if(!f)return;
+ if(!HT.HEAL_TRACKS.includes(f.kind)||!["available","retry","healed"].includes(f.state)||!f.reason?.trim())throw Error("Choose a track, state and reason.");
  if(healingEncounter(t)!==key)throw Error("Encounter changed. Reopen correction.");
- const attempts={available:0,retry:1,exhausted:2,healed:1}[f.state],state={key,attempts,success:f.state==="healed"};
+ // Keep the GM's ability to correct Dramatic Recovery eligibility without asking for a count.
+ const attempts={available:0,retry:1,healed:1}[f.state],state={key,attempts,success:f.state==="healed"};
  await t.update({"system.healingLog":{...t.system.healingLog,[f.kind]:state}});
  await chat(t,"GM healing correction","<p>"+esc(f.kind.slice(-2).toUpperCase()+" • "+HT.slotText(state)+" • "+f.reason)+"</p>");
 }

@@ -12,7 +12,7 @@ import {duplicatePlan,alreadyImported} from "../scripts/catalog-migration.mjs";
 const actor={name:"Patient",system:{ph:{value:6,max:10},mh:{value:4,max:10},healingLog:{}}};
 test("Healing slots: failed PH attempt permits retries; actual success closes PH only",()=>{
  const a=structuredClone(actor),k="combat-1";let e=H.eligibility(a,"heal-ph",k);assert.ok(e.eligible);a.system.healingLog["heal-ph"]=R.nextHealing(e.state,false);
- assert.equal(H.slotText(H.eligibility(a,"heal-ph",k).state),"Available (1 failed attempt)");assert.ok(H.eligibility(a,"heal-ph",k).eligible);
+ assert.equal(H.slotText(H.eligibility(a,"heal-ph",k).state),"Available");assert.ok(H.eligibility(a,"heal-ph",k).eligible);
  a.system.healingLog["heal-ph"]=R.nextHealing(H.eligibility(a,"heal-ph",k).state,true);
  assert.equal(H.eligibility(a,"heal-ph",k).eligible,false);assert.ok(H.eligibility(a,"heal-mh",k).eligible);assert.ok(H.eligibility(a,"heal-ph","combat-2").eligible);
  assert.match(H.badgeText(a.system.healingLog,k),/PH healed/);assert.throws(()=>H.assertEligible(a,"heal-ph",k),/Already healed/);

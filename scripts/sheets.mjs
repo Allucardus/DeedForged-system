@@ -470,7 +470,7 @@ export class DeedActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
    const h=RT.healPip(E.healingState(a,elem.dataset.dfHealPip),elem.dataset.dfHealPip);
    elem.classList.toggle("on",h.available);elem.title=h.status;
    const cell=elem.closest("[data-df-heal-cell]");
-   if(cell){const val=cell.querySelector("[data-df-heal-count]"),attempt=cell.querySelector("[data-df-heal-attempts]"),reset=cell.querySelector("[data-action=resetHealingSlot]");if(val)val.textContent=h.value+" / 1";if(attempt)attempt.textContent=h.attemptText;if(reset)reset.disabled=!h.resettable;}
+   if(cell){const val=cell.querySelector("[data-df-heal-count]"),reset=cell.querySelector("[data-action=resetHealingSlot]");if(val)val.textContent=h.value+" / 1";if(reset)reset.disabled=!h.resettable;}
   }
   for(const el of root.querySelectorAll("[data-action=adjustActionTracker]")){
    const value=el.dataset.tracker==="actions"?s.value:s.reaction,max=el.dataset.tracker==="actions"?s.max:1;

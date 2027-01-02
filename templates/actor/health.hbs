@@ -12,7 +12,6 @@
         <div class="df-heal-line" data-df-heal-cell>
           <span data-df-heal-pip="{{slot.kind}}" class="{{#if slot.available}}on{{/if}}" title="{{slot.status}}" aria-hidden="true"><svg class="df-symbol" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5Z"/></svg></span>
           <span>Heal <b data-df-heal-count aria-live="polite">{{slot.value}} / 1</b></span>
-          <small data-df-heal-attempts>{{slot.attemptText}}</small>
           {{#if ../owner}}
             <button type="button" data-action="resetHealingSlot" data-kind="{{slot.kind}}" {{#unless slot.resettable}}disabled{{/unless}}
               title="Reset {{slot.label}} with GM approval" aria-label="Reset {{slot.label}}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
