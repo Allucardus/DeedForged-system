@@ -3,7 +3,7 @@ import {PreserveView} from "./view-state.mjs";
 const {StringField,ArrayField}=foundry.data.fields;
 const text=()=>new StringField({required:true,nullable:false,initial:""});
 class OriginData extends foundry.abstract.TypeDataModel {
-  static defineSchema(){return {description:text(),sourceBook:text()};}
+  static defineSchema(){return {description:text(),sourceBook:text(),mechanicalTags:text()};}
 }
 class AncestryData extends OriginData {}
 class BackgroundData extends OriginData {}
@@ -73,7 +73,7 @@ export class OriginSheet extends PreserveView(api.HandlebarsApplicationMixin(she
   async _prepareContext(options){
     const ctx=await super._prepareContext(options),doc=this.document;
     const trait=doc.type==="originTrait";
-    return {...ctx,doc,sys:doc.system,canEdit:this.isEditable,kind:label(doc.type),trait,
+    return {...ctx,doc,sys:doc.system,gm:game.user.isGM,canEdit:this.isEditable,kind:label(doc.type),trait,
       linked:trait?linkedOrigins(doc.system.originUuids):[]};
   }
   async _onRender(context,options){

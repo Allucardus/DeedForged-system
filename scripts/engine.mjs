@@ -1717,12 +1717,17 @@ export async function chooseStarter(a, wizard = null){
     content:raw=>'<p>Choose an ancestry, background, or both. Blank ancestry means Human. You know Common and your ancestry language. Choose four traits from ancestry, background, a personal goal, or Universal; traits only unlock options, never grant free powers or bonuses.</p>'+field("Ancestry",'<input name="ancestry" value="'+esc(raw.ancestry??"")+'" placeholder="Human">')+field("Background",'<input name="background" value="'+esc(raw.background??"")+'" placeholder="e.g. Sailor">')+field("Personal goal",select("goalId",[option("","Choose a goal"),...GOALS.map(g=>option(g.id,g.title,raw.goalId===g.id))]))+[1,2,3,4].map(n=>field("Trait "+n,'<input maxlength="60" name="originTrait'+n+'" value="'+esc(raw["originTrait"+n]??"")+'" placeholder="'+(n===1?"Keen Sense":"Seafarer")+'">')+field("Trait "+n+" comes from",select("originSource"+n,Object.entries(GOAL_SOURCES).map(([k,label])=>option(k,label,raw["originSource"+n]===k))))).join("")+'<p>Example: Elf → Keen Sense → Night Vision. Pick Night Vision as a normal starting power if your GM agrees.</p>',
     validate:raw=>{const identity={...raw,personalGoal:makeGoal(raw.goalId)??a.system.personalGoal??{}};const errors=I.validateOrigin(identity);try{NR.validateStartingTraits(identity)}catch(e){errors.push(e.message)}return validation(errors.map(message=>issue("",message)),identity)}});
    if(!identity)return;
+   if(!identity.traitBindings){
+    const {loadBrowserOrigins}=await import("./compendium-browser.mjs"),{identityFor}=await import("./starter-plan.mjs");
+    const origins=await loadBrowserOrigins(game.packs),chosen=I.originTraits(identity);
+    identity.traitBindings=identityFor({ancestry:identity.ancestry??"",background:identity.background??"",goal:identity.personalGoal,traits:chosen.map(t=>t.name),traitSources:Object.fromEntries(chosen.map(t=>[t.name,t.source])),custom:chosen.map(t=>({t:"originTrait",n:t.name,category:t.source,goalId:identity.personalGoal?.id,links:[t.origin]}))},origins).traitBindings;
+   }
    draft={...draft,originSaved:true};
    if (build) draft.order = build.order;
    // Save these with the order so a disconnect during power creation
    // doesn't make the player choose the same pools again.
    if (build?.skillPools) draft.skillPools = build.skillPools;
-   await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),...(identity.personalGoal?{"system.personalGoal":identity.personalGoal}:{}),"system.traitState":NR.validateStartingTraits(identity),"system.starterDraft":draft});
+   await a.update({...build?.patch,...Object.fromEntries(Object.keys(initial).map(k=>["system."+k,String(identity[k]??"").trim()])),...(identity.personalGoal?{"system.personalGoal":identity.personalGoal}:{}),"system.traitState":NR.validateStartingTraits(identity),"system.traitBindings":identity.traitBindings,"system.starterDraft":draft});
   }
   if(!draft.tier||!draft.skillsSaved||existing.length!==5||SK.startTier(draft.tier).rank===1&&!Object.hasOwn(R.STATS,draft.startingStat??"")){
    const ctx = {
@@ -1944,8 +1949,8 @@ export async function openTraitManagement(){
  requireGM();const actors=game.actors.filter(a=>a.type==="character");
  const f=await form("Active and Legacy Traits",field("Hero",select("actor",actors.map(a=>option(a.id,a.name)))),"Choose");if(!f)return;
  const a=game.actors.get(f.actor),state=NR.traitState(a.system);
- const choice=await form("Manage Traits • "+a.name,"<p>Active: "+esc(state.active.join(", "))+"</p><p>Legacy: "+esc(state.legacy.join(", "))+"</p>"+field("Trait",' <input name="trait" maxlength="60"> ')+field("Destination",select("to",[option("active","Active"),option("legacy","Legacy")]))+field("Milestone or downtime reason",'<input name="reason" maxlength="500">')+check("approved","GM confirms eligibility and earned transition"),"Save transition");
- if(choice)return NR.transitionTrait(a,choice.trait,choice.to,{reason:choice.reason,approved:!!choice.approved,eligible:!!choice.approved});
+ const choice=await form("Manage Traits • "+a.name,"<p>Active: "+esc(state.active.join(", "))+"</p><p>Legacy: "+esc(state.legacy.join(", "))+"</p>"+field("Trait",' <input name="trait" maxlength="60"> ')+field("Destination",select("to",[option("active","Active"),option("legacy","Legacy")]))+field("Approved mechanical tags (new traits)",'<input name="tags" placeholder="natural-weapon, claws">')+field("Milestone or downtime reason",'<input name="reason" maxlength="500">')+check("approved","GM confirms eligibility and earned transition"),"Save transition");
+ if(choice)return NR.transitionTrait(a,choice.trait,choice.to,{reason:choice.reason,approved:!!choice.approved,eligible:!!choice.approved,tags:choice.tags});
 }
 export async function openUnifiedMigration(){
  requireGM();await loadCatalog();

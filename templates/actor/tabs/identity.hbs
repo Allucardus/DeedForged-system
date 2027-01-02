@@ -15,21 +15,21 @@
           {{else if traitsPanel.full}}<p class="df-trait-alert">All eight slots are filled. Move a trait to Legacy to free a slot.</p>{{/if}}
           {{#each traitsPanel.active}}
             <div class="df-trait-line">
-              <div><strong>{{name}}</strong><small>{{origin}}</small>
+              <div><strong>{{name}}</strong><small>{{origin}}</small>{{#if tags}}<small>Tags: {{tags}}</small>{{/if}}
                 {{#if links}}<div class="df-trait-links">{{#each links}}{{name}}{{#if locked}} (advancement paused){{/if}}{{#unless @last}} · {{/unless}}{{/each}}</div>{{/if}}
               </div>
               {{#if ../owner}}{{#if ../sys.starterChosen}}<button type="button" data-action="originPower" data-trait="{{name}}">Design linked power</button>{{/if}}{{/if}}
-              {{#if ../gm}}<button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="retire" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Move to Legacy</button>{{/if}}
+              {{#if ../gm}}<button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="tags" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Edit tags</button><button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="retire" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Move to Legacy</button>{{/if}}
             </div>
           {{else}}<p>No active traits.</p>{{/each}}
           <div class="df-trait-heading"><h3>Legacy traits <span>{{traitsPanel.legacy.length}}</span></h3></div>
           <p>Keep using learned entries and retain their Marks. Learning and advancement require reactivation.</p>
           {{#each traitsPanel.legacy}}
             <div class="df-trait-line df-legacy">
-              <div><strong>{{name}}</strong><small>{{origin}}</small>
+              <div><strong>{{name}}</strong><small>{{origin}}</small>{{#if tags}}<small>Tags: {{tags}}</small>{{/if}}
                 {{#if links}}<div class="df-trait-links">Advancement paused · {{#each links}}{{name}}{{#unless @last}} · {{/unless}}{{/each}}</div>{{/if}}
               </div>
-              {{#if ../gm}}<button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="restore" {{#if ../traitsPanel.inCombat}}disabled{{/if}} {{#if ../traitsPanel.full}}disabled{{/if}}>Reactivate</button>{{/if}}
+              {{#if ../gm}}<button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="tags" {{#if ../traitsPanel.inCombat}}disabled{{/if}}>Edit tags</button><button type="button" data-action="changeTrait" data-trait="{{name}}" data-transition="restore" {{#if ../traitsPanel.inCombat}}disabled{{/if}} {{#if ../traitsPanel.full}}disabled{{/if}}>Reactivate</button>{{/if}}
             </div>
           {{else}}<p>No Legacy traits yet.</p>{{/each}}
           {{#unless gm}}<p>Ask the GM about changing traits during downtime or at a milestone.</p>{{/unless}}

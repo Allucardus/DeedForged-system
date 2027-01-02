@@ -61,7 +61,13 @@
       "talentAttribute": "MIG",
       "talentScope": "perform strenuous construction work",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform strenuous construction work. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform strenuous construction work. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -74,7 +80,13 @@
       "talentAttribute": "MIG",
       "talentScope": "lift a trapped person safely",
       "originTrait": "Protector",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: lift a trapped person safely. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: lift a trapped person safely. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "rescue-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -87,7 +99,13 @@
       "talentAttribute": "MIG",
       "talentScope": "shape a resistant material by hand",
       "originTrait": "Artisan",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: shape a resistant material by hand. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: shape a resistant material by hand. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "craft-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -100,7 +118,13 @@
       "talentAttribute": "MIG",
       "talentScope": "pull yourself over an obstacle",
       "originTrait": "Trailblazer",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: pull yourself over an obstacle. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: pull yourself over an obstacle. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "trail-reading",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -113,7 +137,13 @@
       "talentAttribute": "MIG",
       "talentScope": "haul a cart or sled across difficult ground",
       "originTrait": "Survivor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: haul a cart or sled across difficult ground. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: haul a cart or sled across difficult ground. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "survival-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -126,7 +156,13 @@
       "talentAttribute": "MIG",
       "talentScope": "disassemble a mundane structure safely",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: disassemble a mundane structure safely. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: disassemble a mundane structure safely. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -165,7 +201,13 @@
       "talentAttribute": "MIG",
       "talentScope": "free trapped people from heavy debris",
       "originTrait": "Protector",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: free trapped people from heavy debris. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: free trapped people from heavy debris. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "rescue-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -178,7 +220,13 @@
       "talentAttribute": "MIG",
       "talentScope": "perform demanding manual forge work",
       "originTrait": "Artisan",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform demanding manual forge work. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform demanding manual forge work. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "craft-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -191,7 +239,13 @@
       "talentAttribute": "MIG",
       "talentScope": "complete demanding heavy labor",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete demanding heavy labor. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete demanding heavy labor. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -256,7 +310,13 @@
       "talentAttribute": "AGI",
       "talentScope": "move unnoticed in a noncombat scene",
       "originTrait": "Quiet Step",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: move unnoticed in a noncombat scene. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: move unnoticed in a noncombat scene. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "stealth-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -269,7 +329,13 @@
       "talentAttribute": "AGI",
       "talentScope": "perform a difficult acrobatic maneuver",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform a difficult acrobatic maneuver. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform a difficult acrobatic maneuver. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -282,7 +348,13 @@
       "talentAttribute": "AGI",
       "talentScope": "remove delicate mechanical components",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: remove delicate mechanical components. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: remove delicate mechanical components. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -295,7 +367,13 @@
       "talentAttribute": "AGI",
       "talentScope": "slip ordinary restraints outside combat",
       "originTrait": "Infiltrator",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: slip ordinary restraints outside combat. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: slip ordinary restraints outside combat. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "infiltration",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -308,7 +386,13 @@
       "talentAttribute": "AGI",
       "talentScope": "perform exacting choreography",
       "originTrait": "Adaptable",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform exacting choreography. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform exacting choreography. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "adaptability",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -321,7 +405,13 @@
       "talentAttribute": "AGI",
       "talentScope": "complete a delicate timed manual task",
       "originTrait": "Quick Reflexes",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete a delicate timed manual task. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete a delicate timed manual task. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "quick-reflexes",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -360,7 +450,13 @@
       "talentAttribute": "AGI",
       "talentScope": "traverse a quiet area undetected outside combat",
       "originTrait": "Quiet Step",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: traverse a quiet area undetected outside combat. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: traverse a quiet area undetected outside combat. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "stealth-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -373,7 +469,13 @@
       "talentAttribute": "AGI",
       "talentScope": "perform an elaborate acrobatic routine",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform an elaborate acrobatic routine. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: perform an elaborate acrobatic routine. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -386,7 +488,13 @@
       "talentAttribute": "AGI",
       "talentScope": "handle delicate devices without damage",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: handle delicate devices without damage. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: handle delicate devices without damage. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -451,7 +559,13 @@
       "talentAttribute": "END",
       "talentScope": "endure scarcity during an expedition",
       "originTrait": "Survivor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: endure scarcity during an expedition. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: endure scarcity during an expedition. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "survival-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -464,7 +578,13 @@
       "talentAttribute": "END",
       "talentScope": "maintain an ordinary rehabilitation routine; not a healing roll",
       "originTrait": "Disciplined",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: maintain an ordinary rehabilitation routine; not a healing roll. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: maintain an ordinary rehabilitation routine; not a healing roll. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "disciplined-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -477,7 +597,13 @@
       "talentAttribute": "END",
       "talentScope": "sustain a search and rescue task",
       "originTrait": "Protector",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: sustain a search and rescue task. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: sustain a search and rescue task. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "rescue-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -490,7 +616,13 @@
       "talentAttribute": "END",
       "talentScope": "complete a demanding training drill",
       "originTrait": "Athletic Training",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete a demanding training drill. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete a demanding training drill. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "athletic-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -503,7 +635,13 @@
       "talentAttribute": "END",
       "talentScope": "function through unusual ordinary conditions",
       "originTrait": "Adaptable",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: function through unusual ordinary conditions. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: function through unusual ordinary conditions. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "adaptability",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -516,7 +654,13 @@
       "talentAttribute": "END",
       "talentScope": "stay awake on a long noncombat watch",
       "originTrait": "Alertness",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: stay awake on a long noncombat watch. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: stay awake on a long noncombat watch. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "alertness",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -555,7 +699,13 @@
       "talentAttribute": "END",
       "talentScope": "endure prolonged environmental hardship",
       "originTrait": "Survivor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: endure prolonged environmental hardship. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: endure prolonged environmental hardship. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "survival-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -568,7 +718,13 @@
       "talentAttribute": "END",
       "talentScope": "complete an extended rescue operation",
       "originTrait": "Protector",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete an extended rescue operation. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete an extended rescue operation. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "rescue-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -581,7 +737,13 @@
       "talentAttribute": "END",
       "talentScope": "complete an extraordinary mundane conditioning challenge",
       "originTrait": "Disciplined",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete an extraordinary mundane conditioning challenge. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: complete an extraordinary mundane conditioning challenge. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "disciplined-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -646,7 +808,13 @@
       "talentAttribute": "REA",
       "talentScope": "interpret theoretical notes without casting",
       "originTrait": "Arcane Study",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret theoretical notes without casting. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret theoretical notes without casting. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "arcane-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -659,7 +827,13 @@
       "talentAttribute": "REA",
       "talentScope": "diagnose a mundane mechanism",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: diagnose a mundane mechanism. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: diagnose a mundane mechanism. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -672,7 +846,13 @@
       "talentAttribute": "REA",
       "talentScope": "reconstruct a documented history",
       "originTrait": "Scholar of Secrets",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: reconstruct a documented history. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: reconstruct a documented history. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "research-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -685,7 +865,13 @@
       "talentAttribute": "REA",
       "talentScope": "interpret medical records without treatment",
       "originTrait": "Field Medicine",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret medical records without treatment. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret medical records without treatment. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "medical-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -698,7 +884,13 @@
       "talentAttribute": "REA",
       "talentScope": "draft a new mundane device",
       "originTrait": "Inventor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: draft a new mundane device. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: draft a new mundane device. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "invention",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -711,7 +903,13 @@
       "talentAttribute": "REA",
       "talentScope": "assess ledgers and material resources",
       "originTrait": "Resourceful",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: assess ledgers and material resources. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: assess ledgers and material resources. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "resourcefulness",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -750,7 +948,13 @@
       "talentAttribute": "REA",
       "talentScope": "synthesize scattered written sources",
       "originTrait": "Scholar of Secrets",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: synthesize scattered written sources. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: synthesize scattered written sources. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "research-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -763,7 +967,13 @@
       "talentAttribute": "REA",
       "talentScope": "diagnose a complex ordinary device",
       "originTrait": "Technical Aptitude",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: diagnose a complex ordinary device. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: diagnose a complex ordinary device. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "technology-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -776,7 +986,13 @@
       "talentAttribute": "REA",
       "talentScope": "interpret advanced extraordinary theory without using powers",
       "originTrait": "Arcane Study",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret advanced extraordinary theory without using powers. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret advanced extraordinary theory without using powers. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "arcane-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -841,7 +1057,13 @@
       "talentAttribute": "AWA",
       "talentScope": "follow environmental signs outside combat",
       "originTrait": "Trailblazer",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: follow environmental signs outside combat. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: follow environmental signs outside combat. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "trail-reading",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -854,7 +1076,13 @@
       "talentAttribute": "AWA",
       "talentScope": "notice meaningful forensic details",
       "originTrait": "Investigator",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice meaningful forensic details. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice meaningful forensic details. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "investigation",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -867,7 +1095,13 @@
       "talentAttribute": "AWA",
       "talentScope": "interpret observable animal behavior",
       "originTrait": "Animal Affinity",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret observable animal behavior. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret observable animal behavior. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "animal-affinity",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -880,7 +1114,13 @@
       "talentAttribute": "AWA",
       "talentScope": "notice developing mundane hazards",
       "originTrait": "Alertness",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice developing mundane hazards. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice developing mundane hazards. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "alertness",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -893,7 +1133,13 @@
       "talentAttribute": "AWA",
       "talentScope": "notice subtle visible body-language cues",
       "originTrait": "Social Insight",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice subtle visible body-language cues. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice subtle visible body-language cues. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "social-insight",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -906,7 +1152,13 @@
       "talentAttribute": "AWA",
       "talentScope": "identify environmental patterns",
       "originTrait": "Survivor",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: identify environmental patterns. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: identify environmental patterns. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "survival-training",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -945,7 +1197,13 @@
       "talentAttribute": "AWA",
       "talentScope": "interpret complex traces outside combat",
       "originTrait": "Trailblazer",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret complex traces outside combat. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: interpret complex traces outside combat. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "trail-reading",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -958,7 +1216,13 @@
       "talentAttribute": "AWA",
       "talentScope": "notice minute mundane evidence",
       "originTrait": "Investigator",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice minute mundane evidence. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: notice minute mundane evidence. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "investigation",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -971,7 +1235,13 @@
       "talentAttribute": "AWA",
       "talentScope": "identify subtle environmental warning signs",
       "originTrait": "Alertness",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: identify subtle environmental warning signs. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: identify subtle environmental warning signs. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "alertness",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1036,7 +1306,13 @@
       "talentAttribute": "PRE",
       "talentScope": "prepare a proposal without opposing a person",
       "originTrait": "Diplomat",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: prepare a proposal without opposing a person. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: prepare a proposal without opposing a person. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "diplomacy",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1049,7 +1325,13 @@
       "talentAttribute": "PRE",
       "talentScope": "organize a cooperative community activity",
       "originTrait": "Community Builder",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: organize a cooperative community activity. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: organize a cooperative community activity. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "community-building",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1062,7 +1344,13 @@
       "talentAttribute": "PRE",
       "talentScope": "deliver encouragement without an opposed check or power",
       "originTrait": "Leader",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: deliver encouragement without an opposed check or power. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: deliver encouragement without an opposed check or power. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "leadership",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1075,7 +1363,13 @@
       "talentAttribute": "PRE",
       "talentScope": "deliver an unopposed artistic performance",
       "originTrait": "Adaptable",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: deliver an unopposed artistic performance. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: deliver an unopposed artistic performance. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "adaptability",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1088,7 +1382,13 @@
       "talentAttribute": "PRE",
       "talentScope": "approach a cooperative animal calmly",
       "originTrait": "Animal Affinity",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: approach a cooperative animal calmly. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: approach a cooperative animal calmly. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "animal-affinity",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1101,7 +1401,13 @@
       "talentAttribute": "PRE",
       "talentScope": "listen supportively without a healing check",
       "originTrait": "Empath",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: listen supportively without a healing check. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: listen supportively without a healing check. Reduce CR by 1 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "empathy",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1140,7 +1446,13 @@
       "talentAttribute": "PRE",
       "talentScope": "organize a difficult cooperative community event",
       "originTrait": "Community Builder",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: organize a difficult cooperative community event. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: organize a difficult cooperative community event. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "community-building",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1153,7 +1465,13 @@
       "talentAttribute": "PRE",
       "talentScope": "prepare a complex diplomatic proposal, not an opposed negotiation",
       "originTrait": "Diplomat",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: prepare a complex diplomatic proposal, not an opposed negotiation. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: prepare a complex diplomatic proposal, not an opposed negotiation. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "diplomacy",
+        "any": "",
+        "none": ""
+      }
     }
   },
   {
@@ -1166,7 +1484,13 @@
       "talentAttribute": "PRE",
       "talentScope": "guide a cooperative group in a demanding mundane task",
       "originTrait": "Leader",
-      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: guide a cooperative group in a demanding mundane task. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent."
+      "description": "Once per distinct challenge, when the GM approves this mundane unopposed noncombat scope: guide a cooperative group in a demanding mundane task. Reduce CR by 2 (minimum 2). Never stacks with another Attribute talent.",
+      "traitRequirements": {
+        "version": 1,
+        "all": "leadership",
+        "any": "",
+        "none": ""
+      }
     }
   }
 ]

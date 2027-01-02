@@ -1,3 +1,4 @@
+import {legacyStockTags,tagRequirements} from "../scripts/mechanical-tags.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {GOALS,UNIVERSAL_TRAITS,makeGoal,appendMilestone} from "../scripts/character-goals.mjs";
@@ -9,6 +10,7 @@ const elf={type:"ancestry",name:"Elf",uuid:"a",system:{}},sailor={type:"backgrou
 const origins=[elf,sailor,{name:"Keen Sense",type:"originTrait",system:{originUuids:["a"]}},{name:"Seafarer",type:"originTrait",system:{originUuids:["b"]}},
  ...GOALS.flatMap(g=>g.traits.map(name=>({name,type:"originTrait",system:{category:"goal",goalIds:[g.id]}}))),
  ...UNIVERSAL_TRAITS.map(([name])=>({name,type:"originTrait",system:{category:"universal"}}))];
+for(const t of origins)if(t.type==="originTrait")t.system.mechanicalTags=legacyStockTags(t.name).join(",");
 const hero={ancestry:"Elf",background:"Sailor",goal:{id:"wealth"},traits:["Keen Sense","Seafarer","Entrepreneur","Quick Reflexes"],custom:[],requireIdentity:true};
 test("four sources, four slots, no quotas and no free goal traits",()=>{
  const s=identityFor(hero,origins);
@@ -22,13 +24,13 @@ test("four sources, four slots, no quotas and no free goal traits",()=>{
  assert.equal(I.originTraits(all).every(t=>t.source==="universal"),true);
 });
 test("all default goal and universal traits have a stock unlock; universal options stay accessible",async()=>{
- const items=await readStockItems(),locked=items.filter(x=>x.system.originTrait),system=identityFor(hero,origins);
- for(const name of [...GOALS.flatMap(g=>g.traits),...UNIVERSAL_TRAITS.map(x=>x[0])])assert.ok(locked.some(i=>i.system.originTrait===name),name);
- assert.equal(locked.length,73);
+ const items=await readStockItems(),locked=items.filter(x=>tagRequirements(x)),system=identityFor(hero,origins);
+ for(const name of [...GOALS.flatMap(g=>g.traits),...UNIVERSAL_TRAITS.map(x=>x[0])])assert.ok(locked.some(i=>{const r=tagRequirements(i);return [...r.all,...r.any].some(t=>legacyStockTags(name).includes(t));}),name);
+ assert.equal(locked.length,79);
  const get=n=>items.find(i=>i.name===n);
  assert.equal(I.traitReason({system},get("Keen Senses")),"");
  assert.equal(I.traitReason({system},get("Commerce")),"");
- assert.match(I.traitReason({system},get("Spiritbinding")),/Spirit Seeker/);
+ assert.match(I.traitReason({system},get("Spiritbinding")),/spirit-communication/);
  assert.equal(I.traitReason({system},get("Flame Bolt")),"");
  assert.equal(I.traitReason({system},get("Swordsmanship")),"");
  const mastery={...get("Dual Wielding"),system:{...get("Dual Wielding").system,marks:30}};

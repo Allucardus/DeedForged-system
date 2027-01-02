@@ -16,6 +16,8 @@
   </div>
   <section class="df-panel df-origin-links">
     {{#if trait}}
+      <label>Mechanical tags (comma-separated)<input name="system.mechanicalTags" value="{{sys.mechanicalTags}}" placeholder="natural-weapon, claws" {{#unless gm}}readonly{{/unless}}></label>
+      <p>Tags unlock eligible choices, not automatic abilities. The GM approves tags; use shared kebab-case IDs or namespaced custom tags.</p>
       <strong>Trait category</strong><p>{{#if sys.category}}{{sys.category}}{{else}}Ancestry / Background{{/if}}</p><strong>Eligible origins</strong>
       <p>With GM approval, any one of these origins qualifies a hero for this trait.</p>
       {{#if canEdit}}

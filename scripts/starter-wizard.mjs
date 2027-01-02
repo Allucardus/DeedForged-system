@@ -1,3 +1,4 @@
+import {itemTraitAccess,requirementText} from "./mechanical-tags.mjs";
 import {poolRows} from "./starter-pools.mjs";
 import {applyTheme} from "./themes.mjs";
 import {quoteCart, reviewKey, settings as sepSettings} from "./sep-wizard-adapter.mjs";
@@ -7,7 +8,7 @@ import * as SK from "./skill-system.mjs";
 import * as SB from "./starter-builder.mjs";
 import * as I from "./identity.mjs";
 import { loadBrowserOrigins } from "./compendium-browser.mjs";
-import { designPower } from "./starter-plan.mjs";
+import { designPower, identityFor } from "./starter-plan.mjs";
 const route = path => E.esc(/^(?:https?:|\/)/i.test(path) ? path : foundry.utils.getRoute(path));
 function wizardRows(origins,genre) {
   const names = new Map(origins.map(x => [x.uuid, x.name]));
@@ -31,7 +32,7 @@ function wizardRows(origins,genre) {
     k: s.kind,
     p: s.prerequisite,
     r: s.prereqRank,
-    o: s.originTrait,
+    o: s.originTrait, traitRequirements:s.traitRequirements, mechanicalTags:s.mechanicalTags,
     img: img ? route(img) : '',
     attr: s.attributes,
     key: type + ':' + s.key,
@@ -175,7 +176,10 @@ function mount(root, actor, art, origins, app) {
     if (!r) return 'Missing entry';
     if (r.t === 'originTrait') return traitSources(r).length ? '' : 'Needs ' + (r.category==='goal' ? 'matching personal goal' : r.links.join(' or '));
     if (r.t !== 'ability') return '';
-    if (r.o && !h.traits.some(n => I.identityKey(n) === I.identityKey(r.o))) return 'Requires ' + r.o;
+    try{
+      const identity=identityFor(h,origins),item={type:r.t,system:{key:r.key?.split(':').slice(1).join(':'),originTrait:r.o,traitRequirements:r.traitRequirements}};
+      if(!itemTraitAccess(identity,item).learn)return 'Requires '+requirementText(item);
+    }catch(error){return error.message;}
     if (r.k === 'bond' && h.powers.some(n => n !== r.n && findPower(n)?.k === 'bond')) return 'Only one bond';
     if (r.p) {
       const rank = h.skills.includes(r.p) ? tier().rank : by('skill', r.p) ? 0 : -1;
@@ -391,10 +395,10 @@ function mount(root, actor, art, origins, app) {
         if (links.length) tag = 'Linked traits · ' + links.join(', ');
       }
       if (i === 3 && !tag) tag = r.custom ? 'Custom' : r.d.includes('Suggested skills') ? '5 suggested skills' : '';
-      if (i === 4) {if(filter && !traitSources(r).includes(filter) && !(r.category===filter&&!eligible))return ''; tag = traitLabel(r);}
+      if (i === 4) {if(filter && !traitSources(r).includes(filter) && !(r.category===filter&&!eligible))return ''; tag = traitLabel(r)+(r.mechanicalTags?' · '+r.mechanicalTags:'');}
       if (i === 5) tag = (suggest.includes(r.n) ? 'Suggested · ' : '') + (r.attr || '');
       if (i === 6) tag = r.custom ? 'Custom draft' : r.p ? r.p + ' · rank ' + (r.r || 0) : r.k === 'bond' ? 'Companion bond' : 'No listed skill requirement';
-      if(i===6)tag+=(r.o?' · Requires '+r.o:' · Universal');
+      if(i===6)tag+=' · '+requirementText({type:r.t,system:{key:r.key?.split(':').slice(1).join(':'),originTrait:r.o,traitRequirements:r.traitRequirements}});
       if (!words.every(w => (r.n + ' ' + r.d + ' ' + tag).toLowerCase().includes(w))) return '';
       if (i === 1) return ancestryCard(r, pick);
       if (i !== 4) return choiceRow(r, pick, why, tag);

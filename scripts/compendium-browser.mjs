@@ -1,3 +1,4 @@
+import {requirementText,registerTraitSources} from "./mechanical-tags.mjs";
 import {linkedName} from "./unified-runtime.mjs";
 import {isRangedWeapon} from "./targeting.mjs";
 import {specializationName} from "./equipment.mjs";
@@ -132,6 +133,7 @@ export async function loadBrowserOrigins(packs, worldItems=globalThis.game?.item
       }
     }catch(error){console.warn("Deedforged | Could not load custom origins",error);}
   }
+  registerTraitSources(result.values());
   return [...result.values()].sort((a,b)=>a.type.localeCompare(b.type)||cmp(a.name,b.name)||a.uuid.localeCompare(b.uuid));
 }
 export function browserEntries(data) {
@@ -154,7 +156,7 @@ export function browserEntries(data) {
         Background:related.filter(d=>d.type==='background').map(d=>d.name),
         Trait:isTrait?[]:names, [isTrait?'Linked origins':'Linked traits']:names.join(', ') || (s.category==='goal'?GOALS.filter(g=>s.goalIds?.includes(g.id)).map(g=>g.title).join(', '):GOAL_SOURCES[s.category]) || '—'};
       return {t,n,s,id,v,reference:true,related,key:t+':'+uuid,
-        search:[n,types[t],source,s.description,...names].join(' ').toLowerCase()};
+        search:[n,types[t],source,s.description,s.mechanicalTags,...names].join(' ').toLowerCase()};
     }
     const pre = s.prerequisite || (t === 'specialization' ? s.parent : ''),
       req = Math.max(s.prereqRank || 0, t === 'specialization' && pre===s.parent ? 2 : 0),
@@ -181,7 +183,7 @@ export function browserEntries(data) {
       Range: s.self ? 'Self' : tags.includes('weapon-range') ? 'Weapon' : s.baseRange == null ? '—' : (power ? E.abilityRange(item) : s.baseRange) + ' ft',
       'Parent skill': s.parent || '—',
       'Rank needed': pre ? 'Rank ' + req : 'None',
-      Requires: [t==='specialization' && pre!==s.parent ? s.parent+' · 2' : '',pre?pre+' · '+req:gm?'GM approval':'',s.originTrait?'Trait: '+s.originTrait:''].filter(Boolean).join(' · ') || '—',
+      Requires: [t==='specialization' && pre!==s.parent ? s.parent+' · 2' : '',pre?pre+' · '+req:gm?'GM approval':'',requirementText(item)!=='Universal'?requirementText(item):''].filter(Boolean).join(' · ') || '—',
       Style: isRangedWeapon(item) ? 'Ranged' : n === 'Unarmed' ? 'Unarmed' : 'Melee',
       Damage: cap(s.damageType),
       Trait: tags,
@@ -195,7 +197,7 @@ export function browserEntries(data) {
       Materials: coins(s.materialCost)
     };
     const search = [n, values.Specialization, t==='weapon' && s.thrownRange ? 'Thrown Weapons' : '',
-      power ? values['Power type'] : '', weaponSpec ? 'WP' : '',  s.originTrait, s.description, s.tags, t==="weapon"?s.skill:s.gearSkill, s.masterySkill, s.parent, s.damageType, s.sourceBook, values.Source, values.Attribute, ...cols[t].map(k => values[k]), types[t]].join(' ').toLowerCase();
+      power ? values['Power type'] : '', weaponSpec ? 'WP' : '',  requirementText(item), s.mechanicalTags, s.description, s.tags, t==="weapon"?s.skill:s.gearSkill, s.masterySkill, s.parent, s.damageType, s.sourceBook, values.Source, values.Attribute, ...cols[t].map(k => values[k]), types[t]].join(' ').toLowerCase();
     return {
       t,
       n,
@@ -336,7 +338,7 @@ export function mountBrowser(root, actor, data, initial) {
       Damage: cap(s.damageType),
       Traits: s.tags,
       'Thrown range': s.thrownRange ? s.thrownRange + ' ft' : '',
-      'Required trait': ['ability','specialization'].includes(x.t) ? s.originTrait || 'Universal' : null,
+      'Required trait': ['ability','specialization','attributeTalent'].includes(x.t) ? requirementText({type:x.t,system:s}) : null,
       Properties: power ? [...E.effectiveAllowed({...item,system:{...s,allowed:s.allowed||''},parent:actor})].map(k=>PROPS[k]||k).join(", ") : null,
       Hours: x.t==="project"?s.workHours:null,
       Goal: x.t==="project"?s.recipeGoal:null,

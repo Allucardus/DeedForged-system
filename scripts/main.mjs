@@ -1,3 +1,5 @@
+import * as MT from "./mechanical-tags.mjs";
+import {traitCategories} from "./character-goals.mjs";
 import {syncSkillMarks} from "./sheet-growth.mjs";
 import {installThemes} from "./themes.mjs";
 import * as NR from "./next-rules.mjs";
@@ -150,7 +152,7 @@ Hooks.once("init",()=>{
  sheetConfig.registerSheet(foundry.documents.Item,ID,DeedItemSheet,{types:["skill","specialization","ability","weapon","armor","mode","gear","companion","project"],makeDefault:true,label:"Deedforged Item"});
  sheetConfig.registerSheet(foundry.documents.Item,ID,OriginSheet,{types:Object.keys(originModels),makeDefault:true,label:"Deedforged Origin"});
  registerLanding();
- game.deedforged={rules:R,unified:{...NR,growthFor:E.growthFor,talentGrowth:E.talentGrowth,chooseAttributeTalent:E.chooseAttributeTalent,openPartySEP:E.openPartySEP,migrateActor:async(a,commit=false)=>{await E.loadCatalog();return UR.migrateActor(a,E.abilitySkillMap,{commit});},equipment:async()=>{await E.loadCatalog();return E.themedEquipment;},talents:async()=>{await E.loadCatalog();return E.attributeTalents;}},openCalendar,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
+ game.deedforged={rules:R,mechanicalTags:{core:MT.CORE_TAGS,requirements:MT.requirementText,activeTags:MT.activeTagSets,setTraitTags:MT.setTraitTags},unified:{...NR,growthFor:E.growthFor,talentGrowth:E.talentGrowth,chooseAttributeTalent:E.chooseAttributeTalent,openPartySEP:E.openPartySEP,migrateActor:async(a,commit=false)=>{await E.loadCatalog();return UR.migrateActor(a,E.abilitySkillMap,{commit});},equipment:async()=>{await E.loadCatalog();return E.themedEquipment;},talents:async()=>{await E.loadCatalog();return E.attributeTalents;}},openCalendar,refreshStockNames,previewBalance047,openCalculator,openDiceTray,sidebarDiagnostics,openMapCounters,openGMDesk:P.openGMDesk,quickAction:P.quickAction,freeMove:M.grantFreeMove,expansions:X,nextDowntimeDay:X.nextDay,importContent:E.importContent,importPregeneratedHeroes:E.importPregeneratedHeroes,newChallenge:E.newChallenge,resetEncounter:E.resetEncounter,awardHealth:E.manualHealthMark,chooseStarter:E.openStarter,refreshHealingContent:E.refreshHealingContent,refreshCombatContent,refreshStockArtwork,roll:E.ordinary,attack:E.declareAttack,refreshReedwaterJournals,refreshReedwaterSceneBoundaries,createOrOpenLanding,editCampaignBoard};
  // Collect module contributions before Foundry builds the two dropdowns.
  installThemes(game.deedforged);
  P.registerPlayTools();
@@ -172,6 +174,7 @@ Hooks.once("ready",async()=>{
 Hooks.on("preCreateActor",(a,data)=>{
  if(!["character","creature"].includes(a.type))return;
  const defaults={},token=data.prototypeToken??{};
+ const sys=a.system??data.system??{};if(a.type==="character"&&!MT.traitNames(sys).active.length&&sys.traitBindings?.version!==1)defaults["system.traitBindings"]={version:1,entries:[]};
  if(token.actorLink===undefined)defaults["prototypeToken.actorLink"]=a.type==="character";
  if(token.bar1?.attribute===undefined)defaults["prototypeToken.bar1.attribute"]="ph";
  if(token.bar2?.attribute===undefined)defaults["prototypeToken.bar2.attribute"]="mh";
@@ -282,18 +285,39 @@ Hooks.on("renderChatMessageHTML",(message,html)=>{
 });
 // Ensure ability property budgets are valid even when created, copied or edited manually.
 Hooks.on("preCreateItem",(i)=>{
+ try{
+  MT.parseTags(i.system?.mechanicalTags);MT.tagRequirements(i);
+  if(!game.user.isGM){MT.validateStockRequirement(i);if(i.type==="originTrait"&&MT.parseTags(i.system?.mechanicalTags).length)throw Error("GM approval required for new mechanical trait tags.");}
+ }catch(error){ui.notifications.warn(error.message);return false;}
  if(Object.hasOwn(originModels,i.type)&&i.parent?.documentName==="Actor"){
   ui.notifications.warn("Origin entries are references. Use Identity on the character sheet to record your choices.");
   return false;
  }
  if(i.type==="weapon"&&!i.system.damageType)i.updateSource({"system.damageType":G.damageType(i)});
  if(i.type==="companion"&&i.system.vit>i.system.vitMax)i.updateSource({"system.vit":i.system.vitMax});
- if(i.parent?.documentName==="Actor"){try{assertTraitAccess(i.parent,i);}catch(e){ui.notifications.warn(e.message);return false;}}
+ if(i.parent?.documentName==="Actor"){try{assertTraitAccess(i.parent,i,{learn:true});}catch(e){ui.notifications.warn(e.message);return false;}}
  if(i.type!=="ability")return;
  const s=i.system;
  if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability property allocation.");return false;}
 });
 Hooks.on("preUpdateItem",(i,change)=>{
+ try{
+  const expanded=foundry.utils.expandObject(change),delta=expanded.system??{},old=i.system;
+  const s=foundry.utils.mergeObject(i.toObject(),expanded,{inplace:false}).system;
+  const changed=(k)=>Object.hasOwn(delta,k)&&JSON.stringify(s[k])!==JSON.stringify(old[k]);
+  if(!game.user.isGM&&["mechanicalTags","traitRequirements","originTrait","key","originUuids","category","goalIds"].some(changed))throw Error("Only the GM may change mechanical tags, trait sources, or prerequisites.");
+  if(changed("mechanicalTags"))foundry.utils.setProperty(change,"system.mechanicalTags",MT.parseTags(s.mechanicalTags).join(","));
+  if(Object.hasOwn(delta,"traitRequirements")){
+   const oldRule=MT.tagRequirements(i),r=s.traitRequirements??{},next={version:1,all:MT.parseTags(r.all),any:MT.parseTags(r.any),none:MT.parseTags(r.none)};
+   if(JSON.stringify(next)!==JSON.stringify(oldRule??{version:1,all:[],any:[],none:[]})){
+    if(!game.user.isGM)throw Error("Only the GM may change prerequisites.");
+    foundry.utils.setProperty(change,"system.traitRequirements",{version:1,all:next.all.join(","),any:next.any.join(","),none:next.none.join(",")});
+    // Explicit rule edits must not leave a misleading named gate.
+    foundry.utils.setProperty(change,"system.originTrait","");
+   }else if(!changed("traitRequirements")){/* unchanged */}
+  }
+  if(!game.user.isGM&&i.parent?.documentName==="Actor"&&!NR.advancementAllowed(i.parent,i)&&((Number(s.marks??0)>Number(old.marks??0))||changed("training")))throw Error("Legacy or unavailable Trait locks advancement.");
+ }catch(error){ui.notifications.warn(error.message);return false;}
  try {
   syncSkillMarks(i,change);
  } catch (error) {
@@ -303,10 +327,19 @@ Hooks.on("preUpdateItem",(i,change)=>{
  if(i.type==="companion"){const m=foundry.utils.mergeObject(i.toObject(),foundry.utils.expandObject(change),{inplace:false}).system;if(m.vit>m.vitMax)foundry.utils.setProperty(change,"system.vit",m.vitMax);}
  if(!["ability","specialization"].includes(i.type))return;
  const proposed=foundry.utils.mergeObject(i.toObject(),foundry.utils.expandObject(change),{inplace:false});
- const s=proposed.system;if(i.parent?.documentName==="Actor"&&s.originTrait!==i.system.originTrait){try{assertTraitAccess(i.parent,{type:i.type,system:s});}catch(e){ui.notifications.warn(e.message);return false;}}if(i.type!=="ability")return;if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability allocation: Q ≤ P, property ≤ 4, total ≤ earned rank, only eligible properties.");return false;}
+ const s=proposed.system;if(i.type!=="ability")return;if(!R.legalProps(s.props,{budget:R.rank(s.marks),allowed:s.allowed,damaging:["physical","mental"].includes(s.kind),vCap:E.recoveryCapFor(i.parent,{type:"ability",system:s})})){ui.notifications.warn("Illegal ability allocation: Q ≤ P, property ≤ 4, total ≤ earned rank, only eligible properties.");return false;}
 });
 Hooks.on("preUpdateActor",(a,change)=>{
- const d=foundry.utils.mergeObject(a.toObject(),foundry.utils.expandObject(change),{inplace:false});const oldErrors=validateOrigin(a.system),errors=validateOrigin(d.system);if(errors.length&&JSON.stringify(errors)!==JSON.stringify(oldErrors)){ui.notifications.warn(errors.join(" "));return false;}if(d.system.action.value>d.system.action.max)foundry.utils.setProperty(change,"system.action.value",d.system.action.max);for(const k of ["ph","mh","guard"]){const tr=d.system[k];if(tr.value>tr.max)foundry.utils.setProperty(change,"system."+k+".value",tr.max);}
+ const d=foundry.utils.mergeObject(a.toObject(),foundry.utils.expandObject(change),{inplace:false});const oldErrors=validateOrigin(a.system),errors=validateOrigin(d.system);
+ if(!game.user.isGM&&a.type==="character"){
+  const old=a.system,s=d.system,changed=k=>JSON.stringify(old[k])!==JSON.stringify(s[k]);
+  try{
+   const locked=old.starterChosen||old.starterDraft?.originSaved||old.traitState?.version===1;
+   if(locked&&["traitBindings","traitState","traitChangeLog",...Array.from({length:4},(_,i)=>["originTrait"+(i+1),"originSource"+(i+1)]).flat()].some(changed))throw Error("Completed identity and mechanical trait changes require GM approval.");
+   if(!locked&&(changed("traitBindings")||changed("traitState"))&&s.traitState?.version===1)MT.validateBindings(s,traitCategories);
+   else if(!locked&&changed("traitBindings"))throw Error("Save approved trait bindings through Character Creation.");
+  }catch(error){ui.notifications.warn(error.message);return false;}
+ }if(errors.length&&JSON.stringify(errors)!==JSON.stringify(oldErrors)){ui.notifications.warn(errors.join(" "));return false;}if(d.system.action.value>d.system.action.max)foundry.utils.setProperty(change,"system.action.value",d.system.action.max);for(const k of ["ph","mh","guard"]){const tr=d.system[k];if(tr.value>tr.max)foundry.utils.setProperty(change,"system."+k+".value",tr.max);}
 });
 
 // The welcome controls only mount while the explicitly flagged home scene is viewed.

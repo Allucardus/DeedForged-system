@@ -8,6 +8,17 @@ This history covers the tabletop rules, Foundry VTT system, books and adventures
 
 ## 0.5 series
 
+### Unreleased — Mechanical capability tags (playtest)
+
+*January 1, 2027 · Foundry VTT v14 · feature/mechanical-tags-prerequisites*
+
+- Introduced stable, extensible mechanical capability tags on Origin Traits, with all/any/excluded tag prerequisites for powers, specializations and Attribute talents. Custom origin labels no longer determine access.
+- Audited all 183 existing powers; converted 44 named power prerequisites, 29 specialization prerequisites and 54 Attribute talent prerequisites, and gated six additional genuine form-changing examples. Updated four native compendiums and preserved all original document IDs.
+- Beast Shape now requires shapeshifting, not Natural Weapons. Added a universal Shapeshifting trait; natural weapons can be tagged independently. Broadened Rapid Ascent, Adaptive Skin and the three stock elemental/force magic templates to suitable alternate capabilities.
+- Character creation saves approved trait-reference bindings; campaign trait management supports GM-approved tags. Legacy access retains learned use and Marks but pauses new learning and advancement. Older custom name-based gates remain compatible until explicitly revised.
+- Added the full power audit and developer data contract in docs; no change to published releases or live worlds. Live copied-world testing and integration with the character-sheet branch are still required.
+
+
 ### Unreleased — Artwork and Token Framing Update
 
 *January 1, 2027 · Foundry VTT v14*

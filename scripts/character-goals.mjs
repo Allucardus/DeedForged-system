@@ -23,7 +23,7 @@ export const UNIVERSAL_TRAITS = [
  ["Field Medicine","Practical emergency care and restoration."],["Technical Aptitude","Work with tools, devices, and systems."],
  ["Animal Affinity","Build understanding and trust with creatures."],["Alertness","Observe subtle details and danger."],
  ["Athletic Training","Practice movement and physical challenges."],["Social Insight","Understand people and their motivations."],
- ["Quiet Step","Move deliberately and avoid notice."],["Adaptable","Find flexible approaches in unfamiliar situations."]
+ ["Quiet Step","Move deliberately and avoid notice."],["Adaptable","Find flexible approaches in unfamiliar situations."],["Shapeshifting","Training, lineage, mutation, magic or technology enabling an agreed alternate form. This trait grants no automatic form, power or bonus."]
 ];
 export const GOAL_SOURCES=Object.freeze({ancestry:"Ancestry",background:"Background",goal:"Personal Goal",universal:"Universal"});
 export function makeGoal(id,title="",description=""){

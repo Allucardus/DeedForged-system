@@ -15,7 +15,7 @@ test("Default Common/Human, ancestry changes, additional custom languages dedupl
 });
 test("Two origin slots require real origin, not extra benefits; trait checks preserve owned powers",()=>{
  const sys={ancestry:"Elf",background:"Miner",originTrait1:"Keen Sense",originSource1:"ancestry",originTrait2:"Stonewise",originSource2:"background"};
- assert.deepEqual(I.originTraits(sys),[{name:"Keen Sense",source:"ancestry",origin:"Elf"},{name:"Stonewise",source:"background",origin:"Miner"}]);assert.deepEqual(I.validateOrigin(sys),[]);
+ assert.deepEqual(I.originTraits(sys),[{name:"Keen Sense",source:"ancestry",origin:"Elf",tags:["enhanced-senses"]},{name:"Stonewise",source:"background",origin:"Miner",tags:[]}]);assert.deepEqual(I.validateOrigin(sys),[]);
  const i={type:"ability",system:{originTrait:"keen sense",marks:30}};assert.doesNotThrow(()=>I.assertTraitAccess({system:sys},i));assert.throws(()=>I.assertTraitAccess({system:{...sys,originTrait1:""}},i),/Requires origin trait/);assert.equal(i.system.marks,30);
  assert.ok(I.validateOrigin({...sys,background:""}).length);assert.ok(I.validateOrigin({...sys,originTrait2:"KEEN SENSE"}).length);
  assert.equal(I.originTraits({...sys,background:""}).length,1);

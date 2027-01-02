@@ -1,3 +1,4 @@
+import {requirementText} from "./mechanical-tags.mjs";
 // The sheet only formats earned choices. The rules decide which ones are legal.
 import {STATS, DICE, rank} from "./rules.mjs";
 import {skillDice, advanceSkillTraining, readSkillTraining, newSkillTraining} from "./unified-skill-rules.mjs";
@@ -23,10 +24,10 @@ export function skillDisplay(actor, item, rank, growth) {
 }
 
 export function learnedTalents(items) {
-  return [...items].filter(i => i.type === "attributeTalent").map(({id,name,system:s}) => ({
+  return [...items].filter(i => i.type === "attributeTalent").map(({id,name,type,system:s}) => ({
     id,name,attribute:STATS[s.talentAttribute] ?? s.talentAttribute,
     kind:s.talentKind === "mastery" ? "Mastery" : "Specialization",
-    scope:s.talentScope, description:s.description, trait:s.originTrait
+    scope:s.talentScope, description:s.description, trait:requirementText({type,system:s})
   })).sort((a,b) => a.name.localeCompare(b.name));
 }
 

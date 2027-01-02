@@ -14,7 +14,7 @@ test("Native origin packs have valid Items and resolve all trait references",asy
  const temp=await mkdtemp(join(tmpdir(),"deedforged-origins-"));
  const index=new Map(),traits=[];
  try{
-  for(const [name,type,count] of [["ancestries","ancestry",17],["backgrounds","background",16],["origin-traits","originTrait",55]]){
+  for(const [name,type,count] of [["ancestries","ancestry",17],["backgrounds","background",16],["origin-traits","originTrait",56]]){
    const pack=manifest.packs.find(p=>p.name===name);
    assert.equal(pack.type,"Item");
    assert.equal(pack.ownership.PLAYER,"OBSERVER");
@@ -55,7 +55,7 @@ test("Native origin packs have valid Items and resolve all trait references",asy
  }
  const stock=await readStockItems(),origins=await loadBrowserOrigins(packs);
  const entries=browserEntries([...stock,...origins]);
- assert.equal(entries.filter(x=>x.reference).length,88);
+ assert.equal(entries.filter(x=>x.reference).length,89);
  assert.equal(new Set(entries.map(x=>x.key)).size,entries.length);
  const find=name=>entries.find(x=>x.reference&&x.n===name);
  const keen=find("Keen Sense"),elf=find("Elf"),sailor=find("Seafarer");
