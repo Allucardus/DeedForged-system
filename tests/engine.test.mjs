@@ -135,5 +135,6 @@ const herbalism=mkItem("herbalism","specialization","Herbalism",{parent:"Medicin
 const specializedHeal={...recovery(),skillId:herbalism.id,skillName:herbalism.name,specialization:{S:1},pool:E.poolFor(a,"REA",heal,null,{skill:herbalism,specialization:{S:1}}),assigned:[0,0,0]};
 assert.deepEqual(E.validateDeclaration(a,heal,specializedHeal).pool,specializedHeal.pool);
 assert.throws(()=>E.validateDeclaration(a,heal,{...specializedHeal,specialization:{S:2}}),/earned rank/);
+assert.throws(()=>E.validateDeclaration(a,heal,{...specializedHeal,specialization:{T:1}}),/cannot boost the Attribute/);
 assert.throws(()=>E.validateDeclaration(a,heal,{...specializedHeal,specialization:{N:1}}),/Pool changed|Illegal declared pool/);
 console.log("PASS GM declaration revalidation rejects forged specialization spending and mismatched dice.");

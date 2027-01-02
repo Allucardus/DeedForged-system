@@ -12,7 +12,7 @@ This history covers the tabletop rules, Foundry VTT system, books and adventures
 
 *January 2, 2027 · Foundry VTT v14 · feature/skill-specialization-points*
 
-- Nonweapon specializations now add one reusable Specialization Point per earned rank to their parent Skill dice pool. Choose T (Attribute die step), S (all Skill dice step), or N (one added Skill die); no additional action cost.
+- Nonweapon specializations now add one reusable Specialization Point per earned rank to their parent Skill dice pool. Choose S (all Skill dice step) or N (one added Skill die); no additional action cost. Specialization Points cannot boost the Attribute die. Ordinary Effort still may.
 - Manual or automatic allocation for checks, eligible powers, and defense. The shared pool validator enforces earned points and combined dice limits; companion profile specialties follow the same rules.
 - Existing cumulative Marks and legacy training data remain intact; specialization ranks no longer require permanent Skill dice choices. Weapon Points, Ability Points, and Attribute talents are unchanged.
 - Updated sheet badges, entry descriptions, and shipped rules references. See [playtest contract](docs/skill-specialization-points.md); live copied-world verification required before merge.

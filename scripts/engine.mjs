@@ -285,9 +285,10 @@ export function rollBoostPlan(a,i,{stat,skill=null,thrown=false,boosts=[],action
  return {p,steps};
 }
 export function specializationFields(){
- return '<div class="df-boosts"><h3>Specialization Points</h3><p>Only for a selected nonweapon specialization: one reusable point per earned rank. Automatic spends legal points on Skill size, Attribute size, then quantity. Manual lets you choose (unused points are fine).</p>'+field("Allocation",select("specMode",[option("auto","Automatic",true),option("manual","Manual")]))+SP.KEYS.map(k=>field(R.BOOST_NAMES[k],number("sp_"+k,0,0,4))).join("")+'</div>';
+ return '<div class="df-boosts"><h3>Specialization Points</h3><p>Only for a selected nonweapon specialization: one reusable point per earned rank. Spend only on Skill dice, never the Attribute die. Automatic spends legal points on Skill size, then quantity. Manual lets you choose (unused points are fine).</p>'+field("Allocation",select("specMode",[option("auto","Automatic",true),option("manual","Manual")]))+SP.KEYS.map(k=>field(R.BOOST_NAMES[k],number("sp_"+k,0,0,4))).join("")+'</div>';
 }
 export function specializationChoice(f,item){
+ if(Number(f.sp_T??0)!==0)throw Error("Specialization Points cannot boost the Attribute die.");
  if(f.specMode!=="manual")return null;
  const allocation=Object.fromEntries(SP.KEYS.map(k=>[k,Number(f["sp_"+k]??0)]));
  if(!SP.isSkillSpecialization(item)&&Object.values(allocation).some(n=>n!==0))throw Error("Choose a nonweapon specialization before spending Specialization Points.");
