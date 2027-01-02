@@ -1,5 +1,6 @@
 import {checkPools, savedPool} from "./starter-pools.mjs";
 import * as AP from "./ability-points.mjs";
+import * as SP from "./specialization-points.mjs";
 import * as WP from "./weapon-points.mjs";
 import * as CO from "./concentration-rules.mjs";
 import * as CH from "./charge-rules.mjs";
@@ -210,7 +211,7 @@ export async function award(a,stat,item,actions=1,{meaningful=true,weapon=null,t
 }
 
  if(Object.keys(up).length)await a.update(up);
- const patches=[];for(const {i,n} of updates.values()){const old=i.system.marks,m=R.mark(old,n);patches.push({_id:i.id,"system.marks":m,...(["skill","specialization"].includes(i.type)&&!WP.isWeaponSpecialization(i)?{"system.training":US.advanceSkillTraining(R.rank(old),R.rank(m),i.system.training)}:{})});if(R.rank(m)>R.rank(old))breakthroughs.push(i.name+" → "+R.RANKS[R.rank(m)]);}
+ const patches=[];for(const {i,n} of updates.values()){const old=i.system.marks,m=R.mark(old,n);patches.push({_id:i.id,"system.marks":m,...(i.type==="skill"?{"system.training":US.advanceSkillTraining(R.rank(old),R.rank(m),i.system.training)}:{})});if(R.rank(m)>R.rank(old))breakthroughs.push(i.name+" → "+R.RANKS[R.rank(m)]);}
  if(patches.length)await a.updateEmbeddedDocuments("Item",patches);
  if(breakthroughs.length){if(a.isOwner)ui.notifications.info(a.name+" • Breakthrough: "+breakthroughs.join(", "));await chat(a,"BREAKTHROUGH",`<p>${breakthroughs.map(esc).join("<br>")}</p><p>Open the character’s Growth tab to choose available Skill pools, Ability effects, or earned Attribute talents. Marks and automatic progression are already applied; choices are not retroactive.</p>`);}
  return breakthroughs;
@@ -249,16 +250,17 @@ export const abilityPoints=(a,i)=>AP.fixedEffects(a,i)?0:AP.pointsFor(i);
 export const abilityRange=i=>AP.normalAbilityRange(i);
 export const passiveConcentration=i=>CO.passiveWard(i);
 export async function upgrade(i){
- owned(i.parent??i);if(!NR.advancementAllowed(i.parent,i))throw Error("Legacy Trait locks advancement.");if(WP.isWeaponSpecialization(i))throw Error("Weapon Points refresh each attack; no dice upgrade is purchased.");if(["skill","specialization"].includes(i.type)){const {pending,choices}=growthFor(i.parent,i);if(!pending)throw Error("No unspent Skill rank.");const f=await form("Choose Skill pool • "+i.name,field("Final dice pool",select("pool",choices.map(p=>option(p.size+":"+p.count,p.label)))),"Save pool");if(f){const [size,count]=f.pool.split(":").map(Number);return NR.chooseSkillPool(i,size,count);}return;}if(i.system.kind==="bond")throw Error("Bond ranks track the relationship; companion upgrades are on the Companions tab.");
+ owned(i.parent??i);if(!NR.advancementAllowed(i.parent,i))throw Error("Legacy Trait locks advancement.");if(i.type==="specialization")throw Error("Specialization rank points refresh with each use; no dice upgrade is purchased.");if(["skill","specialization"].includes(i.type)){const {pending,choices}=growthFor(i.parent,i);if(!pending)throw Error("No unspent Skill rank.");const f=await form("Choose Skill pool • "+i.name,field("Final dice pool",select("pool",choices.map(p=>option(p.size+":"+p.count,p.label)))),"Save pool");if(f){const [size,count]=f.pool.split(":").map(Number);return NR.chooseSkillPool(i,size,count);}return;}if(i.system.kind==="bond")throw Error("Bond ranks track the relationship; companion upgrades are on the Companions tab.");
  if(AP.fixedEffects(i.parent,i))throw Error("Fixed creature effects are edited by the GM.");
  const opts={allowed:effectiveAllowed(i),recoveryCap:recoveryCapFor(i.parent,i),mastery:characterTechnique(i.parent,i)},preset=AP.preset(i.parent,i,opts);
  const f=await form("Default Ability Points • "+i.name,"<p>Save a default allocation of up to "+AP.pointsFor(i)+" points. You can redistribute these for every activation.</p>"+AP.KEYS.filter(k=>opts.allowed.includes(k)).map(k=>field(R.PROPS[k],number("ap_"+k,preset[k],0,k==="V"?opts.recoveryCap:4))).join(""),"Save preset");
  if(!f)return;const allocation=Object.fromEntries(AP.KEYS.map(k=>[k,Number(f["ap_"+k]??0)]));await i.update({"system.props":UR.effects(AP.validateAllocation(i.parent,i,allocation,opts))});
 }
-export function poolFor(a,stat,i,p=null,{skill=null,bonus=0,steps={}}={}){
+export function poolFor(a,stat,i,p=null,{skill=null,bonus=0,steps={},specialization=null}={}){
  const selected=i?.type==="ability"?UR.abilitySkill(a,i,skill,abilitySkillMap):skill;
- I.assertTraitAccess(a,selected);
- return UR.checkPool(a,stat,i,{skill:selected,steps,gear:!bonus?G.gearStep(a,stat,selected,i):null,bonus,map:abilitySkillMap});
+ I.assertTraitAccess(a,selected??i);
+ I.assertTraitAccess(a,UR.skillState(a,i,selected,abilitySkillMap).skill);
+ return UR.checkPool(a,stat,i,{skill:selected,steps,gear:!bonus?G.gearStep(a,stat,selected??(i?.type==="specialization"?i:null),i):null,bonus,map:abilitySkillMap,specialization});
 }
 export const checkSkillRank=(i,skill,a=null)=>a?UR.skillState(a,i,skill,abilitySkillMap).rank:itemRank(skill??i??{system:{marks:0}});
 export const quickRangeFor=(a,i,skill=null,thrown=false)=>G.rangeThreshold(checkSkillRank(i,skill??(i?.type==="weapon"?weaponSkill(a,i,thrown):null),a));
@@ -281,6 +283,15 @@ export function rollBoostPlan(a,i,{stat,skill=null,thrown=false,boosts=[],action
   if(mastery)p.H=base.H+(steps.H??0);
  }else if(weapon)p=fixedWeapon?{...R.emptyProps(),H:weaponH(a,i,thrown)+(steps.H??0),R:steps.R??0}:WP.validate(i,weaponPoints(a,i,thrown),base,{thrown,boosts});
  return {p,steps};
+}
+export function specializationFields(){
+ return '<div class="df-boosts"><h3>Specialization Points</h3><p>Only for a selected nonweapon specialization: one reusable point per earned rank. Automatic spends legal points on Skill size, Attribute size, then quantity. Manual lets you choose (unused points are fine).</p>'+field("Allocation",select("specMode",[option("auto","Automatic",true),option("manual","Manual")]))+SP.KEYS.map(k=>field(R.BOOST_NAMES[k],number("sp_"+k,0,0,4))).join("")+'</div>';
+}
+export function specializationChoice(f,item){
+ if(f.specMode!=="manual")return null;
+ const allocation=Object.fromEntries(SP.KEYS.map(k=>[k,Number(f["sp_"+k]??0)]));
+ if(!SP.isSkillSpecialization(item)&&Object.values(allocation).some(n=>n!==0))throw Error("Choose a nonweapon specialization before spending Specialization Points.");
+ return allocation;
 }
 const BOOST_HELP={T:"Step up the attribute die",S:"Step up all Skill dice",N:"Add one die to the Skill pool",C:"Step up the companion die",P:"Step up the power die",Q:"Add a power die (Q ≤ P)",R:"+5 ft. normal range",A:"Buy one 5-ft area square",D:"+1 duration",H:"+1 Harm on a hit",V:"+1 recovery on success (base 2 / specialty 3 / mastery 4)"};
 export function boostFields(keys,slots=2,{minimum=1}={}){
@@ -392,6 +403,8 @@ function buildCheckIntent(a,i,f,context){
  if(weapon&&!WP.fixed(a,i)){const preset=WP.preset(i,weaponPoints(a,i,thrown),thrown);allocation=Object.fromEntries(WP.KEYS.map(k=>[k,Number(f["wp_"+k]??preset[k]??0)]));}
  const rangeInput={distances,engaged,weaponId,thrown};
  const {p,steps}=rollBoostPlan(a,i,{stat,skill,thrown,boosts,actions,minimum,reaction,weaponId,charged:!!charged,allocation});
+ const specialization=specializationChoice(f,UR.selectedSpecialization(a,i,skill,abilitySkillMap));
+ poolFor(a,stat,i,p,{skill,steps,specialization});
  const areaShape=attack&&(ability||weapon)?areaFor(i,p,String(f.areaShape??""),declaredTargets).shape:"";
  let rangeCR=0,penalties=[],attackType="";
  if(i&&(ability||weapon)){
@@ -403,7 +416,7 @@ function buildCheckIntent(a,i,f,context){
  }
  const cr=R.clamp(f.cr,1,99);
  const mode=override?"gm-override":manual?"manual":"automatic";
- return {...rangeInput,allocation,areaShape,...(charged?{chargeId:charged.id}:{}),startingCharge:!charged&&!!f.startCharge,talentId:gm&&!attack&&!ability&&!combatFor(a)?String(f.talent??""):"",rangeCR,rangePenalties:penalties,attackType,steps,itemId:i?.id??"",skillId:skill?.id??"",skillName:weapon?(s.creatureBasic?s.skill:weaponCombatName(i,thrown)):String(f.skill??"").startsWith("base:")?String(f.skill).slice(5):skill?.name??"",stat,track,actions,reaction,p,boosts,range,cr,meaningful:!!f.meaningful,agiFree:!!f.agiFree,agile:!!f.agile,visual:!!f.visual,adjustDice:!!f.adjustDice,healthMark:["ph","mh"].includes(f.healthMark)?f.healthMark:"",...(distanceCheck?{targeting:snapshotMetadata(snapshot,mode)}:{})};
+ return {...rangeInput,allocation,specialization,areaShape,...(charged?{chargeId:charged.id}:{}),startingCharge:!charged&&!!f.startCharge,talentId:gm&&!attack&&!ability&&!combatFor(a)?String(f.talent??""):"",rangeCR,rangePenalties:penalties,attackType,steps,itemId:i?.id??"",skillId:skill?.id??"",skillName:weapon?(s.creatureBasic?s.skill:weaponCombatName(i,thrown)):String(f.skill??"").startsWith("base:")?String(f.skill).slice(5):skill?.name??"",stat,track,actions,reaction,p,boosts,range,cr,meaningful:!!f.meaningful,agiFree:!!f.agiFree,agile:!!f.agile,visual:!!f.visual,adjustDice:!!f.adjustDice,healthMark:["ph","mh"].includes(f.healthMark)?f.healthMark:"",...(distanceCheck?{targeting:snapshotMetadata(snapshot,mode)}:{})};
 }
 export function describeTargeting(f,names=[]){
  const distance=(f.distances??[]).map((d,j)=>(names[j]?names[j]+": ":"")+d+" ft. (+"+(f.rangePenalties?.[j]??0)+" CR)").join(" · ");
@@ -430,7 +443,7 @@ function liveCheckPreview(root,a,i,context){
     try{buildCheckIntent(a,i,{...f,[input.name]:input.value},context);}catch{input.disabled=true;}
    }
    const check=buildCheckIntent(a,i,f,context),skill=a.items.get(check.skillId)??(!i?null:context.ability||context.weapon?null:i);
-   const pool=poolFor(a,check.stat,i,check.p,{skill,steps:check.steps}),removed=penalty(a,check.stat,check.track,check.agiFree);
+   const pool=poolFor(a,check.stat,i,check.p,{skill,steps:check.steps,specialization:check.specialization}),removed=penalty(a,check.stat,check.track,check.agiFree);
    const mode=context.distanceCheck?describeTargeting(check,context.declaredTargets.map(t=>t.actor.name)):check.reaction?"1 reaction":check.actions+" action(s)";
    const cr=check.rangePenalties?.length?" • CR "+check.rangePenalties.map(n=>check.cr+n).join(" / ")+" before defense":"";
    const available=combatFor(a)?a.system.action.value:3,after=check.chargeId?" • prepaid charge":check.reaction?"":" • "+(available-check.actions)+" actions left"+(combatFor(a)?"":" in check budget");
@@ -456,7 +469,7 @@ export async function configureCheck(a,i=null,{attack=false,stat:preferredStat=n
  const defaultStat=charged?charged.stat:autoThrow?"AGI":preferredStat&&R.STATS[preferredStat]?preferredStat:statsFor(s.attributes)[0];
  const skillList=a.items.filter(x=>["skill","specialization"].includes(x.type)&&!SK.isGeneralCheck(x.name)&&!WP.isWeaponSpecialization(x)&&!I.traitReason(a,x)).sort((x,y)=>x.name.localeCompare(y.name));
  const link=ability?UR.linkedName(i,abilitySkillMap):"";if(ability&&!link)throw Error("Assign a governing Skill before use.");
- const opts=skillList.filter(x=>ability?(x.name===link||!WP.combatSkill(link)&&x.system.parent===link):!weapon||x.type==="skill"&&(x.name===weaponCombatName(i)||s.thrownRange&&x.name==="Ranged Combat")).map(x=>option(x.id,x.name+" • "+US.skillDice(itemRank(x),x.system.training).map(d=>R.dieLabel(d)).join(" + "),x.name===(autoThrow?"Ranged Combat":preferredSkill||link||(weapon?weaponCombatName(i):s.skill)),{group:x.type==="specialization"?"Specializations":"Skills",tone:"skills"}));
+ const opts=skillList.filter(x=>ability?(x.name===link||!WP.combatSkill(link)&&x.system.parent===link):!weapon||x.type==="skill"&&(x.name===weaponCombatName(i)||s.thrownRange&&x.name==="Ranged Combat")).map(x=>option(x.id,x.name+" • "+(SP.isSkillSpecialization(x)?SP.pointsFor(x)+" Specialization Points":US.skillDice(itemRank(x),x.system.training).map(d=>R.dieLabel(d)).join(" + ")),x.name===(autoThrow?"Ranged Combat":preferredSkill||link||(weapon?weaponCombatName(i):s.skill)),{group:x.type==="specialization"?"Specializations":"Skills",tone:"skills"}));
  const props=ability?["T","S","N",...US.EFFECT_KEYS.filter(k=>effectiveAllowed(i).includes(k)),...(characterTechnique(a,i)?["H"]:[])]:["T","S","N",...(weapon?[...new Set([...Object.keys(WP.properties(i,false)),...(s.thrownRange?Object.keys(WP.properties(i,true)):[])])]:[])];
  let controls=(combatFor(a)?'<p class="df-help"><b>'+remaining+'/'+a.system.action.max+' actions remaining</b> • '+a.system.action.reaction+' reaction remaining.</p>':"");
  if(distanceCheck){
@@ -472,6 +485,7 @@ export async function configureCheck(a,i=null,{attack=false,stat:preferredStat=n
  controls+=(charged?'<p><b>Locked Attribute:</b> '+esc(R.STATS[charged.stat])+'</p>':field("Attribute",select("stat",statOptions(defaultStat,attrs))))+field("Base CR",number("cr",R.clamp(preferredCR,1,99),1,99));
  if(charged)controls+='<p><b>Locked Skill:</b> '+esc(a.items.get(charged.skillId)?.name??link)+'</p>';
  else if(!i||ability||weapon&&!s.creatureBasic)controls+=field(weapon||ability&&WP.combatSkill(link)?"Governing combat Skill":"Skill / specialization",select("skill",[option("",ability?link+" (RP if unlearned)":weapon?weaponCombatName(i,autoThrow)+" (RP if unlearned)":"Untrained / RP",false,{group:"Untrained"}),...opts,...(!weapon&&!ability?broadSkills().filter(x=>!skillList.some(y=>y.name===x.name)).map(x=>option("base:"+x.name,x.name+" • RP",x.name===preferredSkill,{group:"Untrained base skills",tone:"skills"})):[])]));
+ if(!weapon&&(SP.isSkillSpecialization(i)||skillList.some(x=>SP.isSkillSpecialization(x)&&(!ability||x.system.parent===link&&!WP.combatSkill(link)))))controls+=specializationFields();
  if(charged&&charged.weaponId)controls+='<p><b>Locked weapon:</b> '+esc(a.items.get(charged.weaponId)?.name??"Unavailable")+'</p>';
  else if(!charged&&weaponBound(i))controls+=field("Equipped ranged weapon",select("weaponId",boundWeapons(a).map(w=>option(w.id,w.name+(hasTag(w,"reload")&&!w.system.loaded?" (unloaded)":""),w.id===preferredBoundWeapon(a)?.id))));
  else if(!charged&&G.techniqueMastery(i)==="weapon")controls+=field("Weapon for mastery",select("weaponId",masteryWeapons(a).map(w=>option(w.id,w.name+" • "+weaponPoints(a,w)+" Weapon Points",w.id===preferredMasteryWeapon(a)?.id))));
@@ -533,7 +547,7 @@ export async function ordinary(a,i=null,{stat=null,cr=3,skill:preferredSkill=""}
  let skill=i?.type==="ability"?UR.abilitySkill(a,i,a.items.get(f.skillId),abilitySkillMap):i??a.items.get(f.skillId);I.assertTraitAccess(a,skill);
  if(!skill&&!i&&SK.BASE_SKILLS.includes(f.skillName))skill=await ensureSkill(a,f.skillName);
  const plan=rollBoostPlan(a,i,{stat:f.stat,skill,thrown:f.thrown,boosts:f.boosts,actions:f.actions,minimum:minimumFor(a,i,skill,f.distances,f.thrown),reaction:f.reaction,weaponId:f.weaponId,allocation:f.allocation??null});
- const pool=await pickDice(poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps}),penalty(a,f.stat,f.track,f.agiFree),"Retain dice",{optional:f.adjustDice});if(!pool)return;
+ const pool=await pickDice(poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps,specialization:f.specialization??null}),penalty(a,f.stat,f.track,f.agiFree),"Retain dice",{optional:f.adjustDice});if(!pool)return;
  if(f.targeting)verifyDeclarationTargeting(a,i,f,i?.system.self?[{uuid:a.uuid,actor:a}]:targetDocs());
  const talent=f.talentId?a.items.get(f.talentId):null;const adjustment=talent?NR.talentCheck(a,talent,{cr:f.cr,attribute:f.stat,challenge:encounter(a),approved:game.user.isGM,mundane:true,combat:!!combatFor(a),ability:!!i&&i.type==="ability",healing:!!f.healthMark}):null;if(adjustment?.applied)f.cr=adjustment.cr;
  const turn=currentTurnKey(a);const roll=await rollPool(pool);await spend(a,f.actions,f.reaction,{expectedTurn:turn});if(adjustment?.applied)await a.update({["system.attributeTalentUsage."+adjustment.key]:true});const tool=G.gearStep(a,f.stat,skill,i);if(tool?.exceptional)await a.update({"system.exceptionalScene":encounter(a)});let res=R.evaluate(roll.dice,f.cr+(f.rangeCR??0)+CN.visualPenalty(a,f.visual,skill?.name==="Perception"));
@@ -737,13 +751,13 @@ export async function declareAttack(a,i=null,existing=null){
  const footprint=areaFor(i,plan.p,f.areaShape??"",targets),area=footprint.area;
  if(f.startingCharge){
   if(!CH.eligibleCharge(i)||CO.intervention(i)||!combatFor(a)||liveCharge(a))throw Error("Only one non-reaction combat ability can be charged at a time.");
-  poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps});
+  poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps,specialization:f.specialization??null});
   checkSupplies(a,i);
   const charge=CH.beginCharge({id:foundry.utils.randomID?.()??globalThis.crypto.randomUUID(),combat:combatFor(a).id,round:combatFor(a).round,itemId:i.id,stat:f.stat,skillId:f.skillId,weaponId:f.weaponId,minimum,boosts:f.boosts,ph:a.system.ph.value,mh:a.system.mh.value,allocation:f.allocation??null,areaShape:f.areaShape??""});
   await spend(a,f.actions,false,{expectedTurn:currentTurnKey(a),patch:{"system.chargedAbility":charge}});
   return chat(a,"Charging • "+i.name,`<p>Round 1 • ${f.actions} action(s) paid. No roll, effect or Marks. Click the same ability to strengthen, release or cancel. Release by end of round 3.</p>`);
  }
- const pool=await pickDice(poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps}),penalty(a,f.stat,f.track,f.agiFree),"Attacker • retain dice",{optional:f.adjustDice});if(!pool)return;
+ const pool=await pickDice(poolFor(a,f.stat,i,plan.p,{skill,steps:plan.steps,specialization:f.specialization??null}),penalty(a,f.stat,f.track,f.agiFree),"Attacker • retain dice",{optional:f.adjustDice});if(!pool)return;
  const sharedArea=area&&!healing;
  if(!sharedArea&&targets.length>pool.length)throw Error("At least one die must be assigned to each support target.");
  let assigned=pool.map(()=>0);
@@ -798,7 +812,7 @@ export function defenseChoices(a,kind){
  for(const d of ordered){
   const specialty=skillItem(a,d.specialization,"specialization");
   const parent=skillItem(a,d.skill,"skill");
-  const choices=d.key==="shield"?[specialty??parent]:[parent,...(specialty&&!I.traitReason(a,specialty)?[specialty]:[])];for(const selected of choices)out.push({label:d.label+" • "+d.stat+" + "+(selected?.name??d.skill)+(d.key==="shield"?" + extra Melee Combat pool":"")+" | attacker −1 "+d.advantage+" / +1 "+d.disadvantage,stat:d.stat,name:d.key==="shield"||selected?.type==="specialization"?d.specialization:d.skill,baseSkill:d.skill,item:selected,key:d.key,legacyName:!specialty?d.specialization:""});
+  const choices=d.key==="shield"?[specialty&&!I.traitReason(a,specialty)?specialty:parent]:[parent,...(specialty&&!I.traitReason(a,specialty)?[specialty]:[])];for(const selected of choices)out.push({label:d.label+" • "+d.stat+" + "+(selected?.name??d.skill)+(d.key==="shield"?" + extra Melee Combat pool":"")+" | attacker −1 "+d.advantage+" / +1 "+d.disadvantage,stat:d.stat,name:d.key==="shield"||selected?.type==="specialization"?d.specialization:d.skill,baseSkill:d.skill,item:selected,key:d.key,legacyName:!specialty?d.specialization:""});
  }
  for(const i of a.items.filter(i=>i.type==="ability"&&i.system.kind==="defense"&&!SK.isBasicDefenseName(i.name)&&G.formAvailable(a,i)&&!I.traitReason(a,i)))for(const stat of statsFor(i.system.attributes))out.push({label:i.name+" • "+stat+" + "+UR.linkedName(i,abilitySkillMap),stat,name:i.name,item:i});
  return out;
@@ -806,8 +820,8 @@ export function defenseChoices(a,kind){
 // First incoming attack sets a defense for this round. A standalone exchange
 // outside combat uses a fresh defense and no persistent reaction economy.
 const defenseDomain=kind=>kind==="mental"?"mh":"ph";
-export function defenseDicePool(a,d,gear=false){
- const pool=poolFor(a,d.stat,d.item,null,{bonus:gear&&d.key!=="shield"});
+export function defenseDicePool(a,d,gear=false,specialization=null){
+ const pool=poolFor(a,d.stat,d.item,null,{bonus:gear&&d.key!=="shield",specialization});
  if(d.key==="shield"){const sk=skillItem(a,"Melee Combat","skill");pool.push(...US.skillDice(itemRank(sk??{system:{marks:0}}),sk?.system.training,{label:"Shield Block • Melee Combat"}).map((d,j)=>j===0?{...d,label:"Shield Block • Melee Combat"}:d));}
  return R.defensePool(pool);
 }
@@ -843,6 +857,7 @@ function defenseForm(a,kind,heading="",ctx=null){
  const choices=defs.map((d,k)=>option(k,k===0?(prior?"Keep current defense • free"+(ctx&&prior.choice?" • "+D.matchup(prior.choice,ctx).label:""):"No active defense"):d.label+(ctx&&d.stat?(" • "+(D.matchup(defenseChoiceKey(d),ctx).mod>0?"attacker −1":D.matchup(defenseChoiceKey(d),ctx).mod<0?"attacker +1":"normal")):"")+(prior?(sameChoice(d,prior.choice)?" • Reinforce (1 reaction)":" • Switch (1 reaction)"):" • free first roll"),prior?k===0:k===(rememberedIndex>0?rememberedIndex:1),{group:k===0?"No new roll":d.item?.type==="ability"?"Learned defense powers":"Basic defenses",tone:k===0?"neutral":"defense"}));
  return {defs,body:heading+intro+field(prior?"Keep, reinforce or switch":"Choose defense",select("def",choices))+
  (!prior&&reactionAvailable(a)?check("reinforceFirst","Also spend reaction to roll twice for THIS attack only (first roll is the round defense)"):"")+
+ (defs.some(d=>SP.isSkillSpecialization(d.item))?details("Specialization Points",specializationFields()):"")+
  details("Defense options • equipment, armor & hardship",check("remember","Remember selected defense as the free first-defense preference")+check("gear","Eligible defensive equipment adds 1d4 (Shield Block instead adds a Melee Combat die; no stacking)")+check("adjustDice","Remove additional dice")+
  (isPrimaryGM()?field("Next attack dice penalty (prepared defense)",number("bonus",a.system.defenseBonus??0,0,9))+field("Qualifying hardship",select("healthMark",[option("","None"),option("ph","Physical hardship"),option("mh","Mental hardship")])):"") + "<p>Medium/heavy armor automatically steps down one Agility die; already-RP Agility rolls d4−2.</p>")};
 }
@@ -854,12 +869,13 @@ async function chooseDefenseRoll(a,kind,defs,f){
  const gm=isPrimaryGM(),gear=!!f.gear&&d.key!=="shield",bonus=gm?Number(f.bonus??a.system.defenseBonus??0):(a.system.defenseBonus??0),agiFree=true;
  if(!gm&&gear&&!legalGear(a,d))throw Error("That defense does not qualify for defensive equipment.");
  if(!Number.isInteger(bonus)||bonus<0||bonus>9)throw Error("Invalid defense bonus.");
- const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=await pickDice(defenseDicePool(a,d,gear),penalty(a,d.stat,track,agiFree),"Defender • "+a.name,{optional:!!f.adjustDice});if(!pool)return null;
+ const specialization=specializationChoice(f,d.item);
+ const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=await pickDice(defenseDicePool(a,d,gear,specialization),penalty(a,d.stat,track,agiFree),"Defender • "+a.name,{optional:!!f.adjustDice});if(!pool)return null;
  const one=await rollPool(pool),two=reinforceFirst?await rollPool(pool):{rolls:[],dice:[]};
  const dice=[...one.dice,...two.dice],rolls=[...one.rolls,...two.rolls],scores=[R.defenseScore(one.dice),...(reinforceFirst?[R.defenseScore(two.dice,0)]:[])];
  const healthMark=gm&&["ph","mh"].includes(f.healthMark)?f.healthMark:"";
  const defense=rolledDefense(a,kind,d,scores,dice,bonus,healthMark,reinforceFirst);
- return {defense:{...defense,rolls},choice:defenseChoiceKey(d),rolls,pool,faces:dice.map(x=>x.value),gear,bonus,agiFree,reinforceFirst,healthMark};
+ return {defense:{...defense,rolls},choice:defenseChoiceKey(d),rolls,pool,faces:dice.map(x=>x.value),gear,bonus,agiFree,reinforceFirst,healthMark,specialization};
 }
 export async function prepareDefense(a,kind,ctx=null){
  if(incapacitated(a))return noDefense();
@@ -918,7 +934,7 @@ function decodeDefense(response,request,actor,kind){
  const bonus=author.isGM?r.bonus:(actor.system.defenseBonus??0);
  if(!Number.isInteger(bonus)||bonus<0||bonus>9||bonus!==r.bonus||d.key==="shield"&&r.gear||typeof r.gear!=="boolean"||typeof r.agiFree!=="boolean"||(!author.isGM&&r.gear&&!legalGear(actor,d)))throw Error("Illegal defense bonus.");
  if(typeof r.reinforceFirst!=="boolean"||r.reinforceFirst&&(currentDefense(actor)||!reactionAvailable(actor)))throw Error("Illegal extra roll.");
- const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=retainedPool(defenseDicePool(actor,d,r.gear),r.pool,penalty(actor,d.stat,track,r.agiFree));
+ const track=["MIG","AGI","END"].includes(d.stat)?"ph":"mh",pool=retainedPool(defenseDicePool(actor,d,r.gear,r.specialization??null),r.pool,penalty(actor,d.stat,track,r.agiFree));
  const dice=nativeFaces(response,r.reinforceFirst?[...pool,...pool]:pool,r.faces);
  const scores=[R.defenseScore(dice.slice(0,pool.length)),...(r.reinforceFirst?[R.defenseScore(dice.slice(pool.length),0)]:[])];
  return rolledDefense(actor,kind,d,scores,dice,bonus,author.isGM&&["ph","mh"].includes(r.healthMark)?r.healthMark:"",r.reinforceFirst);
@@ -973,8 +989,8 @@ export async function promptDefense(message,uuid,{manualGM=false}={}){
   const roll=await chooseDefenseRoll(a,f.kind,defs,answer);if(!roll)return null;
   if(answer.remember&&roll.choice&&a.setFlag){const saved=a.getFlag?.(ID,"preferredDefense")??{};await a.setFlag(ID,"preferredDefense",{...saved,[defenseDomain(f.kind)]:roll.choice});}
   if(message.getFlag(ID,"status")!=="pending"||currentTurnKey(attacker)!==f.createdTurn||round!==roundKey(a)||prior!==defenseSnapshot(a))return null;
-  const {defense,choice,rolls,pool,faces,gear,bonus,agiFree,reinforceFirst,healthMark}=roll;
-  const response={requestId:message.id,targetUuid:uuid,round,prior,choice,pool,faces,gear,bonus,agiFree,reinforceFirst,healthMark:healthMark??""};
+  const {defense,choice,rolls,pool,faces,gear,bonus,agiFree,reinforceFirst,healthMark,specialization}=roll;
+  const response={requestId:message.id,targetUuid:uuid,round,prior,choice,pool,faces,gear,bonus,agiFree,reinforceFirst,healthMark:healthMark??"",specialization:specialization??null};
   const result=await chat(a,"Defense • "+a.name,`<p>Against ${esc(attacker.name)}: ${esc(defense.label??defense.state?.label??"No defense")}.</p>`+(defense.rolled?showRawDice(defense.dice):"")+ `<p>Base defense CR: ${defense.score==null?"base CR":defense.score+1}. Attack dice modifier: ${D.effectiveDefense(defense.score,choice??defense.state?.choice,ctx).attackModifier-(defense.bonus??0)}. ${defense.reaction?"One reaction used if resolved.":"No reaction spent."}</p>`,{defenseResponse:response},rolls);
   dispatchExchangeMessage(result);
   return result;
@@ -1103,7 +1119,7 @@ export function validateDeclaration(a,i,f){
  if((ability||f.workflow===2)&&(!f.p||Object.keys(R.PROPS).some(k=>p[k]!== (f.p[k]??0))))throw Error("Attack effects changed after declaration.");
 
  if(!Array.isArray(f.targets)||!f.targets.length||f.targets.some(t=>typeof t!=="string")||!Array.isArray(f.assigned)||!Array.isArray(f.pool))throw Error("Malformed attack request.");
- const expected=poolFor(a,f.stat,i,p,{skill,steps});
+ const expected=poolFor(a,f.stat,i,p,{skill,steps,specialization:f.specialization??null});
  if((f.pool.length<1||f.pool.length>R.retainedCount(expected,penalty(a,f.stat,f.track,f.agiFree))||(!f.adjustDice&&f.pool.length!==R.retainedCount(expected,penalty(a,f.stat,f.track,f.agiFree)))))throw Error("Pool changed after declaration.");
  const canonical=f.pool.map(d=>{const ix=expected.findIndex(x=>x.rank===d.rank&&x.label===d.label&&x.sides===d.sides&&R.rpAdjustment(x)===R.rpAdjustment(d));if(ix<0)throw Error("Illegal declared pool.");return expected.splice(ix,1)[0]});
  return {skill,ability,kind,healing,support,damaging,p,pool:canonical,range:profile.normal,rangePenalties:plan.penalties,rangeWeapon:profile.weapon,attackType,steps};

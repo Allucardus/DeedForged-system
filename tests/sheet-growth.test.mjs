@@ -49,7 +49,10 @@ test("Observers cannot save and weapon specializations display points",async()=>
   assert.equal(view().die,"2 WP");
   assert.equal(view().skillPool,undefined);
   skill.name="Climbing";
-  assert.equal(view().die,"d4");
+  assert.equal(view().die,"2 SP");
+  assert.equal(view().skillPool,undefined);
+  assert.equal(itemGrowth(actor,skill).specializationPoints,2);
+  assert.equal(trainingChange(skill,100),null);
 });
 
 test("Learned attribute talents remain distinct from Skill specializations",()=>{

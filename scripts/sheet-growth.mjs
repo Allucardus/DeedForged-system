@@ -14,6 +14,7 @@ export function skillDisplay(actor, item, rank, growth) {
   const weaponPoints = isWeaponSpecialization(item);
   const locked = !advancementAllowed(actor, item);
   if (weaponPoints) return {weaponPoints, locked, die:rank + " WP"};
+  if (item.type === "specialization") return {specializationPoints:true, locked, die:rank + " SP", choices:[]};
 
   // A newly earned rank can still be unspent. Show what rolls today.
   const dice = skillDice(rank, item.system.training);
@@ -42,7 +43,7 @@ export async function savePool(actor, item, value, growthFor) {
 // Without a training snapshot, an older item is assumed to have spent every
 // rank on die size. Capture its current pool before changing its Marks.
 export function trainingChange(item, marks) {
-  if (!["skill","specialization"].includes(item.type) || isWeaponSpecialization(item)) return null;
+  if (item.type !== "skill") return null;
   const from = rank(item.system.marks), to = rank(marks);
   if (from === to) return null;
   if (to > from) return {training:advanceSkillTraining(from, to, item.system.training)};

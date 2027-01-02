@@ -23,10 +23,10 @@ test("Custom powers without skills and companion bonds are distinct",()=>{
   assert.equal(missing.v["Governing skill"],"GM assignment needed");
   assert.equal(bond.v["Governing skill"],"—");
 });
-test("Weapon training and regular skill pools have separate filters",()=>{
+test("Weapon Points and Skill Specialization Points have separate filters",()=>{
   const [wp,skill,weapon]=browserEntries([daggers,item("specialization","Herbalism",{parent:"Medicine"}),item("weapon","Dagger",{thrownRange:20})]);
   assert.equal(wp.v.Grants,"Weapon Points");
-  assert.equal(skill.v.Grants,"Skill pool");
+  assert.equal(skill.v.Grants,"Specialization Points");
   assert.equal(weapon.v.Specialization,"Daggers");
   assert.match(weapon.search,/thrown weapons/);
 });

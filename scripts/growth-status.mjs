@@ -9,7 +9,8 @@ export function itemGrowth(actor,item,{allowed="",recoveryCap=2}={}){
  if(!actor||!item||!N.advancementAllowed(actor,item))return {pending:0,choices:[]};
  const rank=R.rank(item.system.marks??0);
  if(WP.isWeaponSpecialization(item))return {pending:0,choices:[],weaponPoints:rank};
- if(["skill","specialization"].includes(item.type)){
+ if(item.type==="specialization")return {pending:0,choices:[],specializationPoints:rank};
+ if(item.type==="skill"){
   const current=U.readSkillTraining(rank,item.system.training),pending=U.pendingSkillChoices(rank,current);
   return {pending,choices:pending?N.skillPools(rank).filter(p=>p.size>=current.size&&p.count>=current.quantity+1):[]};
  }

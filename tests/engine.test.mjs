@@ -118,3 +118,22 @@ rollValues.push(1,1);const failedHeal=message(recovery());await E.resolveRequest
 rollValues.push(4,4);const boostedHeal=message({...recovery(),actions:2,p:{...R.emptyProps(),V:1},boosts:["V"]});await E.resolveRequest(boostedHeal);assert.equal(boostedHeal.getFlag(E.ID,"status"),"resolved",warns.join("; "));assert.equal(t.system.ph.value,9);assert.equal(E.healingState(t,"heal-ph").success,true);
 assert.equal(E.healingState(t,"heal-mh").attempts,0);
 console.log("PASS failed healing retry, boosted V on success, independent PH/MH limits.");
+
+// A real ordinary check with the existing Foundry mocks spends no extra action
+// for specialization points, and records the specialization and parent Marks.
+a.system.action.value=3;a.system.stats.AWA.marks=75;
+const survival=mkItem("survival","skill","Survival",{marks:30,training:{version:1,size:1,quantity:1}}),tracking=mkItem("tracking","specialization","Tracking",{parent:"Survival",marks:10,training:{version:1,size:1,quantity:0}});a.items.push(survival,tracking);
+replies.push({stat:"AWA",cr:"3",track:"auto",meaningful:"on",specMode:"manual",sp_N:"1"});rollValues.push(4,4,4,4);
+await E.ordinary(a,tracking);
+assert.equal(a.system.action.value,2);
+assert.equal(tracking.system.marks,11);assert.equal(survival.system.marks,31);assert.equal(a.system.stats.AWA.marks,76);
+assert.deepEqual(tracking.system.training,{version:1,size:1,quantity:0});
+console.log("PASS specialization rank points on real ordinary roll; one action and cumulative Marks preserved.");
+// Power declaration revalidation reconstructs its parent pool and allocation.
+const medicine=a.items.get("medicine");medicine.system.marks=30;medicine.system.training={version:1,size:1,quantity:1};
+const herbalism=mkItem("herbalism","specialization","Herbalism",{parent:"Medicine",marks:10});a.items.push(herbalism);
+const specializedHeal={...recovery(),skillId:herbalism.id,skillName:herbalism.name,specialization:{S:1},pool:E.poolFor(a,"REA",heal,null,{skill:herbalism,specialization:{S:1}}),assigned:[0,0,0]};
+assert.deepEqual(E.validateDeclaration(a,heal,specializedHeal).pool,specializedHeal.pool);
+assert.throws(()=>E.validateDeclaration(a,heal,{...specializedHeal,specialization:{S:2}}),/earned rank/);
+assert.throws(()=>E.validateDeclaration(a,heal,{...specializedHeal,specialization:{N:1}}),/Pool changed|Illegal declared pool/);
+console.log("PASS GM declaration revalidation rejects forged specialization spending and mismatched dice.");

@@ -176,7 +176,7 @@ export function browserEntries(data) {
       Attribute: a.split(/[ /,]+/).filter(Boolean).map(k => attr[k] || k),
       Group: t === 'gear' ? /potion|antidote|herbal|medical|medkit|medicine|bandage/i.test(n + s.tags) ? 'Healing & care' : /tool|kit|instrument|suppl|materials/i.test(n + s.tags) ? 'Tools & materials' : 'General gear' : phys && mental ? 'Flexible' : mental ? 'Mental' : 'Physical',
       'Governing skill': power ? linkedName(item,E.abilitySkillMap) || 'GM assignment needed' : '—',
-      Grants: t === 'specialization' ? weaponSpec ? 'Weapon Points' : 'Skill pool' : '—',
+      Grants: t === 'specialization' ? weaponSpec ? 'Weapon Points' : 'Specialization Points' : '—',
       Specialization: t === 'weapon' ? specializationName(item) || '—' : '—',
       'Power type': kinds[s.kind] || 'Other',
       Actions: s.reaction || s.kind === 'defense' ? 'Reaction' : s.cost ?? '—',
